@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
+  awsAuthEnv,
   canContinue,
   checkPrerequisites,
   diffHash,
@@ -62,6 +63,31 @@ describe("judgeDeployNeed", () => {
 
   it("変更がない_デプロイは要らない", () => {
     expect(judgeDeployNeed([]).needed).toBe(false);
+  });
+});
+
+describe("awsAuthEnv", () => {
+  const ENV_TEXT = ["AWS_PROFILE=example-profile", "AWS_REGION=us-east-1", "ORIGIN_VERIFY_VALUE=example-value"].join(
+    "\n",
+  );
+
+  it(".env にプロファイルとリージョンがある_その 2 つだけを足し、ほかの .env の値は渡さない", () => {
+    const env = awsAuthEnv(ENV_TEXT, { PATH: "/usr/bin" });
+    expect(env).toEqual({ PATH: "/usr/bin", AWS_PROFILE: "example-profile", AWS_REGION: "us-east-1" });
+  });
+
+  it(".env がない_元の環境のまま返し、プロファイルを足さない", () => {
+    expect(awsAuthEnv(null, { PATH: "/usr/bin" })).toEqual({ PATH: "/usr/bin" });
+  });
+
+  it("環境変数にすでにプロファイルがある_.env の値で上書きしない", () => {
+    expect(awsAuthEnv(ENV_TEXT, { AWS_PROFILE: "other-profile" }).AWS_PROFILE).toBe("other-profile");
+  });
+
+  it("元の環境の値_書き換えない", () => {
+    const base = { PATH: "/usr/bin" };
+    awsAuthEnv(ENV_TEXT, base);
+    expect(base).toEqual({ PATH: "/usr/bin" });
   });
 });
 

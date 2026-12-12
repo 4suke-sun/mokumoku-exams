@@ -3,6 +3,7 @@
  * 報告は場所と種類だけ(値は扱わない)。差分は、伏せた出力だけを渡す。
  */
 import { createHash } from "node:crypto";
+import { parseEnv } from "node:util";
 import { isVersion } from "./release-plan.ts";
 
 export type DeployStatus = "ok" | "done" | "skip" | "fail" | "wait";
@@ -74,6 +75,24 @@ export interface PrerequisiteInput {
   envTracked: boolean;
   /** AWS の認証の確認。確かめられなかった(CLI がない)ときは null */
   awsAuthorized: boolean | null;
+}
+
+/** 認証の確認(`aws sts get-caller-identity`)の子プロセスにだけ渡す、.env の AWS の設定の名前 */
+export const AWS_AUTH_ENV_NAMES = ["AWS_PROFILE", "AWS_REGION"] as const;
+
+/**
+ * 認証の確認の子プロセスに渡す環境。.env の本文(ないときは null)から AWS_AUTH_ENV_NAMES の値だけを足す。
+ * すでに環境変数にある値は上書きしない(scripts/with-env.ts と同じ)。ほかの .env の値は渡さない。
+ */
+export function awsAuthEnv(envText: string | null, base: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const env = { ...base };
+  if (envText === null) return env;
+  const parsed = parseEnv(envText);
+  for (const name of AWS_AUTH_ENV_NAMES) {
+    const value = parsed[name];
+    if (value !== undefined && env[name] === undefined) env[name] = value;
+  }
+  return env;
 }
 
 /** 前提の確認。失敗の理由の一覧(空なら通る)。 */

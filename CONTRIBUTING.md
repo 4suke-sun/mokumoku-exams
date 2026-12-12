@@ -412,7 +412,7 @@ node scripts/deploy.ts <版>           # 前提 → 要否 → 静的な確認 �
 node scripts/deploy.ts <版> --after   # デプロイのあと: 自動のスモーク → 人が確かめる項目の一覧
 ```
 
-- 前提の確認: 版のタグがあり、それが最新のタグで、作業ツリーの先頭がそのタグのコミットで、変更がなく、`.env` があり、追跡されていない。AWS の認証が使える(`aws` コマンドがなければ、確かめずに進み、差分の段階で分かります)。
+- 前提の確認: 版のタグがあり、それが最新のタグで、作業ツリーの先頭がそのタグのコミットで、変更がなく、`.env` があり、追跡されていない。AWS の認証が使える(`aws sts get-caller-identity`。`.env` の `AWS_PROFILE` と `AWS_REGION` を、この確認の子プロセスにだけ渡します。すでに環境変数にある値は上書きしません。`aws` コマンドがなければ、確かめずに進み、差分の段階で分かります)。静的な確認の段階の子プロセスには、`.env` の値を渡しません(差分の段階は `scripts/with-env.ts` 経由で、デプロイのあとのスモークは `scripts/smoke.ts` 自身が、`.env` を読みます)。
 - 要否の判定: 前の版のタグとの差分のパスで見ます。影響するのは、`packages/app/`・`packages/infra/`・`packages/data-schema/`・`data/`(`data/release-notes.json` を含む)・ルート直下のファイルです。
   `scripts/`・`.github/`・`packages/pipeline/`・`docs/` だけの変更は影響しません(CI の `changes` ジョブは、`scripts/` と `.github/` の変更でも全ジョブを動かすので、同じ区分ではありません)。
   `data/release-notes.json` だけが影響する版は、人が省くと選べます(次の版のデプロイでまとめて出ます)。
