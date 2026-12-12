@@ -6,8 +6,8 @@
 
 必要なもの: Node.js 24(24.15 以上)。CI も Node 24 で動かします
 
-- 下限(`package.json` の `engines`)は、依存が求める Node をすべて満たす値です(作問パイプラインの PDF の取り出しは Node 24 以上、画面部品のテストの jsdom は 24 なら 24.15 以上)。
-- アプリの Lambda(と通知の送信の Lambda)の実行環境は、Node 22(`nodejs22.x`)のままです。下限を決める依存(unpdf・jsdom)は、作問パイプラインとテストだけで使い、Lambda には載りません。ランタイムを上げるときは、デプロイの差分(`cdkd diff`)で確かめる別の作業として扱います。
+- 下限(`package.json` の `engines`)は、依存が求める Node をすべて満たす値です(画面部品のテストの jsdom は、24 なら 24.15 以上。手元と CI は Node 24 にそろえます。[ADR 0028](docs/app/adr/0028-node-24-for-development-and-ci.md))。
+- アプリの Lambda(と通知の送信の Lambda)の実行環境は、Node 22(`nodejs22.x`)のままです。下限を決める依存(jsdom)は、テストだけで使い、Lambda には載りません。ランタイムを上げるときは、デプロイの差分(`cdkd diff`)で確かめる別の作業として扱います。
 
 ```sh
 npm install   # 依存を入れ、検査フック(.githooks)を有効にします
