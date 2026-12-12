@@ -114,6 +114,12 @@ Closes #12
 - 既存の題で規約に合わないもの(`scripts/test-title-baseline.json` に記録)は、止めません。新しい題と、変えた題が規約に合わないと止めます。
   題を直したときは、`npm run check:test-titles -- --write` で、基準から消します。`--write` で基準に足すことはできません(手で足した行は、レビューで見ます)。
 
+環境変数:
+
+- app のテストは、アプリのソースが読む環境変数を、各テストの前に消します(`packages/app/src/test/setup.ts`)。リポジトリ直下の `.env` を読み込んだ状態でも、`.env` のない CI と同じ前提で動かすためです。
+- 消す名前は手で書かず、`npm run check:env` と同じ範囲のソースから、同じ抽出で集めます(`scripts/lib/app-env-sources.ts`。Vitest の設定を読むときに 1 回だけ集めます)。消さない変数は、テストの実行環境が自分で設定する `NODE_ENV` だけで、理由つきで `packages/app/src/test/env.ts` の `RUNTIME_ENV` に置きます。
+- 値が要るテストは、そのテストの中で `vi.stubEnv` で明示し、`afterEach` で `vi.unstubAllEnvs()` を呼びます。
+
 カバレッジ:
 
 - app のテストのカバレッジは、`npm run test:coverage -w @mokumoku-exams/app` で測ります(行・文・関数・分岐の割合)。
