@@ -115,6 +115,22 @@ export async function withDisposableUser<T>(
   return out;
 }
 
+/** 退会のあとのログインで、拒否されたと見なす、ログイン画面のエラーの文言の一部(アプリの invalid-credentials の文言) */
+export const SIGN_IN_REJECTED_TEXT = "正しくありません";
+
+/** 退会のあとのログインを試した結果。ログインできた(ログイン画面から移った)か、拒否のエラーが出たか */
+export type SignInAttempt = "signed-in" | "rejected";
+
+/**
+ * 退会のあとのログインの確認。拒否のエラーが出たときだけ通る。ログインできたときは、失敗にする。
+ * 試行の例外(時間切れ、画面の移動の失敗、想定外の表示)は、そのまま投げて、項目の失敗にする(拒否と見なさない)。
+ */
+export async function checkSignInAfterWithdrawal(attempt: () => Promise<SignInAttempt>): Promise<string> {
+  const result = await attempt();
+  if (result === "signed-in") throw new Error("退会のあとも、同じ資格情報でログインできた");
+  return "退会し、同じ資格情報ではログインできない";
+}
+
 /** 自動で確かめた項目(`docs/post-deploy-smoke.md` の「3. 確認する流れ」の項目名)。成功したときだけ、人の確認の一覧から除く。 */
 export const AUTOMATED_CHECKLIST_ITEMS = ["サインイン", "Cookie"] as const;
 

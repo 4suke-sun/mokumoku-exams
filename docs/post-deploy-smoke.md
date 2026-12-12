@@ -34,7 +34,7 @@ CloudFront・Lambda を通した経路でしか起きない不具合は、デプ
 | 範囲 | 自動で確かめること | 前提 |
 | --- | --- | --- |
 | 認証が要らない経路 | 未ログインの `/login` が 200 で応答する。未ログインの API が 401 で断る。Function URL への直接のアクセスが 403 で断られる | `.env` の `SITE_URL`。Function URL は `FUNCTION_URL` があるときだけ(なければ省略し、人が確かめる) |
-| 認証が要る範囲 | サインイン・サインアウト・再サインイン。出題から結果まで進み、保存した履歴を読み出せる(件数だけ見る)。Cookie(`mokumoku_id`・`mokumoku_access`・`mokumoku_refresh`)の属性(`HttpOnly`・`SameSite=Lax`・`Secure`。値は読まない)。退会し、同じ資格情報ではログインできない | 操作者の AWS の権限(`cognito-idp:ListUserPools`・`AdminCreateUser`・`AdminSetUserPassword`・`AdminDeleteUser`) |
+| 認証が要る範囲 | サインイン・サインアウト・再サインイン。出題から結果まで進み、保存した履歴を読み出せる(件数だけ見る)。Cookie(`mokumoku_id`・`mokumoku_access`・`mokumoku_refresh`)の属性(`HttpOnly`・`SameSite=Lax`・`Secure`。値は読まない)。退会し、同じ資格情報ではログインできない(ログインの画面に、資格情報が正しくないというエラーが出たときだけ通す。時間切れや画面の移動の失敗は、項目の失敗にする) | 操作者の AWS の権限(`cognito-idp:ListUserPools`・`AdminCreateUser`・`AdminSetUserPassword`・`AdminDeleteUser`) |
 
 - 認証が要る範囲は、実行のたびに作る使い捨てのユーザー(メールアドレスは `example.com`、メールは送らない設定、パスワードはランダム)で確かめ、成功しても失敗しても `AdminDeleteUser` で消します(退会で消えていても、エラーにしません)。常設の確認用のアカウントは置きません。
   消すのは UserPool のユーザーです。退会の前に途中で失敗したときは、そのユーザーの履歴(DynamoDB)が残りうるので、実行の失敗の報告に、後始末の項目の結果が出ます。
