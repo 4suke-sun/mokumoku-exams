@@ -5,24 +5,15 @@
  * 渡されない変数があると、場所と名前を示して失敗する(終了コード 1)。
  */
 import { readFileSync } from "node:fs";
+import { appEnvSources } from "./lib/app-env-sources.ts";
 import { checkEnvContract, extractAppEnvReads, extractCdkEnvNames } from "./lib/env-contract-check.ts";
-import { git, report } from "./lib/git-check.ts";
+import { report } from "./lib/git-check.ts";
 
 const blocks: string[] = [];
 try {
   const read = (file: string) => ({ file, text: readFileSync(file, "utf8") });
-  // アプリのソースと設定。テストは対象にしない(テストの環境変数は、実行時に Lambda から読まれない)
-  const appFiles = git([
-    "ls-files",
-    "--",
-    "packages/app/src/*.ts",
-    "packages/app/src/*.tsx",
-    "packages/app/*.ts",
-    "packages/app/*.mjs",
-  ])
-    .split("\n")
-    .filter((f) => f !== "" && !/\.(test|spec)\.tsx?$/.test(f) && !f.startsWith("packages/app/e2e/"));
-  const reads = extractAppEnvReads(appFiles.map(read));
+  // アプリのソースと設定。テストは対象にしない(範囲は scripts/lib/app-env-sources.ts)
+  const reads = extractAppEnvReads(appEnvSources(process.cwd()));
   const passed = extractCdkEnvNames(read("packages/infra/lib/web-stack.ts"), [
     read("packages/infra/lib/push-stack.ts"),
   ]);

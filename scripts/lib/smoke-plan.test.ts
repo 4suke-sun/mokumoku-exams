@@ -4,6 +4,7 @@ import { humanChecklist } from "./deploy-plan.ts";
 import {
   AUTOMATED_CHECKLIST_ITEMS,
   checkCookieAttributes,
+  checkSignInAfterWithdrawal,
   containsNoValues,
   disposableEmail,
   disposablePassword,
@@ -13,6 +14,36 @@ import {
   parseSmokeTable,
   withDisposableUser,
 } from "./smoke-plan.ts";
+
+describe("checkSignInAfterWithdrawal", () => {
+  it("ログインが拒否された_退会の項目を通す", async () => {
+    await expect(checkSignInAfterWithdrawal(async () => "rejected")).resolves.toBe(
+      "退会し、同じ資格情報ではログインできない",
+    );
+  });
+
+  it("退会のあとにログインできた_退会の項目を失敗にする", async () => {
+    await expect(checkSignInAfterWithdrawal(async () => "signed-in")).rejects.toThrow("ログインできた");
+  });
+
+  it("ログインの待ちが時間切れになった_拒否と見なさず、退会の項目を失敗にする", async () => {
+    const timeout = Object.assign(new Error("待ちの時間切れ"), { name: "TimeoutError" });
+    await expect(
+      checkSignInAfterWithdrawal(async () => {
+        throw timeout;
+      }),
+    ).rejects.toBe(timeout);
+  });
+
+  it("画面の移動に失敗した_拒否と見なさず、退会の項目を失敗にする", async () => {
+    const failed = new Error("画面を開けない");
+    await expect(
+      checkSignInAfterWithdrawal(async () => {
+        throw failed;
+      }),
+    ).rejects.toBe(failed);
+  });
+});
 
 describe("使い捨てのユーザーの値", () => {
   it("実行ごとの値_予約済みのドメインで、パスワードは大文字・小文字・数字を含む12文字以上", () => {

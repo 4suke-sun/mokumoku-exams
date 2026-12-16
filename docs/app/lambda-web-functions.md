@@ -78,7 +78,7 @@
   ([WebFunction](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-webfunction.html)、[WebFunctionRevision](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-webfunctionrevision.html)、[WebFunctionEndpoint](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-lambda-webfunctionendpoint.html))
 - CloudFront の OAC は、種類 `lambda`、署名の動作 `always-amz-auth` を CloudFormation で指定できます。
   ([OriginAccessControlConfig](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-cloudfront-originaccesscontrol-originaccesscontrolconfig.html))
-- このリポジトリで固定している `aws-cdk-lib`(2.277.0)には、L1 の `CfnWebFunction`・`CfnWebFunctionRevision`・`CfnWebFunctionEndpoint`・`CfnResourcePolicy` に加えて、
+- このリポジトリで固定している `aws-cdk-lib`(2.278.0)には、L1 の `CfnWebFunction`・`CfnWebFunctionRevision`・`CfnWebFunctionEndpoint`・`CfnResourcePolicy` に加えて、
   `aws-lambda` に L2 の構成があります(型定義で確かめました)。
   - `WebFunction` は、本体・リビジョン・エンドポイント(`endpoint`)を 1 つの構成で作ります。ランタイム(`WebFunctionRuntime.NODEJS_24_X` など)、入口のファイル(`entryPoint`)、
     環境変数、実行ロール、ロググループ、タイムアウト、`maxConcurrencyPerEnvironment` を指定できます。`addEndpoint()` でエンドポイントを足せます。
@@ -94,7 +94,7 @@
   - CloudFront の側は、種類 `lambda` の OAC の L2 が `FunctionUrlOriginAccessControl` で、その props の `signing` に `Signing.SIGV4_ALWAYS_AMZ_AUTH` を渡します
     (列挙の `SigningBehavior.ALWAYS_AMZ_AUTH` は、CloudFormation の値 `always-amz-auth` に当たる列挙です)。
     Web Function 専用のオリジンの構成(`aws-cloudfront-origins`)はなく、`HttpOrigin` にエンドポイントのドメインと OAC の ID(`originAccessControlId`)を渡す形になります。
-- 固定している `cdkd`(0.363.0)は、`AWS::Lambda::WebFunctionRevision` と `AWS::Lambda::WebFunctionEndpoint` に専用の処理を持ちます。
+- 固定している `cdkd`(0.377.4)は、`AWS::Lambda::WebFunctionRevision` と `AWS::Lambda::WebFunctionEndpoint` に専用の処理を持ちます。
   `AWS::Lambda::WebFunction` 本体には専用の処理がなく、Cloud Control API の経由で扱う形になります。
   Cloud Control API の対応の一覧には、`AWS::Lambda::WebFunction` の 3 つが載っていません
   ([対応するリソース](https://docs.aws.amazon.com/cloudcontrolapi/latest/userguide/supported-resources.html)。一覧の更新日は 2025-12)。

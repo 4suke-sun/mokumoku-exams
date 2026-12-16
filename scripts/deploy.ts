@@ -10,6 +10,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
+  awsAuthEnv,
   canContinue,
   checkPrerequisites,
   DEPLOY_COMMAND,
@@ -68,8 +69,19 @@ function runMasked(command: string): { code: number; text: string } {
   return { code: result.status ?? 1, text: result.stdout ?? "" };
 }
 
+/**
+ * AWS の認証が使えるか。.env の AWS の設定(AWS_AUTH_ENV_NAMES)を、この子プロセスにだけ渡す。
+ * このスクリプト自身は .env を読み込まないので、静的な確認などのほかの子プロセスには、.env の値が入らない。
+ * 出力は捨てる(アカウントなどの値を出さない)。
+ */
 function awsAuthorized(): boolean | null {
-  const result = spawnSync("aws", ["sts", "get-caller-identity"], { stdio: "ignore", cwd: root });
+  const envFile = `${root}.env`;
+  const envText = existsSync(envFile) ? readFileSync(envFile, "utf8") : null;
+  const result = spawnSync("aws", ["sts", "get-caller-identity"], {
+    stdio: "ignore",
+    cwd: root,
+    env: awsAuthEnv(envText, process.env),
+  });
   if (result.error) return null;
   return result.status === 0;
 }

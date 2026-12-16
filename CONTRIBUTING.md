@@ -6,8 +6,8 @@
 
 必要なもの: Node.js 24(24.15 以上)。CI も Node 24 で動かします
 
-- 下限(`package.json` の `engines`)は、依存が求める Node をすべて満たす値です(作問パイプラインの PDF の取り出しは Node 24 以上、画面部品のテストの jsdom は 24 なら 24.15 以上)。
-- アプリの Lambda(と通知の送信の Lambda)の実行環境は、Node 22(`nodejs22.x`)のままです。下限を決める依存(unpdf・jsdom)は、作問パイプラインとテストだけで使い、Lambda には載りません。ランタイムを上げるときは、デプロイの差分(`cdkd diff`)で確かめる別の作業として扱います。
+- 下限(`package.json` の `engines`)は、依存が求める Node をすべて満たす値です(画面部品のテストの jsdom は、24 なら 24.15 以上。手元と CI は Node 24 にそろえます。[ADR 0028](docs/app/adr/0028-node-24-for-development-and-ci.md))。
+- アプリの Lambda(と通知の送信の Lambda)の実行環境は、Node 22(`nodejs22.x`)のままです。下限を決める依存(jsdom)は、テストだけで使い、Lambda には載りません。ランタイムを上げるときは、デプロイの差分(`cdkd diff`)で確かめる別の作業として扱います。
 
 ```sh
 npm install   # 依存を入れ、検査フック(.githooks)を有効にします
@@ -31,7 +31,7 @@ npm install   # 依存を入れ、検査フック(.githooks)を有効にしま�
 | `npm run lessons -- <add\|list\|repeats\|draft\|close\|closed>` | 引っかかりの受け箱(`.git` の共有領域)の記録と集計。手順は `docs/lessons-workflow.md` |
 | `npm run metrics` | 手元の計測の集計(`verify` の段階ごとの時間、サブエージェントの時間とトークン、検査の台帳の内訳)。`-- agent <役> <ミリ秒> <トークン>` で記録を足す |
 | `npm run agent-cost -- [--since <日付>] [--until <日付>] [--dir <置き場>]` | Claude Code のセッション記録(jsonl)から、エージェント定義ごと・モデルごとのトークンと API 換算の費用(見積もりで、請求額ではない)、起動分、メインの 1 リクエストあたりの読み込み量を集計する(読み取りだけ)。日付は `YYYY-MM-DD`(どちらもその日を含む)。既定の置き場は、リポジトリと作業ツリーのセッションの記録(`CLAUDE_CONFIG_DIR` か `~/.claude/projects/` の下)で、`--dir` で指定もできる。単価表は `scripts/data/model-prices.json`。出力に記録の本文・パス・セッションの識別子は出さない。手で足す計測(`npm run metrics` の `agent`)とは併用する。手順は `docs/lessons-workflow.md` の「計測」 |
-| `npm run -s mask` | 標準入力の出力から値を伏せて出す(コミット・push・PR の検査と同じ正規表現と許可されていないメールアドレス、数字だけの 12 桁、`.env` の 4 文字以上の値、拒否リストの語。伏せきれない行は出さない)。合成と差分の出力を読むときに通す。伏せない形と注意は `docs/app/lessons/0004-mask-diff-output.md` |
+| `npm run -s mask` | 標準入力の出力から値を伏せて出す(コミット・push・PR の検査と同じ正規表現と許可されていないメールアドレス、数字だけの 12 桁、デプロイの出力の `Outputs:` の節の行の値、`.env` の 4 文字以上の値、拒否リストの語。伏せきれない行は出さない)。合成と差分の出力を読むときに通す。伏せない形と注意は `docs/app/lessons/0004-mask-diff-output.md` |
 | `npm run check:lessons` | 学びの記録(`docs/app/lessons/`)の書式の検査。`-- --write` で一覧を更新 |
 | `npm run check:test-titles` | テストの題(`it` / `test`)の形の検査。`-- --write` で、直した題を基準から消す |
 | `npm run check:docs` | 文書の相対リンクの先と、`npm run <名前>` のスクリプトが実在することの検査(対象: `README.md`、`CLAUDE.md`、`CONTRIBUTING.md`、`docs/`、`.claude/skills/`、`packages/*/README.md`) |
@@ -113,6 +113,12 @@ Closes #12
 - 検査: `npm run check:test-titles`(CI の `check` ジョブでも実行します)。
 - 既存の題で規約に合わないもの(`scripts/test-title-baseline.json` に記録)は、止めません。新しい題と、変えた題が規約に合わないと止めます。
   題を直したときは、`npm run check:test-titles -- --write` で、基準から消します。`--write` で基準に足すことはできません(手で足した行は、レビューで見ます)。
+
+環境変数:
+
+- app のテストは、アプリのソースが読む環境変数を、各テストの前に消します(`packages/app/src/test/setup.ts`)。リポジトリ直下の `.env` を読み込んだ状態でも、`.env` のない CI と同じ前提で動かすためです。
+- 消す名前は手で書かず、`npm run check:env` と同じ範囲のソースから、同じ抽出で集めます(`scripts/lib/app-env-sources.ts`。Vitest の設定を読むときに 1 回だけ集めます)。消さない変数は、テストの実行環境が自分で設定する `NODE_ENV` だけで、理由つきで `packages/app/src/test/env.ts` の `RUNTIME_ENV` に置きます。
+- 値が要るテストは、そのテストの中で `vi.stubEnv` で明示し、`afterEach` で `vi.unstubAllEnvs()` を呼びます。
 
 カバレッジ:
 
@@ -406,7 +412,7 @@ node scripts/deploy.ts <版>           # 前提 → 要否 → 静的な確認 �
 node scripts/deploy.ts <版> --after   # デプロイのあと: 自動のスモーク → 人が確かめる項目の一覧
 ```
 
-- 前提の確認: 版のタグがあり、それが最新のタグで、作業ツリーの先頭がそのタグのコミットで、変更がなく、`.env` があり、追跡されていない。AWS の認証が使える(`aws` コマンドがなければ、確かめずに進み、差分の段階で分かります)。
+- 前提の確認: 版のタグがあり、それが最新のタグで、作業ツリーの先頭がそのタグのコミットで、変更がなく、`.env` があり、追跡されていない。AWS の認証が使える(`aws sts get-caller-identity`。`.env` の `AWS_PROFILE` と `AWS_REGION` を、この確認の子プロセスにだけ渡します。すでに環境変数にある値は上書きしません。`aws` コマンドがなければ、確かめずに進み、差分の段階で分かります)。静的な確認の段階の子プロセスには、`.env` の値を渡しません(差分の段階は `scripts/with-env.ts` 経由で、デプロイのあとのスモークは `scripts/smoke.ts` 自身が、`.env` を読みます)。
 - 要否の判定: 前の版のタグとの差分のパスで見ます。影響するのは、`packages/app/`・`packages/infra/`・`packages/data-schema/`・`data/`(`data/release-notes.json` を含む)・ルート直下のファイルです。
   `scripts/`・`.github/`・`packages/pipeline/`・`docs/` だけの変更は影響しません(CI の `changes` ジョブは、`scripts/` と `.github/` の変更でも全ジョブを動かすので、同じ区分ではありません)。
   `data/release-notes.json` だけが影響する版は、人が省くと選べます(次の版のデプロイでまとめて出ます)。

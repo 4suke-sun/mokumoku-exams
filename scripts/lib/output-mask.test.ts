@@ -82,6 +82,41 @@ describe("maskLine", () => {
   });
 });
 
+describe("maskLine のデプロイの出力の Outputs の行", () => {
+  // キーの名前なしで出るクライアント ID と同じ長さ(26 文字)の、一目でダミーとわかる並び
+  const BARE_CLIENT = "x".repeat(26);
+
+  it("出力名がクライアント ID を示さない行_値を伏せ、スタック名と出力名を残す", () => {
+    const result = maskLine(`  WebStack.AuthUserPoolWebClientAB12CD34 = ${BARE_CLIENT}`, []);
+    expect(result.text).toBe(`  WebStack.AuthUserPoolWebClientAB12CD34 = ${MASK}`);
+    expect(result.masked).toBe(true);
+    expect(result.leaked).toBe(false);
+  });
+
+  it("値の形を問わない_URL・短い値・先頭が空白の値・空の値・行区切りの文字を含む値も伏せる", () => {
+    for (const value of ["https://example.com/", "on", "1234", ` ${BARE_CLIENT}`, "", `x\u2028${BARE_CLIENT}`]) {
+      expect(maskLine(`  web-stack.SiteUrl = ${value}`, []).text).toBe(`  web-stack.SiteUrl = ${MASK}`);
+    }
+  });
+
+  it("端末の色の並びを含む行_除いてから伏せる", () => {
+    expect(maskLine(`  \u001b[36mWebStack.AuthWebClientAB12 = ${BARE_CLIENT}\u001b[39m`, []).text).toBe(
+      `  WebStack.AuthWebClientAB12 = ${MASK}`,
+    );
+  });
+
+  it("Outputs の行の形でない、関係のない 26 文字の語_伏せない", () => {
+    for (const line of [
+      `id ${BARE_CLIENT}`,
+      `WebStack.AuthWebClientAB12 = ${BARE_CLIENT}`,
+      `  WebStack.AuthWebClientAB12: ${BARE_CLIENT}`,
+      `  AuthWebClientAB12 = ${BARE_CLIENT}`,
+    ]) {
+      expect(maskLine(line, []), line).toEqual({ text: line, masked: false, leaked: false });
+    }
+  });
+});
+
 describe("maskLine のホームの下のパス", () => {
   // ダミーのパスは、連結で組み立てる(docs/app/lessons/0001-test-dummy-values-concat.md)
   const HOME = "/Us" + "ers/someone";

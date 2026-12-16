@@ -18,10 +18,13 @@ import {
 import { type Browser, chromium, type Page } from "@playwright/test";
 import {
   checkCookieAttributes,
+  checkSignInAfterWithdrawal,
   disposableEmail,
   disposablePassword,
   formatSmokeTable,
   judgeUnauthenticated,
+  SIGN_IN_REJECTED_TEXT,
+  type SignInAttempt,
   type SmokeItem,
   withDisposableUser,
 } from "./lib/smoke-plan.ts";
@@ -60,7 +63,8 @@ async function step(name: string, run: () => Promise<string>): Promise<void> {
   }
 }
 
-async function signIn(page: Page, email: string, password: string): Promise<void> {
+/** ログイン画面を開き、資格情報を入れて、ログインのボタンを押す(結果は待たない) */
+async function submitSignIn(page: Page, email: string, password: string): Promise<void> {
   await page.goto("/login");
   await page.waitForFunction(() => {
     const form = document.querySelector("form");
@@ -69,7 +73,25 @@ async function signIn(page: Page, email: string, password: string): Promise<void
   await page.getByLabel("メールアドレス").fill(email);
   await page.getByLabel("パスワード").fill(password);
   await page.getByRole("button", { name: "ログインする" }).click();
+}
+
+async function signIn(page: Page, email: string, password: string): Promise<void> {
+  await submitSignIn(page, email, password);
   await page.waitForURL((url) => !url.pathname.startsWith("/login"), { timeout: 30_000 });
+}
+
+/**
+ * ログインを試し、ログイン画面から移ったら signed-in、ログイン画面に拒否のエラー(SIGN_IN_REJECTED_TEXT)が出たら rejected を返す。
+ * どちらにもならないまま時間が切れたときは、例外を投げる(拒否と見なさない)。
+ */
+async function attemptSignIn(page: Page, email: string, password: string): Promise<SignInAttempt> {
+  await submitSignIn(page, email, password);
+  await page.waitForFunction(
+    (text) => !location.pathname.startsWith("/login") || (document.body.textContent ?? "").includes(text),
+    SIGN_IN_REJECTED_TEXT,
+    { timeout: 30_000 },
+  );
+  return new URL(page.url()).pathname.startsWith("/login") ? "rejected" : "signed-in";
 }
 
 async function answerAndFinish(page: Page): Promise<void> {
@@ -127,15 +149,7 @@ async function authenticated(browser: Browser, email: string, password: string):
       await page.getByLabel("パスワード", { exact: true }).fill(password);
       await page.getByRole("button", { name: "退会する", exact: true }).click();
       await page.waitForURL((url) => url.pathname === "/login", { timeout: 30_000 });
-      await signIn(page, email, password).then(
-        () => {
-          throw new Error("退会のあとも、同じ資格情報でログインできた");
-        },
-        (error: Error) => {
-          if (error.message.startsWith("退会のあとも")) throw error;
-        },
-      );
-      return "退会し、同じ資格情報ではログインできない";
+      return await checkSignInAfterWithdrawal(() => attemptSignIn(page, email, password));
     });
   } finally {
     await context.close();

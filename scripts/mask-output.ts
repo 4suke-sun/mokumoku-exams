@@ -2,7 +2,8 @@
 /**
  * 標準入力の出力から値を伏せて、標準出力に書く。デプロイ前の合成・差分の出力と、保存したデプロイの出力を読むときに通す
  * (デプロイ自体は、確認の問いが出うるので、パイプでつながない。docs/app/lessons/0004-mask-diff-output.md)。
- * 伏せる形は scripts/lib/output-mask.ts(検査の正規表現、リポジトリ直下の .env の値、拒否リストの語)。
+ * 伏せる形は scripts/lib/output-mask.ts(検査の正規表現、数字だけの 12 桁、デプロイの出力の `Outputs:` の節の行の値、
+ * リポジトリ直下の .env の値、拒否リストの語)。
  * 伏せたあとも検査に掛かる行は出さない。件数だけを標準エラーに書く。進み具合が見えるよう、1 行ずつ書く。
  *
  *   npm run diff -w @mokumoku-exams/infra -- --all 2>&1 | npm run -s mask
