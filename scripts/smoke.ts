@@ -51,11 +51,19 @@ const finish = (): never => {
 
 const site = process.env.SITE_URL?.replace(/\/$/, "") ?? "";
 if (!site) {
-  items.push({ name: "自動のスモーク", status: "skip", note: "SITE_URL が未設定のため、人の確認の一覧に入れる" });
+  // 検証環境では、人が代わりに確かめる段階がないので、確かめられないことを失敗にする
+  items.push(
+    target === "staging"
+      ? { name: "自動のスモーク", status: "fail", note: "SITE_URL が未設定のため、確かめられない" }
+      : { name: "自動のスモーク", status: "skip", note: "SITE_URL が未設定のため、人の確認の一覧に入れる" },
+  );
   finish();
 }
 
-const status = async (url: string): Promise<number> => (await fetch(url, { redirect: "manual" })).status;
+/** 1 回の応答を待つ上限。つながったまま応答しない接続で、止まらないようにする */
+const REQUEST_TIMEOUT_MS = 30_000;
+const status = async (url: string): Promise<number> =>
+  (await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })).status;
 
 /** 項目の結果を記録する。失敗は、例外の名前だけを書く(メッセージには、画面の内容が入りうる)。 */
 async function step(name: string, run: () => Promise<string>): Promise<void> {
