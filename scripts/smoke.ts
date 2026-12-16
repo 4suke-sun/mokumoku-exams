@@ -3,7 +3,7 @@
  * デプロイ直後の自動のスモーク。この PC のローカルだけで動かす(AWS の認証がローカルにあるため。CI からは行わない)。
  *   node scripts/smoke.ts                認証が要らない経路と、使い捨てのユーザーによる認証つきの範囲
  *   node scripts/smoke.ts --unauth-only  認証が要らない経路だけ
- * 配信のドメインは `.env` の SITE_URL から得る。Function URL への直接のアクセスは、FUNCTION_URL があるときだけ確かめる。
+ * 配信のドメインは `.env`(DEPLOY_TARGET=staging のときは `.env.staging`)の SITE_URL から得る。Function URL への直接のアクセスは、FUNCTION_URL があるときだけ確かめる。
  * 使い捨てのユーザーは、実行のたびに作り、成功しても失敗しても消す。パスワード・トークン・Cookie の値・メールアドレスは、
  * 出力にも記録にも出さない(エラーも、名前だけを書く)。結果は、項目・成否・属性だけを表で出す。
  */
@@ -16,6 +16,7 @@ import {
   ListUserPoolsCommand,
 } from "@aws-sdk/client-cognito-identity-provider";
 import { type Browser, chromium, type Page } from "@playwright/test";
+import { deployTarget, envFileName } from "./lib/deploy-target.ts";
 import {
   checkCookieAttributes,
   checkSignInAfterWithdrawal,
@@ -29,10 +30,11 @@ import {
   withDisposableUser,
 } from "./lib/smoke-plan.ts";
 
+const target = deployTarget(process.env);
 try {
-  process.loadEnvFile(new URL("../.env", import.meta.url));
+  process.loadEnvFile(new URL(`../${envFileName(target)}`, import.meta.url));
 } catch (error) {
-  if ((error as NodeJS.ErrnoException)?.code !== "ENOENT") throw error;
+  if (target === "staging" || (error as NodeJS.ErrnoException)?.code !== "ENOENT") throw error;
 }
 
 const args = process.argv.slice(2);

@@ -5,9 +5,12 @@
  *   node scripts/approval.ts grant pr <下書き> [--base <ref>]
  *   node scripts/approval.ts grant issue <下書き>
  *   node scripts/approval.ts grant deploy <版>
+ *   node scripts/approval.ts grant merge <PR の番号>
  *   node scripts/approval.ts status
  *   node scripts/approval.ts revoke
  * deploy の grant は、版のタグのコミット(作業ツリーの先頭と同じであること)と、差分の置き場(.drafts/deploy/diff.masked.txt)のハッシュを覆う。
+ * merge の grant は、人がマージを許可したあとに書く。いまの先頭のコミットと、`scripts/deploy.ts --preview` が調べた本番の差分を覆い、
+ * マージ、タグ、Release(scripts/release.ts)と、本番へのデプロイ(scripts/deploy.ts <版> --run)を通す。
  * 印は `.git` の下に置く(追跡されない)。止める側は scripts/approval-hook.ts。
  * pr・issue の grant は、下書きの本文(3 行目以降)を `<下書き>.body.md` に書き出し、題と本文のハッシュも印に入れる。
  * コマンド置換・プロセス置換を使わずに投稿するコマンド(題の直書きと、本文のファイル)を表示する。
@@ -20,6 +23,8 @@ import {
   bodyPathFor,
   DEPLOY_DIFF_PATH,
   grant,
+  PREVIEW_PATH,
+  parsePreview,
   readApprovals,
   sha256,
   splitDraft,
@@ -30,7 +35,7 @@ import {
 import { git } from "./lib/git-check.ts";
 
 const USAGE =
-  "使い方: node scripts/approval.ts grant push [--base <ref>] | grant pr <下書き> [--base <ref>] | grant issue <下書き> | grant deploy <版> | status | revoke\n";
+  "使い方: node scripts/approval.ts grant push [--base <ref>] | grant pr <下書き> [--base <ref>] | grant issue <下書き> | grant deploy <版> | grant merge <PR の番号> | status | revoke\n";
 
 const [command, kind, ...rest] = process.argv.slice(2);
 
@@ -60,6 +65,24 @@ try {
     };
     writeApprovals(path, grant(readApprovals(path), entry, now));
     process.stdout.write(`承認の印を書きました(deploy ${version}、有効 ${TTL_MS / 60000} 分)\n`);
+  } else if (command === "grant" && kind === "merge") {
+    const pr = rest[0] ?? "";
+    if (!/^\d+$/.test(pr)) throw new Error("PR の番号を指定してください");
+    const head = git(["rev-parse", "HEAD"]).trim();
+    const preview = parsePreview(readFileSync(PREVIEW_PATH, "utf8"));
+    if (preview?.head !== head)
+      throw new Error("本番に出る差分を、いまの先頭のコミットで調べていません(node scripts/deploy.ts --preview)");
+    const entry: ApprovalEntry = {
+      kind: "merge",
+      branch: pr,
+      head,
+      count: 0,
+      base: "",
+      draftHash: preview.diffHash,
+      expiresAt: now + TTL_MS,
+    };
+    writeApprovals(path, grant(readApprovals(path), entry, now));
+    process.stdout.write(`承認の印を書きました(merge #${pr}、有効 ${TTL_MS / 60000} 分)\n`);
   } else if (command === "grant" && (kind === "push" || kind === "pr" || kind === "issue")) {
     const draft = rest.find((a) => !a.startsWith("--") && a !== option("--base"));
     if (kind !== "push" && !draft) throw new Error("下書きのファイルを指定してください");

@@ -1,6 +1,6 @@
 ---
 name: dev-pr
-description: PR・Issue の起票や編集の前に、タイトルと本文を .drafts/ に下書きし、書いた側とは別の検査役のサブエージェントと機械検査で確認し、本文と結果を人に見せて承認を得てから、承認された内容と同一のファイルから投稿する。PR は push も含めて、検査と承認を 1 回にまとめる。PR や Issue を作る・編集するときは、必ずこの手順で行う。
+description: PR・Issue の起票や編集の前に、タイトルと本文を .drafts/ に下書きし、書いた側とは別の検査役のサブエージェントと機械検査で確認し、漏えいの指摘がなければ、検査した内容と同一のファイルから投稿する。PR は push も含めて、検査を 1 回にまとめる。PR や Issue を作る・編集するときは、必ずこの手順で行う。
 ---
 
 # /dev-pr — 漏えいを確認してから PR・Issue を出す
@@ -9,23 +9,23 @@ PR・Issue のタイトルと本文は、リモートに残る。編集履歴も
 PR ができると、ブランチの全コミットが参照として保持される。機械検査(`scripts/check-pr-secrets.ts`。Step 2 で手で実行する)は正規表現で
 拾えるものを止める。このスキルは、**文脈で判断するもの**を確認する(機械検査との二重防御)。
 
-PR を出すときは、push も含めて、検査を 1 回、人の承認を 1 回にまとめる(範囲の全コミット・作者・ブランチ名と、PR の下書きを、
-まとめて検査する)。push は、承認のあとに行う。commit のときに検査した差分は、台帳に記録されていれば、読み直さない
+PR を出すときは、push も含めて、検査を 1 回にまとめる(範囲の全コミット・作者・ブランチ名と、PR の下書きを、
+まとめて検査する)。push は、検査が通ったあとに行う。人に聞くのは、main へのマージのときだけ(`/dev-cycle`)。commit のときに検査した差分は、台帳に記録されていれば、読み直さない
 (`scripts/inspection-ledger.ts`)。
 
 ## 役割の分け方
 
 | 役 | やること | してはいけないこと |
 |---|---|---|
-| メイン | 差分・Issue をもとに、タイトルと本文を `.drafts/` に書く(`writer-rules.md` に従う)。検査役を起動し、人の承認後に、承認された下書きから投稿する | 承認前の投稿、承認後の下書きの編集 |
+| メイン | 差分・Issue をもとに、タイトルと本文を `.drafts/` に書く(`writer-rules.md` に従う)。検査役を起動し、検査が通った下書きから投稿する | 検査が通る前の投稿、検査のあとの下書きの編集 |
 | 検査役(別のサブエージェント。`inspector`、必要なら `inspector-deep`) | 下書きと差分を、`checklist.md` に沿って確認し、判定を返す | **一切の書き込み**(読み取り専用) |
 
 書く側(メイン)と検査役は、別にする。検査役は `subagent_type: inspector`(Agent ツール。定義は `.claude/agents/`)。
 
 ## Step 0. 前提の確認
 
-1. PR の場合: PR の範囲(`git log --oneline origin/main..HEAD`)が空でないか。検査と承認は、この範囲の全体に対して行う。
-   push は、Step 6 で承認のあとに行う(先に `/dev-push` はしない。push を飛ばす条件も Step 6 に書く)
+1. PR の場合: PR の範囲(`git log --oneline origin/main..HEAD`)が空でないか。検査は、この範囲の全体に対して行う。
+   push は、Step 6 で行う(先に `/dev-push` はしない。push を飛ばす条件も Step 6 に書く)
 2. PR の場合: ブランチが `main` でないこと(`git branch --show-current`)。
    `git remote get-url origin` が、意図したリポジトリであること
 3. PR の場合: 対応する Issue があるか(ブランチ名が `<prefix>/#<番号>-…` か)
@@ -150,19 +150,19 @@ PR の差分に次のパスが含まれるときは、`inspector-deep`(Sonnet)�
 | 判定 | 動き |
 |---|---|
 | `BLOCK` | **出さない。** 指摘(場所と種類)を見せ、直し方を提案する。下書きを直したら、`.claude/skills/dev-commit/reconfirm.md` のとおりやり直す。仕様・名前・数・振る舞いの記述を直したときは、先に Step 0 の 8 の検索をやり直す。ブランチに問題があれば、PR を作る前にコミットを直す |
-| `WARN` / `OK` | Step 5 へ |
+| 漏えいについての `WARN` | **出さない。** 場所と種類を人に見せて、どうするかを聞く |
+| そのほかの `WARN` / `OK` | Step 5 へ(直せる指摘は直して検査をやり直し、残したものは報告に含める) |
 
-## Step 5. 人の確認(必須)
+## Step 5. 印を書く
 
-次を人に見せて、承認を待つ。
+人の確認は待たない。次を控え、投稿のあとの報告に含める。
 
 - 下書きの全文(タイトルと本文)
 - 差分の要約と、push する範囲のコミット一覧、作者アドレスの確認結果(PR の場合)
-- この承認は、push と PR の作成の両方に対するもの(PR の場合)
-- 一覧(マニフェスト)から Issue を投稿するときは、一覧の内容(各行の `action`・`number`・`milestone`・`labels`)と、`--dry-run` の出力も見せる(封印は、下書きとこれらの項目を覆う)
+- 一覧(マニフェスト)から Issue を投稿するときは、`--dry-run` の出力が、検査した下書きと一致すること(封印は、下書きと、各行の `action`・`number`・`milestone`・`labels` を覆う)
 - 機械検査と検査役の判定(場所と種類のみ。値は引用しない)
 
-承認の時点で、下書きのハッシュと、PR の場合は範囲の末尾のコミットとコミット数を控える
+検査が通った時点で、下書きのハッシュと、PR の場合は範囲の末尾のコミットとコミット数を控える
 (再確認の条件は `.claude/skills/dev-commit/reconfirm.md`):
 
 ```sh
@@ -170,7 +170,7 @@ shasum -a 256 <下書きファイル>
 git rev-parse HEAD && git rev-list --count origin/main..HEAD
 ```
 
-承認の直後に、メインのセッションが承認の印を書く(`.git` の下。有効 60 分。サブエージェントには書かせない。フックが止めるのは、サブエージェントからの `scripts/approval.ts grant` という直接の形だけ)。印がないと、フック(`scripts/approval-hook.ts`)が
+続けて、メインのセッションが印を書く(検査が通った内容と、投稿する内容が同じことを、フックが確かめるためのもの。`.git` の下。有効 60 分。サブエージェントには書かせない。フックが止めるのは、サブエージェントからの `scripts/approval.ts grant` という直接の形だけ)。印がないと、フック(`scripts/approval-hook.ts`)が
 push と、`gh pr create`・`gh issue create`、題・本文を変える `gh pr edit`・`gh issue edit` を止める(ラベルやマイルストーンだけの編集は止めない。`post-issues.ts` の中の投稿は、スクリプトの封印が止める)。印は、PR は範囲(ブランチ、末尾のコミット、コミット数)と下書きのハッシュを、
 Issue は下書きのハッシュを覆う。`grant pr`・`grant issue` は、下書きの 3 行目以降を `<下書き>.body.md` に書き出し、題と本文のハッシュも印に入れて、置換を使わない投稿のコマンドを表示する:
 
@@ -179,8 +179,8 @@ node scripts/approval.ts grant pr <下書きファイル>      # PR(push も覆�
 node scripts/approval.ts grant issue <下書きファイル>   # Issue
 ```
 
-一覧から Issue を投稿するときは(承認の前に見せる `--dry-run` のコマンドは、Step 6)、承認の直後に、一覧へ封印(下書きのハッシュと、一覧の項目 action・number・milestone・labels のハッシュ)を記録する。投稿は、封印と一致する下書きだけを行う。
-封印の前に、一覧を読み直し、各項目の `file` が、検査と人の確認の対象にした下書きと一致する(足された行も、欠けた行もない)ことを確かめる。一致しなければ封印せず、検査と承認をやり直す:
+一覧から Issue を投稿するときは、検査が通った直後に、一覧へ封印(下書きのハッシュと、一覧の項目 action・number・milestone・labels のハッシュ)を記録する。投稿は、封印と一致する下書きだけを行う。
+封印の前に、一覧を読み直し、各項目の `file` が、検査の対象にした下書きと一致する(足された行も、欠けた行もない)ことを確かめる。一致しなければ封印せず、検査と承認をやり直す:
 
 ```sh
 node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
@@ -222,14 +222,14 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
    投稿せずに止まる:
 
    ```sh
-   node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --dry-run   # 検査して、投稿する内容の概要(新規か編集か、ファイル、マイルストーン、ラベル)を表示する(何も投稿しない。封印は求めない。承認の前に見せる)
+   node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --dry-run   # 検査して、投稿する内容の概要(新規か編集か、ファイル、マイルストーン、ラベル)を表示する(何も投稿しない。封印は求めない)
    node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json      # 投稿し、結果(番号・題・URL)を一覧に書き戻して表示する
    ```
 
    投稿の結果の一覧(番号・題・URL)は、人に報告する。一覧は `.drafts/`(gitignore 済み)に残る。
 
    - 投稿の前に、ラベル(`later` を含む)とマイルストーンが GitHub にあることを確かめる(なければ、`gh label create <名前>`、
-     マイルストーンは `gh api repos/{owner}/{repo}/milestones -f title=vX.Y.Z -f description=<主題と前提>` で作る。作成は人の確認を取る)
+     マイルストーンは `gh api repos/{owner}/{repo}/milestones -f title=vX.Y.Z -f description=<主題と前提>` で作る。版を決めた Issue のためのものは、聞かずに作ってよい)
    - 途中で失敗したときは、投稿済みの行に結果が書き戻されている。原因を直して、同じコマンドを再実行する(投稿済みの行は飛ばす)。
      下書きや一覧の項目を直したときは、検査と承認をやり直し、`--reseal` で封印し直す
    - 既存の Issue の編集では、ラベルは追加だけ。マイルストーンを付けるときは、ラベル `later` を外す
@@ -238,7 +238,7 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
    止まったときは、印の書き直しで回避せず、理由を人に伝えて、機械的な検査からやり直す。
    下書きの機械検査(`scripts/check-pr-secrets.ts`)は、Step 2 で承認の前に済ませてある
 5. 作ったら、CI の結果を確認する。**最新のコミットの CI が通るまで、マージしない**
-6. マージは、このスキルの範囲外(人の指示があるときだけ行う)
+6. マージは、このスキルの範囲外(`/dev-cycle` で、検証環境での確認のあとに、人の許可を得て行う)
 
 コメントやラベルなど、本文の残らない軽い操作は、機械検査のみで足りる(人の確認は省いてよい)。
 

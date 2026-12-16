@@ -1,12 +1,14 @@
 #!/usr/bin/env node
 /**
- * 版のリリースの手順。人の明示の指示があるときだけ実行する(スキル: .claude/skills/dev-release)。
+ * 版のリリースの手順。人のマージの許可があるときだけ実行する(スキル: .claude/skills/dev-cycle、.claude/skills/dev-release)。
  *   node scripts/release.ts <PR の番号> --check   マージの前の確認だけ(GitHub とファイルの内容は変えない。リモートの情報の取得 fetch で、ローカルの追跡の参照とタグは更新する)
  *   node scripts/release.ts <PR の番号>           マージ → リリースノートの確認 → タグ → Release → マイルストーン → ブランチの削除 → 確認の一覧
+ * マージは、人の許可の印(`node scripts/approval.ts grant merge <PR の番号>`)があるときだけ行う。
  * 再実行してよい。目的の状態にある段階は「済み」として次へ進み、失敗したら、どの段階まで終えたかを表示して止まる。
  * `--force` 系の push と、`main` への直接の push はしない。
  */
 import { execFileSync } from "node:child_process";
+import { approvalPath, mergeApproval, readApprovals } from "./lib/approval.ts";
 import { judgeDeployNeed, previousTag } from "./lib/deploy-plan.ts";
 import { git } from "./lib/git-check.ts";
 import { parseCloses } from "./lib/pr-closes-check.ts";
@@ -124,6 +126,16 @@ async function main() {
   if (view.state === "MERGED") {
     record("マージ", "done", mergeCommit.slice(0, 7));
   } else {
+    const marks = readApprovals(approvalPath(git(["rev-parse", "--path-format=absolute", "--git-common-dir"]).trim()));
+    if (!mergeApproval(marks, prNumber, view.headRefOid, Date.now()))
+      return record(
+        "マージの許可",
+        "fail",
+        "人の許可の印がない、期限が切れている、または PR の先頭が許可のあとに動いた",
+      );
+    // main が進んでいると、マージした内容が、許可を得た内容と変わる
+    if (tryGit(["merge-base", "--is-ancestor", "origin/main", view.headRefOid]) === null)
+      return record("マージの許可", "fail", "許可のあとに main が進んだ。取り込んで、検証環境での確認からやり直す");
     gh(["pr", "merge", prNumber, "--merge", "--match-head-commit", view.headRefOid]);
     mergeCommit = viewPr().mergeCommit?.oid ?? "";
     record("マージ", mergeCommit ? "ok" : "fail", mergeCommit ? mergeCommit.slice(0, 7) : "マージコミットを読めない");
@@ -283,7 +295,7 @@ async function main() {
     stillOpen.length === 0 ? `${closed.length} 件が閉じている` : `閉じていない: ${stillOpen.join(" ")}`,
   );
 
-  // 9. デプロイの要否(表示だけ。デプロイは /dev-deploy で、人の指示で行う)
+  // 9. デプロイの要否(表示だけ。デプロイは scripts/deploy.ts で行う)
   const tags = (tryGit(["tag", "--list", "v*"]) ?? "").split("\n").filter(Boolean);
   const previous = previousTag(tags, version);
   const changed =
@@ -295,7 +307,7 @@ async function main() {
     name: "デプロイの要否",
     status: need.needed ? "ok" : "skip",
     note: need.needed
-      ? `デプロイが要る${need.releaseNotesOnly ? "(影響は data/release-notes.json だけ。省いてもよい)" : ""}。続けるなら /dev-deploy ${version}`
+      ? `デプロイが要る${need.releaseNotesOnly ? "(影響は data/release-notes.json だけ。省いてもよい)" : ""}。マージの許可があれば、続けて node scripts/deploy.ts ${version} --run`
       : "デプロイは不要",
   });
   process.stdout.write(`- デプロイの要否: ${results.at(-1)?.note}\n`);

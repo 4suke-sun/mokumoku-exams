@@ -2,7 +2,6 @@
  * デプロイの手順(scripts/deploy.ts)の判定。副作用のない関数にして、フィクスチャで単体テストする。
  * 報告は場所と種類だけ(値は扱わない)。差分は、伏せた出力だけを渡す。
  */
-import { createHash } from "node:crypto";
 import { parseEnv } from "node:util";
 import { isVersion } from "./release-plan.ts";
 
@@ -110,69 +109,6 @@ export function checkPrerequisites(input: PrerequisiteInput): string[] {
   return errors;
 }
 
-export interface DiffSummary {
-  /** 解釈できた(変更の行か、変更なしの表示があった) */
-  understood: boolean;
-  stacks: string[];
-  /** リソースの種類ごとの追加・変更・削除の件数 */
-  resources: Record<string, { add: number; change: number; remove: number }>;
-  iam: boolean;
-  publicSetting: boolean;
-  removals: number;
-}
-
-const RESOURCE_LINE = /^\s*(?:│\s*)?\[([+~-])\]\s+(AWS::\w+::\w+)\b/;
-const STACK_LINE = /^Stack\s+([A-Za-z][A-Za-z0-9-]*)\s*$/;
-const NO_DIFF = /There were no differences|no differences/i;
-const IAM_MARK = /IAM (?:Statement|Policy) Changes|AWS::IAM::/;
-// 公開に関わる設定。CloudFront の配信、Function URL、S3 の公開のブロック、認可の種類
-const PUBLIC_MARK = /AWS::CloudFront::Distribution|AWS::Lambda::Url|PublicAccessBlock|AuthType|AWS::S3::BucketPolicy/;
-
-/**
- * 伏せた差分の出力から、要約を作る。結果は、スタック名・リソースの種類・件数・有無だけで、行の本文は持たない
- * (環境変数の値などが、要約に入らない)。
- */
-export function summarizeDiff(masked: string): DiffSummary {
-  const summary: DiffSummary = {
-    understood: false,
-    stacks: [],
-    resources: {},
-    iam: false,
-    publicSetting: false,
-    removals: 0,
-  };
-  let current: string | null = null;
-  const changedStacks = new Set<string>();
-  for (const line of masked.split("\n")) {
-    const stack = STACK_LINE.exec(line);
-    if (stack) {
-      current = stack[1] ?? null;
-      continue;
-    }
-    if (NO_DIFF.test(line)) summary.understood = true;
-    if (IAM_MARK.test(line)) summary.iam = true;
-    if (PUBLIC_MARK.test(line)) summary.publicSetting = true;
-    const resource = RESOURCE_LINE.exec(line);
-    if (!resource) continue;
-    summary.understood = true;
-    if (current) changedStacks.add(current);
-    const type = resource[2] ?? "";
-    const entry = summary.resources[type] ?? { add: 0, change: 0, remove: 0 };
-    if (resource[1] === "+") entry.add++;
-    else if (resource[1] === "~") entry.change++;
-    else {
-      entry.remove++;
-      summary.removals++;
-    }
-    summary.resources[type] = entry;
-  }
-  summary.stacks = [...changedStacks];
-  return summary;
-}
-
-/** 差分の段階の結果。形を解釈できないときは、失敗にせず、全文を人が読む待ちにして、関門へ進む。 */
-export const diffStepStatus = (summary: DiffSummary): "ok" | "wait" => (summary.understood ? "ok" : "wait");
-
 /** 版の形のタグのうち、最新のもの。版の形でないタグは数えない。ないときは空。 */
 export function latestVersionTag(tags: string[]): string {
   const versions = tags.filter(isVersion);
@@ -181,25 +117,6 @@ export function latestVersionTag(tags: string[]): string {
     versions[0] ?? "",
   );
 }
-
-/** 要約を、人に見せる行にする。解釈できなかったときは、全文を読むよう促す。 */
-export function formatDiffSummary(summary: DiffSummary): string[] {
-  if (!summary.understood) return ["差分の形を解釈できなかった。伏せた全文を読む"];
-  const lines: string[] = [];
-  lines.push(
-    summary.stacks.length === 0 ? "変更のあるスタック: なし" : `変更のあるスタック: ${summary.stacks.join(", ")}`,
-  );
-  for (const [type, c] of Object.entries(summary.resources)) {
-    lines.push(`${type}: 追加 ${c.add} / 変更 ${c.change} / 削除 ${c.remove}`);
-  }
-  lines.push(`IAM の変更: ${summary.iam ? "あり" : "なし"}`);
-  lines.push(`公開に関わる設定の変更: ${summary.publicSetting ? "あり" : "なし"}`);
-  lines.push(`削除: ${summary.removals > 0 ? `あり(${summary.removals} 件)` : "なし"}`);
-  return lines;
-}
-
-/** 差分の全文のハッシュ。表に出して、人が承認した差分と見比べられるようにする。 */
-export const diffHash = (masked: string): string => createHash("sha256").update(masked).digest("hex");
 
 /**
  * デプロイ後の画面確認(docs/post-deploy-smoke.md)の「3. 確認する流れ」の表から、項目名を取り出す。
