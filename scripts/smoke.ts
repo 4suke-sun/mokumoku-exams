@@ -3,7 +3,7 @@
  * デプロイ直後の自動のスモーク。この PC のローカルだけで動かす(AWS の認証がローカルにあるため。CI からは行わない)。
  *   node scripts/smoke.ts                認証が要らない経路と、使い捨てのユーザーによる認証つきの範囲
  *   node scripts/smoke.ts --unauth-only  認証が要らない経路だけ
- * 配信のドメインは `.env` の SITE_URL から得る。Function URL への直接のアクセスは、FUNCTION_URL があるときだけ確かめる。
+ * 配信のドメインは `.env`(DEPLOY_TARGET=staging のときは `.env.staging`)の SITE_URL から得る。Function URL への直接のアクセスは、FUNCTION_URL があるときだけ確かめる。
  * 使い捨てのユーザーは、実行のたびに作り、成功しても失敗しても消す。パスワード・トークン・Cookie の値・メールアドレスは、
  * 出力にも記録にも出さない(エラーも、名前だけを書く)。結果は、項目・成否・属性だけを表で出す。
  */
@@ -16,6 +16,7 @@ import {
   ListUserPoolsCommand,
 } from "@aws-sdk/client-cognito-identity-provider";
 import { type Browser, chromium, type Page } from "@playwright/test";
+import { deployTarget, envFileName } from "./lib/deploy-target.ts";
 import {
   checkCookieAttributes,
   checkSignInAfterWithdrawal,
@@ -26,13 +27,15 @@ import {
   SIGN_IN_REJECTED_TEXT,
   type SignInAttempt,
   type SmokeItem,
+  waitForSite,
   withDisposableUser,
 } from "./lib/smoke-plan.ts";
 
+const target = deployTarget(process.env);
 try {
-  process.loadEnvFile(new URL("../.env", import.meta.url));
+  process.loadEnvFile(new URL(`../${envFileName(target)}`, import.meta.url));
 } catch (error) {
-  if ((error as NodeJS.ErrnoException)?.code !== "ENOENT") throw error;
+  if (target === "staging" || (error as NodeJS.ErrnoException)?.code !== "ENOENT") throw error;
 }
 
 const args = process.argv.slice(2);
@@ -48,11 +51,19 @@ const finish = (): never => {
 
 const site = process.env.SITE_URL?.replace(/\/$/, "") ?? "";
 if (!site) {
-  items.push({ name: "自動のスモーク", status: "skip", note: "SITE_URL が未設定のため、人の確認の一覧に入れる" });
+  // 検証環境では、人が代わりに確かめる段階がないので、確かめられないことを失敗にする
+  items.push(
+    target === "staging"
+      ? { name: "自動のスモーク", status: "fail", note: "SITE_URL が未設定のため、確かめられない" }
+      : { name: "自動のスモーク", status: "skip", note: "SITE_URL が未設定のため、人の確認の一覧に入れる" },
+  );
   finish();
 }
 
-const status = async (url: string): Promise<number> => (await fetch(url, { redirect: "manual" })).status;
+/** 1 回の応答を待つ上限。つながったまま応答しない接続で、止まらないようにする */
+const REQUEST_TIMEOUT_MS = 30_000;
+const status = async (url: string): Promise<number> =>
+  (await fetch(url, { redirect: "manual", signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS) })).status;
 
 /** 項目の結果を記録する。失敗は、例外の名前だけを書く(メッセージには、画面の内容が入りうる)。 */
 async function step(name: string, run: () => Promise<string>): Promise<void> {
@@ -156,7 +167,20 @@ async function authenticated(browser: Browser, email: string, password: string):
   }
 }
 
+/** 配信が応答するまで待つ上限(10 秒おきに 15 分) */
+const SITE_WAIT = { attempts: 90, intervalMs: 10_000 };
+
 async function main(): Promise<void> {
+  const ready = await waitForSite(
+    () => status(`${site}/login`),
+    (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    SITE_WAIT.attempts,
+    SITE_WAIT.intervalMs,
+  );
+  if (!ready) {
+    items.push({ name: "配信の応答", status: "fail", note: "待っても応答しない(名前が引けない、またはつながらない)" });
+    return;
+  }
   items.push(
     ...judgeUnauthenticated({
       login: await status(`${site}/login`),

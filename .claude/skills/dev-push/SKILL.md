@@ -1,6 +1,6 @@
 ---
 name: dev-push
-description: git push の前に、push する範囲の全コミット・ブランチ名・作者情報に、認証情報・環境固有の値・個人情報・意図しない作者のメールアドレスが混ざっていないかを、機械的な検査と検査役のサブエージェントで確認し、結果を人に見せて承認を得てから push する。push するときは、必ずこの手順で行う。
+description: git push の前に、push する範囲の全コミット・ブランチ名・作者情報に、認証情報・環境固有の値・個人情報・意図しない作者のメールアドレスが混ざっていないかを、機械的な検査と検査役のサブエージェントで確認し、漏えいの指摘がなければ push する。push するときは、必ずこの手順で行う。
 ---
 
 # /dev-push — 漏えいを確認してから push する
@@ -9,11 +9,11 @@ push すると、その範囲の**履歴すべて**がリモートに載る。�
 (あとで消した値も、途中のコミットには残っている)。フック(`.githooks/pre-push`)は正規表現で拾えるものを
 止める。このスキルは、**文脈で判断するもの**と**作者情報**を確認する(フックとの二重防御)。
 
-PR も出すときは、このスキルではなく `/dev-pr` を使う(push も含めて、検査と承認が 1 回になる)。
+PR も出すときは、このスキルではなく `/dev-pr` を使う(push も含めて、検査が 1 回になる)。
 commit のときに検査した差分は、台帳に記録されていれば読み直さない(`scripts/inspection-ledger.ts`)。
 
 検査は、検査役のサブエージェント(Agent ツール、`subagent_type: inspector`。定義は `.claude/agents/`)が行う。コミットを作った
-セッションとは別の、文脈を引き継がない目で見る。**push は、検査が OK でも、人が結果を見て承認するまで行わない。**
+セッションとは別の、文脈を引き継がない目で見る。**漏えいの疑いがあるときは push せず、止まって人に伝える。**
 
 ## Step 0. 範囲と作者情報の確認
 
@@ -73,20 +73,21 @@ node scripts/prepare-inspection.ts --range <Step 0 で決めた範囲>
 | 判定 | 動き |
 |---|---|
 | `BLOCK` | **push しない。** 指摘(場所と種類、どのコミットか)を見せ、直し方を提案する。まだ push していないので、コミットを作り直せる(`git reset --soft` で戻して、直して、コミットし直す)。直したら、`.claude/skills/dev-commit/reconfirm.md` のとおりやり直す |
-| `WARN` / `OK` | Step 4 へ |
+| 漏えいについての `WARN` | **push しない。** 場所と種類を人に見せて、どうするかを聞く |
+| そのほかの `WARN` / `OK` | Step 4 へ |
 
-## Step 4. 人の確認(必須)
+## Step 4. 印を書く
 
-次を人に見せて、承認を待つ。
+人の確認は待たない。次を控え、push のあとの報告に含める。
 
 - push する範囲のコミット一覧と、差分の要約(ファイル単位)
 - 作者アドレスの確認結果
 - 機械検査と検査役の判定(場所と種類のみ。値は引用しない)
 
-承認が出るまで、push しない。承認の時点で、範囲の末尾のコミットとコミット数を控え、push の直前にもう一度取って比べる。
-承認後の再確認は、`.claude/skills/dev-commit/reconfirm.md` に従う。
+検査が通った時点で、範囲の末尾のコミットとコミット数を控え、push の直前にもう一度取って比べる。
+検査のあとに範囲が変わったときは、`.claude/skills/dev-commit/reconfirm.md` に従う。
 
-人が承認したら、その直後に、メインのセッションが承認の印を書く(`.git` の下。有効 60 分)。印がないと、フック(`scripts/approval-hook.ts`)が push を止める:
+続けて、メインのセッションが印を書く(`.git` の下。有効 60 分)。印がないと、フック(`scripts/approval-hook.ts`)が push を止める:
 
 ```sh
 node scripts/approval.ts grant push                      # 新しいブランチ(範囲の起点は origin/main)
@@ -95,7 +96,7 @@ node scripts/approval.ts grant push --base @{upstream}   # upstream のあるブ
 
 ## Step 5. push
 
-push の直前に、範囲の末尾のコミットとコミット数をもう一度取り、Step 4 の承認の時点と一致することを確かめる(`.claude/skills/dev-commit/reconfirm.md`)。
+push の直前に、範囲の末尾のコミットとコミット数をもう一度取り、Step 4 で控えた値と一致することを確かめる(`.claude/skills/dev-commit/reconfirm.md`)。
 
 ```sh
 git push -u origin "$(git branch --show-current)"
@@ -104,7 +105,7 @@ git push -u origin "$(git branch --show-current)"
 - `--force` / `--force-with-lease` は、このスキルでは実行しない。必要なら、理由を説明して人の承認を待つ
 - フックが止めたときは、承認の印の書き直しで回避せず、理由(印がない・期限切れ・範囲が承認のときと違う)を人に伝えて、Step 0 からやり直す
 - push が失敗したら、原因を確認してから、1 回だけ再試行する
-- PR も出すなら、push の前に `/dev-pr` を使う(push も含めて、検査と承認が 1 回になる)。このスキルで先に push したあとに PR だけ出すときも、`/dev-pr` を使う
+- PR も出すなら、push の前に `/dev-pr` を使う(push も含めて、検査が 1 回になる)。このスキルで先に push したあとに PR だけ出すときも、`/dev-pr` を使う
 
 ## 引っかかりの記録
 

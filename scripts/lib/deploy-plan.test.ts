@@ -4,15 +4,11 @@ import {
   awsAuthEnv,
   canContinue,
   checkPrerequisites,
-  diffHash,
-  diffStepStatus,
   formatDeployTable,
-  formatDiffSummary,
   humanChecklist,
   judgeDeployNeed,
   latestVersionTag,
   previousTag,
-  summarizeDiff,
 } from "./deploy-plan.ts";
 
 describe("previousTag", () => {
@@ -136,70 +132,6 @@ describe("checkPrerequisites", () => {
   });
 });
 
-const DIFF = `Stack mokumoku-web
-IAM Statement Changes
-┌───┬──────────┬────────┬────────┐
-│   │ Resource │ Effect │ Action │
-└───┴──────────┴────────┴────────┘
-Resources
-[~] AWS::Lambda::Function App
- └─ [~] Environment
-     ├─ [-] {"ORIGIN_VERIFY_VALUE":"***"}
-     └─ [+] {"ORIGIN_VERIFY_VALUE":"***"}
-[+] AWS::IAM::Role Extra
-[-] AWS::S3::Bucket Old
-[~] AWS::CloudFront::Distribution Dist
-
-Stack mokumoku-data
-[+] AWS::DynamoDB::Table T
-`;
-
-describe("summarizeDiff", () => {
-  it("差分の出力_スタックとリソースの種類と件数とIAMと公開設定と削除を数える", () => {
-    const summary = summarizeDiff(DIFF);
-    expect(summary.understood).toBe(true);
-    expect(summary.stacks).toEqual(["mokumoku-web", "mokumoku-data"]);
-    expect(summary.resources["AWS::Lambda::Function"]).toEqual({ add: 0, change: 1, remove: 0 });
-    expect(summary.resources["AWS::S3::Bucket"]).toEqual({ add: 0, change: 0, remove: 1 });
-    expect(summary.iam).toBe(true);
-    expect(summary.publicSetting).toBe(true);
-    expect(summary.removals).toBe(1);
-  });
-
-  it("要約_行の本文を持たず環境変数の値が出ない", () => {
-    const text = `Stack s\n[~] AWS::Lambda::Function F\n ├─ [-] {"EXAMPLE_NAME":"example-line-text"}\n`;
-    const out = JSON.stringify(summarizeDiff(text)) + formatDiffSummary(summarizeDiff(text)).join("\n");
-    expect(out).not.toContain("example-line-text");
-    expect(out).not.toContain("EXAMPLE_NAME");
-  });
-
-  it("変更なしの表示_変更のあるスタックなしと要約する", () => {
-    const summary = summarizeDiff("There were no differences\n");
-    expect(summary.understood).toBe(true);
-    expect(formatDiffSummary(summary)[0]).toBe("変更のあるスタック: なし");
-  });
-
-  it("形を解釈できない出力_全文を読むよう促す", () => {
-    expect(formatDiffSummary(summarizeDiff("想定外の出力\n"))).toEqual([
-      "差分の形を解釈できなかった。伏せた全文を読む",
-    ]);
-  });
-
-  it("要約の行_種類ごとの件数とIAMと削除を人が読める形で出す", () => {
-    const lines = formatDiffSummary(summarizeDiff(DIFF));
-    expect(lines).toContain("AWS::Lambda::Function: 追加 0 / 変更 1 / 削除 0");
-    expect(lines).toContain("IAM の変更: あり");
-    expect(lines).toContain("削除: あり(1 件)");
-  });
-});
-
-describe("diffStepStatus", () => {
-  it("形を解釈できない差分_失敗にせず待ちにして関門へ進む", () => {
-    expect(diffStepStatus(summarizeDiff("想定外の出力\n"))).toBe("wait");
-    expect(diffStepStatus(summarizeDiff(DIFF))).toBe("ok");
-  });
-});
-
 describe("latestVersionTag", () => {
   it("版の形でないタグが混ざる_数えず最新の版を返す", () => {
     expect(latestVersionTag(["v0.9.0", "v0.10.0", "vNext", "v1", "release-1"])).toBe("v0.10.0");
@@ -207,13 +139,6 @@ describe("latestVersionTag", () => {
 
   it("版の形のタグがない_空を返す", () => {
     expect(latestVersionTag(["vNext"])).toBe("");
-  });
-});
-
-describe("diffHash", () => {
-  it("同じ差分_同じハッシュになり_違う差分では変わる", () => {
-    expect(diffHash("a")).toBe(diffHash("a"));
-    expect(diffHash("a")).not.toBe(diffHash("b"));
   });
 });
 

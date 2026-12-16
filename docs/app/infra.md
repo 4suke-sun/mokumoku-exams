@@ -245,13 +245,27 @@ npm run build          # アプリをビルドする
 npm run build:lambda   # Lambda に載せるアセットを dist/ に作る(dist/lambda、dist/static、dist/public、dist/push)
 npm run synth 2>&1 | npm run -s mask   # スタックを合成する(出力の値を伏せる)
 npm run diff -w @mokumoku-exams/infra -- --all 2>&1 | npm run -s mask   # すべてのスタックの変わる内容を、値を伏せて確かめる
-npm run deploy -w @mokumoku-exams/infra -- --all   # すべてのスタックをデプロイする(人が自分の端末で実行する)
+npm run deploy -w @mokumoku-exams/infra -- --all   # すべてのスタックをデプロイする(ふだんは scripts/deploy.ts が実行する)
 ```
 
 デプロイの直後に、[デプロイ後の画面確認](../post-deploy-smoke.md)を通します。通るまで、公開へ進みません。
 
+### 検証環境
+
+本番へ出す前に確かめるための、別のスタックの組です。`.env.staging`(gitignore 済み)に、次を書きます。
+
+| 変数 | 書く値 |
+| --- | --- |
+| `STACK_PREFIX` | 本番と違う名前(必須)。例: `mokumoku-exams-stg` |
+| `ORIGIN_VERIFY_VALUE` | 本番と違う合言葉(必須) |
+| `WEB_ADAPTER_LAYER_ARN`、`AWS_PROFILE`、`AWS_REGION` | 本番と同じでよい |
+| `SITE_URL` | 書かなくてよい。初めてのデプロイのあとに、配信のドメインから `scripts/deploy.ts` が足す |
+
+独自ドメイン、通知、予算の変数は、要るときだけ書きます。送信フォームの変数(`FEEDBACK_GITHUB_*`)は、実際のリポジトリに Issue を作るので書きません。
+名前や合言葉が本番と同じだと、`node scripts/deploy.ts --staging` が、デプロイの前に止まります。
+
 - `npm run synth` / `deploy` / `diff` / `destroy`(`-w @mokumoku-exams/infra`)は、`.env` を読み込んでから `cdkd` を実行します。
-- 合成と差分の出力は、`npm run -s mask` に通して値を伏せます。デプロイ(`deploy`・`destroy`)は、確認の問いが出うるうえ、パイプの相手が先に終わると途中で止まりうるので、`mask` を通さず、人が自分の端末で実行します。デプロイの出力を共有・記録するときは、保存した出力を `npm run -s mask < <ファイル>` に通します。
+- 合成と差分の出力は、`npm run -s mask` に通して値を伏せます。デプロイは `scripts/deploy.ts` が、入力を閉じて実行し、出力を伏せて保存します。削除(`destroy`)は、人が自分の端末で実行します。
   伏せる形と伏せない形、終了コード(`set -o pipefail`)、確認の問いの扱いは、[学びの記録 0004](./lessons/0004-mask-diff-output.md) にあります。出力の配信のドメインも伏せるので、ドメインが要るときは、伏せていない出力を人が自分の端末でだけ見ます。
 - 合成は AWS の認証情報が必要です(`cdkd` がアカウントを調べるため)。CI では合成せず、スタックの単体テスト(スナップショットを含む)で確かめます。
 - `dist/` と `cdk.out/` は gitignore 済みです。

@@ -3,19 +3,22 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { decideSubagentCommand } from "./subagent-command.ts";
 
-export type ApprovalKind = "push" | "pr" | "issue" | "deploy";
+export type ApprovalKind = "push" | "pr" | "issue" | "deploy" | "merge";
 
 /** 人の承認 1 件。差分の内容や、検査で見つけた値は持たない。 */
 export interface ApprovalEntry {
   kind: ApprovalKind;
-  /** push と PR の承認の対象のブランチ。Issue は空。deploy は、承認した版(`vX.Y.Z`)。 */
+  /** push と PR の承認の対象のブランチ。Issue は空。deploy は、承認した版(`vX.Y.Z`)。merge は、PR の番号。 */
   branch: string;
-  /** 承認の時点の範囲の末尾のコミット。Issue は空。deploy は、版のタグのコミット。 */
+  /** 承認の時点の範囲の末尾のコミット。Issue は空。deploy は、版のタグのコミット。merge は、PR の先頭のコミット。 */
   head: string;
   count: number;
   /** 範囲の起点(`<base>..HEAD` のコミット数を数える)。Issue は空。 */
   base: string;
-  /** 承認した下書きのハッシュ。下書きのない push は空。deploy は、承認した差分(伏せた全文)のハッシュ。 */
+  /**
+   * 承認した下書きのハッシュ。下書きのない push は空。deploy は、承認した差分(伏せた全文)のハッシュ。
+   * merge は、本番に出る差分を比べるためのハッシュ(アセットのハッシュを除く)。デプロイが要らないときは空。
+   */
   draftHash: string;
   /** 下書きから取り出した題のハッシュ(題を直書きで渡す形の照合に使う)。古い印と push は持たない。 */
   titleHash?: string;
@@ -33,10 +36,62 @@ export interface Approvals {
 export const TTL_MS = 60 * 60 * 1000;
 export const APPROVAL_FILE = "mokumoku-approvals.json";
 
-const KINDS: ApprovalKind[] = ["push", "pr", "issue", "deploy"];
+const KINDS: ApprovalKind[] = ["push", "pr", "issue", "deploy", "merge"];
 
 /** デプロイの差分の置き場(scripts/deploy.ts が書く)。deploy の印は、この内容のハッシュを覆う。 */
 export const DEPLOY_DIFF_PATH = ".drafts/deploy/diff.masked.txt";
+
+/** マージの前に、本番に出る差分を調べた結果の置き場(scripts/deploy.ts --preview が書く)。 */
+export const PREVIEW_PATH = ".drafts/deploy/preview.json";
+
+export interface DeployPreview {
+  /** 調べたときの作業ツリーの先頭 */
+  head: string;
+  /** デプロイが要るか */
+  needed: boolean;
+  /** 本番に出る差分を比べるためのハッシュ。要らないときは空 */
+  diffHash: string;
+}
+
+export function parsePreview(text: string): DeployPreview | null {
+  try {
+    const p = JSON.parse(text) as DeployPreview;
+    const valid =
+      typeof p.head === "string" &&
+      p.head !== "" &&
+      typeof p.needed === "boolean" &&
+      typeof p.diffHash === "string" &&
+      p.needed === (p.diffHash !== "");
+    return valid ? { head: p.head, needed: p.needed, diffHash: p.diffHash } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** PR の先頭のコミットに対する、期限内のマージの承認。ないときは null。 */
+export function mergeApproval(approvals: Approvals, pr: string, head: string, now: number): ApprovalEntry | null {
+  return (
+    approvals.entries.find((e) => e.kind === "merge" && e.expiresAt > now && e.branch === pr && e.head === head) ?? null
+  );
+}
+
+/**
+ * 本番へのデプロイを、マージの承認で通してよいか。通せない理由の一覧(空なら通す)。
+ * コミットの内容(ツリー)と、本番に出る差分の両方が、承認のときと同じことを求める。
+ */
+export function productionDeployProblems(input: {
+  approval: ApprovalEntry | null;
+  approvedTree: string | null;
+  tagTree: string | null;
+  diffHash: string;
+}): string[] {
+  if (!input.approval) return ["マージの承認の印がない、または有効期限が切れている"];
+  const problems: string[] = [];
+  if (input.approvedTree === null || input.approvedTree !== input.tagTree)
+    problems.push("タグの内容が、承認した PR の内容と違う(main に別の変更が入った)");
+  if (input.approval.draftHash !== input.diffHash) problems.push("本番に出る差分が、承認のときと違う");
+  return problems;
+}
 
 export function approvalPath(gitCommonDir: string): string {
   return join(gitCommonDir, APPROVAL_FILE);
@@ -698,12 +753,15 @@ export function decideHook(input: HookInput, approvals: () => Approvals, now: nu
     const byRole = decideSubagentCommand(input.agent_type, command);
     if (!byRole.ok) return byRole;
   }
+  if (isSubagent && /scripts\/(?:deploy|release)\.ts\b|\bnpm\s+run\s+release\b/.test(command)) {
+    return deny("デプロイとマージの手順は、サブエージェントからは実行しません。メインのセッションが行います");
+  }
   const classified = classifyCommand(command);
   if (classified.forbidden.length > 0) return deny(classified.forbidden[0] ?? "止める操作です");
   if (classified.gates.length === 0) return { ok: true };
   if (isSubagent) {
     return deny(
-      "push、PR・Issue の作成・編集、デプロイは、サブエージェントからは実行しません。メインのセッションが、人の承認のあとに行います(デプロイは、人が自分の端末で実行します)",
+      "push、PR・Issue の作成・編集、デプロイは、サブエージェントからは実行しません。メインのセッションが、行います",
     );
   }
   const p = probe();
