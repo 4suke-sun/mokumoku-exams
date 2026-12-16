@@ -27,6 +27,7 @@ import {
   SIGN_IN_REJECTED_TEXT,
   type SignInAttempt,
   type SmokeItem,
+  waitForSite,
   withDisposableUser,
 } from "./lib/smoke-plan.ts";
 
@@ -158,7 +159,20 @@ async function authenticated(browser: Browser, email: string, password: string):
   }
 }
 
+/** 配信が応答するまで待つ上限(10 秒おきに 15 分) */
+const SITE_WAIT = { attempts: 90, intervalMs: 10_000 };
+
 async function main(): Promise<void> {
+  const ready = await waitForSite(
+    () => status(`${site}/login`),
+    (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+    SITE_WAIT.attempts,
+    SITE_WAIT.intervalMs,
+  );
+  if (!ready) {
+    items.push({ name: "配信の応答", status: "fail", note: "待っても応答しない(名前が引けない、またはつながらない)" });
+    return;
+  }
   items.push(
     ...judgeUnauthenticated({
       login: await status(`${site}/login`),

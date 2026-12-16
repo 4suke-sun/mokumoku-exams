@@ -12,6 +12,27 @@ export interface SmokeItem {
 
 const MARK = { ok: "成功", fail: "失敗", skip: "省略" } as const;
 
+/**
+ * 配信が応答するまで待つ。作ったばかりの配信は、名前が引けるまで時間がかかる。
+ * 応答した(どの番号でも)ら true、上限の回数まで例外が続いたら false。
+ */
+export async function waitForSite(
+  probe: () => Promise<unknown>,
+  sleep: (ms: number) => Promise<void>,
+  attempts: number,
+  intervalMs: number,
+): Promise<boolean> {
+  for (let i = 0; i < attempts; i++) {
+    try {
+      await probe();
+      return true;
+    } catch {
+      if (i < attempts - 1) await sleep(intervalMs);
+    }
+  }
+  return false;
+}
+
 export function formatSmokeTable(items: SmokeItem[]): string {
   const rows = items.map((i) => `| ${i.name} | ${MARK[i.status]} | ${i.note} |`);
   return ["| 項目 | 結果 | 内容 |", "| --- | --- | --- |", ...rows].join("\n");

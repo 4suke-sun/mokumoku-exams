@@ -12,6 +12,7 @@ import {
   humanItemsAfterSmoke,
   judgeUnauthenticated,
   parseSmokeTable,
+  waitForSite,
   withDisposableUser,
 } from "./smoke-plan.ts";
 
@@ -213,5 +214,27 @@ describe("parseSmokeTable", () => {
     expect(parseSmokeTable(`前置き\n${formatSmokeTable(items)}\n`).map((i) => [i.name, i.status])).toEqual(
       items.map((i) => [i.name, i.status]),
     );
+  });
+});
+
+describe("waitForSite", () => {
+  const probeAfter = (failures: number) => {
+    let calls = 0;
+    return async () => {
+      calls++;
+      if (calls <= failures) throw new TypeError("fetch failed");
+      return 200;
+    };
+  };
+
+  it("はじめは名前が引けず途中から応答する_待ってから通す", async () => {
+    const waits: number[] = [];
+    const ready = await waitForSite(probeAfter(2), async (ms) => void waits.push(ms), 5, 10);
+    expect(ready).toBe(true);
+    expect(waits).toEqual([10, 10]);
+  });
+
+  it("上限まで応答しない_待ち続けずに false を返す", async () => {
+    await expect(waitForSite(probeAfter(99), async () => {}, 3, 10)).resolves.toBe(false);
   });
 });
