@@ -1,0 +1,723 @@
+{
+  "examCode": "AWS-SOA-C03",
+  "entries": [
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0020",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionText": "ある企業は、本番アカウントで、Nitro ベースの EC2 インスタンス上のアプリケーションと、RDS のデータベースを運用しています。EC2 インスタンスのメトリクスは、CloudWatch エージェントで収集しています。最近、アプリケーションの応答が遅くなる時間帯が増え、CloudOps エンジニアが対処することになりました。エンジニアは、データベースの負荷の要因を分析する必要があります。あわせて、監視専用の別アカウントから、本番アカウントのメトリクスを数式で組み合わせて評価するアラームを作成する必要があります。\n\nそれぞれの要件を満たす操作はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n監視専用の別アカウントから、本番アカウントのメトリクスを数式で組み合わせて評価するアラームを作ることと、RDS のデータベースの負荷の要因を分析することの 2 点です。要件ごとに、それに合う操作を 1 つずつ選びます。\n\n## 正解の決め手\nB は、別アカウントのメトリクスを対象にするアラームを、クロスアカウント機能を有効にして作る操作です。クロスアカウントでも、数式を使うアラームは作成できるので、要件に合います。\n\nD は、CloudWatch Database Insights で RDS の DB 負荷を分析する操作です。この機能は、RDS の既存の監視機能を広げ、DB の負荷を分析するためのものなので、要件に合います。\n\n## 前提知識\nクロスアカウントのアラームには、作れるものと作れないものがあります。別アカウントのメトリクスを見るアラームや、数式を使うアラームは作成できます。一方、クロスアカウントの複合アラームは作成できません。\n\n## 解くための考え方\n要件を、アラームの作成(監視の層)と、DB 負荷の分析(データベースの層)の 2 つに分けて考えます。そのうえで、それぞれの機能が何のためにあるかを当てはめます。名前は実在しても対象が違うもの(EBS の性能統計)や、既定値を取り違えたもの(収集間隔)は、要件に合いません。\n\n## まとめ\nクロスアカウントでは、複合アラームは作れず、数式を使うアラームは作れます。DB の負荷の分析には、Database Insights を使います。\n\n## 他の選択肢が誤りである理由\nCloudWatch のクロスアカウント機能を有効にして、監視アカウントに、本番アカウントのアラームの状態を組み合わせる複合アラームを作成する。\n\nクロスアカウント機能を有効にしても、クロスアカウントの複合アラームは作成できません。クロスアカウントで作れるのは、数式を使うアラームです。設問は数式で組み合わせて評価するアラームを求めているので、複合アラームを選ぶと要件に合いません。\n\nCloudWatch エージェントの設定ファイルで metrics_collection_interval を省略し、既定の 10 秒間隔で収集した指標から、DB の負荷を分析する。\n\nmetrics_collection_interval を省略したときの収集間隔は、10 秒ではなく 60 秒です。また、DB の負荷の分析に使う機能は、RDS の監視機能を広げた CloudWatch Database Insights であり、この操作は設問の要件に合いません。\n\nNitro ベースの EC2 インスタンスで使う EBS ボリュームについて、リアルタイムで得られる詳細な性能統計を参照し、RDS の DB 負荷を分析する。\n\nリアルタイムの詳細な性能統計は、Nitro ベースのインスタンスに接続した EBS ボリュームの性能を見るためのものです。RDS のデータベースの負荷の分析には、そのための機能である CloudWatch Database Insights を使います。",
+        "references": [
+          {
+            "title": "Using Amazon CloudWatch alarms - Amazon CloudWatch",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+          },
+          {
+            "title": "Manually create or edit the CloudWatch agent configuration file - Amazon CloudWatch",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html"
+          },
+          {
+            "title": "Monitoring DB load with Amazon CloudWatch Database Insights on Amazon RDS - Amazon Relational Database Service",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html"
+          },
+          {
+            "title": "Amazon EBS I/O characteristics and monitoring - Amazon EBS",
+            "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html"
+          }
+        ],
+        "questionType": "multiple",
+        "choices": [
+          {
+            "key": "A",
+            "text": "CloudWatch のクロスアカウント機能を有効にして、監視アカウントに、本番アカウントのアラームの状態を組み合わせる複合アラームを作成する。",
+            "explanation": "クロスアカウント機能を有効にしても、クロスアカウントの複合アラームは作成できません。クロスアカウントで作れるのは、数式を使うアラームです。設問は数式で組み合わせて評価するアラームを求めているので、複合アラームを選ぶと要件に合いません。"
+          },
+          {
+            "key": "B",
+            "text": "CloudWatch のクロスアカウント機能を有効にして、本番アカウントのメトリクスを数式で組み合わせるアラームを、監視アカウントに作成する。"
+          },
+          {
+            "key": "C",
+            "text": "CloudWatch エージェントの設定ファイルで metrics_collection_interval を省略し、既定の 10 秒間隔で収集した指標から、DB の負荷を分析する。",
+            "explanation": "metrics_collection_interval を省略したときの収集間隔は、10 秒ではなく 60 秒です。また、DB の負荷の分析に使う機能は、RDS の監視機能を広げた CloudWatch Database Insights であり、この操作は設問の要件に合いません。"
+          },
+          {
+            "key": "D",
+            "text": "CloudWatch Database Insights を使って、RDS のデータベースの負荷を分析する。"
+          },
+          {
+            "key": "E",
+            "text": "Nitro ベースの EC2 インスタンスで使う EBS ボリュームについて、リアルタイムで得られる詳細な性能統計を参照し、RDS の DB 負荷を分析する。",
+            "explanation": "リアルタイムの詳細な性能統計は、Nitro ベースのインスタンスに接続した EBS ボリュームの性能を見るためのものです。RDS のデータベースの負荷の分析には、そのための機能である CloudWatch Database Insights を使います。"
+          }
+        ],
+        "correctAnswers": ["B", "D"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0045",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionText": "ある企業では、スタックを使って本番環境のリソースをまとめて管理しています。CloudOps エンジニアがスタックを作成するたびに、一般的な誤りが原因でリソースの作成が途中で失敗し、ロールバックに時間がかかっています。チームは、リソースを作る前に誤りを見つけられるようにしたいと考えています。さらに、誤りが見つかった場合は、スタックの操作をすぐに止める必要があります。\n\nこの要件を満たす対応はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問の要件は 2 つです。1 つ目は、リソースを作る前に誤りを見つけること、2 つ目は、誤りが見つかったときにスタックの操作をすぐに止めることです。ロールバックに時間がかかっているのは状況の背景で、求められているのは、失敗した後の処理を速くすることではなく、失敗の原因になる誤りを作成の前に見つけることです。\n\n## 正解の決め手\n\nデプロイ前の検証は、リソースの作成に入る前の段階で、一般的な誤りを見つけます。検証が失敗した場合は、スタックの操作がその場で止まります。この 2 つの性質が、設問の 2 つの要件にそのまま対応するため、デプロイ前の検証を実行する選択肢が正答です。\n\n## 前提知識\n\nスタックは、関連するリソースを 1 つの単位にまとめて管理する仕組みです。作成・更新・削除の操作は、リソースの集まりに対して行われます。また、ロールバックの操作は Express モードに対応しており、rollback-stack コマンドで指定すると、失敗したスタックをより速く元に戻せます。ただし、これは失敗が起きた後の処置であり、失敗を事前に見つける機能とは役割が違います。\n\n## 他の選択肢が誤りである理由\n\n失敗したスタックに対して、ロールバックを高速に行うモードを指定し、元の状態に戻す時間を短くする。\n\nロールバックを高速に行うモードは、失敗したスタックを元に戻す速さを上げる機能で、失敗が起きた後の処置です。この設問は、リソースを作る前に誤りを見つけ、すぐに止めることを求めているため、要件に合いません。\n\nスタックの作成を実行し、失敗したらそのスタックを削除して、誤りを直しながら同じ内容で作り直す。\n\nこの方法では、作成を実行して失敗してから誤りに気づくため、その時点ではリソースの作成がすでに始まっています。リソースを作る前に誤りを見つけるには、デプロイ前の検証が必要で、削除と作り直しを繰り返しても要件は満たせません。\n\nスタックの作成が完了した後に、作成されたリソースを一つずつ点検して、設定の一般的な誤りを見つける。\n\n作成の完了後に点検する方法は、リソースが作られた後で誤りを探すものです。設問が求めるのは、リソースを作る前に誤りを見つけることなので、点検の時点が遅すぎて要件に合いません。\n\n## まとめ\n\nスタックの操作では、誤りを事前に見つけたいのか、失敗した後を速く片づけたいのかで、選ぶ機能が変わります。リソースを作る前に誤りを見つけ、失敗したらすぐに操作を止めたいときは、デプロイ前の検証を使います。失敗したスタックを速く元に戻したいときは、ロールバックの Express モードを使います。",
+        "references": [
+          {
+            "title": "How CloudFormation works - AWS CloudFormation",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html"
+          },
+          {
+            "title": "Troubleshooting CloudFormation - AWS CloudFormation",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+          },
+          {
+            "title": "Continue rolling back an update - AWS CloudFormation",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "失敗したスタックに対して、ロールバックを高速に行うモードを指定し、元の状態に戻す時間を短くする。",
+            "explanation": "ロールバックを高速に行うモードは、失敗したスタックを元に戻す速さを上げる機能で、失敗が起きた後の処置です。この設問は、リソースを作る前に誤りを見つけ、すぐに止めることを求めているため、要件に合いません。"
+          },
+          {
+            "key": "B",
+            "text": "スタックの作成を実行し、失敗したらそのスタックを削除して、誤りを直しながら同じ内容で作り直す。",
+            "explanation": "この方法では、作成を実行して失敗してから誤りに気づくため、その時点ではリソースの作成がすでに始まっています。リソースを作る前に誤りを見つけるには、デプロイ前の検証が必要で、削除と作り直しを繰り返しても要件は満たせません。"
+          },
+          {
+            "key": "C",
+            "text": "スタックの作成が完了した後に、作成されたリソースを一つずつ点検して、設定の一般的な誤りを見つける。",
+            "explanation": "作成の完了後に点検する方法は、リソースが作られた後で誤りを探すものです。設問が求めるのは、リソースを作る前に誤りを見つけることなので、点検の時点が遅すぎて要件に合いません。"
+          },
+          {
+            "key": "D",
+            "text": "デプロイ前の検証を実行して、リソースの作成前に一般的な誤りを見つけ、検証に失敗したらスタックの操作を止める。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak", "judge:situation-unnatural", "judge:type-mismatch"],
+      "question": {
+        "questionId": "SOA-0067",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionText": "ある企業は、AWS Organizations で複数のアカウントを管理しています。各アカウントでは、Amazon DynamoDB、Amazon RDS、Amazon S3 を使って業務のデータを保存しています。CloudOps エンジニアは、データの保護と復元の運用を見直す担当になりました。エンジニアは、AWS Backup と各サービスの復元や削除の仕様を確認しています。\n\nデータの保護と復元に関する説明として正しいものはどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nデータの保護と復元に関する説明のうち、正しいものを 2 つ選ぶ問いです。AWS Backup の対象になるリソースと、AWS Organizations による統制という、別の層の事実を見分けます。\n\n## 正解の決め手\n\nAmazon DynamoDB のテーブルは、AWS Backup でバックアップできる対象のリソースです。\n\nAWS Organizations のポリシーを使うと、AWS Backup によるバックアップを指定した間隔で実行するよう強制できます。\n\n## 解くための考え方\n\n選択肢を、バックアップの対象、復元後の設定、バージョンの削除、組織の統制という論点に分け、それぞれが事実と合うかを 1 つずつ確かめます。数値を含む説明は、数値が事実と合うかを先に見ます。\n\n## まとめ\n\nDynamoDB のテーブルは AWS Backup の対象で、Organizations のポリシーによってバックアップの実行間隔を強制できます。完了枠の既定値、復元後のパラメータグループ、バージョンの削除に必要な条件は、事実と食い違う説明でした。\n\n## 他の選択肢が誤りである理由\n\nAWS Backup のバックアップウィンドウでは、完了枠(Complete within)の既定値が 1 日に設定されている。\n\nAWS Backup のバックアップウィンドウで、完了枠の既定値は **7 日** です。1 日という数値は事実と合いません。\n\nポイントインタイムリストアで Amazon RDS の DB インスタンスを復元すると、復元元の DB パラメータグループとオプショングループが復元先に引き継がれる。\n\nポイントインタイムリストアで復元した DB インスタンスは、復元元のグループを引き継ぎません。既定の DB パラメータグループとオプショングループに自動的に関連付けられます。\n\nAWS CLI で Amazon S3 のオブジェクトの特定のバージョンを削除するには、オブジェクトのキーだけを指定すればよく、バケットの所有者である必要はない。\n\nAWS CLI で特定のバージョンを削除するには、実行する側がバケットの所有者であり、version-id のサブリソースを使うことが必要です。キーだけの指定では足りません。",
+        "references": [
+          {
+            "title": "Restoring a DB instance to a specified time for Amazon RDS - Amazon Relational Database Service",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+          },
+          {
+            "title": "Deleting object versions from a versioning-enabled bucket - Amazon Simple Storage Service",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html"
+          },
+          {
+            "title": "Create a backup plan - AWS Backup",
+            "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
+          },
+          {
+            "title": "What is AWS Backup? - AWS Backup",
+            "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+          },
+          {
+            "title": "What is AWS Organizations? - AWS Organizations",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+          }
+        ],
+        "questionType": "multiple",
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS Backup のバックアップウィンドウでは、完了枠(Complete within)の既定値が 1 日に設定されている。",
+            "explanation": "AWS Backup のバックアップウィンドウで、完了枠(Complete within)の既定値は **7 日** です。1 日という数値は事実と合いません。"
+          },
+          {
+            "key": "B",
+            "text": "Amazon DynamoDB のテーブルは、AWS Backup でバックアップできる対象のリソースである。"
+          },
+          {
+            "key": "C",
+            "text": "ポイントインタイムリストアで Amazon RDS の DB インスタンスを復元すると、復元元の DB パラメータグループとオプショングループが復元先に引き継がれる。",
+            "explanation": "ポイントインタイムリストアで復元した DB インスタンスは、復元元のグループを引き継ぎません。既定の DB パラメータグループとオプショングループに自動的に関連付けられます。"
+          },
+          {
+            "key": "D",
+            "text": "AWS CLI で Amazon S3 のオブジェクトの特定のバージョンを削除するには、オブジェクトのキーだけを指定すればよく、バケットの所有者である必要はない。",
+            "explanation": "AWS CLI で特定のバージョンを削除するには、実行する側がバケットの所有者であり、version-id のサブリソースを使うことが必要です。キーだけの指定では足りません。"
+          },
+          {
+            "key": "E",
+            "text": "AWS Organizations のポリシーを使うと、AWS Backup によるバックアップを、指定した間隔で実行するよう強制できる。"
+          }
+        ],
+        "correctAnswers": ["B", "E"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak", "judge:situation-unnatural", "judge:type-mismatch"],
+      "question": {
+        "questionId": "SOA-0073",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain4",
+        "difficulty": "easy",
+        "questionText": "ある企業は、AWS Organizations の組織で複数のアカウントを運用しています。この企業は、Amazon RDS のデータベースの管理者の認証情報を AWS Secrets Manager で管理し、シークレットの暗号化には自分の AWS KMS のキーを使う予定です。CloudOps エンジニアは、組織のサービスコントロールポリシー(SCP)による統制も併用する前提で、認証情報とキーの扱いについて仕様を確認する必要があります。\n\nこの運用の仕様として正しい記述はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nAmazon RDS の管理者の認証情報を Secrets Manager で管理し、暗号化に自分の KMS キーを使う運用について、仕様として正しい記述を 2 つ選ぶ問題です。認証情報の作り方と、暗号化に伴う課金という、役割の違う 2 点を分けて押さえます。\n\n## 正解の決め手\n\n選択肢 D は正しい記述です。RDS と Redshift の管理者の認証情報は、マネージドシークレットとして作成する形が推奨されています。\n\n選択肢 E も正しい記述です。Secrets Manager のシークレットを自分の KMS キーで暗号化すると、AWS KMS の料金が課金されます。\n\n## 前提知識\n\nKMS キーには、キーポリシーがちょうど 1 つ必要です。KMS では、キーポリシーを作成・管理することで、信頼できる利用者だけに鍵へのアクセスを許せます。\n\nSCP は、組織のメンバーアカウントだけに影響します。管理アカウントのユーザーとロールには影響しません。\n\n## 他の選択肢が誤りである理由\n\nKMS キーには、キーポリシーを必要な数だけ付けられ、許可の範囲ごとに別のキーポリシーを使い分ける。\n\nKMS キーには、キーポリシーがちょうど 1 つ必要です。キーポリシーを複数付けて、許可の範囲ごとに使い分けることはできません。\n\nKMS キーへのアクセスは、キーポリシーでは絞れないため、IAM ポリシーだけで制御する。\n\nKMS では、キーポリシーを作成・管理して、信頼できる利用者だけに鍵へのアクセスを許せます。キーポリシーでは絞れないという説明は、この仕様に合いません。\n\nSCP を組織に適用すると、管理アカウントのユーザーとロールにも、メンバーアカウントと同じ制限が及ぶ。\n\nSCP が影響するのは、組織のメンバーアカウントだけです。管理アカウントのユーザーとロールには、SCP の制限が及びません。\n\n## まとめ\n\nRDS の管理者の認証情報はマネージドシークレットとして作成し、自分の KMS キーで暗号化すると AWS KMS の料金が課金されます。あわせて、キーポリシーは KMS キーごとに 1 つ必要であること、SCP は管理アカウントには影響しないことも覚えておきましょう。",
+        "references": [
+          {
+            "title": "Key policies in AWS KMS - AWS Key Management Service",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+          },
+          {
+            "title": "AWS Key Management Service - AWS Key Management Service",
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+          },
+          {
+            "title": "Service control policies (SCPs) - AWS Organizations",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          },
+          {
+            "title": "Create an AWS Secrets Manager secret - AWS Secrets Manager",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html"
+          },
+          {
+            "title": "What is AWS Secrets Manager? - AWS Secrets Manager",
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+          }
+        ],
+        "questionType": "multiple",
+        "choices": [
+          {
+            "key": "A",
+            "text": "KMS キーには、キーポリシーを必要な数だけ付けられ、許可の範囲ごとに別のキーポリシーを使い分ける。",
+            "explanation": "KMS キーには、キーポリシーがちょうど 1 つ必要です。キーポリシーを複数付けて、許可の範囲ごとに使い分けることはできません。"
+          },
+          {
+            "key": "B",
+            "text": "KMS キーへのアクセスは、キーポリシーでは絞れないため、IAM ポリシーだけで制御する。",
+            "explanation": "KMS では、キーポリシーを作成・管理して、信頼できる利用者だけに鍵へのアクセスを許せます。キーポリシーでは絞れないという説明は、この仕様に合いません。"
+          },
+          {
+            "key": "C",
+            "text": "SCP を組織に適用すると、管理アカウントのユーザーとロールにも、メンバーアカウントと同じ制限が及ぶ。",
+            "explanation": "SCP が影響するのは、組織のメンバーアカウントだけです。管理アカウントのユーザーとロールには、SCP の制限が及びません。"
+          },
+          {
+            "key": "D",
+            "text": "RDS の管理者の認証情報は、マネージドシークレットとして作成するのが推奨される。"
+          },
+          {
+            "key": "E",
+            "text": "Secrets Manager で自分の KMS キーを使って暗号化すると、AWS KMS の料金が課金される。"
+          }
+        ],
+        "correctAnswers": ["D", "E"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0083",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionText": "ある企業は、アカウント内のセキュリティの検出結果を、AWS Security Hub CSPM で管理しています。CloudOps エンジニアは、特定の検出結果が生成されたときに、あらかじめ用意した自動の対応を起動する仕組みを追加する必要があります。起動の契機は、検出結果の生成そのものにすることが求められています。\n\nこの要件を満たす設定はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nAWS Security Hub CSPM で特定の検出結果が生成されたときに、あらかじめ用意した自動の対応を起動する仕組みを追加することが問われています。起動の契機は、検出結果の生成そのものです。\n\n## 正解の決め手\n\nSecurity Hub CSPM では、特定の検出結果が生成されたときに実行するカスタムアクションを定義できます。このカスタムアクションは、Amazon EventBridge と連携して、自動の対応を起動できます。契機が検出結果の生成にあり、起動の仕組みも Security Hub CSPM の機能と Amazon EventBridge の連携で成り立つため、この選択肢が要件を満たします。\n\n## 前提知識\n\nSecurity Hub CSPM のカスタムアクションは、特定の検出結果が生成されたときに実行する動作として定義します。Amazon EventBridge Scheduler は、cron 式や rate 式で繰り返しの予定を作る機能です。Amazon EC2 Auto Scaling のライフサイクルフックは、インスタンスの起動時や終了前に独自の処理を呼び出す機能です。Amazon SNS のファンアウトは、トピックに公開した 1 つのメッセージを複数のエンドポイントへ複製して並行に配信するシナリオです。起動の契機は、それぞれ異なります。\n\n## 解くための考え方\n\n設問が求める契機は、検出結果の生成です。選択肢ごとに、何を契機に自動の対応を起動するのかを読み分けます。一定の間隔、インスタンスの起動や終了、公開されたメッセージの配信を契機にする構成は、要件の契機と合いません。\n\n## 他の選択肢が誤りである理由\n\nAmazon EventBridge Scheduler で rate 式の繰り返しの予定を作成し、一定の間隔で自動の対応を起動する。\n\nAmazon EventBridge Scheduler は、cron 式や rate 式で繰り返しの予定を作り、一度だけの実行も設定できる機能です。この選択肢では、設定した一定の間隔が起動の契機になります。設問が求める契機は検出結果の生成そのものであり、間隔による起動とは異なります。検出結果の生成を契機に自動の対応を起動する仕組みは、Security Hub CSPM のカスタムアクションと Amazon EventBridge の連携です。\n\nAmazon EC2 Auto Scaling のライフサイクルフックを設定し、インスタンスの起動時や終了前に自動の対応を起動する。\n\nAmazon EC2 Auto Scaling のライフサイクルフックは、インスタンスの起動時や終了前に独自の処理を呼び出す機能です。この選択肢では、インスタンスの起動と終了が起動の契機になります。設問が求める契機は、Security Hub CSPM の検出結果の生成であり、契機の範囲が異なります。\n\nAmazon SNS のトピックに公開したメッセージを、ファンアウトで複数のエンドポイントへ複製して配信し、自動の対応を起動する。\n\nAmazon SNS のファンアウトは、トピックに公開した 1 つのメッセージを複数のエンドポイントへ複製して並行に配信するシナリオです。この選択肢が述べているのは、公開されたメッセージの配信です。特定の検出結果が生成されたときに実行する動作を定義して、自動の対応を起動する設定ではありません。",
+        "references": [
+          {
+            "title": "What is Amazon EC2 Auto Scaling? - Amazon EC2 Auto Scaling",
+            "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+          },
+          {
+            "title": "What Is Amazon EventBridge? - Amazon EventBridge",
+            "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+          },
+          {
+            "title": "Introduction to AWS Security Hub CSPM - AWS Security Hub",
+            "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+          },
+          {
+            "title": "What is Amazon SNS? - Amazon Simple Notification Service",
+            "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "Security Hub CSPM でカスタムアクションを定義し、Amazon EventBridge と連携させて、自動の対応を起動する。"
+          },
+          {
+            "key": "B",
+            "text": "Amazon EventBridge Scheduler で rate 式の繰り返しの予定を作成し、一定の間隔で自動の対応を起動する。",
+            "explanation": "Amazon EventBridge Scheduler は、cron 式や rate 式で繰り返しの予定を作り、一度だけの実行も設定できる機能です。この選択肢では、設定した一定の間隔が起動の契機になります。設問が求める契機は検出結果の生成そのものであり、間隔による起動とは異なります。検出結果の生成を契機に自動の対応を起動する仕組みは、Security Hub CSPM のカスタムアクションと Amazon EventBridge の連携です。"
+          },
+          {
+            "key": "C",
+            "text": "Amazon EC2 Auto Scaling のライフサイクルフックを設定し、インスタンスの起動時や終了前に自動の対応を起動する。",
+            "explanation": "Amazon EC2 Auto Scaling のライフサイクルフックは、インスタンスの起動時や終了前に独自の処理を呼び出す機能です。この選択肢では、インスタンスの起動と終了が起動の契機になります。設問が求める契機は、Security Hub CSPM の検出結果の生成であり、契機の範囲が異なります。"
+          },
+          {
+            "key": "D",
+            "text": "Amazon SNS のトピックに公開したメッセージを、ファンアウトで複数のエンドポイントへ複製して配信し、自動の対応を起動する。",
+            "explanation": "Amazon SNS のファンアウトは、トピックに公開した 1 つのメッセージを複数のエンドポイントへ複製して並行に配信するシナリオです。この選択肢が述べているのは、公開されたメッセージの配信です。特定の検出結果が生成されたときに実行する動作を定義して、自動の対応を起動する設定ではありません。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:type-mismatch"],
+      "question": {
+        "questionId": "SOA-0086",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain4",
+        "difficulty": "easy",
+        "questionText": "ある企業は、AWS Organizations で、管理アカウントと複数のメンバーアカウントを運用しています。CloudOps エンジニアは、各アカウントのユーザーとロールが実行できる操作を絞るために、SCP を組織に適用する予定です。セキュリティチームは、この SCP の制限がどのアカウントのユーザーとロールに及ぶのかを、事前に整理する必要があります。\n\nこの SCP の制限が及ぶ対象はどれですか。",
+        "explanation": "## 問われている要件\nこの問題は、SCP の制限が、組織のどのアカウントのユーザーとロールに及ぶのかを問う問題です。管理アカウントとメンバーアカウントを区別して答える必要があります。\n\n## 正解の決め手\nSCP は、管理アカウントのユーザーとロールには影響しません。SCP が影響するのは、組織のメンバーアカウントだけです。したがって、メンバーアカウントのユーザーとロールにだけ及び、管理アカウントには及ばないという記述が正答です。\n\n## 解くための考え方\nCloudOps エンジニアは、SCP を組織に適用するとき、管理アカウントが対象から外れることを押さえておきます。そのうえで、管理アカウントを対象に含めている記述を、選択肢から順に外していきます。\n\n## まとめ\nSCP の制限は、メンバーアカウントにだけ効きます。管理アカウントのユーザーとロールは、SCP の影響を受けません。\n\n## 他の選択肢が誤りである理由\n管理アカウントとメンバーアカウントの、どちらのユーザーとロールにも及ぶ。\n\n管理アカウントのユーザーとロールには SCP が影響しないため、管理アカウントまで含めて及ぶという記述は誤りです。\n\n管理アカウントのユーザーとロールだけに及び、メンバーアカウントには及ばない。\n\n対象が逆になっています。SCP が影響するのはメンバーアカウントだけで、管理アカウントのユーザーとロールには影響しません。\n\n管理アカウントのユーザーと、メンバーアカウントのロールにだけ及ぶ。\n\n管理アカウントのユーザーには SCP が影響しないため、管理アカウントのユーザーを対象に含める点が誤りです。",
+        "references": [
+          {
+            "title": "Service control policies (SCPs) - AWS Organizations",
+            "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "管理アカウントとメンバーアカウントの、どちらのユーザーとロールにも及ぶ。",
+            "explanation": "管理アカウントのユーザーとロールには SCP が影響しないため、管理アカウントまで含めて及ぶという記述は誤りです。"
+          },
+          {
+            "key": "B",
+            "text": "管理アカウントのユーザーとロールだけに及び、メンバーアカウントには及ばない。",
+            "explanation": "対象が逆になっています。SCP が影響するのはメンバーアカウントだけで、管理アカウントのユーザーとロールには影響しません。"
+          },
+          {
+            "key": "C",
+            "text": "メンバーアカウントのユーザーとロールにだけ及び、管理アカウントには及ばない。"
+          },
+          {
+            "key": "D",
+            "text": "管理アカウントのユーザーと、メンバーアカウントのロールにだけ及ぶ。",
+            "explanation": "管理アカウントのユーザーには SCP が影響しないため、管理アカウントのユーザーを対象に含める点が誤りです。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0090",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionText": "ある企業は、あるリージョンで、VPC、ロードバランサー、EC2 インスタンス、データベースからなる基盤を運用しています。この基盤は、これまでコンソールから手作業で作成されてきました。CloudOps エンジニアは、災害に備えて、復旧先のリージョンで基盤を素早く正確に再構築できる状態にする必要があります。あわせて、インフラストラクチャの変更履歴を管理することも求められています。\n\nこれらの要件を満たすために、CloudOps エンジニアが取るべき対応はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの設問の要件は 2 つあります。1 つ目は、復旧先のリージョンで基盤を素早く誤りなく再構築できるようにすることです。2 つ目は、インフラストラクチャの変更履歴を管理できるようにすることです。2 つの要件は役割が違うので、それぞれに合う対応を 1 つずつ選びます。\n\n## 正解の決め手\n\n正解は A と E です。\n\nA は、1 つ目の要件に当たります。復旧先のリージョンへ基盤を迅速かつ正確に作り直すには、IaC によるデプロイが適しています。基盤をコードとして定義しておけば、復旧先でも同じコードから基盤を構築できます。\n\nE は、2 つ目の要件に当たります。CloudFormation のテンプレートはテキストファイルなので、CloudOps エンジニアは、テンプレートの差分を追うことで、インフラストラクチャの変更履歴を管理できます。\n\n## 他の選択肢が誤りである理由\n\nSystems Manager で、復旧先のリージョンの EC2 インスタンスに対して、ソフトウェアやパッチの導入を自動化し、基盤を再構築する。\n\nSystems Manager の自動化が扱うのは、ノード群に対するレジストリの編集、ユーザー管理、ソフトウェアやパッチの導入といった定型作業です。これはインスタンスの中身を整える作業であり、基盤そのものを定義して復旧先に作り直す IaC の代わりにはなりません。\n\n復旧先のリージョンに手順書を用意し、障害の発生後に、その手順書に沿ってコンソールから手作業で基盤を構築する。\n\n復旧先のリージョンで基盤を素早く誤りなく再構築するには、IaC でデプロイする方法が適しています。手順書に沿ってコンソールから手作業で作る方法は IaC によるデプロイではなく、この要件に合いません。\n\nSecurity Hub CSPM で、検出結果の生成を契機に動くカスタムアクションを作り、EventBridge と連携させて、インフラストラクチャの変更履歴を管理する。\n\nSecurity Hub CSPM のカスタムアクションは、特定の検出結果が生成されたときに、EventBridge と連携して自動の対応を起動する仕組みです。検出結果への対応のための機能であり、テンプレートの差分を追うような変更履歴の管理を担うものではありません。\n\n## まとめ\n\n要件ごとに、対応を結び付けて覚えます。復旧先のリージョンでの素早く正確な再構築には、IaC でのデプロイです。インフラストラクチャの変更履歴の管理には、テキストファイルである CloudFormation のテンプレートの差分の追跡です。",
+        "references": [
+          {
+            "title": "What is CloudFormation? - AWS CloudFormation",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+          },
+          {
+            "title": "Introduction to AWS Security Hub CSPM - AWS Security Hub",
+            "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+          },
+          {
+            "title": "What is AWS Systems Manager? - AWS Systems Manager",
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+          },
+          {
+            "title": "Disaster recovery options in the cloud - Disaster Recovery of Workloads on AWS: Recovery in the Cloud",
+            "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+          }
+        ],
+        "questionType": "multiple",
+        "choices": [
+          {
+            "key": "A",
+            "text": "基盤のリソースを IaC でコードとして定義し、復旧先のリージョンでも、そのコードからデプロイして基盤を構築する。"
+          },
+          {
+            "key": "B",
+            "text": "Systems Manager で、復旧先のリージョンの EC2 インスタンスに対して、ソフトウェアやパッチの導入を自動化し、基盤を再構築する。",
+            "explanation": "Systems Manager の自動化が扱うのは、ノード群に対するレジストリの編集、ユーザー管理、ソフトウェアやパッチの導入といった定型作業です。これはインスタンスの中身を整える作業であり、基盤そのものを定義して復旧先に作り直す IaC の代わりにはなりません。"
+          },
+          {
+            "key": "C",
+            "text": "復旧先のリージョンに手順書を用意し、障害の発生後に、その手順書に沿ってコンソールから手作業で基盤を構築する。",
+            "explanation": "復旧先のリージョンで基盤を素早く誤りなく再構築するには、IaC でデプロイする方法が適しています。手順書に沿ってコンソールから手作業で作る方法は IaC によるデプロイではなく、この要件に合いません。"
+          },
+          {
+            "key": "D",
+            "text": "Security Hub CSPM で、検出結果の生成を契機に動くカスタムアクションを作り、EventBridge と連携させて、インフラストラクチャの変更履歴を管理する。",
+            "explanation": "Security Hub CSPM のカスタムアクションは、特定の検出結果が生成されたときに、EventBridge と連携して自動の対応を起動する仕組みです。検出結果への対応のための機能であり、テンプレートの差分を追うような変更履歴の管理を担うものではありません。"
+          },
+          {
+            "key": "E",
+            "text": "CloudFormation テンプレートをテキストファイルとして保管し、テンプレートの差分を追跡して変更履歴を管理する。"
+          }
+        ],
+        "correctAnswers": ["A", "E"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:type-mismatch"],
+      "question": {
+        "questionId": "SOA-0094",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionText": "ある企業は、誤った更新でデータが壊れた本番の DB インスタンスを、ポイントインタイムリストアで復元する予定です。CloudOps エンジニアは、復元先の DB インスタンスに関連付けられる DB パラメータグループとオプショングループを、事前に確認する必要があります。運用チームは、復元の前に、グループの扱いも含めて設定を確かめたいと考えています。\n\nポイントインタイムリストアで復元した DB インスタンスについて、グループの扱いとして正しい説明はどれでしょうか。",
+        "explanation": "## 問われている要件\nポイントインタイムリストアで復元した DB インスタンスに、DB パラメータグループとオプショングループがどう関連付けられるかを答える問題です。\n\n## 正解の決め手\nポイントインタイムリストアでは、復元先の DB インスタンスが、既定の DB パラメータグループとオプショングループに、自動的に関連付けられます。パラメータグループとオプショングループの両方が既定のものになり、関連付けが自動で行われる点を述べているのは、D だけです。\n\n## 解くための考え方\n確かめる点は 2 つあります。復元元のグループが引き継がれるかどうかと、関連付けが自動か利用者の作業かです。復元先は既定のグループに自動で関連付けられるため、引き継ぎを述べる選択肢と、手作業を述べる選択肢は外れます。\n\n## 他の選択肢が誤りである理由\n元のインスタンスで使われていたパラメータグループとオプショングループが、そのまま復元先に引き継がれる。\n\n復元元のグループは、復元先に引き継がれません。復元先は、既定のパラメータグループとオプショングループに自動的に関連付けられます。\n\n復元先にはどのグループも関連付けられず、復元後に利用者が関連付けを行う。\n\n復元先には、既定のパラメータグループとオプショングループが自動的に関連付けられます。利用者が関連付けるまでグループが付かないという説明は、自動で関連付けられる点と食い違います。\n\n元のインスタンスのパラメータグループだけが引き継がれ、オプショングループは既定のものになる。\n\nパラメータグループも、復元元のものではなく、既定のものに自動的に関連付けられます。パラメータグループだけを引き継ぐという説明は誤りです。",
+        "references": [
+          {
+            "title": "Restoring a DB instance to a specified time for Amazon RDS - Amazon Relational Database Service",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "元のインスタンスで使われていたパラメータグループとオプショングループが、そのまま復元先に引き継がれる。",
+            "explanation": "復元元のグループは、復元先に引き継がれません。復元先は、既定のパラメータグループとオプショングループに自動的に関連付けられます。"
+          },
+          {
+            "key": "B",
+            "text": "復元先にはどのグループも関連付けられず、復元後に利用者が関連付けを行う。",
+            "explanation": "復元先には、既定のパラメータグループとオプショングループが自動的に関連付けられます。利用者が関連付けるまでグループが付かないという説明は、自動で関連付けられる点と食い違います。"
+          },
+          {
+            "key": "C",
+            "text": "元のインスタンスのパラメータグループだけが引き継がれ、オプショングループは既定のものになる。",
+            "explanation": "パラメータグループも、復元元のものではなく、既定のものに自動的に関連付けられます。パラメータグループだけを引き継ぐという説明は誤りです。"
+          },
+          {
+            "key": "D",
+            "text": "パラメータグループとオプショングループが、どちらも既定のものに自動的に関連付けられる。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:situation-unnatural", "judge:type-mismatch"],
+      "question": {
+        "questionId": "SOA-0097",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain1",
+        "difficulty": "easy",
+        "questionText": "ある企業は、世界各地の拠点から送られるログを、Amazon S3 のバケットに集めています。バケットのオブジェクトは、拠点ごとに分けたプレフィックスで整理されています。拠点の数が増えているため、CloudOps エンジニアは、Transfer Acceleration の利用条件と、バケットが処理できる要求の量を確認する必要があります。\n\nS3 の機能と性能について、正しいものはどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの設問は、S3 の Transfer Acceleration を使える範囲と、プレフィックスごとの要求の処理能力を問うています。どちらも、運用の前提として知っておく事実です。\n\n## 正解の決め手\n\n選択肢 B は正しい記述です。Transfer Acceleration を使えるのは、対応リージョンの一覧にあるリージョンのバケットに限られます。\n\n選択肢 C も正しい記述です。S3 は、分割されたプレフィックスごとに、書き込み系の要求を毎秒少なくとも 3,500 件、読み取り系の要求を毎秒少なくとも 5,500 件まで処理できます。\n\n## 他の選択肢が誤りである理由\n\nS3 バケットがどのリージョンにあっても、Transfer Acceleration を有効にして利用できる。\n\nTransfer Acceleration は、使えるリージョンが決まっています。対応リージョンの一覧にあるバケットだけが対象で、どのリージョンのバケットでも使えるわけではありません。\n\nS3 のプレフィックスごとの処理能力は、書き込み系の要求も読み取り系の要求も、毎秒 1,000 件が上限である。\n\nS3 は、分割されたプレフィックスごとに、書き込み系で毎秒少なくとも 3,500 件、読み取り系で毎秒少なくとも 5,500 件を処理できます。毎秒 1,000 件が上限という数値は、実際の処理能力より小さい値です。\n\nバケットの要求の処理能力は、プレフィックスごとに数えるのではなく、バケット単位でまとめて決まる。\n\n要求の処理能力は、バケット単位ではなく、分割されたプレフィックスごとに示される値です。バケット単位でまとめて決まる、という説明は誤りです。\n\n## まとめ\n\nTransfer Acceleration は対応リージョンのバケットだけで使えます。S3 の要求の処理能力は、プレフィックスごとに、書き込み系で毎秒 3,500 件以上、読み取り系で毎秒 5,500 件以上です。範囲と数値を取り違えないように、あわせて覚えてください。",
+        "references": [
+          {
+            "title": "Best practices design patterns: optimizing Amazon S3 performance - Amazon Simple Storage Service",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+          },
+          {
+            "title": "Configuring fast, secure file transfers using Amazon S3 Transfer Acceleration - Amazon Simple Storage Service",
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+          }
+        ],
+        "questionType": "multiple",
+        "choices": [
+          {
+            "key": "A",
+            "text": "S3 バケットがどのリージョンにあっても、Transfer Acceleration を有効にして利用できる。",
+            "explanation": "Transfer Acceleration は、使えるリージョンが決まっています。対応リージョンの一覧にあるバケットだけが対象で、どのリージョンのバケットでも使えるわけではありません。"
+          },
+          {
+            "key": "B",
+            "text": "Transfer Acceleration を利用できるのは、対応しているリージョンにある S3 バケットだけである。"
+          },
+          {
+            "key": "C",
+            "text": "S3 は、分割されたプレフィックスごとに、書き込み系で毎秒 3,500 件以上、読み取り系で毎秒 5,500 件以上の要求を処理できる。"
+          },
+          {
+            "key": "D",
+            "text": "S3 のプレフィックスごとの処理能力は、書き込み系の要求も読み取り系の要求も、毎秒 1,000 件が上限である。",
+            "explanation": "S3 は、分割されたプレフィックスごとに、書き込み系で毎秒少なくとも 3,500 件、読み取り系で毎秒少なくとも 5,500 件を処理できます。毎秒 1,000 件が上限という数値は、実際の処理能力より小さい値です。"
+          },
+          {
+            "key": "E",
+            "text": "バケットの要求の処理能力は、プレフィックスごとに数えるのではなく、バケット単位でまとめて決まる。",
+            "explanation": "要求の処理能力は、バケット単位ではなく、分割されたプレフィックスごとに示される値です。バケット単位でまとめて決まる、という説明は誤りです。"
+          }
+        ],
+        "correctAnswers": ["B", "C"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:situation-unnatural", "judge:type-mismatch"],
+      "question": {
+        "questionId": "SOA-0106",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain2",
+        "difficulty": "hard",
+        "questionText": "ある企業では、Amazon RDS の Multi-AZ DB クラスターで、業務システムのデータベースを運用しています。ある時刻に誤ったバッチ処理がデータを書き換えたため、CloudOps エンジニアは、書き換えの直前の時刻を指定して復元する必要があります。復元後は、Amazon RDS のコンソールで、各インスタンスの行の Multi-AZ の列を見て構成を確認します。\n\n復元の結果と、復元後のクラスターの各インスタンスの行に表示される Multi-AZ の値の組み合わせとして正しいものはどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの問題は、Multi-AZ DB クラスターを指定した時刻に復元したときの結果と、復元後のクラスターがコンソールでどう表示されるかを、組み合わせて問います。どちらか一方でも事実と違えば、その選択肢は誤りです。\n\n## 正解の決め手\n\nMulti-AZ DB クラスターは、指定した時刻に復元でき、その結果は新しく作られる Multi-AZ DB クラスターです。また、Multi-AZ DB クラスターの各インスタンスの行では、Multi-AZ の列が 3 Zones と表示されます。この 2 点がそろうのは、新しい Multi-AZ DB クラスターになり、3 Zones と表示される選択肢です。\n\n## 解くための考え方\n\n選択肢は、復元の結果(新しいクラスターか、既存のクラスターを戻すものか、別の配置か)と、表示される値(3 Zones か、別の値か)の 2 つの要素だけが違います。要素ごとに事実と照らし、両方が合うものを選びます。\n\n## まとめ\n\n指定した時刻への復元は、新しい Multi-AZ DB クラスターを作ります。復元後も、各インスタンスの行の Multi-AZ の列は 3 Zones です。\n\n## 他の選択肢が誤りである理由\n\n復元の結果は新しい Multi-AZ DB クラスターになり、各インスタンスの行の Multi-AZ には 2 Zones と表示される。\n\n復元の結果は合っていますが、表示の値が誤りです。Multi-AZ DB クラスターの各インスタンスの行は、2 Zones ではなく 3 Zones と表示されます。\n\n復元の結果は既存のクラスターを指定した時刻の状態へ戻すものになり、各インスタンスの行の Multi-AZ には 3 Zones と表示される。\n\n表示の 3 Zones は合っていますが、復元の結果が誤りです。Multi-AZ DB クラスターを指定した時刻に復元すると、既存のクラスターが戻るのではなく、新しい Multi-AZ DB クラスターができます。\n\n復元の結果は新しい Multi-AZ DB インスタンス配置になり、各インスタンスの行の Multi-AZ には 3 Zones と表示される。\n\n復元の結果が誤りです。Multi-AZ DB クラスターを指定した時刻に復元した結果は、Multi-AZ DB インスタンス配置ではなく、新しい Multi-AZ DB クラスターです。",
+        "references": [
+          {
+            "title": "Configuring and managing a Multi-AZ deployment for Amazon RDS - Amazon Relational Database Service",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+          },
+          {
+            "title": "Multi-AZ DB cluster deployments for Amazon RDS - Amazon Relational Database Service",
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "復元の結果は新しい Multi-AZ DB クラスターになり、各インスタンスの行の Multi-AZ には 2 Zones と表示される。",
+            "explanation": "復元の結果は合っていますが、表示の値が誤りです。Multi-AZ DB クラスターの各インスタンスの行は、2 Zones ではなく 3 Zones と表示されます。"
+          },
+          {
+            "key": "B",
+            "text": "復元の結果は既存のクラスターを指定した時刻の状態へ戻すものになり、各インスタンスの行の Multi-AZ には 3 Zones と表示される。",
+            "explanation": "表示の 3 Zones は合っていますが、復元の結果が誤りです。Multi-AZ DB クラスターを指定した時刻に復元すると、既存のクラスターが戻るのではなく、新しい Multi-AZ DB クラスターができます。"
+          },
+          {
+            "key": "C",
+            "text": "復元の結果は新しい Multi-AZ DB クラスターになり、各インスタンスの行の Multi-AZ には 3 Zones と表示される。"
+          },
+          {
+            "key": "D",
+            "text": "復元の結果は新しい Multi-AZ DB インスタンス配置になり、各インスタンスの行の Multi-AZ には 3 Zones と表示される。",
+            "explanation": "復元の結果が誤りです。Multi-AZ DB クラスターを指定した時刻に復元した結果は、Multi-AZ DB インスタンス配置ではなく、新しい Multi-AZ DB クラスターです。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0113",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain3",
+        "difficulty": "easy",
+        "questionText": "ある企業では、複数の EC2 インスタンスと、コンテナで動かすアプリケーションを運用しています。CloudOps エンジニアは、インスタンスの起動に使う AMI と、アプリケーションのコンテナイメージを、同じアカウントの中で作成して管理したいと考えています。チームは、マネージドサービスを使う方針です。\n\nこの要件を満たす操作はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの企業は、AMI とコンテナイメージの両方を、同じアカウントの中で作成し、管理したいと考えています。チームの方針は、マネージドサービスを使うことです。\n\n## 正解の決め手\n\nEC2 Image Builder は、AMI とコンテナイメージを作成し、アカウント内で管理するためのマネージドサービスです。要件にある対象(AMI とコンテナイメージ)、作業(作成と管理)、範囲(アカウント内)が、このサービスの役割とそのまま対応します。\n\n## 前提知識\n\nEC2 Image Builder は、イメージの作成と管理を担うサービスです。ほかの選択肢のサービスや機能には、テンプレートの可視化と検証、リソースの共有、外部プロバイダーへのアクセスの管理といった、別の役割があります。\n\n## 他の選択肢が誤りである理由\n\nTemplate studio を使って、AMI とコンテナイメージを作成し、アカウント内で管理する。\n\nTemplate studio は、テンプレートを可視化して検証するための機能です。AMI とコンテナイメージの作成と管理を担うのは、EC2 Image Builder なので、この要件には合いません。\n\nAWS RAM を使って、AMI とコンテナイメージを作成し、アカウント内で管理する。\n\nAWS RAM は、リソースをほかのアカウントや IAM のユーザー・ロールに共有するための仕組みです。イメージを作成して管理するサービスではなく、共有が役割なので、この要件には合いません。\n\nCodePipeline などから共通で使う接続を利用して、AMI とコンテナイメージを作成し、アカウント内で管理する。\n\n接続は、CodeBuild・CodeDeploy・CodePipeline の複数のリソースが、サードパーティのプロバイダーへアクセスする際の管理を、一か所にまとめるための機能です。イメージの作成と管理ではなく、外部プロバイダーへのアクセスの管理が役割なので、この要件には合いません。\n\n## まとめ\n\nAMI とコンテナイメージを作成して管理するマネージドサービスは、EC2 Image Builder です。ほかの選択肢は、サービスや機能の役割を取り違えやすいので、役割ごとに区別して覚えます。",
+        "references": [
+          {
+            "title": "How CloudFormation works - AWS CloudFormation",
+            "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html"
+          },
+          {
+            "title": "What are connections? - Developer Tools console",
+            "url": "https://docs.aws.amazon.com/dtconsole/latest/userguide/welcome-connections.html"
+          },
+          {
+            "title": "What is Image Builder? - EC2 Image Builder",
+            "url": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html"
+          },
+          {
+            "title": "Shareable AWS resources - AWS Resource Access Manager",
+            "url": "https://docs.aws.amazon.com/ram/latest/userguide/shareable.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "EC2 Image Builder を使って、AMI とコンテナイメージを作成し、アカウント内で管理する。"
+          },
+          {
+            "key": "B",
+            "text": "Template studio を使って、AMI とコンテナイメージを作成し、アカウント内で管理する。",
+            "explanation": "Template studio は、テンプレートを可視化して検証するための機能です。AMI とコンテナイメージの作成と管理を担うのは、EC2 Image Builder なので、この要件には合いません。"
+          },
+          {
+            "key": "C",
+            "text": "AWS RAM を使って、AMI とコンテナイメージを作成し、アカウント内で管理する。",
+            "explanation": "AWS RAM は、リソースをほかのアカウントや IAM のユーザー・ロールに共有するための仕組みです。イメージを作成して管理するサービスではなく、共有が役割なので、この要件には合いません。"
+          },
+          {
+            "key": "D",
+            "text": "CodePipeline などから共通で使う接続を利用して、AMI とコンテナイメージを作成し、アカウント内で管理する。",
+            "explanation": "接続は、CodeBuild・CodeDeploy・CodePipeline の複数のリソースが、サードパーティのプロバイダーへアクセスする際の管理を、一か所にまとめるための機能です。イメージの作成と管理ではなく、外部プロバイダーへのアクセスの管理が役割なので、この要件には合いません。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0117",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain5",
+        "difficulty": "medium",
+        "questionText": "ある企業は、S3 バケットをオリジンとする CloudFront のディストリビューションで、商品画像を配信しています。CloudOps エンジニアが調べたところ、キャッシュヒット率が想定より低くなっていました。配信ログを確認すると、同じ内容の画像への要求が、クエリパラメーターの並び順だけが異なる形で届き、別々にオリジンへ送られて別々にキャッシュされていました。同じ内容の要求は、1 つのキャッシュとして扱われるようにする必要があります。\n\nこの要件を満たす対処はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nCloudOps エンジニアは、クエリパラメーターの並び順だけが異なる、同じ内容の要求を、1 つのキャッシュとして扱わせる必要があります。原因は、並び順の違いによって、要求が別のものとして別々にキャッシュされている点にあります。\n\n## 正解の決め手\n\nクエリパラメーターの並び順を統一すると、同じ内容の要求が別々にオリジンへ送られたり、別々にキャッシュされたりすることを避けられます。キャッシュヒット率は、閲覧者のリクエストのうち、キャッシュから直接返された割合です。同じ内容の要求が 1 つのキャッシュにまとまれば、キャッシュから返せる要求が増えます。\n\n## 他の選択肢が誤りである理由\n\nAWS WAF のウェブ ACL をディストリビューションに関連付け、クエリパラメーターの並び順が異なる要求を拒否するルールを追加する。\n\nAWS WAF は、保護対象の Web リソースに届く HTTP と HTTPS のリクエストを監視して、アクセスを制御するものです。並び順が異なる要求を拒否すると、その要求が失敗するだけで、同じ内容の要求を 1 つのキャッシュとして扱う要件は満たせません。\n\nCloudFront のディストリビューションとオリジンの間の接続性を Reachability Analyzer で分析し、要求の経路を 1 つにそろえる。\n\nReachability Analyzer は、VPC 内の送信元と送信先のリソース間の接続性を検査する構成分析ツールです。分析するだけで、同じ内容の要求が別々にキャッシュされる原因であるクエリパラメーターの並び順は変わりません。\n\nオリジンの S3 バケットへの経路として PrivateLink の VPC エンドポイントを作成し、別々の要求をそのエンドポイントに集約する。\n\nPrivateLink の VPC エンドポイントは、VPC やアカウントの境界をまたいで、サービスやリソースにアクセスするために作るものです。オリジンへの経路を変えても、クエリパラメーターの並び順が異なる要求が別々にキャッシュされる状態は変わりません。\n\n## まとめ\n\n同じ内容の要求が並び順の違いで別々にキャッシュされるときは、クエリパラメーターの並び順を統一します。要求の制御や接続性の分析、アクセスの経路は、キャッシュの扱いを変えるものではありません。",
+        "references": [
+          {
+            "title": "Caching and availability - Amazon CloudFront",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ConfiguringCaching.html"
+          },
+          {
+            "title": "Increase the proportion of requests that are served directly from the CloudFront caches (cache hit ratio) - Amazon CloudFront",
+            "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.html"
+          },
+          {
+            "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+          },
+          {
+            "title": "What is Reachability Analyzer? - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/reachability/what-is-reachability-analyzer.html"
+          },
+          {
+            "title": "AWS WAF - AWS WAF, AWS Firewall Manager, AWS Shield Advanced, and AWS Shield network security director",
+            "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS WAF のウェブ ACL をディストリビューションに関連付け、クエリパラメーターの並び順が異なる要求を拒否するルールを追加する。",
+            "explanation": "AWS WAF は、保護対象の Web リソースに届く HTTP と HTTPS のリクエストを監視して、アクセスを制御するものです。並び順が異なる要求を拒否すると、その要求が失敗するだけで、同じ内容の要求を 1 つのキャッシュとして扱う要件は満たせません。"
+          },
+          {
+            "key": "B",
+            "text": "CloudFront のディストリビューションとオリジンの間の接続性を Reachability Analyzer で分析し、要求の経路を 1 つにそろえる。",
+            "explanation": "Reachability Analyzer は、VPC 内の送信元と送信先のリソース間の接続性を検査する構成分析ツールです。分析するだけで、同じ内容の要求が別々にキャッシュされる原因であるクエリパラメーターの並び順は変わりません。"
+          },
+          {
+            "key": "C",
+            "text": "オリジンの S3 バケットへの経路として PrivateLink の VPC エンドポイントを作成し、別々の要求をそのエンドポイントに集約する。",
+            "explanation": "PrivateLink の VPC エンドポイントは、VPC やアカウントの境界をまたいで、サービスやリソースにアクセスするために作るものです。オリジンへの経路を変えても、クエリパラメーターの並び順が異なる要求が別々にキャッシュされる状態は変わりません。"
+          },
+          {
+            "key": "D",
+            "text": "CloudFront に届く要求のクエリパラメーターの並び順を統一して、同じ内容の要求が別々にキャッシュされることを避ける。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:situation-unnatural"],
+      "question": {
+        "questionId": "SOA-0125",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain5",
+        "difficulty": "easy",
+        "questionText": "ある企業は、VPC 内の EC2 インスタンスが IPv4 と IPv6 の両方で通信できるように、デュアルスタックのサブネットを新しく作成しようとしています。CloudOps エンジニアは、サブネットの作成の前に、サブネットと VPC のそれぞれに必要な CIDR ブロックを確認する必要があります。\n\nこの構成で、サブネットと VPC に必要な CIDR ブロックの組み合わせはどれでしょうか。",
+        "explanation": "## 問われている要件\nデュアルスタックのサブネットを作るときに、サブネットと VPC のそれぞれへ、どの CIDR ブロックを持たせる必要があるかを答える設問です。\n\n## 正解の決め手\nデュアルスタックとは、サブネットが IPv4 用と IPv6 用の 2 種類の CIDR ブロックを備える形です。このサブネットを収める VPC も、同じく 2 種類の CIDR ブロックを備えている必要があります。サブネットだけでなく VPC でも両方をそろえる点が、決め手です。\n\n## 解くための考え方\nサブネットと VPC という 2 つの階層について、それぞれ IPv4 と IPv6 のどちらが必要かを整理します。両方の階層で両方の CIDR ブロックが必要という条件に合う組み合わせは、1 つだけです。\n\n## 他の選択肢が誤りである理由\nサブネットには IPv4 の CIDR ブロックだけを割り当て、VPC には両方の CIDR ブロックを関連付ける。\n\nデュアルスタックのサブネットには、IPv4 用と IPv6 用の両方の CIDR ブロックが要ります。IPv4 だけを割り当てたサブネットは、デュアルスタックの条件に合いません。\n\nVPC には IPv4 の CIDR ブロックだけを関連付け、サブネットには IPv4 と IPv6 の両方の CIDR ブロックを割り当てる。\n\nサブネット側が両方を備えていても、VPC 側が IPv4 だけでは足りません。VPC にも、IPv4 と IPv6 の両方の CIDR ブロックが必要です。\n\nサブネットには IPv4 と IPv6 の両方の CIDR ブロックを割り当て、VPC には IPv6 の CIDR ブロックだけを関連付ける。\n\nVPC に必要なのは、IPv6 だけではなく、IPv4 と IPv6 の両方です。IPv4 の CIDR ブロックを欠く VPC では、デュアルスタックのサブネットの条件に合いません。\n\n## まとめ\nデュアルスタックのサブネットを作るときは、サブネットと VPC の両方に、IPv4 と IPv6 の CIDR ブロックをそろえます。",
+        "references": [
+          {
+            "title": "Subnets for your VPC - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "サブネットには IPv4 の CIDR ブロックだけを割り当て、VPC には両方の CIDR ブロックを関連付ける。",
+            "explanation": "デュアルスタックのサブネットには、IPv4 用と IPv6 用の両方の CIDR ブロックが要ります。IPv4 だけを割り当てたサブネットは、デュアルスタックの条件に合いません。"
+          },
+          {
+            "key": "B",
+            "text": "VPC には IPv4 の CIDR ブロックだけを関連付け、サブネットには IPv4 と IPv6 の両方の CIDR ブロックを割り当てる。",
+            "explanation": "サブネット側が両方を備えていても、VPC 側が IPv4 だけでは足りません。VPC にも、IPv4 と IPv6 の両方の CIDR ブロックが必要です。"
+          },
+          {
+            "key": "C",
+            "text": "サブネットには IPv4 と IPv6 の両方の CIDR ブロックを割り当て、VPC にも両方の CIDR ブロックを関連付ける。"
+          },
+          {
+            "key": "D",
+            "text": "サブネットには IPv4 と IPv6 の両方の CIDR ブロックを割り当て、VPC には IPv6 の CIDR ブロックだけを関連付ける。",
+            "explanation": "VPC に必要なのは、IPv6 だけではなく、IPv4 と IPv6 の両方です。IPv4 の CIDR ブロックを欠く VPC では、デュアルスタックのサブネットの条件に合いません。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "rewritable",
+      "reasons": ["judge:choices-weak"],
+      "question": {
+        "questionId": "SOA-0129",
+        "examCode": "AWS-SOA-C03",
+        "domain": "domain5",
+        "difficulty": "hard",
+        "questionText": "ある企業は、ロードバランサーの背後で動く複数の EC2 インスタンスで、アプリケーションを運用しています。インスタンス間の通信が遅いという報告が、利用者から上がっています。CloudOps エンジニアは、インスタンス間のネットワーク接続について、パケットロスと遅延を確認する必要があります。エンジニアは、各インスタンスに軽量のソフトウェアエージェントを導入し、そのエージェントが集めた情報を使って確認する方針です。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問では、CloudOps エンジニアが、インスタンス間のネットワーク接続のパケットロスと遅延を、各インスタンスに導入した軽量のエージェントが集めた情報から確認する方法を選びます。確認に使う情報の出どころが、判断を分ける条件です。\n\n## 正解の決め手\n\nNetwork Flow Monitor は、インスタンスに入れた軽量のソフトウェアエージェントが集めた情報から、ネットワーク接続のパケットロスと遅延を見られる機能です。設問が求める情報の出どころと、確認したい内容の両方に合うため、選択肢 B が正解です。\n\n## 前提知識\n\n名前や役割が近い機能は、何の情報を取り込むかで区別します。VPC フローログは、VPC のネットワークインターフェースを出入りする IP トラフィックの情報を取り込みます。ロードバランサーのアクセスログの `elb_status_code` は、ロードバランサーが生成した応答のステータスコードを記録します。VPC エンドポイントの状態 Available は、そのエンドポイントを使えることを示します。\n\n## 他の選択肢が誤りである理由\n\nVPC フローログを有効にし、ネットワークインターフェースを出入りする IP トラフィックの情報から、パケットロスと遅延を確認する。\n\nVPC フローログが取り込むのは、ネットワークインターフェースを出入りする IP トラフィックの情報です。エージェントが集めた情報を使うという設問の条件に当てはまりません。パケットロスと遅延を、エージェントが集めた情報から見る機能として示されているのは、Network Flow Monitor です。\n\nロードバランサーのアクセスログを有効にし、ロードバランサーが生成した応答のステータスコードから、パケットロスと遅延を確認する。\n\nロードバランサーのアクセスログの `elb_status_code` が記録するのは、ロードバランサーが生成した応答のステータスコードです。対象はロードバランサーが生成した応答であり、エージェントが集めた情報を使うという設問の条件に当てはまりません。\n\nVPC エンドポイントの状態を確認し、エンドポイントを使えることを示す Available の表示から、パケットロスと遅延を確認する。\n\nVPC エンドポイントの状態 Available は、そのエンドポイントを使えることを示す表示です。エンドポイントの利用可否を示す状態であり、エージェントが集めた情報を使うという設問の条件に当てはまりません。",
+        "references": [
+          {
+            "title": "What is Amazon CloudWatch? - Amazon CloudWatch",
+            "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+          },
+          {
+            "title": "Access logs for your Application Load Balancer - Elastic Load Balancing",
+            "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html"
+          },
+          {
+            "title": "AWS PrivateLink concepts - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
+          },
+          {
+            "title": "What is Amazon VPC? - Amazon Virtual Private Cloud",
+            "url": "https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html"
+          }
+        ],
+        "questionType": "single",
+        "choices": [
+          {
+            "key": "A",
+            "text": "VPC フローログを有効にし、ネットワークインターフェースを出入りする IP トラフィックの情報から、パケットロスと遅延を確認する。",
+            "explanation": "VPC フローログが取り込むのは、ネットワークインターフェースを出入りする IP トラフィックの情報です。エージェントが集めた情報を使うという設問の条件に当てはまりません。パケットロスと遅延を、エージェントが集めた情報から見る機能として示されているのは、Network Flow Monitor です。"
+          },
+          {
+            "key": "B",
+            "text": "Network Flow Monitor を使い、各インスタンスに導入した軽量のエージェントが集めた情報から、パケットロスと遅延を確認する。"
+          },
+          {
+            "key": "C",
+            "text": "ロードバランサーのアクセスログを有効にし、ロードバランサーが生成した応答のステータスコードから、パケットロスと遅延を確認する。",
+            "explanation": "ロードバランサーのアクセスログの `elb_status_code` が記録するのは、ロードバランサーが生成した応答のステータスコードです。対象はロードバランサーが生成した応答であり、エージェントが集めた情報を使うという設問の条件に当てはまりません。"
+          },
+          {
+            "key": "D",
+            "text": "VPC エンドポイントの状態を確認し、エンドポイントを使えることを示す Available の表示から、パケットロスと遅延を確認する。",
+            "explanation": "VPC エンドポイントの状態 Available は、そのエンドポイントを使えることを示す表示です。エンドポイントの利用可否を示す状態であり、エージェントが集めた情報を使うという設問の条件に当てはまりません。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    }
+  ]
+}

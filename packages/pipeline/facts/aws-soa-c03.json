@@ -189,9 +189,81 @@
           "anchor": {
             "heading": "ebs-io-size-throughput-limits"
           },
-          "contentHash": "f825295bd750390de9c9c3b257de47de0608244d549994ea6a11b70e772fc9a9",
+          "contentHash": "3e95e08447c2b7c03a2ea0c0c4a162cdab5eb6ee16c5b5b6d1b12d34318acf15",
           "section": "I/O size and volume throughput limits",
           "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "Multi-AZ DB クラスターは、書き込みを担うライターと読み取り用のリーダーを、同じリージョン内の別々のゾーンに分けて置く配置である。",
+      "confidence": "high",
+      "domain": "domain2",
+      "id": "f-015b3bc3c9b8",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "multi-az-db-clusters-concepts"
+          },
+          "contentHash": "4fcf1917dc0c31dc47b9acd88bc62bbf2d2e25eb602d4c828c7b0359f5a64e88",
+          "section": "Multi-AZ DB クラスターの概要",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "イベントバスは、イベントを受け取り、ターゲットへ配信するルーターである。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-0175599c1df7",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        6
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "eb-what-is"
+          },
+          "contentHash": "54295a62e645152ea10a2c7745315e83823ea6da1c3b41ce352b1f1f4d8bfb53",
+          "section": "概要",
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "ダッシュボードの共有自体には料金がかからないが、共有先で表示されるウィジェットには通常の CloudWatch の料金がかかる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-01844bfa7a86",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "cloudwatch-dashboard-sharing"
+          },
+          "contentHash": "c75cbd0961f699f6cf51494f25c7eecbae2445d81ec322149006592813b08d30",
+          "section": "料金",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-dashboard-sharing.html"
         }
       ],
       "status": "passed"
@@ -216,6 +288,30 @@
           "contentHash": "89aab348161dee96c28d887f2238f89badc6532cc0bfccad8c096208b3f7ec6f",
           "section": "CloudFormation の仕組み",
           "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "インターフェイス型のエンドポイントで接続を手動で承認する設定のとき、接続要求の初期の状態は PendingAcceptance になる。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-01a39836eb46",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "concepts-endpoint-states"
+          },
+          "contentHash": "d36657d28039e37dc220581918c4dbd9e1510410f7a5bd3ad389e689bbf82ef9",
+          "section": "VPC エンドポイントの状態",
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html"
         }
       ],
       "status": "passed"
@@ -415,6 +511,30 @@
       "status": "passed"
     },
     {
+      "claim": "増分バックアップに対応するリソースでは、初回だけ全体をコピーし、以降は変更分だけを保存する",
+      "confidence": "high",
+      "domain": "domain2",
+      "id": "f-030994b01273",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        5
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "incremental-backups"
+          },
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59",
+          "section": "Incremental backups",
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "elb_status_code は、ロードバランサーが生成した応答のステータスコードを記録する。",
       "confidence": "high",
       "domain": "domain5",
@@ -434,6 +554,30 @@
           "contentHash": "1c046abbbca94ba641d737218177e888d422aeee184f87cd2705c5c2c892650c",
           "section": "Syntax",
           "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "1 文のテキストサイズが 16 KB を超えると、プロキシはそのセッションを現在の接続に固定(ピニング)する。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-038552f409fa",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        12
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "rds-proxy.limitations"
+          },
+          "contentHash": "acaacf6bdf195dd7eb4a251446ff07bcc49483e3aaa68c0d9a954ce77570d36a",
+          "section": "クォータと制限",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
         }
       ],
       "status": "passed"
@@ -561,6 +705,30 @@
       "status": "passed"
     },
     {
+      "claim": "パターンに一致するルールは、コンソールで Enhanced Builder と Advanced Builder の 2 つのモードから作れる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-0457ab791205",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        6
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "eb-rules-match"
+          },
+          "contentHash": "eff3778a0e39babb88a28cd66a4ebadced2f9499e622e4cc357fc4f19ea198e0",
+          "section": "イベントのデータに一致するルール",
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "この章の内容は、EC2 インスタンスやオンプレミスで動くインスタンスとの複製の設定には当てはまらない。",
       "confidence": "high",
       "domain": "domain5",
@@ -625,7 +793,7 @@
           "anchor": {
             "heading": "supported-resources"
           },
-          "contentHash": "64891718a3a3ce138571562402c7fcc06e0f90365f0a0f34352bc449d6833660",
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59",
           "section": "Supported AWS resources and applications",
           "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
         }
@@ -649,9 +817,33 @@
           "anchor": {
             "heading": "USER_PIT"
           },
-          "contentHash": "18cd08cb0ed00fdd53aaeca0f2e164b9c91faa120252992f0266bee590810e12",
+          "contentHash": "af7f1c8922ce038e0ba0e5811b7d3db53a4b357355eb688cb66537a1c955b172",
           "section": "Restoring a DB instance to a specified time for Amazon RDS",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIT.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "Config の適合パックは、Config のルールと修復アクションをまとめた単位で、単一のアカウントとリージョン、または組織全体へ一括で展開できる。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-058406fc3d67",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "conformance-packs"
+          },
+          "contentHash": "af449e4b9852cd1f6ac7ed9397887bf30fb22aabdfc0b33f5f9915996a504e9d",
+          "section": "Conformance Packs for AWS Config",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
         }
       ],
       "status": "passed"
@@ -755,6 +947,30 @@
       "status": "passed"
     },
     {
+      "claim": "CloudWatch は OTLP のエンドポイントを備え、OpenTelemetry 対応の SDK やコレクターから、メトリクス・ログ・トレースを直接送れる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-06595dbee113",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        0
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "cloudwatch-otel-overview"
+          },
+          "contentHash": "178d6a8c5b47d0bcf51f3994503e3d379679b504d985a379713bc985fafbfd72",
+          "section": "OpenTelemetry のサポート",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "送信先のリソースに付けたコスト配分タグは、AWS のコスト配分レポートで、タグごとに集計された使用量と料金に含まれる。",
       "confidence": "high",
       "domain": "domain5",
@@ -772,6 +988,30 @@
           "contentHash": "829a22562b71c9969477c63c9460e7a0288112344a67f6381f2f1a9560f15602",
           "section": "料金",
           "url": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "インスタンスの起動・終了に合わせて、ロードバランサーへの登録と解除を自動で行う。",
+      "confidence": "high",
+      "domain": "domain2",
+      "id": "f-066b14ad11b5",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "ec2-auto-scaling-features"
+          },
+          "contentHash": "99c9bca4d264337eed8a0d6c0ab1cd0ec548dcf02ec6f24c6424123b372a4be8",
+          "section": "ロードバランサーとの連携",
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
         }
       ],
       "status": "passed"
@@ -825,6 +1065,30 @@
       "status": "passed"
     },
     {
+      "claim": "別のアカウントのメトリクスを見るアラームは、クロスアカウント機能を有効にすれば作れる。ただし、クロスアカウントの複合アラームは作れず、数式を使うアラームは作れる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-06e7d6532e52",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "CloudWatch_Alarms"
+          },
+          "contentHash": "7b39566ef968a67baca774f523d809e38774cdc13b87ce68e6f9a332c9e89b57",
+          "section": "Using Amazon CloudWatch alarms",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "欠損データの扱いは、アラームごとに指定できる。",
       "confidence": "high",
       "domain": "domain1",
@@ -841,7 +1105,7 @@
           "anchor": {
             "heading": "common-features-of-alarms"
           },
-          "contentHash": "7b39566ef968a67baca774f523d809e38774cdc13b87ce68e6f9a332c9e89b57",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195",
           "section": "Common features of CloudWatch alarms",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
         }
@@ -916,6 +1180,30 @@
           "contentHash": "ca4e4f1384494e671afd59c824708c49f311117f2a60cfca08ae7a3a44e22f1b",
           "section": "SCP の概要",
           "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "完全な AWS Backup 管理の対象では、バックアップを保管庫の KMS キーで暗号化し、元のリソースと同じ鍵は使わない",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-075a92feea35",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        6
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "full-management"
+          },
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59",
+          "section": "Full AWS Backup management",
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
         }
       ],
       "status": "passed"
@@ -1009,7 +1297,7 @@
           "anchor": {
             "heading": "conformance-packs-regions"
           },
-          "contentHash": "342ed11592fa8238ef8015eee615fa58a143dbd8c66931b7c2c3dfd766c6ae18",
+          "contentHash": "af449e4b9852cd1f6ac7ed9397887bf30fb22aabdfc0b33f5f9915996a504e9d",
           "section": "Region Support",
           "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
         }
@@ -1057,7 +1345,7 @@
           "anchor": {
             "heading": "instance-types"
           },
-          "contentHash": "24c08b8c8e690de7436e0d134f6599c2c1121aea4ac089145a29664913aa396e",
+          "contentHash": "9cecf5498fe75c531e5443fc0ea213b3a40500a43fb58fc65368fac98e19a6a7",
           "section": "概要",
           "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
         }
@@ -1105,7 +1393,7 @@
           "anchor": {
             "heading": "ExpirationDownloadDist"
           },
-          "contentHash": "64a5b66b9682933f73becb915facafc5ae56403dce87e47f3fb4aa6e598ca2d5",
+          "contentHash": "1273be70acc600068ad23e5e51b92307ac857306cb9e08a90ff0a70c1eeb9a96",
           "section": "キャッシュの期間を指定する方法",
           "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html"
         }
@@ -1503,6 +1791,30 @@
       "status": "passed"
     },
     {
+      "claim": "IP ベースのルーティングは、利用者の所在地と、トラフィックの発信元の IP アドレスがわかっているときに使う。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-0c16b575477f",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        5
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "routing-policy"
+          },
+          "contentHash": "ff473d714b7bd46a8ce66b133aa724dbc07c737d321a1ba7e1857dfdc8838816",
+          "section": "ルーティングポリシーの選択",
+          "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "IPv6 で加速されたバケットへ接続するには、dualstack 版の加速エンドポイントを使う。",
       "confidence": "high",
       "domain": "domain1",
@@ -1522,6 +1834,30 @@
           "contentHash": "960f1ce99312d01fd23ae109835019e8bbdbca5c3a8ddc647aa63cf2f8fb7fed",
           "section": "要件",
           "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "AWS User Notifications の通知設定は、アラームごとの状態別アクションの上限に含まれない。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-0c59dc167543",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "Alarm_User_Notifications"
+          },
+          "contentHash": "143644cff4fa0d4cfb4ba1e413b483f0b1d4f6db5df771d9bf0b81a4a1c2e481",
+          "section": "AWS User Notifications の設定",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Notify_Users_Alarm_Changes.html"
         }
       ],
       "status": "passed"
@@ -1650,6 +1986,30 @@
       "status": "passed"
     },
     {
+      "claim": "ネットワーク健全性インジケーター(NHI)が対象にするのは、Direct Connect 経由の経路と、リージョン間の経路に限られる。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-0dace71259bf",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        11
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "nw-monitor-features"
+          },
+          "contentHash": "33e9a07ce952b5f08aad6041e2c21a060b97f0f6ec49d1d8d30005f3eaf22be9",
+          "section": "主な機能",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/what-is-network-monitor.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "express mode でも、スタックの出力でリソースの属性を参照するときは、CloudFormation がリソースの伝播を待ってから属性の値を読む。",
       "confidence": "high",
       "domain": "domain3",
@@ -1738,7 +2098,7 @@
           "anchor": {
             "heading": "benefits"
           },
-          "contentHash": "079439916cebda035495426c3f6498760fcdbf27e1749fbc0258c725a48ede71",
+          "contentHash": "47872fab5607b8a959eaa873be7a3ec3206391720dff466adbd09023dc6e060a",
           "section": "How can Systems Manager benefit my operations?",
           "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
         }
@@ -1791,6 +2151,30 @@
           "contentHash": "d8350920c6e12b918f27e77766b612f2c555b94d3f92b3adaab880190bfbd63d",
           "section": "Pricing for Direct Connect",
           "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "飛ばしたリソースは、テンプレートと状態が食い違ったままになる。次の更新をする前に、リソースかスタックを合わせないと、更新が失敗し続けるおそれがある。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-0e94c373019f",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "troubleshooting-errors-update-rollback-failed"
+          },
+          "contentHash": "06b24162bcaaef9d5e133e1092ef66b0d2d71e53e0fe994acbe80cb38fc54d7c",
+          "section": "更新のロールバックに失敗する",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
         }
       ],
       "status": "passed"
@@ -1862,7 +2246,7 @@
           "anchor": {
             "heading": "automation-common"
           },
-          "contentHash": "4fb750db8fbe217f5975e95be33f6b9a7c056e47dd08a5bc2e92ad379469130a",
+          "contentHash": "f1bfa4e2e81afebfd66afbad528c61848a787289610e3255b3b20475d2dc3132",
           "section": "Properties shared by all actions",
           "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-actions.html"
         }
@@ -2124,7 +2508,7 @@
           "anchor": {
             "heading": "benefits"
           },
-          "contentHash": "079439916cebda035495426c3f6498760fcdbf27e1749fbc0258c725a48ede71",
+          "contentHash": "47872fab5607b8a959eaa873be7a3ec3206391720dff466adbd09023dc6e060a",
           "section": "How can Systems Manager benefit my operations?",
           "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
         }
@@ -2151,6 +2535,55 @@
           "contentHash": "9226eb67ba2ef3565edd4f6fcf21ea1c862ed3e3200d48107cfbc1ae75b232f0",
           "section": "配置戦略",
           "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "コンポーネントの管理には AWSTOE が使われ、インスタンス上の作業はすべて AWSTOE が行う。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-1101d79fbb9c",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        0
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "ibhow-component-management"
+          },
+          "contentHash": "3d3812b2a44aa4ea5827422c6e7e8caa3830d2145adce1bae54b38ae273092ba",
+          "section": "コンポーネント管理",
+          "url": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/how-image-builder-works.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "過剰構成(Over-provisioned)は、いずれかの仕様を縮小しても要件を満たせ、かつ不足している仕様がないインスタンスに付く分類である。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-111e64111db8",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        8,
+        13
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "ec2-recommendations-findings"
+          },
+          "contentHash": "ef10584a8e6be77d56d5fc26a8b4dbbe3c4e75db9d8bd84726b93b1fd56c57ec",
+          "section": "Finding classifications(検出結果の分類)",
+          "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html"
         }
       ],
       "status": "passed"
@@ -2220,9 +2653,33 @@
           "anchor": {
             "heading": "CloudWatch_Alarms"
           },
-          "contentHash": "7b39566ef968a67baca774f523d809e38774cdc13b87ce68e6f9a332c9e89b57",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195",
           "section": "Using Amazon CloudWatch alarms",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "EC2 のキャパシティ予約は、組織の外を含む任意の AWS アカウントに共有できる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-1162e5bc3b51",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "shareable-ec2"
+          },
+          "contentHash": "52d045cf750209b8fdc49b59b7e404617938f22a2ea4d4c0da2e770fa76714a5",
+          "section": "Amazon EC2 の共有可能なリソース",
+          "url": "https://docs.aws.amazon.com/ram/latest/userguide/shareable.html"
         }
       ],
       "status": "passed"
@@ -2244,9 +2701,33 @@
           "anchor": {
             "heading": "routing-policy-latency"
           },
-          "contentHash": "13d4eee4534a65732df4cfbbb4c1ead9cb1136a787a57b2650c7d97a52bb9636",
+          "contentHash": "563ec3f7266ec1ab91cdda2910a30698bfbacab35214b9fdacf33bf5d330f1c1",
           "section": "Latency-based routing",
           "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "監視アカウントのダッシュボードでは、複数の送信元アカウントのメトリクス、ログ、トレースを、アカウントの境界を意識せずに検索・可視化・分析できる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-1196d692d714",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "CloudWatch_Dashboards"
+          },
+          "contentHash": "2deb1a67d8a316738f20d86a9a4c45066c434728a695933c9e4109fe8631f7a0",
+          "section": "クロスアカウント監視の概要",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
         }
       ],
       "status": "passed"
@@ -2574,6 +3055,30 @@
       "status": "passed"
     },
     {
+      "claim": "バージョニングを有効にしたバケットで期限切れのライフサイクルを維持するには、非現行の版の期限切れの設定を追加する必要がある。",
+      "confidence": "high",
+      "domain": "domain2",
+      "id": "f-13257e30cd24",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        7
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "versioning-lifecycle"
+          },
+          "contentHash": "adedaf205b21339d7922cd7b35aab3ce6fc45b8c1cf09f04cf5a9bafac9bf204",
+          "section": "S3 ライフサイクルとの併用",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "S3 のバージョニングを有効にしても、既存のオブジェクトは変わらない。変わるのは、以後の要求の扱いである。",
       "confidence": "high",
       "domain": "domain2",
@@ -2739,6 +3244,78 @@
           "contentHash": "dcb1bdaecd8ea0fb6f83230667a373758dc1dbb972545fdd5eb24d8aab78d31c",
           "section": "リージョンをまたぐ読み取りレプリカ",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "ネストしたスタックを使うとき、親スタックのロールバックは、子のスタックすべてのロールバックも試みる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-142fb2dc19b0",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "using-cfn-updating-stacks-continueupdaterollback"
+          },
+          "contentHash": "496947f44f3685f9eedda0b1f1986c5524a32a4c1f02d2f38316d2622b307bfe",
+          "section": "更新のロールバックを続ける",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "バケットは、未バージョン管理(既定)・バージョニング有効・バージョニング停止のいずれかの状態を取る。",
+      "confidence": "high",
+      "domain": "domain2",
+      "id": "f-145ee61b2502",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        7
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "versioning-states"
+          },
+          "contentHash": "adedaf205b21339d7922cd7b35aab3ce6fc45b8c1cf09f04cf5a9bafac9bf204",
+          "section": "バケットの状態(未バージョン管理・有効・停止)",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "問題の原因が特定の ASN か AWS ネットワークかを Internet Monitor が判断できた場合、その情報を示す。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-145feb80be4d",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        11
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "CloudWatch-InternetMonitor"
+          },
+          "contentHash": "8b732d57f334b17121241e2b62b75bb046158bf3a279604ec3a1ae76e12ca23a",
+          "section": "Using Internet Monitor",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-InternetMonitor.html"
         }
       ],
       "status": "passed"
@@ -2928,7 +3505,7 @@
           "anchor": {
             "heading": "waf-chapter"
           },
-          "contentHash": "8d7ed9ef0a37602775f6efc521b84d0a8b27d6132371c3b70e88b272e7c192bc",
+          "contentHash": "a3f7cbe60890e1cc876ff0d64361ef92b3ce73656808e18892f1bb26666ef2c2",
           "section": "AWS WAF",
           "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
         }
@@ -2984,6 +3561,30 @@
       "status": "passed"
     },
     {
+      "claim": "Config は、リソースの作成・変更・削除のたびに、ルールによる評価を継続して行う。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-16713068c3d9",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "scenarios-resource-administration"
+          },
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f",
+          "section": "リソースの管理",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "多くの利用者は、まず標準ディストリビューションから始める。",
       "confidence": "high",
       "domain": "domain5",
@@ -3034,6 +3635,30 @@
       "status": "rejected"
     },
     {
+      "claim": "EC2 Image Builder のパイプラインで作った AMI は、主のリージョンと DR のリージョンの両方にコピーしておくと、復旧時に再デプロイしやすい。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-16dbb76aabe5",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        0
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "aws-services-1"
+          },
+          "contentHash": "e9bf23065a74e0abf76e2fd9b88279adf0896e8dd42f9051d4a55323fb63dfc8",
+          "section": "パイロットライトの AWS のサービス",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "監視アカウントでは、ソースアカウントのメトリクスを監視するアラームを作成できる。",
       "confidence": "high",
       "domain": "domain1",
@@ -3051,7 +3676,7 @@
           "anchor": {
             "heading": "CloudWatch_Dashboards"
           },
-          "contentHash": "f7712a50145bbd1b29245e9cc146d81223ad05363d7a6b7d5489223e496c3341",
+          "contentHash": "2deb1a67d8a316738f20d86a9a4c45066c434728a695933c9e4109fe8631f7a0",
           "section": "CloudWatch ダッシュボードの概要",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
         }
@@ -3275,6 +3900,30 @@
       "status": "passed"
     },
     {
+      "claim": "監査のために、リソースの過去の構成の履歴を参照でき、コンプライアンスを示す材料として使える。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-17e7ea2c64ee",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "scenarios-auditing-and-compliance"
+          },
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f",
+          "section": "監査とコンプライアンス",
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "VPC フローログは、VPC のネットワークインターフェースを出入りする IP トラフィックの情報を取り込む。",
       "confidence": "high",
       "domain": "domain5",
@@ -3315,7 +3964,7 @@
           "anchor": {
             "heading": "create-backup-plan-console"
           },
-          "contentHash": "1c75c3662dd112ce94d136d257c2528465efaee5f5eeb795ab87ba86a23999c0",
+          "contentHash": "4e4a64c75a56f3d7888deffb5fa5a63ff77a1642916dba5da92660da1569964b",
           "section": "コンソールでバックアッププランを作成する",
           "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-backup-plan.html"
         }
@@ -3414,6 +4063,30 @@
           "contentHash": "5c26c59822d648d8a469d20e436652c7529925ca3403c27289068e519879eb05",
           "section": "ページ本文(性能の概要)",
           "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "ワンゾーンのファイルシステムは単一のアベイラビリティゾーンにデータを置くため、そのゾーンが全体として失われると、データが失われるおそれがある。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-18b02c48de73",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        11
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "whatisefs"
+          },
+          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11",
+          "section": "What is Amazon Elastic File System?",
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html"
         }
       ],
       "status": "passed"
@@ -3518,6 +4191,31 @@
       "status": "passed"
     },
     {
+      "claim": "agent セクションの metrics_collection_interval は、設定ファイル内の指標を収集する間隔を秒で指定する。省略時の値は 60 秒。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-18f2bd962eda",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1,
+        13
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "CloudWatch-Agent-Configuration-File-Details"
+          },
+          "contentHash": "5e7e1408bed24009547e01180bd518982ba98334b77b88337142cde507793f24",
+          "section": "agent セクション",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Agent-Configuration-File-Details.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "パスワードの有効期限を設定すると、その期間は即時に適用され、期限を超えた既存のユーザーは次のサインイン時にパスワードを変更する必要がある。",
       "confidence": "high",
       "domain": "domain4",
@@ -3616,6 +4314,30 @@
       "status": "rejected"
     },
     {
+      "claim": "シークレットに格納できる値は 65536 バイトまで。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-191fe3c3d428",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        8
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "create_secret"
+          },
+          "contentHash": "b05eb36d9dd8f5426965964d1ddb6c3cb2aeba4149e2975794ba3bde3eaddd3c",
+          "section": "シークレットの作成",
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "VPC エンドポイントポリシーは、VPC エンドポイントに付ける IAM のリソースポリシーで、どのプリンシパルがエンドポイントサービスを使えるかを決める。",
       "confidence": "high",
       "domain": "domain5",
@@ -3707,6 +4429,30 @@
           "contentHash": "fceb4493f89518bfe95e39dfe802be13ed29dfae6ff04d1529bb76747edb7140",
           "section": "DNS 検証の概要",
           "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "多くのコントロールの検出結果は AWS Config の仕組みで生成されるため、AWS Config を有効にし、リソースを記録しておく必要がある。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-1a1dcc9ac70f",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "securityhub-related-services"
+          },
+          "contentHash": "7ce4d580a3ba58fb501cdab4863de883d244b298ade5225ee27d7c0798d5b8c0",
+          "section": "関連するサービス",
+          "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
         }
       ],
       "status": "passed"
@@ -3872,7 +4618,7 @@
           "anchor": {
             "heading": "set-up-sns-topic-console"
           },
-          "contentHash": "132293a01ab9fac757644b4aa47f07c55cfdcf729585126fc0ed17bc723a4184",
+          "contentHash": "143644cff4fa0d4cfb4ba1e413b483f0b1d4f6db5df771d9bf0b81a4a1c2e481",
           "section": "コンソールで SNS トピックを設定する",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Notify_Users_Alarm_Changes.html"
         }
@@ -3928,6 +4674,30 @@
       "status": "passed"
     },
     {
+      "claim": "リゾルバーのエンドポイントを作成するとき、インスタンステナンシーが専用に設定された VPC は指定できない。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-1c03e03ae0cb",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "resolver-overview-DSN-queries-to-vpc"
+          },
+          "contentHash": "8ce90793a060a7b1919f2cc31b31f322bb2c72181142fd137d9183f2d3406e45",
+          "section": "VPC と自分のネットワークの間の DNS 解決",
+          "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resolver-overview-DSN-queries-to-vpc.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "プライベート仮想インターフェイスは、プライベート IP アドレスで Amazon VPC にアクセスするために使う。",
       "confidence": "high",
       "domain": "domain5",
@@ -3971,6 +4741,30 @@
           "contentHash": "3d3812b2a44aa4ea5827422c6e7e8caa3830d2145adce1bae54b38ae273092ba",
           "section": "配布",
           "url": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/how-image-builder-works.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "IAM Access Analyzer の外部アクセスのアナライザーは、組織やアカウント内のリソースのうち、外部のエンティティと共有されているものを見つけて示す。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-1c926433d5d4",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "what-is-access-analyzer-resource-identification"
+          },
+          "contentHash": "3848aa771ecbedd4166bd2e56548af817ff0ec8338f41acdf779254e35c7f798",
+          "section": "外部エンティティと共有されているリソースの特定",
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html"
         }
       ],
       "status": "passed"
@@ -4320,6 +5114,30 @@
       "status": "passed"
     },
     {
+      "claim": "Systems Manager の個々のツール(Run Command や Session Manager など)で、ノードへのコマンド実行や接続、運用作業の自動化を行える。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-1e1f0c9c5cd9",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        6
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "features"
+          },
+          "contentHash": "47872fab5607b8a959eaa873be7a3ec3206391720dff466adbd09023dc6e060a",
+          "section": "主な機能",
+          "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "VPC のアドレス範囲に関わる特定のアドレスへの転送の代わりに、Route 53 Resolver のインバウンドエンドポイントを使うことが推奨されている。",
       "confidence": "high",
       "domain": "domain5",
@@ -4363,6 +5181,30 @@
           "contentHash": "eff3778a0e39babb88a28cd66a4ebadced2f9499e622e4cc357fc4f19ea198e0",
           "section": "スケジュールのルール",
           "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rules.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "既定では、IA や Archive のファイルにアクセスしても Standard へ戻されず、その階層に残る。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-1e589d58532e",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        11
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "lifecycle-management-efs"
+          },
+          "contentHash": "d81eac77567545dab21be2ca947a98316e4daa9719327c74c33fdf03daa2221a",
+          "section": "ライフサイクルポリシーの概要(Standard への移行)",
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
         }
       ],
       "status": "passed"
@@ -4507,6 +5349,55 @@
           "contentHash": "6ffa009c1013ee5289d2ef3b9a211fe5e9d1c5226f08f6d441277a7c6b2aee90",
           "section": "ターゲットの状態",
           "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "パイプラインを設定すると、自分が所有するイメージの更新やシステムのパッチ適用を自動化できる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-1ee0734d58d6",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        0
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "what-is-image-builder"
+          },
+          "contentHash": "0c0d6dfb6e14d5d8fa1e53fad79dbbe73e6089765b29bb61f5395be8c568bb5a",
+          "section": "概要",
+          "url": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "ネストしたスタックの階層では、強制ロールバックを使うと、階層全体で失敗したリソースを一度に飛ばせる。ネストしたスタック名や論理 ID を調べる必要はない。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-1efe49fce4d6",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "nested-stacks"
+          },
+          "contentHash": "496947f44f3685f9eedda0b1f1986c5524a32a4c1f02d2f38316d2622b307bfe",
+          "section": "ネストしたスタックの更新の失敗からロールバックを続ける",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html"
         }
       ],
       "status": "passed"
@@ -4912,7 +5803,7 @@
           "anchor": {
             "heading": "rds-proxy.limitations"
           },
-          "contentHash": "a6acff74933d0fa2d252d7b2d38ddb7b0fd35e728f8fa8561cb366d0bb51f327",
+          "contentHash": "acaacf6bdf195dd7eb4a251446ff07bcc49483e3aaa68c0d9a954ce77570d36a",
           "section": "クォータと制限(Quotas and limitations for RDS Proxy)",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
         }
@@ -5142,6 +6033,30 @@
       "status": "rejected"
     },
     {
+      "claim": "デプロイ前の検証は、リソースを作る前に一般的な誤りを見つける。検証に失敗すると、スタックの操作はすぐに止まる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-2348ab922444",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "troubleshooting-pre-deployment-validation"
+          },
+          "contentHash": "06b24162bcaaef9d5e133e1092ef66b0d2d71e53e0fe994acbe80cb38fc54d7c",
+          "section": "デプロイ前の検証エラー",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "Amazon Route 53 は、ドメイン名のトラフィックを VPC エンドポイントに向けるように構成できる。",
       "confidence": "high",
       "domain": "domain5",
@@ -5209,6 +6124,30 @@
           "contentHash": "ef10584a8e6be77d56d5fc26a8b4dbbe3c4e75db9d8bd84726b93b1fd56c57ec",
           "section": "利用率グラフ",
           "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-ec2-recommendations.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "AMI や起動テンプレートを更新したとき、インスタンスを順次入れ替えて変更を反映できる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-238d5f57baa1",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        4
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "ec2-auto-scaling-features"
+          },
+          "contentHash": "99c9bca4d264337eed8a0d6c0ab1cd0ec548dcf02ec6f24c6424123b372a4be8",
+          "section": "インスタンスのリフレッシュ",
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
         }
       ],
       "status": "passed"
@@ -5361,6 +6300,30 @@
       "status": "rejected"
     },
     {
+      "claim": "ライフサイクルフックを使い、終了前にインスタンスの状態を保存する仕組みを作れる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-2528fac4d51d",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        7
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "ec2-auto-scaling-features"
+          },
+          "contentHash": "99c9bca4d264337eed8a0d6c0ab1cd0ec548dcf02ec6f24c6424123b372a4be8",
+          "section": "ライフサイクルフック",
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "クエリパラメーターの並び順を統一すると、同じ内容の要求が別々にオリジンへ送られ、別々にキャッシュされることを避けられる。",
       "confidence": "high",
       "domain": "domain5",
@@ -5385,6 +6348,30 @@
       "status": "passed"
     },
     {
+      "claim": "Nitro ベースのインスタンスに接続した EBS ボリュームでは、リアルタイムの詳細な性能統計を参照できる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-253e97a55dde",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        9
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "monitor-io-nvme"
+          },
+          "contentHash": "3e95e08447c2b7c03a2ea0c0c4a162cdab5eb6ee16c5b5b6d1b12d34318acf15",
+          "section": "リアルタイムの I/O 性能統計の監視",
+          "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-io-characteristics.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "アクセスログには S3 の保存料金がかかるが、ELB がログを S3 へ送る通信量には課金されない。",
       "confidence": "high",
       "domain": "domain5",
@@ -5404,6 +6391,30 @@
           "contentHash": "1c046abbbca94ba641d737218177e888d422aeee184f87cd2705c5c2c892650c",
           "section": "Access logs for your Application Load Balancer",
           "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-access-logs.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "アプリ独自のヘルスチェックを定義し、失敗したインスタンスを自動で置き換えられる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-2587847186e9",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        13
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "ec2-auto-scaling-features"
+          },
+          "contentHash": "99c9bca4d264337eed8a0d6c0ab1cd0ec548dcf02ec6f24c6424123b372a4be8",
+          "section": "インスタンスの健全性の監視",
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
         }
       ],
       "status": "passed"
@@ -5497,7 +6508,7 @@
           "anchor": {
             "heading": "common-features-of-alarms"
           },
-          "contentHash": "7b39566ef968a67baca774f523d809e38774cdc13b87ce68e6f9a332c9e89b57",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195",
           "section": "Common features of CloudWatch alarms",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
         }
@@ -5524,6 +6535,30 @@
           "contentHash": "e9bf23065a74e0abf76e2fd9b88279adf0896e8dd42f9051d4a55323fb63dfc8",
           "section": "ウォームスタンバイ（注記）",
           "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "キャッシュの無効化は、POP と地域エッジキャッシュの両方から、期限より前にオブジェクトを取り除く。次の要求では、オリジンから最新版を取得する。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-26002d8ab71c",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        9
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "CloudFrontRegionaledgecaches"
+          },
+          "contentHash": "6984d02d8a16440d9d01a40beb1a8125192bfac3db8e2294d64a7ef766cefac9",
+          "section": "地域エッジキャッシュの注意",
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/HowCloudFrontWorks.html"
         }
       ],
       "status": "passed"
@@ -5667,7 +6702,7 @@
           "anchor": {
             "heading": "routing-policy-latency"
           },
-          "contentHash": "13d4eee4534a65732df4cfbbb4c1ead9cb1136a787a57b2650c7d97a52bb9636",
+          "contentHash": "563ec3f7266ec1ab91cdda2910a30698bfbacab35214b9fdacf33bf5d330f1c1",
           "section": "Latency-based routing",
           "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
         }
@@ -5718,6 +6753,30 @@
           "contentHash": "0c0d6dfb6e14d5d8fa1e53fad79dbbe73e6089765b29bb61f5395be8c568bb5a",
           "section": "Simplified sharing of resources across AWS accounts",
           "url": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/what-is-image-builder.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "変更セットの確認では、スタックの更新が成功するかは分からない。クォータ、更新に対応しないリソース、権限不足は検出されない。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-284c317540b5",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "updating-stack-with-change-sets"
+          },
+          "contentHash": "89aab348161dee96c28d887f2238f89badc6532cc0bfccad8c096208b3f7ec6f",
+          "section": "スタックの更新と変更セット",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html"
         }
       ],
       "status": "passed"
@@ -5960,7 +7019,7 @@
           "anchor": {
             "heading": "CloudWatch_Dashboards"
           },
-          "contentHash": "f7712a50145bbd1b29245e9cc146d81223ad05363d7a6b7d5489223e496c3341",
+          "contentHash": "2deb1a67d8a316738f20d86a9a4c45066c434728a695933c9e4109fe8631f7a0",
           "section": "CloudWatch ダッシュボードの概要",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
         }
@@ -6252,6 +7311,30 @@
           "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f",
           "section": "Considerations",
           "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "マネージドローテーション以外の自動ローテーションでは、シークレットの回転に Lambda 関数が使われ、その関数の利用料金が別途かかる。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-2d309dbfb207",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        8
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "asm_pricing"
+          },
+          "contentHash": "3c31ee9febff5ce163c4cc61b5239ee1523ddc3c32d5e5749d366e36a5936034",
+          "section": "料金",
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
         }
       ],
       "status": "passed"
@@ -6707,7 +7790,7 @@
           "anchor": {
             "heading": "shareable"
           },
-          "contentHash": "1b21bbb3ee27ac2e519ea8c13b6f0f9b5e5fdc901606c3ad55f476d9362ba9e9",
+          "contentHash": "52d045cf750209b8fdc49b59b7e404617938f22a2ea4d4c0da2e770fa76714a5",
           "section": "共有できるリソースの概要",
           "url": "https://docs.aws.amazon.com/ram/latest/userguide/shareable.html"
         }
@@ -6954,6 +8037,30 @@
           "contentHash": "3d3812b2a44aa4ea5827422c6e7e8caa3830d2145adce1bae54b38ae273092ba",
           "section": "コンポーネント管理",
           "url": "https://docs.aws.amazon.com/imagebuilder/latest/userguide/how-image-builder-works.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "更新のロールバックが失敗したときは、原因に応じて手動で直してから、ロールバックを続けられる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-30f86d583d2b",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "troubleshooting-errors-update-rollback-failed"
+          },
+          "contentHash": "06b24162bcaaef9d5e133e1092ef66b0d2d71e53e0fe994acbe80cb38fc54d7c",
+          "section": "更新のロールバックに失敗する",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
         }
       ],
       "status": "passed"
@@ -7293,6 +8400,31 @@
       "status": "passed"
     },
     {
+      "claim": "Compute Optimizer は、Datadog や Dynatrace などの外部ツールが集めた EC2 のメモリの指標を取り込み、EC2 の適正化の推奨を精度よく出せる。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-326802f5497d",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        8,
+        13
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "intro-enhanced-infrastructure-metrics"
+          },
+          "contentHash": "b78e4aca6fc1044e0012baab640192734866851fefb312653afaf9f9f62ce855",
+          "section": "推奨の強化",
+          "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "Amazon Macie は、機械学習とパターン照合で S3 内の機密データを見つけ、データセキュリティの状態を見える化し、リスクから守る自動化を備えたデータセキュリティサービスである。",
       "confidence": "high",
       "domain": "domain4",
@@ -7432,6 +8564,30 @@
           "contentHash": "06b24162bcaaef9d5e133e1092ef66b0d2d71e53e0fe994acbe80cb38fc54d7c",
           "section": "更新のロールバックが失敗する",
           "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "1 つの AWS アカウントで同時に実行できる自動化は 100 件までで、超えた分は待ち行列に入る。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-338a18d8329d",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        6
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "what-is-an-automation"
+          },
+          "contentHash": "223ef044da9d477853de1013b7c4ff25392354b3ef86fd5f58ae1fca81ed10a1",
+          "section": "What is an automation?",
+          "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html"
         }
       ],
       "status": "passed"
@@ -8005,7 +9161,7 @@
           "anchor": {
             "heading": "CloudWatch_Alarms"
           },
-          "contentHash": "7b39566ef968a67baca774f523d809e38774cdc13b87ce68e6f9a332c9e89b57",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195",
           "section": "Using Amazon CloudWatch alarms",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/AlarmThatSendsEmail.html"
         }
@@ -8029,7 +9185,7 @@
           "anchor": {
             "heading": "routing-policy-latency"
           },
-          "contentHash": "13d4eee4534a65732df4cfbbb4c1ead9cb1136a787a57b2650c7d97a52bb9636",
+          "contentHash": "563ec3f7266ec1ab91cdda2910a30698bfbacab35214b9fdacf33bf5d330f1c1",
           "section": "Latency-based routing",
           "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
         }
@@ -8257,6 +9413,30 @@
       "status": "rejected"
     },
     {
+      "claim": "関連するリソースを 1 つの単位としてまとめて管理し、スタックの作成・更新・削除で、リソースの集まりを操作する。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-39b6f7dc2920",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "cfn-concepts-stacks"
+          },
+          "contentHash": "89aab348161dee96c28d887f2238f89badc6532cc0bfccad8c096208b3f7ec6f",
+          "section": "スタック",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cfn-whatis-concepts.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "同じ名前を、ルートユーザーや IAM の MFA デバイスの複数に使うことはできない。",
       "confidence": "high",
       "domain": "domain4",
@@ -8276,6 +9456,30 @@
           "contentHash": "2975794faeea41658b920343bb4f1f815bbfb8011ab6c8d4e52d9c8d7a267fec",
           "section": "MFA recommendations",
           "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_mfa.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "キーポリシーを作成・管理することで、信頼できる利用者だけに KMS の鍵へのアクセスを許可できる。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-3a44cf0da269",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        0
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "service-kms-why"
+          },
+          "contentHash": "83034bb1334152740c8145c3e31e354e6ba45bba9b105540722a7792517f247d",
+          "section": "なぜ AWS KMS を使うのか",
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
         }
       ],
       "status": "passed"
@@ -8417,7 +9621,7 @@
           "anchor": {
             "heading": "acm-regions"
           },
-          "contentHash": "eb7fc672d42a6c6367202c6fe0060aa430ce50148e95e1064b6245ddb5bc3638",
+          "contentHash": "51fd2e4c3e963c9e9b0406f305fb36de7a3fc34d13884ff28d89005d591fbb20",
           "section": "Supported Regions",
           "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
         }
@@ -8690,6 +9894,31 @@
       "status": "passed"
     },
     {
+      "claim": "RollbackStack 操作は Express モードに対応しており、rollback-stack コマンドでそれを指定すると、失敗したスタックをより速くロールバックできる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-3d1a6b1aad2a",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1,
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "nested-stacks"
+          },
+          "contentHash": "496947f44f3685f9eedda0b1f1986c5524a32a4c1f02d2f38316d2622b307bfe",
+          "section": "ネストしたスタックの更新の失敗からロールバックを続ける",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "CloudWatch Omni は、アプリケーションと AI エージェントを監視する AI 搭載の可観測性の機能で、平易な言葉で質問すると SQL か PromQL のクエリを作る。",
       "confidence": "high",
       "domain": "domain1",
@@ -8898,7 +10127,7 @@
           "anchor": {
             "heading": "routing-policy-latency"
           },
-          "contentHash": "13d4eee4534a65732df4cfbbb4c1ead9cb1136a787a57b2650c7d97a52bb9636",
+          "contentHash": "563ec3f7266ec1ab91cdda2910a30698bfbacab35214b9fdacf33bf5d330f1c1",
           "section": "Latency-based routing",
           "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html"
         }
@@ -9043,6 +10272,31 @@
           "contentHash": "64c4901c9293f6e7eb0b6a622ce550d7d24d25b0fff6370c6c6d1e1d50c43a22",
           "section": "Multi-AZ デプロイの概要",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "どのプリンシパルも、キーポリシー・IAM ポリシー・グラントのいずれかで明示的に許可され、かつ拒否されていない場合にだけ、KMS キーの権限を持つ。アカウントのルートユーザーやキーの作成者も例外ではない。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-3ff81cad928f",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        0,
+        6
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "key-policies"
+          },
+          "contentHash": "b3710b76f8dd32f86bc9d8dcb49a5324f922343d085d8db470ee6c279cdb3a8e",
+          "section": "Key policies in AWS KMS",
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
         }
       ],
       "status": "passed"
@@ -9945,6 +11199,30 @@
       "status": "passed"
     },
     {
+      "claim": "AWS WAF は、ウェブアプリケーションへの HTTP(S) リクエストを監視し、アクセスを制御する Web アプリケーションファイアウォールである。",
+      "confidence": "high",
+      "domain": "domain5",
+      "id": "f-45968d1b8121",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        2
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "waf-chapter"
+          },
+          "contentHash": "a3f7cbe60890e1cc876ff0d64361ef92b3ce73656808e18892f1bb26666ef2c2",
+          "section": "AWS WAF の概要",
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/waf-chapter.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "Asia Pacific (Taipei)(ap-east-2) リージョンは、適合パックのサポート対象である。",
       "confidence": "high",
       "domain": "domain4",
@@ -9964,6 +11242,30 @@
           "contentHash": "342ed11592fa8238ef8015eee615fa58a143dbd8c66931b7c2c3dfd766c6ae18",
           "section": "Region Support",
           "url": "https://docs.aws.amazon.com/config/latest/developerguide/conformance-packs.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "SNS のトピックに発行されたメッセージは複製され、複数の宛先へ同時に届けられるため、並列の非同期処理ができる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-464a66bf335a",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        7
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "SNSFanoutScenario"
+          },
+          "contentHash": "accdbf92342d49be57a44efb2dc48d32d8ba640b54fcfa7114e540f5c621ff3e",
+          "section": "Application integration",
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
         }
       ],
       "status": "passed"
@@ -10154,7 +11456,7 @@
           "anchor": {
             "heading": "shareable-ec2"
           },
-          "contentHash": "1b21bbb3ee27ac2e519ea8c13b6f0f9b5e5fdc901606c3ad55f476d9362ba9e9",
+          "contentHash": "52d045cf750209b8fdc49b59b7e404617938f22a2ea4d4c0da2e770fa76714a5",
           "section": "Amazon EC2",
           "url": "https://docs.aws.amazon.com/ram/latest/userguide/shareable.html"
         }
@@ -10513,7 +11815,7 @@
           "anchor": {
             "heading": "CloudWatch_Dashboards"
           },
-          "contentHash": "f7712a50145bbd1b29245e9cc146d81223ad05363d7a6b7d5489223e496c3341",
+          "contentHash": "2deb1a67d8a316738f20d86a9a4c45066c434728a695933c9e4109fe8631f7a0",
           "section": "CloudWatch ダッシュボードの概要",
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Dashboards.html"
         }
@@ -10977,6 +12279,30 @@
       "status": "passed"
     },
     {
+      "claim": "Trusted Advisor のチェックはカテゴリに分かれ、セキュリティのカテゴリでは、セキュリティ設定を強めるための推奨が示される。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-4e6e49516598",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "view-check-categories"
+          },
+          "contentHash": "0f32131f31c130a0e378a87c0d2e40c0d69d0788d19b6024b6100636a3a63bea",
+          "section": "チェックのカテゴリ",
+          "url": "https://docs.aws.amazon.com/awssupport/latest/user/get-started-with-aws-trusted-advisor.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "ルートユーザーとして Enterprise サポートプランに登録する作業は、SCP で制限できない。",
       "confidence": "high",
       "domain": "domain4",
@@ -11338,6 +12664,30 @@
       "status": "passed"
     },
     {
+      "claim": "スタックを削除すると、そのスタックに含まれるリソースがまとめて削除される。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-50e30d9d8542",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "welcome-simplify-infrastructure-management"
+          },
+          "contentHash": "51d14795454663d034c1dd3f5c82a2c213da8947add97a8303c515ce908bac3d",
+          "section": "スタックのまとめた管理",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "AWS Config で、アカウントとリージョンをまたいで標準のリソース構成を確認し、強制できる。",
       "confidence": "high",
       "domain": "domain4",
@@ -11402,7 +12752,7 @@
           "anchor": {
             "heading": "shareable-ec2"
           },
-          "contentHash": "1b21bbb3ee27ac2e519ea8c13b6f0f9b5e5fdc901606c3ad55f476d9362ba9e9",
+          "contentHash": "52d045cf750209b8fdc49b59b7e404617938f22a2ea4d4c0da2e770fa76714a5",
           "section": "Amazon EC2",
           "url": "https://docs.aws.amazon.com/ram/latest/userguide/shareable.html"
         }
@@ -12824,7 +14174,7 @@
           "anchor": {
             "heading": "routing-policy"
           },
-          "contentHash": "4c2cb5135c63f50d904435e605b1bb7c65bdfdf79b07fbb4a0fb3699425b9a19",
+          "contentHash": "ff473d714b7bd46a8ce66b133aa724dbc07c737d321a1ba7e1857dfdc8838816",
           "section": "ルーティングポリシーの選び方",
           "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
         }
@@ -13669,7 +15019,7 @@
           "anchor": {
             "heading": "USER_RestoreFromSnapshot"
           },
-          "contentHash": "95cceace63a6a303f15607ac16e9aaf5a6b5592ad3fb5e33261b9b64baddbfc7",
+          "contentHash": "2328a51fac4923bc39fded351b369f583b61605e60c5c6695f78229f1e8b02e9",
           "section": "Restoring to a DB instance",
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreFromSnapshot.html"
         }
@@ -14571,6 +15921,30 @@
         }
       ],
       "status": "rejected"
+    },
+    {
+      "claim": "CloudWatch Database Insights は、RDS の既存の監視機能を広げ、DB の負荷を分析するための機能である。",
+      "confidence": "high",
+      "domain": "domain1",
+      "id": "f-6c103dd168d4",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        12
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "USER_PerfInsights"
+          },
+          "contentHash": "418f4c9a024f18afe89ab01ed4c219db3ba64393904a4fe6562a9eff1b4745e6",
+          "section": "Monitoring DB load with Amazon CloudWatch Database Insights on Amazon RDS",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PerfInsights.html"
+        }
+      ],
+      "status": "passed"
     },
     {
       "claim": "Route 53 VPC Resolver は、VPC 内の AWS リソースからの DNS クエリに、再帰的に応答する。",
@@ -17506,6 +18880,30 @@
       "status": "passed"
     },
     {
+      "claim": "同じテンプレートを使うと、複数のリージョンに同じリソースを一貫した形で繰り返し作れる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-8100fc379cca",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "welcome-quickly-replicate-your-infrastructure"
+          },
+          "contentHash": "51d14795454663d034c1dd3f5c82a2c213da8947add97a8303c515ce908bac3d",
+          "section": "インフラストラクチャの複製",
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "AWS Config は、アカウント内の AWS リソースの設定を詳しく把握でき、リソース同士の関係と、設定の過去からの変化も見られる。",
       "confidence": "high",
       "domain": "domain4",
@@ -19529,6 +20927,30 @@
           "contentHash": "eb7fc672d42a6c6367202c6fe0060aa430ce50148e95e1064b6245ddb5bc3638",
           "section": "What is AWS Certificate Manager?",
           "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "バージョン ID を指定した DELETE は、そのバージョンのオブジェクトを恒久的に消す。",
+      "confidence": "high",
+      "domain": "domain2",
+      "id": "f-91a3e8d6526f",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        7
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "delete-request-use-cases"
+          },
+          "contentHash": "20036b4337513e7a0c6f6d81cd62a0d9178ffbf024f1dfbeeb6c4398919e434a",
+          "section": "削除要求の利用例",
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/DeletingObjectVersions.html"
         }
       ],
       "status": "passed"
@@ -30590,6 +32012,30 @@
       "status": "passed"
     },
     {
+      "claim": "Basic Support の契約では、セキュリティのカテゴリのチェックは自動で更新されないため、利用者が手動で更新しなければならない。",
+      "confidence": "high",
+      "domain": "domain4",
+      "id": "f-ec4b715c4a54",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "trusted-advisor"
+          },
+          "contentHash": "c49300a7e64bf1ba97dc90b5beafa72dd4e5845d27b62dd4c7ad0fb5683696f4",
+          "section": "AWS Trusted Advisor(Basic Support の更新)",
+          "url": "https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "HealthCheckIntervalSeconds の既定値は、instance と ip のターゲットで 30 秒である。",
       "confidence": "high",
       "domain": "domain2",
@@ -31439,6 +32885,30 @@
       "status": "passed"
     },
     {
+      "claim": "CloudFormation StackSets を使うと、組織のアカウントに推奨のリソースと権限をまとめて配布できる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-f177a881ea49",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        3
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "features"
+          },
+          "contentHash": "47242488009b90dce9b233c0dc9e144eda14356322a6f3f62501fb7d74272463",
+          "section": "機能",
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
       "claim": "Container Insights は、Amazon ECS と Amazon EKS のクラスター、および EC2 上の自己管理の Kubernetes から、コンテナのメトリクスを集めて分析する。",
       "confidence": "high",
       "domain": "domain1",
@@ -32056,6 +33526,30 @@
           "contentHash": "960f1ce99312d01fd23ae109835019e8bbdbca5c3a8ddc647aa63cf2f8fb7fed",
           "section": "要件",
           "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+        }
+      ],
+      "status": "passed"
+    },
+    {
+      "claim": "CloudFormation の擬似パラメーターと条件式を使うと、一つのテンプレートで DR リージョンにだけ縮小版のインフラをデプロイできる。",
+      "confidence": "high",
+      "domain": "domain3",
+      "id": "f-f641a4e9520a",
+      "reasons": [],
+      "scope": {
+        "edition": "C03"
+      },
+      "scopeItems": [
+        1
+      ],
+      "sources": [
+        {
+          "anchor": {
+            "heading": "aws-services-1"
+          },
+          "contentHash": "e9bf23065a74e0abf76e2fd9b88279adf0896e8dd42f9051d4a55323fb63dfc8",
+          "section": "パイロットライトの AWS のサービス",
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
         }
       ],
       "status": "passed"
