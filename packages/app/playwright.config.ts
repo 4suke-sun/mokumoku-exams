@@ -23,7 +23,8 @@ export default defineConfig({
   webServer: {
     command: `npx next dev --webpack --port ${PORT}`,
     url: `http://localhost:${PORT}/login`,
-    env: { AUTH_FAKE: "1" },
+    // SITE_URL は、共有のカードの URL(絶対 URL)を作る起点。実在しない例のドメインで、外へはアクセスしない
+    env: { AUTH_FAKE: "1", SITE_URL: "https://example.com" },
     reuseExistingServer: false,
     timeout: 120_000,
   },

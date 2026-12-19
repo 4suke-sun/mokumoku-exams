@@ -14,6 +14,8 @@ export interface Release {
   date: string;
   title: string;
   items: ReleaseItem[];
+  /** X で共有するときのサマリ(1〜`MAX_SUMMARY_COUNT` 件、1 件は `MAX_SUMMARY_LENGTH` 文字以内)。任意 */
+  summary?: string[];
 }
 
 /** 項目の種類: feat(機能)、fix(修正)、docs(文書)、dev(開発者向け)。 */
@@ -35,6 +37,44 @@ export const WRITING_STYLE_SINCE = "v0.85.1";
 export const MAX_TITLE_LENGTH = 80;
 /** 項目の文字数の上限(種類によらない) */
 export const MAX_ITEM_LENGTH = 200;
+
+/** 共有のサマリの件数の上限(カード画像と投稿の本文に収めるため) */
+export const MAX_SUMMARY_COUNT = 3;
+/** 共有のサマリ 1 件の文字数の上限(全角 30 文字) */
+export const MAX_SUMMARY_LENGTH = 30;
+/** この版以降で、利用者向けの項目がある版は、サマリ(`summary`)を書く。これより前の版は、書かなくてよい。 */
+export const SUMMARY_REQUIRED_SINCE = "v0.96.0";
+
+/**
+ * 共有のカード画像のフォント(`packages/app/src/assets/fonts/NotoSansJP-Bold.subset.woff`)に入る文字の範囲。
+ * ASCII の表示文字、CJK の記号、ひらがな・カタカナ、全角・半角の英数字と記号、JIS X 0208 の漢字(第 1・第 2 水準)。
+ * フォントを作り直すときは、同じ範囲で作る(`packages/app/src/assets/fonts/README.md`)。
+ */
+const JIS_KANJI = (() => {
+  const decoder = new TextDecoder("euc-jp", { fatal: true });
+  const chars = new Set<string>();
+  for (let hi = 0xb0; hi <= 0xf4; hi++) {
+    for (let lo = 0xa1; lo <= 0xfe; lo++) {
+      try {
+        chars.add(decoder.decode(Uint8Array.of(hi, lo)));
+      } catch {
+        // 割り当てのない区点
+      }
+    }
+  }
+  return chars;
+})();
+
+export function isCardGlyph(char: string): boolean {
+  const code = char.codePointAt(0) ?? 0;
+  return (
+    (code >= 0x20 && code <= 0x7e) ||
+    (code >= 0x3000 && code <= 0x30ff) ||
+    (code >= 0xff01 && code <= 0xff5e) ||
+    (code >= 0xff61 && code <= 0xff9f) ||
+    JIS_KANJI.has(char)
+  );
+}
 
 /** 利用者向けの項目に書かない内部の語の形(報告には種類の名前だけを出す)。 */
 const INTERNAL_TERMS: { name: string; pattern: RegExp }[] = [
@@ -84,6 +124,30 @@ function isRealDate(value: string): boolean {
   if (!DATE.test(value)) return false;
   const d = new Date(`${value}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+}
+
+/** 共有のサマリ(任意の項目)の検査。件数、型、文字数と、利用者向けの項目がある版だけに書けること。報告は場所と種類だけ。 */
+function validateSummary(summary: unknown, at: string, items: unknown[], errors: string[]): void {
+  if (!Array.isArray(summary) || summary.length < 1 || summary.length > MAX_SUMMARY_COUNT) {
+    errors.push(`${at}: 1〜${MAX_SUMMARY_COUNT} 件の配列ではありません`);
+    return;
+  }
+  summary.forEach((line: unknown, k: number) => {
+    const lineAt = `${at}[${k}]`;
+    if (typeof line !== "string" || line.trim() === "") {
+      errors.push(`${lineAt}: 空か、文字列ではありません`);
+    } else if ([...line].length > MAX_SUMMARY_LENGTH) {
+      errors.push(`${lineAt}: ${MAX_SUMMARY_LENGTH} 文字を超えています`);
+    } else if (/\r|\n/.test(line)) {
+      errors.push(`${lineAt}: 改行を含んでいます`);
+    } else if ([...line].some((char) => !isCardGlyph(char))) {
+      errors.push(`${lineAt}: カード画像のフォントにない文字があります`);
+    }
+  });
+  const hasUserItem = items.some(
+    (item) => isRecord(item) && typeof item.type === "string" && isUserFacingItem({ type: item.type }),
+  );
+  if (!hasUserItem) errors.push(`${at}: 利用者向けの項目がない版には書けません`);
 }
 
 /**
@@ -140,6 +204,7 @@ export function validateReleaseNotes(data: unknown): string[] {
         errors.push(`${itemAt}.text: 空です`);
       }
     });
+    if (release.summary !== undefined) validateSummary(release.summary, `${at}.summary`, items, errors);
   });
   return errors;
 }
@@ -189,6 +254,18 @@ export function checkWritingStyle(releases: Release[]): string[] {
     if ([...release.title].length > MAX_TITLE_LENGTH) {
       errors.push(`${at}.title: ${MAX_TITLE_LENGTH} 文字を超えています`);
     }
+    if (
+      compareVersions(release.version, SUMMARY_REQUIRED_SINCE) >= 0 &&
+      release.items.some(isUserFacingItem) &&
+      !release.summary
+    ) {
+      errors.push(`${at}.summary: 利用者向けの項目がある版に、サマリがありません`);
+    }
+    release.summary?.forEach((line, k) => {
+      for (const term of INTERNAL_TERMS) {
+        if (term.pattern.test(line)) errors.push(`${at}.summary[${k}]: サマリに、内部の語(${term.name})があります`);
+      }
+    });
     release.items.forEach((item, j) => {
       const itemAt = `${at}.items[${j}]`;
       if ([...item.text].length > MAX_ITEM_LENGTH) {

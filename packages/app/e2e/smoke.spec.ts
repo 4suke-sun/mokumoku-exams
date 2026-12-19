@@ -160,6 +160,50 @@ test("資格の一覧から出題と結果まで_通して進める", async ({ p
   await expect(page.locator("main")).toContainText("正答");
 });
 
+test("版ごとの公開ページとカード画像_ログインなしで開け_共有のボタンは出ない", async ({ page, request }) => {
+  await page.goto("/release-notes/v0.96.0");
+  await expect(page.getByRole("heading", { level: 1, name: "v0.96.0 のリリースノート" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /X で共有/ })).toHaveCount(0);
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
+    "content",
+    "https://example.com/release-notes/v0.96.0/card",
+  );
+  await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
+  await expectAccessible(page, "版ごとのリリースノート(ログインなし)");
+
+  const card = await request.get("/release-notes/v0.96.0/card");
+  expect(card.status()).toBe(200);
+  expect(card.headers()["content-type"]).toBe("image/png");
+  expect((await request.get("/release-notes/v9.9.9/card")).status()).toBe(404);
+});
+
+test("X で共有のボタン_管理者にだけ出て_X の投稿画面を開く", async ({ page }) => {
+  const share = page.getByRole("link", { name: "v0.96.0 を X で共有(新しいタブで開きます)" });
+  const openNotes = async () => {
+    await page.goto("/release-notes");
+    await expect(page.getByRole("heading", { level: 1, name: "リリースノート" })).toBeVisible();
+  };
+
+  await openNotes();
+  await expect(share).toHaveCount(0);
+
+  await login(page);
+  await openNotes();
+  await expect(share).toHaveCount(0);
+
+  // 同じブラウザで、管理者に切り替える(Cookie を消して、ログインし直す)
+  await page.context().clearCookies();
+  await login(page, FAKE_ADMIN_EMAIL, FAKE_ADMIN_PHRASE);
+  await openNotes();
+  await expect(share).toBeVisible();
+  const href = new URL((await share.getAttribute("href")) ?? "");
+  expect(href.origin + href.pathname).toBe("https://x.com/intent/tweet");
+  expect(href.searchParams.get("text")).toContain("【もくもく問題集 v0.96.0】");
+  expect(href.searchParams.get("url")).toBe("https://example.com/release-notes/v0.96.0");
+  await expect(share).toHaveAttribute("target", "_blank");
+  await expect(share).toHaveAttribute("rel", "noopener noreferrer");
+});
+
 test("主要な画面_WCAG 2.1 AA の自動検査で違反がない", async ({ page }) => {
   // 表示の動き(フェードイン)の途中の半透明の文字を、コントラストの違反として数えないよう、動きを減らす設定で開く
   await page.emulateMedia({ reducedMotion: "reduce" });

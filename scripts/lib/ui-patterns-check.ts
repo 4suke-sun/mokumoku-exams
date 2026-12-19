@@ -722,6 +722,13 @@ export const ALLOWED: Allow[] = [
     reason:
       "ブラウザのバーの色(`themeColor`。ページの背景と一致することを palette.test.ts が確かめる)と、ホーム画面に追加したときの起動画面の背景色。メタデータとマニフェストは、CSS の変数を読めない",
   },
+  {
+    rule: "hardcoded-color",
+    file: `${APP}/lib/release-card.tsx`,
+    count: 1,
+    reason:
+      "共有のカード画像の雛形の配色(`CARD_TEMPLATE.colors`)。画像の中では CSS の変数が使えず、X などの表示先はライト・ダークのどちらでも読める固定の配色が要る",
+  },
 
   // ---- そのほか ----
   {

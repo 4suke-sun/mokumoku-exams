@@ -51,17 +51,20 @@ vi.mock("next/headers", () => ({ headers: vi.fn() }));
 const APP_DIR = join(dirname(fileURLToPath(import.meta.url)), "app");
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 
+/** 版ごとの公開ページ(`[version]`)の例の値。版の形でなければ、公開の経路にならない */
+const SAMPLE_VERSION = "v1.2.3";
+
 /** ディレクトリを辿り、指定した名前のファイルがある経路(URL のパス)を返す。`[code]` のような動的な部分は例の値にする。 */
-function routesOf(fileName: string): string[] {
+function routesOf(...fileNames: string[]): string[] {
   const found: string[] = [];
   const walk = (dir: string) => {
     for (const entry of readdirSync(dir, { withFileTypes: true })) {
       if (entry.isDirectory()) walk(join(dir, entry.name));
-      else if (entry.name === fileName) {
+      else if (fileNames.includes(entry.name)) {
         const segments = relative(APP_DIR, dir)
           .split(sep)
           .filter((s) => s !== "" && !/^\(.*\)$/.test(s))
-          .map((s) => (/^\[.+\]$/.test(s) ? "sample" : s));
+          .map((s) => (s === "[version]" ? SAMPLE_VERSION : /^\[.+\]$/.test(s) ? "sample" : s));
         found.push(`/${segments.join("/")}`);
       }
     }
@@ -93,6 +96,8 @@ function filesOf(): string[] {
 }
 
 const PUBLIC_PAGES = ["/contact", "/forgot-password", "/help", "/login", "/privacy", "/release-notes", "/signup"];
+/** ログインなしで開ける、版ごとの公開ページと、共有のカード画像(X が読む)。版の形の経路だけが公開になる */
+const PUBLIC_SHARE_ROUTES = [`/release-notes/${SAMPLE_VERSION}`, `/release-notes/${SAMPLE_VERSION}/card`];
 const PROTECTED_PAGES = [
   "/",
   "/account",
@@ -195,17 +200,25 @@ const request = (path: string, init: { cookie?: string; method?: string; body?: 
 
 describe("経路の一覧", () => {
   it("画面の経路_一覧と過不足なく一致する(新しい画面は一覧に足すまで落ちる)", () => {
-    expect(routesOf("page.tsx")).toEqual([...PUBLIC_PAGES, ...PROTECTED_PAGES].sort());
+    const pages = routesOf("page.tsx");
+    expect(pages.filter((path) => !PUBLIC_SHARE_ROUTES.includes(path))).toEqual(
+      [...PUBLIC_PAGES, ...PROTECTED_PAGES].sort(),
+    );
+    expect(pages.filter((path) => PUBLIC_SHARE_ROUTES.includes(path))).toEqual([PUBLIC_SHARE_ROUTES[0]]);
   });
 
   it("API の経路_一覧と過不足なく一致する(新しい API は一覧に足すまで落ちる)", () => {
-    expect(routesOf("route.ts")).toEqual([...PUBLIC_APIS, ...PROTECTED_APIS].sort());
+    const routes = routesOf("route.ts", "route.tsx");
+    expect(routes.filter((path) => !PUBLIC_SHARE_ROUTES.includes(path))).toEqual(
+      [...PUBLIC_APIS, ...PROTECTED_APIS].sort(),
+    );
+    expect(routes.filter((path) => PUBLIC_SHARE_ROUTES.includes(path))).toEqual([PUBLIC_SHARE_ROUTES[1]]);
   });
 
   it("ログインなしで開ける経路_一覧に挙げた画面と API だけで_ほかはすべて保護される", () => {
-    const allPaths = [...routesOf("page.tsx"), ...routesOf("route.ts")];
+    const allPaths = [...routesOf("page.tsx"), ...routesOf("route.ts", "route.tsx")];
     const open = allPaths.filter((path) => isPublicPath(path)).sort();
-    expect(open).toEqual([...PUBLIC_PAGES, ...PUBLIC_APIS].sort());
+    expect(open).toEqual([...PUBLIC_PAGES, ...PUBLIC_APIS, ...PUBLIC_SHARE_ROUTES].sort());
     expect(new Set(PUBLIC_AUTH_API_PATHS)).toEqual(new Set(PUBLIC_APIS));
     expect(new Set(PUBLIC_PAGE_PATHS)).toEqual(new Set(PUBLIC_PAGES));
   });
@@ -214,6 +227,24 @@ describe("経路の一覧", () => {
     expect(filesOf()).toEqual(PUBLIC_FILES);
     expect(new Set(PUBLIC_FILE_PATHS)).toEqual(new Set(PUBLIC_FILES));
     for (const path of PUBLIC_FILES) expect(isPublicPath(path), path).toBe(true);
+  });
+
+  it("版ごとの公開ページに似た経路_公開にならない", () => {
+    for (const path of [
+      "/release-notes/",
+      "/release-notes/sample",
+      "/release-notes/v1.2",
+      "/release-notes/v01.2.3",
+      "/release-notes/v1.2.3/",
+      "/release-notes/v1.2.3/other",
+      "/release-notes/v1.2.3/card/x",
+      "/release-notes/V1.2.3",
+      "/release-notes/v1.2.3%2fcard",
+      "/release-notes/v1.2.3/../help",
+      "/admin/release-notes/v1.2.3",
+    ]) {
+      expect(isPublicPath(path), path).toBe(false);
+    }
   });
 
   it("公開のファイルに似た経路_公開にならない", () => {
@@ -231,7 +262,7 @@ describe("経路の一覧", () => {
   });
 
   it("管理者の経路_一覧に挙げた画面と API だけで_ほかの画面と API は含まない", () => {
-    const allPaths = [...routesOf("page.tsx"), ...routesOf("route.ts")];
+    const allPaths = [...routesOf("page.tsx"), ...routesOf("route.ts", "route.tsx")];
     expect(allPaths.filter((path) => isAdminPath(path)).sort()).toEqual([...ADMIN_PAGES, ...ADMIN_APIS].sort());
     for (const path of ADMIN_PAGES) expect(PROTECTED_PAGES).toContain(path);
     for (const path of ADMIN_APIS) expect(PROTECTED_APIS).toContain(path);

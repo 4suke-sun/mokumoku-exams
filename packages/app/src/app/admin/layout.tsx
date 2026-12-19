@@ -1,17 +1,6 @@
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
-import { authenticateAdmin } from "@/lib/auth/admin.ts";
-import { guardDeps } from "@/lib/auth/deps.ts";
-
-/** いまのリクエストの利用者が管理者か。設定の不備などで確かめられないときも、管理者ではないとする。 */
-async function isAdminRequest(): Promise<boolean> {
-  try {
-    return (await authenticateAdmin((await headers()).get("cookie"), guardDeps())) !== null;
-  } catch {
-    return false;
-  }
-}
+import { isAdminRequest } from "@/lib/auth/admin-request.ts";
 
 /**
  * 管理者の画面(`/admin` 以下)の共通の枠。入口(proxy)とは別に、ここでも ID トークンをサーバー側で検証し、
