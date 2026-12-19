@@ -724,10 +724,10 @@ export const ALLOWED: Allow[] = [
   },
   {
     rule: "hardcoded-color",
-    file: `${APP}/app/release-notes/[version]/card/route.tsx`,
+    file: `${APP}/lib/release-card.tsx`,
     count: 1,
     reason:
-      "共有のカード画像の配色(`COLORS`)。画像の中では CSS の変数が使えず、X などの表示先はライト・ダークのどちらでも読める固定の配色が要る",
+      "共有のカード画像の雛形の配色(`CARD_TEMPLATE.colors`)。画像の中では CSS の変数が使えず、X などの表示先はライト・ダークのどちらでも読める固定の配色が要る",
   },
 
   // ---- そのほか ----

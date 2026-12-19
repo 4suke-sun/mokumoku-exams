@@ -45,6 +45,37 @@ export const MAX_SUMMARY_LENGTH = 30;
 /** この版以降で、利用者向けの項目がある版は、サマリ(`summary`)を書く。これより前の版は、書かなくてよい。 */
 export const SUMMARY_REQUIRED_SINCE = "v0.96.0";
 
+/**
+ * 共有のカード画像のフォント(`packages/app/src/assets/fonts/NotoSansJP-Bold.subset.woff`)に入る文字の範囲。
+ * ASCII の表示文字、CJK の記号、ひらがな・カタカナ、全角・半角の英数字と記号、JIS X 0208 の漢字(第 1・第 2 水準)。
+ * フォントを作り直すときは、同じ範囲で作る(`packages/app/src/assets/fonts/README.md`)。
+ */
+const JIS_KANJI = (() => {
+  const decoder = new TextDecoder("euc-jp", { fatal: true });
+  const chars = new Set<string>();
+  for (let hi = 0xb0; hi <= 0xf4; hi++) {
+    for (let lo = 0xa1; lo <= 0xfe; lo++) {
+      try {
+        chars.add(decoder.decode(Uint8Array.of(hi, lo)));
+      } catch {
+        // 割り当てのない区点
+      }
+    }
+  }
+  return chars;
+})();
+
+export function isCardGlyph(char: string): boolean {
+  const code = char.codePointAt(0) ?? 0;
+  return (
+    (code >= 0x20 && code <= 0x7e) ||
+    (code >= 0x3000 && code <= 0x30ff) ||
+    (code >= 0xff01 && code <= 0xff5e) ||
+    (code >= 0xff61 && code <= 0xff9f) ||
+    JIS_KANJI.has(char)
+  );
+}
+
 /** 利用者向けの項目に書かない内部の語の形(報告には種類の名前だけを出す)。 */
 const INTERNAL_TERMS: { name: string; pattern: RegExp }[] = [
   { name: "コードの書式(`)", pattern: /`/ },
@@ -109,6 +140,8 @@ function validateSummary(summary: unknown, at: string, items: unknown[], errors:
       errors.push(`${lineAt}: ${MAX_SUMMARY_LENGTH} 文字を超えています`);
     } else if (/\r|\n/.test(line)) {
       errors.push(`${lineAt}: 改行を含んでいます`);
+    } else if ([...line].some((char) => !isCardGlyph(char))) {
+      errors.push(`${lineAt}: カード画像のフォントにない文字があります`);
     }
   });
   const hasUserItem = items.some(

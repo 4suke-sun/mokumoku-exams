@@ -6,6 +6,7 @@ import {
   checkWritingStyle,
   compareVersions,
   formatRelease,
+  isCardGlyph,
   isUserFacingItem,
   MAX_ITEM_LENGTH,
   MAX_SUMMARY_COUNT,
@@ -74,6 +75,14 @@ describe("validateReleaseNotes", () => {
         `releases[0].summary[2]: ${MAX_SUMMARY_LENGTH} 文字を超えています`,
       ]);
       expect(withSummary(["二\n行"])).toEqual(["releases[0].summary[0]: 改行を含んでいます"]);
+    });
+
+    it.each(["📣", "𠮷", "ｱｲｳ𝄞", "é"])("カード画像のフォントにない文字を含む行_止める_%s", (line) => {
+      expect(withSummary([line])).toEqual(["releases[0].summary[0]: カード画像のフォントにない文字があります"]);
+    });
+
+    it("フォントの範囲の文字(漢字・かな・全角と半角の英数字と記号)_通す", () => {
+      expect(withSummary(["管理者が X で共有(ｶﾀｶﾅ・ＡＢＣ!)"])).toEqual([]);
     });
 
     it("利用者向けの項目がない版_サマリを書けない", () => {
@@ -196,6 +205,16 @@ describe("formatRelease", () => {
     expect(formatRelease(release("v0.0.1", { title: "題", items }))).toBe(
       "題\n\n- 修正: 直した\n- 開発: 検査を足した\n",
     );
+  });
+});
+
+describe("isCardGlyph", () => {
+  it("JIS X 0208 の第 1・第 2 水準の漢字の端_真", () => {
+    expect(["亜", "腕", "弌", "熙"].every(isCardGlyph)).toBe(true);
+  });
+
+  it("JIS X 0208 にない漢字と絵文字_偽", () => {
+    expect(["𠮷", "📣", "髙"].some(isCardGlyph)).toBe(false);
   });
 });
 
