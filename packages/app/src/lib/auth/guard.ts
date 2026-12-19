@@ -1,3 +1,4 @@
+import { isReleaseSharePath } from "../release-path.ts";
 import { readCookies, sessionCookies, withTokenCookies } from "./session.ts";
 import type { AuthProvider } from "./types.ts";
 import type { TokenVerifier, VerifiedUser } from "./verify.ts";
@@ -90,7 +91,7 @@ export const PUBLIC_FILE_PATHS: ReadonlySet<string> = new Set([
 
 /**
  * ログインなしで開けるか。公開する経路は、列挙した画面(`PUBLIC_PAGE_PATHS`)、認証の API(列挙したものだけ)、
- * 列挙したファイル、Next の静的ファイル(`/_next/`)に限る。大文字小文字は区別し、末尾のスラッシュや `..`・`%`・`\` を含むものは公開しない。
+ * 列挙したファイル、版ごとの公開ページとカード画像(`isReleaseSharePath`。共有のリンクを X が読むため)、Next の静的ファイル(`/_next/`)に限る。大文字小文字は区別し、末尾のスラッシュや `..`・`%`・`\` を含むものは公開しない。
  */
 export function isPublicPath(pathname: string): boolean {
   if (pathname.includes("..") || pathname.includes("%") || pathname.includes("\\")) return false;
@@ -98,6 +99,7 @@ export function isPublicPath(pathname: string): boolean {
     PUBLIC_PAGE_PATHS.has(pathname) ||
     PUBLIC_AUTH_API_PATHS.has(pathname) ||
     PUBLIC_FILE_PATHS.has(pathname) ||
+    isReleaseSharePath(pathname) ||
     pathname.startsWith("/_next/")
   );
 }

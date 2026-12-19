@@ -77,6 +77,8 @@ describe("isPublicPath", () => {
     "/privacy",
     "/help",
     "/release-notes",
+    "/release-notes/v0.96.0",
+    "/release-notes/v0.96.0/card",
     "/contact",
     "/api/auth/login",
     "/api/auth/new-password",

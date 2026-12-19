@@ -28,6 +28,8 @@ const config: NextConfig = {
   transpilePackages: ["@mokumoku-exams/data-schema"],
   turbopack: { root: repoRoot },
   outputFileTracingRoot: repoRoot,
+  // 共有のカード画像に載せる日本語のフォントを、実行に必要なファイルとして出力に含める
+  outputFileTracingIncludes: { "/release-notes/[version]/card": ["./src/assets/fonts/NotoSansJP-Bold.subset.woff"] },
   redirects: async () => legacyExamRedirects(),
 };
 

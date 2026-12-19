@@ -8,7 +8,10 @@ import {
   formatRelease,
   isUserFacingItem,
   MAX_ITEM_LENGTH,
+  MAX_SUMMARY_COUNT,
+  MAX_SUMMARY_LENGTH,
   MAX_TITLE_LENGTH,
+  SUMMARY_REQUIRED_SINCE,
   validateReleaseNotes,
   WRITING_STYLE_SINCE,
 } from "./release-notes-check.ts";
@@ -46,6 +49,44 @@ describe("validateReleaseNotes", () => {
     expect(validateReleaseNotes({ releases: [release("v0.0.1", { items: [{ type: "dev", text: "" }] })] })).toEqual([
       "releases[0].items[0].text: 空です",
     ]);
+  });
+
+  describe("summary", () => {
+    const withSummary = (summary: unknown, items = [{ type: "feat", text: "内容" }]) =>
+      validateReleaseNotes({ releases: [release("v0.0.1", { items, summary: summary as string[] })] });
+
+    it("1 件から上限の件数までの短い文字列_通す", () => {
+      expect(withSummary(["一つ"])).toEqual([]);
+      expect(withSummary(Array.from({ length: MAX_SUMMARY_COUNT }, () => "あ".repeat(MAX_SUMMARY_LENGTH)))).toEqual([]);
+    });
+
+    it("空の配列・上限を超える件数・配列でない値_件数の誤りとして止める", () => {
+      const expected = [`releases[0].summary: 1〜${MAX_SUMMARY_COUNT} 件の配列ではありません`];
+      expect(withSummary([])).toEqual(expected);
+      expect(withSummary(["a", "b", "c", "d"])).toEqual(expected);
+      expect(withSummary("要約")).toEqual(expected);
+    });
+
+    it("空の行・文字列でない行・長すぎる行・改行を含む行_行の場所と種類だけを返す", () => {
+      expect(withSummary([" ", 1, "あ".repeat(MAX_SUMMARY_LENGTH + 1)])).toEqual([
+        "releases[0].summary[0]: 空か、文字列ではありません",
+        "releases[0].summary[1]: 空か、文字列ではありません",
+        `releases[0].summary[2]: ${MAX_SUMMARY_LENGTH} 文字を超えています`,
+      ]);
+      expect(withSummary(["二\n行"])).toEqual(["releases[0].summary[0]: 改行を含んでいます"]);
+    });
+
+    it("利用者向けの項目がない版_サマリを書けない", () => {
+      expect(withSummary(["要約"], [{ type: "dev", text: "内容" }])).toEqual([
+        "releases[0].summary: 利用者向けの項目がない版には書けません",
+      ]);
+    });
+
+    it("サマリがない版_通す", () => {
+      expect(
+        validateReleaseNotes({ releases: [release("v0.0.1", { items: [{ type: "feat", text: "内容" }] })] }),
+      ).toEqual([]);
+    });
   });
 
   it("日付の形式違いを弾く", () => {
@@ -170,7 +211,9 @@ describe("isUserFacingItem", () => {
 
 describe("checkWritingStyle", () => {
   const NEW = "v99.0.0";
-  const one = (type: string, text: string, version = NEW) => [release(version, { items: [{ type, text }] })];
+  const one = (type: string, text: string, version = NEW) => [
+    release(version, { items: [{ type, text }], summary: ["要約"] }),
+  ];
 
   it("基準の版より新しいエントリで内部の語のない利用者向けの項目_通す", () => {
     expect(checkWritingStyle(one("feat", "Next.js の画面で、問題を解けるようにしました。"))).toEqual([]);
@@ -202,6 +245,28 @@ describe("checkWritingStyle", () => {
   it("タイトルが上限の文字数を超える_止める", () => {
     const releases = [release(NEW, { title: "あ".repeat(MAX_TITLE_LENGTH + 1) })];
     expect(checkWritingStyle(releases)).toEqual(["releases[0].title: 80 文字を超えています"]);
+  });
+
+  it("サマリが必須の版以降で利用者向けの項目があるのにサマリがない_止める", () => {
+    const items = [{ type: "feat", text: "内容" }];
+    expect(checkWritingStyle([release(SUMMARY_REQUIRED_SINCE, { items })])).toEqual([
+      "releases[0].summary: 利用者向けの項目がある版に、サマリがありません",
+    ]);
+    expect(checkWritingStyle([release(SUMMARY_REQUIRED_SINCE, { items, summary: ["要約"] })])).toEqual([]);
+  });
+
+  it("サマリが必須の版より前の版と開発の項目だけの版_サマリがなくても通す", () => {
+    expect(checkWritingStyle([release("v0.95.0", { items: [{ type: "feat", text: "内容" }] })])).toEqual([]);
+    expect(checkWritingStyle([release("v99.0.0", { items: [{ type: "dev", text: "内容" }] })])).toEqual([]);
+  });
+
+  it("サマリに内部の語_止める", () => {
+    const releases = [
+      release("v99.0.0", { items: [{ type: "feat", text: "内容" }], summary: ["要約", "`x` を足した"] }),
+    ];
+    expect(checkWritingStyle(releases)).toEqual([
+      "releases[0].summary[1]: サマリに、内部の語(コードの書式(`))があります",
+    ]);
   });
 
   it("基準の版とそれより前のエントリ_検査しない", () => {
