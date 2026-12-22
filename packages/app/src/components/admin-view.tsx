@@ -6,9 +6,7 @@ import type { AdminUserRow } from "@/lib/admin/handlers.ts";
 import { Notice } from "./notice.tsx";
 
 type ListState =
-  | { status: "loading" }
-  | { status: "error"; message: string }
-  | { status: "ready"; users: AdminUserRow[] };
+  { status: "loading" } | { status: "error"; message: string } | { status: "ready"; users: AdminUserRow[] };
 
 const secondaryButton = "rounded-md border border-line px-3 py-1 disabled:opacity-50";
 

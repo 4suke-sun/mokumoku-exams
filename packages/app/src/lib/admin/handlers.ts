@@ -12,13 +12,7 @@ export type AdminDeps = { auth: GuardDeps; users: UserAdmin; audit: AuditLog; no
 // エラー応答の形と種類は、ほかの API と同じ(lib/api/endpoint.ts)。未ログインも管理者でない利用者も、区別せずに 403 にする。
 
 export type AdminError =
-  | "bad-request"
-  | "self-disable"
-  | "forbidden"
-  | "not-found"
-  | "too-large"
-  | "limit-exceeded"
-  | "unavailable";
+  "bad-request" | "self-disable" | "forbidden" | "not-found" | "too-large" | "limit-exceeded" | "unavailable";
 
 const STATUS: Record<AdminError, number> = {
   "bad-request": 400,

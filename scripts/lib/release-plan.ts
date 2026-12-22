@@ -84,10 +84,7 @@ export function planTag(existingTagCommit: string | null, mergeCommit: string): 
 }
 
 export type MilestonePlan =
-  | { action: "close" }
-  | { action: "closed" }
-  | { action: "missing" }
-  | { action: "blocked"; issues: number[] };
+  { action: "close" } | { action: "closed" } | { action: "missing" } | { action: "blocked"; issues: number[] };
 
 /** マイルストーンの扱い。閉じていれば済み。未完了の Issue があれば閉じずに止める。 */
 export function planMilestone(milestone: { state: string; openIssues: number[] } | null): MilestonePlan {

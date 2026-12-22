@@ -1,9 +1,6 @@
 /** 出題画面のキー操作で起きる動作 */
 export type QuizKeyAction =
-  | { type: "choose"; key: string }
-  | { type: "submit" }
-  | { type: "next" }
-  | { type: "previous" };
+  { type: "choose"; key: string } | { type: "submit" } | { type: "next" } | { type: "previous" };
 
 type KeyInfo = {
   key: string;
