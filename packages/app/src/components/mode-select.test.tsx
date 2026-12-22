@@ -426,7 +426,23 @@ describe("ModeSelect の見出しの導線", () => {
     vi.unstubAllGlobals();
   });
 
+  it("受験の最終日を過ぎた資格_受験が終わったことと_問題と記録を使えることを示す", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T00:00:00+09:00"));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })),
+    );
+    const dated = { ...exam, edition: "C02", info: { checkedAt: "2026-10-20", lastExamDate: "2026-11-30" } };
+    render(<ModeSelect exam={dated as PublishedExam} pool={pool} />);
+    const notice = await screen.findByText(/この版\(C02\)の試験は、2026 年 11 月 30 日で受験が終わりました/);
+    expect(notice.textContent).toContain("問題とこれまでの記録は、引き続き使えます。");
+    expect(screen.queryByText(/まで受験できます/)).toBeNull();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
   it("受験できる最終日がある資格_版と最終日のお知らせを出し_ない資格には出さない", async () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-11-30T23:59:59+09:00"));
     vi.stubGlobal(
       "fetch",
       vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })),
@@ -440,6 +456,7 @@ describe("ModeSelect の見出しの導線", () => {
     render(<ModeSelect exam={exam} pool={pool} />);
     await screen.findByRole("link", { name: "試験の情報" });
     expect(screen.queryByText(/まで受験できます/)).toBeNull();
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 });

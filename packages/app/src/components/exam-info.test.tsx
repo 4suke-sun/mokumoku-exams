@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PublishedExam } from "@/lib/types.ts";
 import { ExamInfo, formatCheckedDate, formatFee } from "./exam-info.tsx";
 
@@ -42,6 +42,20 @@ const render_ = (exam: PublishedExam, unitCount: number | null = 13) =>
 const value = (label: string) => screen.getByText(label).nextElementSibling?.textContent;
 
 describe("ExamInfo", () => {
+  beforeEach(() => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-11-30T23:59:59+09:00"));
+  });
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it("受験の最終日を過ぎた資格_受験が終わったことを示す", () => {
+    vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T00:00:00+09:00"));
+    render_(full);
+    expect(value("受験の最終日")).toBe("2026 年 11 月 30 日(受験は終わりました)");
+    expect(screen.queryByText("受験できる最終日")).toBeNull();
+  });
+
   it("情報を持つ資格_各項目を出す", () => {
     render_(full);
     expect(screen.getByRole("heading", { level: 1, name: "テストの試験の情報" })).toBeTruthy();
