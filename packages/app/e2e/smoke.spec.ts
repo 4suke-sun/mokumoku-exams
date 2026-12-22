@@ -177,7 +177,7 @@ test("版ごとの公開ページとカード画像_ログインなしで開け_
   expect((await request.get("/release-notes/v9.9.9/card")).status()).toBe(404);
 });
 
-test("X で共有のボタン_管理者にだけ出て_X の投稿画面を開く", async ({ page }) => {
+test("X で共有のボタン_ログインなしでも一般の利用者でも管理者でも出て_X の投稿画面を開く", async ({ page }) => {
   const share = page.getByRole("link", { name: "v0.96.0 を X で共有(新しいタブで開きます)" });
   const openNotes = async () => {
     await page.goto("/release-notes");
@@ -185,11 +185,11 @@ test("X で共有のボタン_管理者にだけ出て_X の投稿画面を開�
   };
 
   await openNotes();
-  await expect(share).toHaveCount(0);
+  await expect(share).toBeVisible();
 
   await login(page);
   await openNotes();
-  await expect(share).toHaveCount(0);
+  await expect(share).toBeVisible();
 
   // 同じブラウザで、管理者に切り替える(Cookie を消して、ログインし直す)
   await page.context().clearCookies();
