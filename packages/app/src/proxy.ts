@@ -2,7 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import { logApiFailure } from "@/lib/api/log.ts";
 import { isAdmin, isAdminPath } from "@/lib/auth/admin.ts";
 import { guardDeps } from "@/lib/auth/deps.ts";
-import { authenticate, isPublicPath } from "@/lib/auth/guard.ts";
+import { authenticate, isGuestPath, isPublicPath } from "@/lib/auth/guard.ts";
 import { isOriginVerified, ORIGIN_VERIFY_HEADER } from "@/lib/origin-verify.ts";
 
 const NO_STORE = { "cache-control": "no-store" };
@@ -11,7 +11,7 @@ const NO_STORE = { "cache-control": "no-store" };
  * すべてのリクエストの入り口。
  * 1. CloudFront を通らないアクセス(Function URL への直接のアクセス)を、すべての経路で断る。
  * 2. ログインなしで開けるページ以外は、サーバー側で ID トークンを検証し、未ログインなら断る
- *    (画面はログイン画面へ、API は 401)。
+ *    (画面はログイン画面へ、API は 401)。ゲストも使える経路(`isGuestPath`)だけは、未ログインでも通す。
  * 3. 管理者の経路(`/admin`、`/api/admin` 以下)は、検証した ID トークンの `cognito:groups` に管理者のグループが
  *    なければ断る(画面はホームへ、API は 403)。
  */
@@ -39,6 +39,7 @@ export async function proxy(request: NextRequest) {
   }
 
   if (!auth) {
+    if (isGuestPath(pathname)) return NextResponse.next();
     if (pathname.startsWith("/api/")) {
       return NextResponse.json({ error: "unauthorized" }, { status: 401, headers: NO_STORE });
     }

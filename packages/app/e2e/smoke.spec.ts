@@ -93,12 +93,12 @@ async function answerAndFinish(page: Page) {
     await page.getByRole("button", { name: /次の問題へ|回答せずに次へ/ }).click();
   }
   await page.getByRole("button", { name: "採点する" }).click();
-  // 確認がある場合は、確定する
-  if (page.url().includes("/play"))
-    await page
-      .getByRole("button", { name: /採点する|はい|確定/ })
-      .last()
-      .click();
+  // 未回答の確認が出たときだけ、確定する(採点のボタンは押し直さない。結果の画面へ移る途中で、消えることがある)
+  const confirm = page.getByRole("button", { name: "このまま採点する" });
+  await expect(async () => {
+    if (await confirm.count()) await confirm.click({ timeout: 2_000 });
+    await expect(page).toHaveURL(/\/result/, { timeout: 15_000 });
+  }).toPass({ timeout: 60_000 });
 }
 
 /** アクセシビリティの自動検査の基準(WCAG 2.1 の A と AA) */
@@ -113,9 +113,9 @@ async function expectAccessible(page: Page, name: string) {
   ).toEqual([]);
 }
 
-test("未ログイン_ログインの画面へ送られる", async ({ page }) => {
-  await page.goto("/exams");
-  await expect(page).toHaveURL(/\/login\?next=%2Fexams/);
+test("ログインが要る画面を未ログインで開く_ログインの画面へ送られる", async ({ page }) => {
+  await page.goto("/account");
+  await expect(page).toHaveURL(/\/login\?next=%2Faccount/);
   await expect(page.getByRole("heading", { name: "ログイン" })).toBeVisible();
 });
 
@@ -157,6 +157,65 @@ test("資格の一覧から出題と結果まで_通して進める", async ({ p
   await answerAndFinish(page);
 
   await expect(page).toHaveURL(/\/exams\/EX-SMP-XX\/result/);
+  await expect(page.locator("main")).toContainText("正答");
+});
+
+/** 端末に残っている、ゲストの記録のキー */
+const guestKeys = (page: Page) =>
+  page.evaluate(() => Object.keys(localStorage).filter((key) => key.startsWith("mokumoku:v1:guest:")));
+
+test("ログインせずに解く_結果が端末にだけ残り_ログインすると同じ結果の画面に戻って取り込める", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const history: string[] = [];
+  page.on("request", (request) => {
+    const { pathname } = new URL(request.url());
+    if (pathname.startsWith("/api/history/")) history.push(pathname);
+  });
+
+  // ゲスト: ログインの画面を通らずに、ホームから結果まで進める
+  await page.goto("/");
+  await expect(page.getByText(/ゲストで利用中です/)).toBeVisible();
+  await expectAccessible(page, "ホーム(ゲスト)");
+  await page.goto("/exams/EX-SMP-XX");
+  const normal = page.getByRole("button", { name: "通常出題" });
+  await expect(async () => {
+    await normal.click();
+    await expect(normal).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
+  }).toPass();
+  await clickUntilUrl(page, page.getByRole("button", { name: "出題を始める" }), /\/exams\/EX-SMP-XX\/play/);
+  await answerAndFinish(page);
+  await expect(page).toHaveURL(/\/exams\/EX-SMP-XX\/result\?at=/);
+  const resultUrl = page.url();
+  await expect(page.getByText(/この結果は、この端末にだけ保存されています/)).toBeVisible();
+  await expectAccessible(page, "結果(ゲスト)");
+
+  // 開き直しても残り、学習の状況にも出る。アカウントの API は呼ばない
+  await page.reload();
+  await expect(page.locator("main")).toContainText("正答");
+  await page.goto("/exams/EX-SMP-XX/dashboard");
+  await expect(page.getByText("連続 1 日")).toBeVisible();
+  expect(history).toEqual([]);
+
+  // 結果の画面からログインすると、同じ画面に戻り、取り込むかを聞かれる
+  await page.goto(resultUrl);
+  await page.getByRole("region", { name: "ゲストの案内" }).getByRole("link", { name: "ログイン" }).click();
+  await page.waitForURL((url) => url.pathname === "/login");
+  await waitForForm(page);
+  await page.getByLabel("メールアドレス").fill(FAKE_USER_EMAIL);
+  await page.getByLabel("パスワード").fill(FAKE_USER_PHRASE);
+  await page.getByRole("button", { name: "ログインする" }).click();
+  await expect(page).toHaveURL(resultUrl);
+  const notice = page.getByRole("region", { name: "ゲストの記録の取り込み" });
+  await expect(notice).toContainText("結果 1 件");
+  await expectAccessible(page, "取り込みの案内");
+  await notice.getByRole("button", { name: "取り込む" }).click();
+  await expect(page.getByText("ゲストの記録を、アカウントに取り込みました。")).toBeVisible();
+  await expect(page.locator("main")).toContainText("正答");
+  expect(await guestKeys(page)).toEqual([]);
+
+  // アカウントに入ったので、端末の記録がなくても見える
+  await page.evaluate(() => localStorage.clear());
+  await page.goto(resultUrl);
   await expect(page.locator("main")).toContainText("正答");
 });
 
@@ -445,7 +504,7 @@ test("ログインの画面から新規登録して確認コードを入れる_�
   // 開発サーバーの代替の認証はメモリ上なので、実行ごとに別のメールアドレスにする
   const email = `signup-${Date.now()}@example.com`;
   await openLogin(page);
-  await clickUntilUrl(page, page.getByRole("link", { name: "新規登録" }), /\/signup$/);
+  await clickUntilUrl(page, page.locator("main").getByRole("link", { name: "新規登録" }), /\/signup$/);
   await fillSignup(page, email);
   await expect(page.getByRole("heading", { level: 1, name: "確認コードの入力" })).toBeVisible();
   await page.getByLabel("確認コード").fill(FAKE_SIGNUP_CODE);

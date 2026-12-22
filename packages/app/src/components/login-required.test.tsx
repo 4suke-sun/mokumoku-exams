@@ -1,13 +1,14 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { loginHref } from "@/lib/auth/redirect.ts";
 
 const session = vi.hoisted(() => ({ status: "signed-in" as "signed-in" | "signed-out" | "loading" }));
 vi.mock("./session-provider.tsx", () => ({
   useSession: () => ({ state: { status: session.status }, reload: async () => {}, signOut: async () => {} }),
 }));
 
-const { LoginRequired, loginHref } = await import("./login-required.tsx");
+const { LoginRequired } = await import("./login-required.tsx");
 
 afterEach(() => {
   cleanup();

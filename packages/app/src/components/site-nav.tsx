@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { type RefObject, useEffect, useId, useRef, useState } from "react";
+import { loginHref } from "@/lib/auth/redirect.ts";
 import {
   ADMIN_NAV_ITEM,
   DOCK_ITEMS,
@@ -14,6 +15,7 @@ import {
   SHEET_ITEMS,
   SUB_NAV_ITEMS,
 } from "@/lib/nav.ts";
+import { GuestAccount } from "./guest-notice.tsx";
 import { NavIcon } from "./nav-icon.tsx";
 import { UnreadDot, useUnreadRelease } from "./release-seen.tsx";
 import { useSession } from "./session-provider.tsx";
@@ -61,7 +63,7 @@ function ItemLabel({ item, unread, compact = false }: { item: NavItem; unread: b
   );
 }
 
-/** ログイン中は、アカウントとログアウト。そうでなければ、ログインへの案内 */
+/** ログイン中は、アカウントの項目。ゲストの案内(`GuestAccount`)を出さない細い列(`compact`)だけは、ログインの項目も出す */
 function AccountLinks({
   pathname,
   itemClass,
@@ -72,7 +74,7 @@ function AccountLinks({
   compact?: boolean;
 }) {
   const { state } = useSession();
-  if (state.status === "loading") return null;
+  if (state.status === "loading" || (state.status === "signed-out" && !compact)) return null;
   const item: NavItem =
     state.status === "signed-in"
       ? { label: "アカウント", href: "/account", icon: "account" }
@@ -80,7 +82,7 @@ function AccountLinks({
   const active = isActive(pathname, item.href);
   return (
     <Link
-      href={item.href}
+      href={state.status === "signed-in" ? item.href : loginHref(pathname)}
       aria-current={active ? "page" : undefined}
       title={compact ? item.label : undefined}
       className={itemClass(active)}
@@ -226,6 +228,7 @@ function Sidebar() {
           <div className="mt-auto space-y-3 px-1 pb-1">
             <ThemeToggle />
             <StyleToggle />
+            <GuestAccount />
             <SignOutButton />
           </div>
         )}
@@ -420,6 +423,7 @@ export function MenuSheet({
         <div className="space-y-3 border-t border-line pt-4">
           <ThemeToggle />
           <StyleToggle />
+          <GuestAccount />
           <SignOutButton />
         </div>
       </div>

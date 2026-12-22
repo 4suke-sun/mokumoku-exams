@@ -221,7 +221,7 @@ export function UnitPractice({ exam, questions, next }: Props) {
       timesMs: elapsedTimes(timer.current, questions.length, Date.now()),
     };
     // アカウントに保存できたら、サーバーを正とする。できないときは、この端末に残して、あとで移せるようにする
-    const saved = await saveFinishedResult(browserStore(), result, postServerResult);
+    const saved = await saveFinishedResult(browserStore(), result, (r) => postServerResult(r, questions));
     setPhase({ name: "done", result, saved });
   }
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { GuestNotice } from "@/components/guest-notice.tsx";
 import { HomePredictions } from "@/components/home-predictions.tsx";
 import { ResumeCards } from "@/components/resume-cards.tsx";
 import { toScored } from "@/lib/dashboard.ts";
@@ -21,6 +22,9 @@ export default async function HomePage() {
 
   return (
     <section className="space-y-6">
+      <GuestNotice>
+        ゲストで利用中です。記録は、この端末にだけ保存されます。登録すると、ほかの端末でも続きから使えます。
+      </GuestNotice>
       <h1>
         {/* ロゴの画像は、背景が透明で、文字が濃い色なので、テーマにかかわらず明るい面に載せる */}
         <span className="brand-plate">

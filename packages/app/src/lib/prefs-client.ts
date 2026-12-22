@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { DEFAULT_PREFS, type Prefs, PrefsSchema, prefsEqual } from "./prefs.ts";
-import { browserStore, type KeyValueStore, loadSettings, saveSettings } from "./storage.ts";
+import { browserStore, GUEST_OWNER, type KeyValueStore, loadSettings, saveSettings, storageOwner } from "./storage.ts";
 import { applyTheme, loadTheme, saveTheme, THEME_KEY } from "./theme.ts";
 import { applyStyle, loadStyle, STYLE_KEY, saveStyle } from "./visual-style.ts";
 
@@ -79,8 +79,9 @@ export async function syncPrefs(store: KeyValueStore = browserStore()): Promise<
   return false;
 }
 
-/** 端末の設定を、アカウントへ送る(失敗しても、端末の設定はそのまま。次の変更か、ログインで追いつく) */
+/** 端末の設定を、アカウントへ送る。ゲストのときは送らない(失敗しても、端末の設定はそのまま。次の変更か、ログインで追いつく) */
 export async function pushPrefs(store: KeyValueStore = browserStore()): Promise<void> {
+  if (storageOwner() === GUEST_OWNER) return;
   await putPrefs(readLocalPrefs(store));
 }
 

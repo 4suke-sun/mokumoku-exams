@@ -5,6 +5,7 @@ import { type FormEvent, useState } from "react";
 import { postJson } from "@/lib/auth/client.ts";
 import { navigateWithReload } from "@/lib/auth/navigate.ts";
 import { PASSWORD_RULE_TEXT, passwordProblem } from "@/lib/auth/password.ts";
+import { signupHref } from "@/lib/auth/redirect.ts";
 import { Field, FormError, SubmitButton } from "./form-parts.tsx";
 import { Notice } from "./notice.tsx";
 import { ConfirmCodeForm } from "./signup-form.tsx";
@@ -125,7 +126,7 @@ export function LoginForm({ next = "/", deleted = false }: { next?: string; dele
       <FormError message={error} />
       <SubmitButton busy={busy}>ログインする</SubmitButton>
       <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <Link href="/signup" className="text-primary underline">
+        <Link href={signupHref(next)} className="text-primary underline">
           新規登録
         </Link>
         <Link href="/forgot-password" className="text-primary underline">

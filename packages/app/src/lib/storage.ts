@@ -9,8 +9,24 @@ export type KeyValueStore = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 
 const KEY_PREFIX = "mokumoku:v1";
 
-/** 資格ごとに持つ記録の種類。持ち主(ログインしているアカウント)ごとに分ける */
-const PER_EXAM_KINDS = ["session", "results", "stages", "sections", "conditions"] as const;
+/**
+ * 資格ごとに持つ記録の種類。持ち主(ログインしているアカウントか、ゲスト)ごとに分ける。
+ * `bookmarks` から後ろは、アカウントではサーバーに置く記録で、端末に置くのはゲストだけ(`lib/history/guest.ts`)。
+ */
+const PER_EXAM_KINDS = [
+  "session",
+  "results",
+  "stages",
+  "sections",
+  "conditions",
+  "bookmarks",
+  "review",
+  "stats",
+  "days",
+  "goal",
+  "notebook",
+] as const;
+export type RecordKind = (typeof PER_EXAM_KINDS)[number];
 
 /**
  * 資格ごとの記録の、持ち主の印を付ける前のキー(`mokumoku:v1:<種類>:<試験コード>`)。
@@ -21,9 +37,15 @@ const PER_EXAM_KEY = new RegExp(`^${KEY_PREFIX}:(?:${PER_EXAM_KINDS.join("|")}):
 /** 持ち主の印の形(`sub` の SHA-256 の先頭 16 文字。`lib/owner-tag.ts`) */
 const OWNER_PATTERN = /^[0-9a-f]{16}$/;
 
+/** ゲスト(ログインしていない利用者)の印。アカウントの印の形(16 進の 16 文字)と重ならない */
+export const GUEST_OWNER = "guest";
+
+const isOwnerTag = (value: string) => value === GUEST_OWNER || OWNER_PATTERN.test(value);
+
 /**
  * いまの持ち主の印。セッションの API(`GET /api/auth/session`)の応答から、SessionProvider が渡す。端末には保存しない。
- * undefined は、まだ取れていない間(セッションの読み込み中)。null は、持ち主がいない・印が取れないとき(未ログイン・接続の失敗)。
+ * undefined は、まだ取れていない間(セッションの読み込み中)。null は、印が取れないとき(接続の失敗・ログアウトの途中)。
+ * `GUEST_OWNER` は、セッションの API が「ログインしていない」と答えたとき。
  * 印は、端末の記録を持ち主ごとに分けるためだけに使い、認可の判断には使わない。
  */
 let owner: string | null | undefined;
@@ -31,7 +53,7 @@ const ownerListeners = new Set<() => void>();
 
 /** 持ち主の印を変える。形の合わない値は、印が取れないもの(null)として扱う。undefined は、読み込み中に戻す */
 export function setStorageOwner(next: string | null | undefined): void {
-  const value = typeof next === "string" && !OWNER_PATTERN.test(next) ? null : next;
+  const value = typeof next === "string" && !isOwnerTag(next) ? null : next;
   if (value === owner) return;
   owner = value;
   for (const listener of ownerListeners) listener();
@@ -47,6 +69,18 @@ export function subscribeStorageOwner(listener: () => void): () => void {
   return () => {
     ownerListeners.delete(listener);
   };
+}
+
+/** 持ち主の印が取れるのを待つ(取れていれば、すぐに返す) */
+export function whenStorageOwnerKnown(): Promise<string | null> {
+  if (owner !== undefined) return Promise.resolve(owner);
+  return new Promise((resolve) => {
+    const stop = subscribeStorageOwner(() => {
+      if (owner === undefined) return;
+      stop();
+      resolve(owner);
+    });
+  });
 }
 
 /**
@@ -91,7 +125,7 @@ export function removeUnownedRecords(storage: Pick<Storage, "length" | "key" | "
  * 印の形でない値を渡したときは、何も消さない。ほかの持ち主の記録と、表示の設定など持ち主のない値は残す。
  */
 export function removeOwnerRecords(storage: Pick<Storage, "length" | "key" | "removeItem">, tag: string): void {
-  if (!OWNER_PATTERN.test(tag)) return;
+  if (!isOwnerTag(tag)) return;
   const prefix = `${KEY_PREFIX}:${tag}:`;
   const keys: string[] = [];
   for (let i = 0; i < storage.length; i++) {
@@ -101,17 +135,47 @@ export function removeOwnerRecords(storage: Pick<Storage, "length" | "key" | "re
   for (const key of keys) storage.removeItem(key);
 }
 
+/** 持ち主の印のついた記録がある資格コード(種類を渡すと、その種類の記録がある資格だけ)。コードの順 */
+export function recordedExamCodes(storage: Pick<Storage, "length" | "key">, tag: string, kind?: RecordKind): string[] {
+  const codes = new Set<string>();
+  for (const name of kind ? [kind] : PER_EXAM_KINDS) {
+    const prefix = `${KEY_PREFIX}:${tag}:${name}:`;
+    for (let i = 0; i < storage.length; i++) {
+      const key = storage.key(i);
+      if (key?.startsWith(prefix)) codes.add(key.slice(prefix.length));
+    }
+  }
+  return [...codes].sort();
+}
+
+/** 資格ごとの記録のキー(持ち主の印を付ける前の形) */
+export function recordKey(kind: RecordKind, examCode: string): string {
+  return `${KEY_PREFIX}:${kind}:${examCode}`;
+}
+
+const local: KeyValueStore = {
+  getItem: (key) => window.localStorage.getItem(key),
+  setItem: (key, value) => window.localStorage.setItem(key, value),
+  removeItem: (key) => window.localStorage.removeItem(key),
+};
+
+/** この端末の、ゲストの記録の保存先。ログインしたあとに、取り込むために読む */
+export function guestStore(): KeyValueStore {
+  const store = ownedStore(local, GUEST_OWNER);
+  try {
+    migrateLegacyExamKeys(store, LEGACY_EXAM_CODES);
+  } catch {
+    // 保存が禁止されているときなど。移せなくても、画面は動く
+  }
+  return store;
+}
+
 /**
  * ブラウザの localStorage を、いまの持ち主の照合を付けて返す(`ownedStore`)。
  * 保存が禁止されていると、`window.localStorage` を参照した時点で例外になる。
  * 参照を各メソッドの中で行い、この例外を、保存の処理の try で受けられるようにする。
  */
 export function browserStore(): KeyValueStore {
-  const local: KeyValueStore = {
-    getItem: (key) => window.localStorage.getItem(key),
-    setItem: (key, value) => window.localStorage.setItem(key, value),
-    removeItem: (key) => window.localStorage.removeItem(key),
-  };
   // 持ち主の印のない記録を、このページの読み込みで 1 回だけ、読まずに消す
   if (!unownedRemoved && typeof window !== "undefined") {
     unownedRemoved = true;
@@ -300,7 +364,7 @@ function resultsKey(examCode: string): string {
 }
 
 /** 保存先から読み、JSON として解釈して検査する。失敗したら null(原因の詳細は出さない)。 */
-function readJson<T>(store: KeyValueStore, key: string, schema: z.ZodType<T>): T | null {
+export function readJson<T>(store: KeyValueStore, key: string, schema: z.ZodType<T>): T | null {
   try {
     const raw = store.getItem(key);
     if (raw === null) return null;
@@ -312,7 +376,7 @@ function readJson<T>(store: KeyValueStore, key: string, schema: z.ZodType<T>): T
 }
 
 /** 保存する。容量不足や保存の禁止で失敗しても、画面は続けられるので、成否だけを返す。 */
-function writeJson(store: KeyValueStore, key: string, value: unknown): boolean {
+export function writeJson(store: KeyValueStore, key: string, value: unknown): boolean {
   try {
     store.setItem(key, JSON.stringify(value));
     return true;
@@ -348,6 +412,12 @@ export function loadResults(store: KeyValueStore, examCode: string): Result[] {
 export function saveResult(store: KeyValueStore, result: Result): boolean {
   const next = [result, ...loadResults(store, result.examCode)].slice(0, MAX_RESULTS);
   return writeJson(store, resultsKey(result.examCode), next);
+}
+
+/** 端末に保存した結果を、1 件だけ消す(アカウントへ移したあと)。 */
+export function removeResult(store: KeyValueStore, result: Pick<Result, "examCode" | "finishedAt">): boolean {
+  const rest = loadResults(store, result.examCode).filter((r) => r.finishedAt !== result.finishedAt);
+  return writeJson(store, resultsKey(result.examCode), rest);
 }
 
 /** 端末に保存した結果を、資格ごとに消す(アカウントへ移したあとなど)。 */

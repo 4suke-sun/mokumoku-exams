@@ -140,6 +140,20 @@ describe("Player のキー操作", () => {
     expect(push).toHaveBeenCalledWith(`/exams/TEST/result?at=${encodeURIComponent(saved?.finishedAt ?? "")}`);
   });
 
+  it("保存が終わり_結果の画面へ移るまでの間にもう一度採点を押した_結果は 1 件だけ残る", async () => {
+    render(<Player exam={exam} questions={questions} />);
+    const user = userEvent.setup();
+    await screen.findByText("問題文 1");
+    await user.keyboard("a{Enter}");
+    await screen.findByText("問題文 2");
+    await user.keyboard("b");
+    await user.click(screen.getByRole("button", { name: "採点する" }));
+    await waitFor(() => expect(push).toHaveBeenCalledTimes(1));
+    await user.click(screen.getByRole("button", { name: "採点する" }));
+    expect(loadResults(browserStore(), "TEST")).toHaveLength(1);
+    expect(push).toHaveBeenCalledTimes(1);
+  });
+
   it("保存の途中でもう一度採点を押した_サーバーへの保存は 1 回だけ", async () => {
     let release: (value: unknown) => void = () => {};
     const fetchMock = vi.fn().mockReturnValue(new Promise((resolve) => (release = resolve)));

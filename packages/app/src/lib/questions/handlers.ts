@@ -1,7 +1,6 @@
 import { EXAM_CODE, QUESTION_ID } from "@mokumoku-exams/data-schema/exam-data/shape";
 import { z } from "zod";
-import { acceptBody, fail, unavailable } from "@/lib/api/endpoint.ts";
-import type { GuardDeps } from "@/lib/auth/guard.ts";
+import { acceptGuestBody, fail, unavailable } from "@/lib/api/endpoint.ts";
 import { json } from "@/lib/auth/handlers.ts";
 import type { Question } from "@/lib/types.ts";
 
@@ -16,30 +15,28 @@ export const QuestionsRequestSchema = z.strictObject({
 });
 
 export type QuestionsDeps = {
-  auth: GuardDeps;
   /** 公開中の資格の問題。公開中でなければ null */
   questions: (examCode: string) => Promise<readonly Question[] | null>;
 };
 
 /**
- * 問題 ID を指定して、公開中の資格の問題(正解と解説を含む)を返す。ログインした利用者だけが取れる
- * (問題と正解は、ログインなしで開ける経路に置かない)。画面は、開いたあとに、表示に要る問題だけを取る。
+ * 問題 ID を指定して、公開中の資格の問題(正解と解説を含む)を返す。ログインなしでも取れる
+ * (ゲストも問題を解けるようにするため)。利用者のデータは扱わない。画面は、開いたあとに、表示に要る問題だけを取る。
  * 返すのは、いまのデータにある問題だけで、並びは指定の順。公開中でない資格は 400。
  */
 export async function handleGetQuestions(request: Request, deps: QuestionsDeps): Promise<Response> {
-  const accepted = await acceptBody(request, deps, {
-    access: "user",
+  const accepted = await acceptGuestBody(request, {
     maxBytes: MAX_QUESTIONS_BODY_BYTES,
     body: QuestionsRequestSchema,
   });
   if (accepted instanceof Response) return accepted;
-  const { auth, body } = accepted;
+  const { body } = accepted;
   try {
     const all = await deps.questions(body.examCode);
-    if (!all) return fail("bad-request", 400, auth.setCookies);
+    if (!all) return fail("bad-request", 400);
     const byId = new Map(all.map((q) => [q.questionId, q]));
     const questions = [...new Set(body.questionIds)].flatMap((id) => byId.get(id) ?? []);
-    return json({ questions }, 200, auth.setCookies);
+    return json({ questions }, 200);
   } catch (error) {
     return unavailable(request, error);
   }

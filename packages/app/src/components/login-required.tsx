@@ -2,13 +2,9 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { loginHref } from "@/lib/auth/redirect.ts";
 import { Notice } from "./notice.tsx";
 import { useSession } from "./session-provider.tsx";
-
-/** ログインの画面の URL。ログインのあとに `next` へ戻す(`next` は、ログインの画面が `safeNext` で確かめる) */
-export function loginHref(next: string): string {
-  return `/login?${new URLSearchParams({ next }).toString()}`;
-}
 
 /** ボタンの見た目のリンク。主はログイン、副はアカウントの作成 */
 const PRIMARY_BUTTON =

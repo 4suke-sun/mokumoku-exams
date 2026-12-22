@@ -22,8 +22,6 @@ import {
   handlePutGoal,
   handlePutNotebook,
   handlePutPrefs,
-  reviewChangeOf,
-  tallyOf,
 } from "./handlers.ts";
 import {
   createDynamoRepository,
@@ -31,6 +29,7 @@ import {
   type HistoryRepository,
   RESULTS_PAGE_SIZE,
 } from "./repository.ts";
+import { reviewChangeOf, tallyOf } from "./rules.ts";
 import { fakeTable } from "./table-double.ts";
 
 const ORIGIN = "http://localhost";

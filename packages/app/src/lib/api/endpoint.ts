@@ -57,6 +57,21 @@ export async function authorize(request: Request, deps: AuthDeps, access: Access
   return access === "user" ? user : fail("forbidden", 403, user.setCookies);
 }
 
+/**
+ * ログインなしで呼べる API の入口。JSON だけを受け付け、別サイトからの送信を断り、本文を検査する。利用者は確かめない。
+ * `Access` に「ログインなし」を足さず、別の関数にする(指定の誤りで、ログインが要る API が開かないように)。
+ * 使ってよいのは、`GUEST_API_PATHS`(lib/auth/guard.ts)に挙げた API だけ。
+ */
+export async function acceptGuestBody<S extends z.ZodType>(
+  request: Request,
+  options: { maxBytes: number; body: S },
+): Promise<{ body: z.infer<S> } | Response> {
+  const rejected = guard(request);
+  if (rejected) return rejected;
+  const read = await readBody(request, options.maxBytes, options.body, []);
+  return read instanceof Response ? read : { body: read.value };
+}
+
 /** 問い合わせを検査する。同じ名前が 2 回以上あるものは、どちらを使うか曖昧なので断る。 */
 export function parseQuery<S extends z.ZodType>(request: Request, schema: S): z.infer<S> | null {
   const entries = [...new URL(request.url).searchParams.entries()];

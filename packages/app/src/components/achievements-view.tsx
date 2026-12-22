@@ -64,7 +64,7 @@ export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
         <Notice kind="info">サーバーに接続できないため、この端末に保存した記録で表示しています。</Notice>
       ) : null}
 
-      <StudyCalendar days={days} today={today} scope="すべての資格の" />
+      <StudyCalendar days={days} today={today} scope="すべての資格" />
 
       <div className="space-y-3">
         <h2 className="h2">資格ごとの受験</h2>

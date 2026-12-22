@@ -55,7 +55,7 @@ export function StudyCalendar({ days, today, scope }: { days: StudyDay[] | null;
         </ul>
         <p className="text-sm text-muted">
           直近 {HEATMAP_WEEKS} 週(列が週で、上が日曜)。色が濃いほど、その日に多く解いています。
-          {scope}のアカウントに保存した結果を、完了した日(日本時間)で数えます。
+          {scope}の、保存した結果を、完了した日(日本時間)で数えます。
         </p>
       </div>
     </div>
