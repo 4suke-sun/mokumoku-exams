@@ -6,7 +6,7 @@ const SHARE_BUTTON =
   "inline-flex items-center justify-center rounded-md border border-line bg-surface px-3 py-2 text-sm font-bold text-fg hover:border-primary";
 
 /**
- * 版ごとのリリースノート 1 版分の表示。`shareOrigin` を渡したときだけ(管理者の画面で、共有できる版のとき)、
+ * 版ごとのリリースノート 1 版分の表示。`shareOrigin` を渡したときだけ(一覧の画面で、共有できる版のとき)、
  * 「X で共有」のボタンを出す。ボタンは、X の投稿画面を新しいタブで開き、参照元の情報を渡さない。
  */
 export function ReleaseSection({ release, shareOrigin }: { release: Release; shareOrigin?: string | null }) {

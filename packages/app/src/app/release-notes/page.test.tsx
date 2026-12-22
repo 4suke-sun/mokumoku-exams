@@ -4,9 +4,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { releaseUrl } from "@/lib/site.ts";
 import ReleaseNotesPage from "./page.tsx";
 
-const { isAdminRequest } = vi.hoisted(() => ({ isAdminRequest: vi.fn(async () => false) }));
-vi.mock("@/lib/auth/admin-request.ts", () => ({ isAdminRequest }));
-
 vi.mock("@/lib/release-notes.ts", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/release-notes.ts")>();
   return {
@@ -31,8 +28,6 @@ vi.mock("@/lib/release-notes.ts", async (importOriginal) => {
 
 afterEach(() => {
   cleanup();
-  isAdminRequest.mockReset();
-  isAdminRequest.mockResolvedValue(false);
   vi.unstubAllEnvs();
 });
 
@@ -44,8 +39,8 @@ function section(version: string): HTMLElement {
 }
 
 describe("ReleaseNotesPage", () => {
-  it("開発の項目が混ざった版_利用者向けの項目だけを種類のラベルつきで出す", async () => {
-    render(await ReleaseNotesPage());
+  it("開発の項目が混ざった版_利用者向けの項目だけを種類のラベルつきで出す", () => {
+    render(ReleaseNotesPage());
     const items = within(section("v0.0.3"))
       .getAllByRole("listitem")
       .map((li) => li.textContent);
@@ -53,8 +48,8 @@ describe("ReleaseNotesPage", () => {
     expect(screen.queryByText("開発の説明")).toBeNull();
   });
 
-  it("開発の項目だけの版_版とタイトルを出し_項目の代わりに開発者向けである旨とその版の Release へのリンクを出す", async () => {
-    render(await ReleaseNotesPage());
+  it("開発の項目だけの版_版とタイトルを出し_項目の代わりに開発者向けである旨とその版の Release へのリンクを出す", () => {
+    render(ReleaseNotesPage());
     const el = section("v0.0.2");
     expect(within(el).getByText("題 2")).toBeTruthy();
     expect(within(el).queryByRole("list")).toBeNull();
@@ -68,18 +63,17 @@ describe("ReleaseNotesPage", () => {
     expect(screen.queryByText("開発だけの説明")).toBeNull();
   });
 
-  it("利用者向けの項目のある版_Release へのリンクを出さない", async () => {
-    render(await ReleaseNotesPage());
+  it("利用者向けの項目のある版_Release へのリンクを出さない", () => {
+    render(ReleaseNotesPage());
     expect(within(section("v0.0.3")).queryByRole("link")).toBeNull();
   });
 
   describe("X で共有", () => {
     const SHARE = /X で共有/;
 
-    it("管理者で公開の URL がある_共有できる版にだけ_X の投稿画面を新しいタブで開くリンクを出す", async () => {
-      isAdminRequest.mockResolvedValue(true);
+    it("公開の URL がある_ログインの有無にかかわらず共有できる版にだけ_X の投稿画面を新しいタブで開くリンクを出す", () => {
       vi.stubEnv("SITE_URL", "https://example.com");
-      render(await ReleaseNotesPage());
+      render(ReleaseNotesPage());
       const links = screen.getAllByRole("link", { name: SHARE });
       expect(links).toHaveLength(1);
       const link = within(section("v0.0.3")).getByRole("link", { name: "v0.0.3 を X で共有(新しいタブで開きます)" });
@@ -92,16 +86,9 @@ describe("ReleaseNotesPage", () => {
       expect(link.getAttribute("rel")).toBe("noopener noreferrer");
     });
 
-    it("管理者でない_どの版にも出さない", async () => {
-      vi.stubEnv("SITE_URL", "https://example.com");
-      render(await ReleaseNotesPage());
-      expect(screen.queryByRole("link", { name: SHARE })).toBeNull();
-    });
-
-    it("管理者でも公開の URL がない_出さない", async () => {
-      isAdminRequest.mockResolvedValue(true);
+    it("公開の URL がない_出さない", () => {
       vi.stubEnv("SITE_URL", "");
-      render(await ReleaseNotesPage());
+      render(ReleaseNotesPage());
       expect(screen.queryByRole("link", { name: SHARE })).toBeNull();
     });
   });
