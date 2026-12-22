@@ -7,6 +7,7 @@ import { formatCheckedDate } from "@/components/exam-info.tsx";
 import { Notice } from "@/components/notice.tsx";
 import { domainColorClasses } from "@/lib/domain-color.ts";
 import { fetchBookmarks, fetchReview } from "@/lib/history/client.ts";
+import { isExamEnded } from "@/lib/last-exam-date.ts";
 import { changePrefs } from "@/lib/prefs-client.ts";
 import {
   activeTargetOf,
@@ -401,8 +402,9 @@ export function ModeSelect({
         ) : null}
         {exam.info?.lastExamDate ? (
           <Notice kind="info">
-            この版({exam.edition ?? exam.examCode})の試験は、{formatCheckedDate(exam.info.lastExamDate)}
-            まで受験できます。それ以降は新しい版に切り替わります。
+            {isExamEnded(exam.info.lastExamDate)
+              ? `この版(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}で受験が終わりました。問題とこれまでの記録は、引き続き使えます。`
+              : `この版(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}まで受験できます。それ以降は新しい版に切り替わります。`}
           </Notice>
         ) : null}
         <div className="flex flex-wrap gap-4 pt-1 text-sm">

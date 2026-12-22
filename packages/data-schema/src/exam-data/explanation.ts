@@ -98,8 +98,7 @@ function choiceTextKey(text: string): string {
 
 /** 誤りの理由の節の部分。choice は選択肢の文の段落と、次の理由の段落の組。text は組にできない段落 */
 export type WrongReasonBlock =
-  | { type: "text"; text: string }
-  | { type: "choice"; choiceKey: string; choiceText: string; reason: string };
+  { type: "text"; text: string } | { type: "choice"; choiceKey: string; choiceText: string; reason: string };
 
 /** 誤りの理由の節: 選択肢の文の段落と、次の理由の段落を組にする。組にできない段落は、普通の段落のまま */
 export function pairChoices(paragraphs: readonly string[], choices: readonly ChoiceLike[]): WrongReasonBlock[] {

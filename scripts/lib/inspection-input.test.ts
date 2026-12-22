@@ -1,10 +1,10 @@
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { INSPECT_PART_LINES, splitDiff } from "./inspection-input.ts";
+import { repoTemplates } from "./repo-template.ts";
 
 const script = fileURLToPath(new URL("../prepare-inspection.ts", import.meta.url));
 const ledgerScript = fileURLToPath(new URL("../inspection-ledger.ts", import.meta.url));
@@ -16,18 +16,19 @@ function git(cwd: string, ...args: string[]): string {
   return r.stdout.trim();
 }
 
-function makeRepo(): string {
-  const dir = mkdtempSync(join(tmpdir(), "inspect-"));
-  git(dir, "init", "-q", "-b", "work");
-  git(dir, "config", "user.email", NOREPLY);
-  git(dir, "config", "user.name", "tester");
-  writeFileSync(join(dir, "a.txt"), "first\n");
-  git(dir, "add", "-A");
-  git(dir, "commit", "-q", "-m", "chore: first");
-  writeFileSync(join(dir, "a.txt"), "first\nsecond\n");
-  git(dir, "add", "-A");
-  return dir;
-}
+const fromTemplate = repoTemplates("inspect-");
+
+const makeRepo = (): string =>
+  fromTemplate("base", (dir) => {
+    git(dir, "init", "-q", "-b", "work");
+    git(dir, "config", "user.email", NOREPLY);
+    git(dir, "config", "user.name", "tester");
+    writeFileSync(join(dir, "a.txt"), "first\n");
+    git(dir, "add", "-A");
+    git(dir, "commit", "-q", "-m", "chore: first");
+    writeFileSync(join(dir, "a.txt"), "first\nsecond\n");
+    git(dir, "add", "-A");
+  });
 
 const run = (dir: string, ...args: string[]) =>
   spawnSync("node", [script, ...args], { cwd: dir, encoding: "utf8", env: { ...process.env, CI: "1" } });
@@ -162,14 +163,17 @@ describe("prepare-inspection", () => {
 
   describe("マージの途中", () => {
     const NOT_CONFLICT = "own.txt";
+    type MergeOptions = { conflict: boolean; published: boolean | "none" };
 
     /**
      * 作業のブランチ(work)に、別のブランチ(incoming)を取り込むマージを、コミットの前の状態で作る。
      * incoming は pub.txt を足す。conflict なら、両方が a.txt の同じ行を変えて競合させ、解消の内容(resolved-line)をステージする。
      * published が真なら、origin/main が incoming を指す(公開済み)。偽なら、origin/main は取り込む前の基点を指す。
      */
-    function makeMerge(options: { conflict: boolean; published: boolean | "none" }): string {
-      const dir = mkdtempSync(join(tmpdir(), "inspect-merge-"));
+    const makeMerge = (options: MergeOptions): string =>
+      fromTemplate(`merge-${options.conflict}-${options.published}`, (dir) => buildMerge(dir, options));
+
+    function buildMerge(dir: string, options: MergeOptions): void {
       git(dir, "init", "-q", "-b", "work");
       git(dir, "config", "user.email", NOREPLY);
       git(dir, "config", "user.name", "tester");
@@ -191,7 +195,6 @@ describe("prepare-inspection", () => {
       git(dir, "add", "-A");
       git(dir, "commit", "-q", "-m", "chore: work");
       spawnSync("git", ["merge", "--no-commit", "--no-ff", "incoming"], { cwd: dir, encoding: "utf8" });
-      return dir;
     }
 
     const resolve = (dir: string) => {

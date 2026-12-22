@@ -3,8 +3,7 @@ import { requestJson } from "@/lib/api/client.ts";
 import { messageFor } from "./messages.ts";
 
 export type PostResult =
-  | { ok: true; data: Record<string, unknown> }
-  | { ok: false; status: number; code: string; message: string };
+  { ok: true; data: Record<string, unknown> } | { ok: false; status: number; code: string; message: string };
 
 /** 認証 API への POST。失敗は、画面に出してよい文言にして返す(通信の失敗も含む)。 */
 export async function postJson(path: string, body: unknown): Promise<PostResult> {

@@ -76,10 +76,7 @@ export type CandidatesOutput = z.infer<typeof CandidatesOutputSchema>;
 
 /** 候補を落とす理由のコード(URL の形の理由は contract の sourceUrlReason と同じ) */
 export type DropReason =
-  | "host-not-allowed"
-  | "already-in-plan"
-  | "duplicate"
-  | NonNullable<ReturnType<typeof sourceUrlReason>>;
+  "host-not-allowed" | "already-in-plan" | "duplicate" | NonNullable<ReturnType<typeof sourceUrlReason>>;
 
 export interface FilteredItem {
   domain: string;

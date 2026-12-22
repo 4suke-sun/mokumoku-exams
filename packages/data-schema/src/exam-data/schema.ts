@@ -261,13 +261,7 @@ export const REFERENCE_HOST_VENDORS: Readonly<Record<string, readonly string[]>>
 
 /** 出典の URL を落とす理由のコード。値は含めない */
 export type SourceUrlReason =
-  | "not-https"
-  | "malformed"
-  | "userinfo"
-  | "port"
-  | "query"
-  | "fragment"
-  | "host-not-allowed";
+  "not-https" | "malformed" | "userinfo" | "port" | "query" | "fragment" | "host-not-allowed";
 
 const SOURCE_URL_MESSAGES: Record<SourceUrlReason, string> = {
   "not-https": "https で始まる URL ではありません",

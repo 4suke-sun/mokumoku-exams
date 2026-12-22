@@ -160,6 +160,41 @@ test("資格の一覧から出題と結果まで_通して進める", async ({ p
   await expect(page.locator("main")).toContainText("正答");
 });
 
+test("スマートフォンの幅で横に長いコードを含む設問_画面の幅に収まり_解説と同じ幅になる", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await stubHistory(page);
+  await page.route("**/api/questions", async (route) => {
+    const response = await route.fetch();
+    const body = (await response.json()) as { questions: { questionText: string }[] };
+    for (const question of body.questions) {
+      question.questionText = `次のコードを読んでください。\n\n\`\`\`sql\n${"x".repeat(60)}\n\`\`\``;
+    }
+    await route.fulfill({ response, json: body });
+  });
+  await login(page);
+  await page.goto("/exams/EX-SMP-XX");
+  await checkUntilChecked(page.getByRole("radio", { name: /^1 問ごと/ }));
+  const mode = page.getByRole("button", { name: "通常出題" });
+  await expect(async () => {
+    await mode.click();
+    await expect(mode).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
+  }).toPass();
+  await clickUntilUrl(page, page.getByRole("button", { name: "出題を始める" }), /\/exams\/EX-SMP-XX\/play/);
+
+  // 自由記述の問題は、選択肢を持たないので飛ばす
+  const choice = page.locator("fieldset input").first();
+  await expect(page.locator("#question-text pre")).toBeVisible();
+  while ((await choice.count()) === 0) await page.getByRole("button", { name: "回答せずに次へ" }).click();
+  await checkUntilChecked(choice);
+  await page.getByRole("button", { name: "回答する" }).click();
+  const explanation = page.locator("details", { hasText: "解説を見る" }).first();
+  await expect(explanation).toBeVisible();
+
+  const width = async (target: Locator) => Math.round((await target.boundingBox())?.width ?? 0);
+  expect(await width(page.locator("fieldset", { has: page.locator("#question-text") }))).toBe(await width(explanation));
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
 test("版ごとの公開ページとカード画像_ログインなしで開け_共有のボタンは出ない", async ({ page, request }) => {
   await page.goto("/release-notes/v0.96.0");
   await expect(page.getByRole("heading", { level: 1, name: "v0.96.0 のリリースノート" })).toBeVisible();

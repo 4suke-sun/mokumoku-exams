@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { DomainBars } from "@/components/domain-bars.tsx";
 import { domainColorClasses } from "@/lib/domain-color.ts";
+import { isExamEnded } from "@/lib/last-exam-date.ts";
 import { passLinePercent } from "@/lib/quiz.ts";
 import type { PublishedExam } from "@/lib/types.ts";
 
@@ -28,6 +29,13 @@ export function formatFee(fee: { amount: number; currency: string; note?: string
 
 type Row = { label: string; value: string };
 
+/** 受験できる最終日の行。過ぎていれば、受験が終わったことを示す */
+function lastExamRow(date: string): Row {
+  return isExamEnded(date)
+    ? { label: "受験の最終日", value: `${formatCheckedDate(date)}(受験は終わりました)` }
+    : { label: "受験できる最終日", value: formatCheckedDate(date) };
+}
+
 /**
  * 資格の情報ページ。受ける前に、試験の概要を 1 画面で確かめられるようにする。
  * 持たない項目は出さない(空欄にしない)。公式の情報は、確認した日を添える。
@@ -44,7 +52,7 @@ export function ExamInfo({ exam, questionCount, choiceCount, unitCount }: Props)
     ...(info?.languages ? [{ label: "受験できる言語", value: info.languages.join("、") }] : []),
     ...(info?.fee ? [{ label: "受験料", value: formatFee(info.fee) }] : []),
     ...(info?.validityYears ? [{ label: "認定の有効期間", value: `${info.validityYears} 年` }] : []),
-    ...(info?.lastExamDate ? [{ label: "受験できる最終日", value: formatCheckedDate(info.lastExamDate) }] : []),
+    ...(info?.lastExamDate ? [lastExamRow(info.lastExamDate)] : []),
     ...(exam.level ? [{ label: "レベル", value: exam.level }] : []),
   ];
   const domainRows = exam.domains.map((domain) => {
