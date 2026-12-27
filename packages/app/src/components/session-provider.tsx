@@ -1,11 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { fetchSession, postJson } from "@/lib/auth/client.ts";
 import { refreshDelayMs } from "@/lib/auth/refresh.ts";
 import { syncPrefs } from "@/lib/prefs-client.ts";
-import { setStorageOwner, storageOwner } from "@/lib/storage.ts";
+import { GUEST_OWNER, setStorageOwner, storageOwner } from "@/lib/storage.ts";
 
 export type SessionState =
   | { status: "loading" }
@@ -28,6 +28,7 @@ export function useSession(): Value {
 /** ログイン状態を持ち、期限の前にトークンを更新する。更新できなければ、ログイン画面へ戻す。 */
 export function SessionProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [state, setState] = useState<SessionState>({ status: "loading" });
   const wasSignedIn = useRef(false);
 
@@ -39,8 +40,9 @@ export function SessionProvider({ children }: { children: ReactNode }) {
       if (storageOwner() === undefined) setStorageOwner(null);
       return;
     }
-    // 端末の記録は、この印のアカウントの分だけを読み書きする(storage.ts の browserStore)
-    setStorageOwner(info.signedIn ? (info.owner ?? null) : null);
+    // 端末の記録は、この印のアカウント(ログインしていなければゲスト)の分だけを読み書きする(storage.ts の browserStore)。
+    // ログインが切れたときは、ログインの画面へ移り終えるまで、印のない状態にする(いまの画面が、アカウントの記録をゲストとして書かないように)
+    setStorageOwner(info.signedIn ? (info.owner ?? null) : wasSignedIn.current ? null : GUEST_OWNER);
     if (info.signedIn) {
       wasSignedIn.current = true;
       setState({ status: "signed-in", email: info.email, expiresAt: info.expiresAt, isAdmin: info.isAdmin === true });
@@ -66,6 +68,12 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     void reload();
   }, [reload]);
+
+  // ログアウトか期限切れのあと、ログインの画面へ移り終えたら、ゲストになる
+  const signedOut = state.status === "signed-out";
+  useEffect(() => {
+    if (signedOut && pathname === "/login") setStorageOwner(GUEST_OWNER);
+  }, [signedOut, pathname]);
 
   // ログインしたら(ページを開き直したときも)、アカウントの表示の設定を、端末に反映する(別の端末で選んだ設定を引き継ぐ)。
   // 反映のあと、サーバーが次の描画から設定を使えるよう、アカウントの設定の Cookie は、この取得の応答で付く。

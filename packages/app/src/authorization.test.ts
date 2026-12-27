@@ -33,7 +33,14 @@ import {
   FAKE_USER_PHRASE,
   fakeSub,
 } from "@/lib/auth/fake.ts";
-import { isPublicPath, PUBLIC_AUTH_API_PATHS, PUBLIC_FILE_PATHS, PUBLIC_PAGE_PATHS } from "@/lib/auth/guard.ts";
+import {
+  GUEST_API_PATHS,
+  isGuestPath,
+  isPublicPath,
+  PUBLIC_AUTH_API_PATHS,
+  PUBLIC_FILE_PATHS,
+  PUBLIC_PAGE_PATHS,
+} from "@/lib/auth/guard.ts";
 import { getAuthProvider, getUserAdmin } from "@/lib/auth/index.ts";
 import { withTokenCookies } from "@/lib/auth/session.ts";
 import { SUB_PATTERN } from "@/lib/auth/verify.ts";
@@ -51,6 +58,9 @@ vi.mock("next/headers", () => ({ headers: vi.fn() }));
 const APP_DIR = join(dirname(fileURLToPath(import.meta.url)), "app");
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 
+/** 動的な部分(`[code]` など)の例の値。ゲストの画面は、ID の形と照合するので、形の合う値にする */
+const SAMPLE_SEGMENTS: Record<string, string> = { "[code]": "EX-SMP-XX", "[id]": "SAMPLE-0001" };
+
 /** 版ごとの公開ページ(`[version]`)の例の値。版の形でなければ、公開の経路にならない */
 const SAMPLE_VERSION = "v1.2.3";
 
@@ -64,7 +74,7 @@ function routesOf(...fileNames: string[]): string[] {
         const segments = relative(APP_DIR, dir)
           .split(sep)
           .filter((s) => s !== "" && !/^\(.*\)$/.test(s))
-          .map((s) => (s === "[version]" ? SAMPLE_VERSION : /^\[.+\]$/.test(s) ? "sample" : s));
+          .map((s) => (s === "[version]" ? SAMPLE_VERSION : /^\[.+\]$/.test(s) ? (SAMPLE_SEGMENTS[s] ?? "sample") : s));
         found.push(`/${segments.join("/")}`);
       }
     }
@@ -98,48 +108,51 @@ function filesOf(): string[] {
 const PUBLIC_PAGES = ["/contact", "/forgot-password", "/help", "/login", "/privacy", "/release-notes", "/signup"];
 /** ログインなしで開ける、版ごとの公開ページと、共有のカード画像(X が読む)。版の形の経路だけが公開になる */
 const PUBLIC_SHARE_ROUTES = [`/release-notes/${SAMPLE_VERSION}`, `/release-notes/${SAMPLE_VERSION}/card`];
-const PROTECTED_PAGES = [
+/** ログインしていない利用者(ゲスト)も開ける画面。入口は、トークンがあれば検証と更新をしてから通す */
+const GUEST_PAGES = [
   "/",
-  "/account",
   "/achievements",
+  "/bookmarks",
+  "/exams",
+  "/exams/EX-SMP-XX",
+  "/exams/EX-SMP-XX/cards",
+  "/exams/EX-SMP-XX/code-drill",
+  "/exams/EX-SMP-XX/code-drill/SAMPLE-0001",
+  "/exams/EX-SMP-XX/dashboard",
+  "/exams/EX-SMP-XX/info",
+  "/exams/EX-SMP-XX/notebook",
+  "/exams/EX-SMP-XX/notebook/sample",
+  "/exams/EX-SMP-XX/notebook/sample/sample",
+  "/exams/EX-SMP-XX/play",
+  "/exams/EX-SMP-XX/result",
+  "/exams/EX-SMP-XX/sections",
+  "/exams/EX-SMP-XX/study",
+  "/exams/EX-SMP-XX/study/domains/sample",
+  "/exams/EX-SMP-XX/study/sample",
+  "/review",
+];
+const PROTECTED_PAGES = [
+  "/account",
   "/admin",
   "/admin/preview",
-  "/admin/preview/sample",
-  "/admin/preview/sample/code-drill",
-  "/admin/preview/sample/code-drill/sample",
-  "/admin/preview/sample/notebook",
-  "/admin/preview/sample/notebook/sample",
-  "/admin/preview/sample/notebook/sample/sample",
-  "/bookmarks",
+  "/admin/preview/EX-SMP-XX",
+  "/admin/preview/EX-SMP-XX/code-drill",
+  "/admin/preview/EX-SMP-XX/code-drill/SAMPLE-0001",
+  "/admin/preview/EX-SMP-XX/notebook",
+  "/admin/preview/EX-SMP-XX/notebook/sample",
+  "/admin/preview/EX-SMP-XX/notebook/sample/sample",
   "/contact/question",
-  "/exams",
-  "/exams/sample",
-  "/exams/sample/cards",
-  "/exams/sample/code-drill",
-  "/exams/sample/code-drill/sample",
-  "/exams/sample/dashboard",
-  "/exams/sample/info",
-  "/exams/sample/notebook",
-  "/exams/sample/notebook/sample",
-  "/exams/sample/notebook/sample/sample",
-  "/exams/sample/play",
-  "/exams/sample/result",
-  "/exams/sample/sections",
-  "/exams/sample/study",
-  "/exams/sample/study/domains/sample",
-  "/exams/sample/study/sample",
-  "/review",
 ];
 /** 保護される画面のうち、管理者だけが開けるもの */
 const ADMIN_PAGES = [
   "/admin",
   "/admin/preview",
-  "/admin/preview/sample",
-  "/admin/preview/sample/code-drill",
-  "/admin/preview/sample/code-drill/sample",
-  "/admin/preview/sample/notebook",
-  "/admin/preview/sample/notebook/sample",
-  "/admin/preview/sample/notebook/sample/sample",
+  "/admin/preview/EX-SMP-XX",
+  "/admin/preview/EX-SMP-XX/code-drill",
+  "/admin/preview/EX-SMP-XX/code-drill/SAMPLE-0001",
+  "/admin/preview/EX-SMP-XX/notebook",
+  "/admin/preview/EX-SMP-XX/notebook/sample",
+  "/admin/preview/EX-SMP-XX/notebook/sample/sample",
 ];
 /** 保護される API のうち、管理者だけが呼べるもの */
 const ADMIN_APIS = ["/api/admin/users", "/api/admin/users/disable"];
@@ -155,6 +168,8 @@ const PUBLIC_APIS = [
   "/api/auth/session",
   "/api/auth/sign-up",
 ];
+/** ログインしていない利用者(ゲスト)も呼べる、認証以外の API */
+const GUEST_APIS = ["/api/questions"];
 const PROTECTED_APIS = [
   "/api/admin/users",
   "/api/admin/users/disable",
@@ -174,7 +189,6 @@ const PROTECTED_APIS = [
   "/api/history/stats",
   "/api/push/subscription",
   "/api/push/test",
-  "/api/questions",
 ];
 const PUBLIC_FILES = [
   "/brand/logo-full.png",
@@ -202,7 +216,7 @@ describe("経路の一覧", () => {
   it("画面の経路_一覧と過不足なく一致する(新しい画面は一覧に足すまで落ちる)", () => {
     const pages = routesOf("page.tsx");
     expect(pages.filter((path) => !PUBLIC_SHARE_ROUTES.includes(path))).toEqual(
-      [...PUBLIC_PAGES, ...PROTECTED_PAGES].sort(),
+      [...PUBLIC_PAGES, ...GUEST_PAGES, ...PROTECTED_PAGES].sort(),
     );
     expect(pages.filter((path) => PUBLIC_SHARE_ROUTES.includes(path))).toEqual([PUBLIC_SHARE_ROUTES[0]]);
   });
@@ -210,7 +224,7 @@ describe("経路の一覧", () => {
   it("API の経路_一覧と過不足なく一致する(新しい API は一覧に足すまで落ちる)", () => {
     const routes = routesOf("route.ts", "route.tsx");
     expect(routes.filter((path) => !PUBLIC_SHARE_ROUTES.includes(path))).toEqual(
-      [...PUBLIC_APIS, ...PROTECTED_APIS].sort(),
+      [...PUBLIC_APIS, ...GUEST_APIS, ...PROTECTED_APIS].sort(),
     );
     expect(routes.filter((path) => PUBLIC_SHARE_ROUTES.includes(path))).toEqual([PUBLIC_SHARE_ROUTES[1]]);
   });
@@ -221,6 +235,40 @@ describe("経路の一覧", () => {
     expect(open).toEqual([...PUBLIC_PAGES, ...PUBLIC_APIS, ...PUBLIC_SHARE_ROUTES].sort());
     expect(new Set(PUBLIC_AUTH_API_PATHS)).toEqual(new Set(PUBLIC_APIS));
     expect(new Set(PUBLIC_PAGE_PATHS)).toEqual(new Set(PUBLIC_PAGES));
+  });
+
+  it("ゲストも使える経路_一覧に挙げた画面と API だけで_公開の経路とは重ならない", () => {
+    const allPaths = [...routesOf("page.tsx"), ...routesOf("route.ts", "route.tsx")];
+    expect(allPaths.filter((path) => isGuestPath(path)).sort()).toEqual([...GUEST_PAGES, ...GUEST_APIS].sort());
+    expect([...GUEST_API_PATHS]).toEqual(GUEST_APIS);
+    for (const path of [...GUEST_PAGES, ...GUEST_APIS]) expect(isPublicPath(path), path).toBe(false);
+  });
+
+  it("ゲストの画面に似た経路_ゲストに開かない", () => {
+    for (const path of [
+      "",
+      "//",
+      "/exams/",
+      "/exams//play",
+      "/exams/sample",
+      "/exams/ex-smp-xx",
+      "/exams/EX-SMP-XX/",
+      "/exams/EX-SMP-XX/play/",
+      "/exams/EX-SMP-XX/other",
+      "/exams/EX-SMP-XX/play/x",
+      "/exams/EX-SMP-XX/code-drill/x",
+      "/exams/EX-SMP-XX/notebook/a/b/c",
+      "/exams/EX-SMP-XX/../../admin",
+      "/exams/EX-SMP-XX%2f..%2fadmin",
+      "/exams/EX-SMP-XX\\play",
+      "/Exams",
+      "/review/x",
+      "/api/questions/",
+      "/api/questions/x",
+      "/api/history/results",
+    ]) {
+      expect(isGuestPath(path), path).toBe(false);
+    }
   });
 
   it("ログインなしで取れるファイル_一覧と過不足なく一致する(新しいファイルは一覧に足すまで落ちる)", () => {
@@ -305,6 +353,17 @@ describe("認可: 未ログインの拒否", () => {
       expect(response.status, path).toBe(307);
       expect(new URL(response.headers.get("location") ?? "").pathname).toBe("/login");
     }
+  });
+
+  it("ゲストの画面と API_未ログインでも偽のトークンでも入口(proxy)を通る", async () => {
+    for (const path of GUEST_PAGES) {
+      for (const cookie of [undefined, "mokumoku_id=forged; mokumoku_access=forged"]) {
+        const response = await proxy(request(path, { cookie }));
+        expect(response.headers.get("location"), path).toBeNull();
+        expect(response.status, path).toBe(200);
+      }
+    }
+    for (const path of GUEST_APIS) expect((await proxy(request(path, { method: "POST" }))).status, path).toBe(200);
   });
 
   it("公開のファイル_未ログインでも入口(proxy)を通る", async () => {
@@ -393,12 +452,13 @@ describe("認可: 未ログインの拒否", () => {
     expect((await pushTestRoute.POST(request("/api/push/test", { method: "POST", body: {} }))).status).toBe(401);
   });
 
-  it("問題の API 本体_入口を通らなくても未ログインを断り_問題と正解を返さない", async () => {
-    const response = await questionsRoute.POST(
-      request("/api/questions", { method: "POST", body: { examCode: "EX-SMP-XX", questionIds: ["SAMPLE-0001"] } }),
-    );
-    expect(response.status).toBe(401);
-    expect(await response.text()).not.toContain("correctAnswers");
+  it("問題の API 本体_未ログインでも公開中の資格の問題を返し_公開中でない資格は断る", async () => {
+    const ask = (examCode: string) =>
+      questionsRoute.POST(
+        request("/api/questions", { method: "POST", body: { examCode, questionIds: ["SAMPLE-0001"] } }),
+      );
+    expect((await ask("EX-SMP-XX")).status).toBe(200);
+    expect((await ask("AA-NONE-X01")).status).toBe(400);
   });
 
   it("送信フォームの API 本体_入口を通らなくても未ログインを断る(二重の防御)", async () => {
@@ -448,6 +508,7 @@ describe("認可: 未ログインの拒否", () => {
     expect(methods(pushSubscriptionRoute).sort()).toEqual(["DELETE", "PUT"]);
     expect(methods(pushTestRoute)).toEqual(["POST"]);
     expect(methods(feedbackRoute)).toEqual(["POST"]);
+    expect(methods(questionsRoute)).toEqual(["POST"]);
   });
 });
 

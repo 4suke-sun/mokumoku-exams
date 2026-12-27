@@ -3,17 +3,11 @@ import type { GuardDeps } from "@/lib/auth/guard.ts";
 import { json } from "@/lib/auth/handlers.ts";
 import { MAX_PREFS_BODY_BYTES, PrefsSchema } from "@/lib/prefs.ts";
 import { prefsSetCookie } from "@/lib/prefs-cookie.ts";
-import { type GradableQuestion, isQuestionCorrect } from "@/lib/quiz.ts";
-import type { Result } from "@/lib/storage.ts";
+import type { GradableQuestion } from "@/lib/quiz.ts";
 import { examNotebookEntries } from "./notebook-units.ts";
 import { examQuestions } from "./questions.ts";
-import {
-  type DayTally,
-  type HistoryRepository,
-  type QuestionOutcome,
-  RESULTS_PAGE_SIZE,
-  type ReviewChange,
-} from "./repository.ts";
+import { type HistoryRepository, RESULTS_PAGE_SIZE } from "./repository.ts";
+import { outcomesOf, reviewChangeOf, tallyOf } from "./rules.ts";
 import {
   apiResultSchema,
   BookmarkChangeSchema,
@@ -48,42 +42,6 @@ export type HistoryDeps = {
   /** 既定は data/ の体系ノート */
   notebookEntries?: NotebookEntrySource;
 };
-
-/**
- * 結果を、サーバーの問題データで採点し直して、復習プールの変更にする(端末から送られた正誤は使わない)。
- * 判定は、画面の採点と同じ関数(自由記述は採点基準の判定)。
- * 未回答は不正解として数える。自信なしの印を付けた問題は、正解でも復習に残す(`wrong` に入れる)。
- * いまのデータにない問題は、どちらにも入れない。
- */
-export function reviewChangeOf(result: Result, questions: readonly GradableQuestion[]): ReviewChange {
-  const byId = new Map(questions.map((q) => [q.questionId, q]));
-  const change = { wrong: [] as string[], correct: [] as string[], at: result.finishedAt };
-  result.questionIds.forEach((id, index) => {
-    const question = byId.get(id);
-    if (!question) return;
-    const correct = isQuestionCorrect(question, result.answers, result.textAnswers);
-    const unsure = result.unsure?.[index] === true;
-    (correct && !unsure ? change.correct : change.wrong).push(id);
-  });
-  return change;
-}
-
-/** 採点し直した、問題ごとの正誤(自信なしの印によらない)。いまのデータにない問題は含めない。同じ問題は 1 回だけ */
-export function outcomesOf(result: Result, questions: readonly GradableQuestion[]): QuestionOutcome[] {
-  const byId = new Map(questions.map((q) => [q.questionId, q]));
-  return [...new Set(result.questionIds)].flatMap((id) => {
-    const question = byId.get(id);
-    return question
-      ? [{ questionId: id, correct: isQuestionCorrect(question, result.answers, result.textAnswers) }]
-      : [];
-  });
-}
-
-/** 採点し直した結果の学習量(正答数は、自信なしの印によらず、正誤で数える)。いまのデータにない問題は数えない。 */
-export function tallyOf(result: Result, questions: readonly GradableQuestion[]): DayTally {
-  const change = reviewChangeOf({ ...result, unsure: undefined }, questions);
-  return { answered: change.wrong.length + change.correct.length, correct: change.correct.length };
-}
 
 /**
  * 自分の結果を、資格ごとに新しい順で返す。1 回に `RESULTS_PAGE_SIZE` 件まで。続きがあるかもしれないときは、

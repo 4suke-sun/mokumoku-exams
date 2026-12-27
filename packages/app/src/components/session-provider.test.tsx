@@ -2,14 +2,15 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { browserStore, saveSession, setStorageOwner, storageOwner } from "@/lib/storage.ts";
+import { browserStore, GUEST_OWNER, saveSession, setStorageOwner, storageOwner } from "@/lib/storage.ts";
 import { AuthStatus } from "./auth-status.tsx";
 import { SessionProvider } from "./session-provider.tsx";
 
 const push = vi.fn();
 // 本物のルーターと同じく、描画のたびに同じオブジェクトを返す
 const router = { push, refresh: vi.fn() };
-vi.mock("next/navigation", () => ({ useRouter: () => router }));
+let pathname = "/";
+vi.mock("next/navigation", () => ({ useRouter: () => router, usePathname: () => pathname }));
 
 // 更新の時刻は「期限の 5 分前」。期限を 5 分の少し先にして、短い待ちで更新を起こす
 const exp = () => Date.now() / 1000 + 300.05;
@@ -22,6 +23,7 @@ function reply(status: number, body: unknown) {
 afterEach(() => {
   vi.unstubAllGlobals();
   push.mockReset();
+  pathname = "/";
 });
 
 const calledPaths = (fetchMock: ReturnType<typeof vi.fn>) => fetchMock.mock.calls.map((c) => c[0]);
@@ -201,5 +203,37 @@ describe("SessionProvider と端末の記録の持ち主", () => {
     await waitFor(() => expect(storageOwner()).toBeNull());
     expect(localStorage.getItem(`mokumoku:v1:${owner}:session:TEST`)).not.toBeNull();
     localStorage.clear();
+  });
+});
+
+describe("SessionProvider とゲスト", () => {
+  const tree = () => (
+    <SessionProvider>
+      <AuthStatus />
+    </SessionProvider>
+  );
+
+  it("セッションの API がログインしていないと答える_ゲストの印にし_ログインの画面へは移さない", async () => {
+    setStorageOwner(undefined);
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(reply(200, { signedIn: false })));
+    render(tree());
+    await waitFor(() => expect(storageOwner()).toBe(GUEST_OWNER));
+    expect(push).not.toHaveBeenCalled();
+  });
+
+  it("ログアウト_ログインの画面へ移り終えるまでは印がなく_移ったらゲストになる", async () => {
+    const fetchMock = vi
+      .fn()
+      .mockResolvedValueOnce(reply(200, { signedIn: true, email: null, expiresAt: far(), owner: "aaaaaaaaaaaaaaaa" }))
+      .mockResolvedValue(reply(200, {}));
+    vi.stubGlobal("fetch", fetchMock);
+    const { rerender } = render(tree());
+    await userEvent.click(await screen.findByRole("button", { name: "ログアウト" }));
+    await waitFor(() => expect(push).toHaveBeenCalledWith("/login"));
+    expect(storageOwner()).toBeNull();
+
+    pathname = "/login";
+    rerender(tree());
+    await waitFor(() => expect(storageOwner()).toBe(GUEST_OWNER));
   });
 });

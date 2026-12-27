@@ -154,7 +154,7 @@ export default function PrivacyPage() {
                 <tr>
                   <td className="border border-line px-2 py-1">ブラウザの保存領域</td>
                   <td className="border border-line px-2 py-1">
-                    資格ごとの学習の記録(解いている途中の状態、結果、段階の到達、セクションの進捗、出題の条件)、表示の設定、解答の表示のしかた、お知らせを読んだか
+                    資格ごとの学習の記録(解いている途中の状態、結果、段階の到達、セクションの進捗、出題の条件。ログインしていないときは、ブックマーク、復習、解答の回数、日ごとの学習量、目標日、体系ノートの完了も)、表示の設定、解答の表示のしかた、お知らせを読んだか
                   </td>
                   <td className="border border-line px-2 py-1">続きから解く、記録を表示する、設定を保つ</td>
                 </tr>

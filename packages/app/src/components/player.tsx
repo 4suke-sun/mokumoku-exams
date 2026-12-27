@@ -271,6 +271,7 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
   async function finish() {
     if (finishing.current) return;
     finishing.current = true;
+    let done = false;
     try {
       const result = resultOf(session, {
         finishedAt: clock(),
@@ -279,17 +280,19 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
         flagged,
       });
       const store = browserStore();
-      if ((await saveFinishedResult(store, result, postServerResult)) === "failed") {
+      const asked = session.questionIds.flatMap((id) => byId.get(id) ?? []);
+      if ((await saveFinishedResult(store, result, (r) => postServerResult(r, asked))) === "failed") {
         // 結果を残せないときは、回答を消さずに、この画面にとどまる
         setSaveFailed(true);
         return;
       }
-      const asked = session.questionIds.flatMap((id) => byId.get(id) ?? []);
       recordSessionChecks(store, session, asked, result.finishedAt, putSectionProgress);
       clearSession(browserStore(), exam.examCode);
+      done = true;
       router.push(resultDetailHref(exam.examCode, result.finishedAt));
     } finally {
-      finishing.current = false;
+      // 採点できたら、結果の画面へ移り終えるまで、もう一度採点しない(同じ出題の結果が 2 件残らないように)
+      finishing.current = done;
     }
   }
 

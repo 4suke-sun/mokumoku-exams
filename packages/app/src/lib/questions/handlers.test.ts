@@ -1,19 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { AuthProvider } from "@/lib/auth/types.ts";
-import type { TokenVerifier } from "@/lib/auth/verify.ts";
 import type { Question } from "@/lib/types.ts";
 import { handleGetQuestions, MAX_QUESTIONS_PER_REQUEST, type QuestionsDeps } from "./handlers.ts";
-
-const verifier: TokenVerifier = {
-  async verifyIdToken(token) {
-    return token.startsWith("token-") ? { sub: token.slice("token-".length), groups: [] } : null;
-  },
-};
-const noRefresh = {
-  async refresh() {
-    throw new Error("unavailable");
-  },
-} as unknown as AuthProvider;
 
 const question = (n: number) =>
   ({
@@ -32,19 +19,18 @@ const question = (n: number) =>
 const pool = [question(1), question(2), question(3)];
 
 const deps = (questions: QuestionsDeps["questions"] = async (code) => (code === "EX-SMP-XX" ? pool : null)) => ({
-  auth: { verifier, provider: noRefresh, secure: false },
   questions,
 });
 
-const post = (body: unknown, cookie = "mokumoku_id=token-user-a") =>
+const post = (body: unknown, headers: Record<string, string> = {}) =>
   new Request("http://localhost/api/questions", {
     method: "POST",
-    headers: { "content-type": "application/json", cookie },
+    headers: { "content-type": "application/json", ...headers },
     body: JSON.stringify(body),
   });
 
 describe("問題の API", () => {
-  it("ログインしている_指定した問題だけを指定の順で返し_いまのデータにない問題は入れない", async () => {
+  it("ログインなし_指定した問題だけを指定の順で返し_いまのデータにない問題は入れない", async () => {
     const response = await handleGetQuestions(
       post({ examCode: "EX-SMP-XX", questionIds: ["SAMPLE-0003", "SAMPLE-0001", "SAMPLE-0009", "SAMPLE-0003"] }),
       deps(),
@@ -54,12 +40,12 @@ describe("問題の API", () => {
     expect(questions.map((q) => q.questionId)).toEqual(["SAMPLE-0003", "SAMPLE-0001"]);
   });
 
-  it("未ログイン_401 で断り_問題を返さない", async () => {
+  it("別サイトからの送信_403 で断り_問題を返さない", async () => {
     const response = await handleGetQuestions(
-      post({ examCode: "EX-SMP-XX", questionIds: ["SAMPLE-0001"] }, ""),
+      post({ examCode: "EX-SMP-XX", questionIds: ["SAMPLE-0001"] }, { "sec-fetch-site": "cross-site" }),
       deps(),
     );
-    expect(response.status).toBe(401);
+    expect(response.status).toBe(403);
     expect(await response.text()).not.toContain("SAMPLE-0001");
   });
 

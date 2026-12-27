@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactLink } from "@/components/contact-link.tsx";
+import { GuestImport } from "@/components/guest-import.tsx";
 import { NavigationProgress } from "@/components/navigation-progress.tsx";
 import { PageFooter, PageMain } from "@/components/page-main.tsx";
 import { SessionProvider } from "@/components/session-provider.tsx";
@@ -83,7 +84,9 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
           <div className="lg:flex lg:items-start lg:gap-4 lg:p-4">
             <SiteNav />
             <div className="min-w-0 flex-1">
-              <PageMain>{children}</PageMain>
+              <PageMain>
+                <GuestImport>{children}</GuestImport>
+              </PageMain>
               <PageFooter>
                 <p>
                   学習用の問題集です。

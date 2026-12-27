@@ -27,11 +27,11 @@ describe("proxy", () => {
   });
 
   it("未ログインで画面を開く_元の場所を付けてログイン画面へ相対のまま移す", async () => {
-    const response = await proxy(request("/exams/EX-SMP-XX?mode=all"));
+    const response = await proxy(request("/contact/question?exam=EX-SMP-XX"));
     expect(response.status).toBe(307);
     // 絶対 URL で返す(Next が同じホストのものを相対の Location に直す)。ホスト以外は、この形になる
     const location = new URL(response.headers.get("location") ?? "");
-    expect(`${location.pathname}${location.search}`).toBe("/login?next=%2Fexams%2FEX-SMP-XX%3Fmode%3Dall");
+    expect(`${location.pathname}${location.search}`).toBe("/login?next=%2Fcontact%2Fquestion%3Fexam%3DEX-SMP-XX");
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
@@ -101,8 +101,18 @@ describe("proxy", () => {
   });
 
   it("壊れたトークン_ログイン画面へ移す", async () => {
-    const response = await proxy(request("/exams", { cookie: "mokumoku_id=forged" }));
+    const response = await proxy(request("/account", { cookie: "mokumoku_id=forged" }));
     expect(response.status).toBe(307);
+  });
+
+  it("ゲストの画面と問題の API_未ログインでも壊れたトークンでも通す", async () => {
+    for (const path of ["/", "/exams/EX-SMP-XX/play", "/review", "/api/questions"]) {
+      for (const cookie of ["", "mokumoku_id=forged"]) {
+        const response = await proxy(request(path, { cookie }));
+        expect(response.status, path).toBe(200);
+        expect(response.headers.get("x-middleware-next"), path).toBe("1");
+      }
+    }
   });
 
   it("認証の設定がない_503 で断る(通す側には倒さない)", async () => {

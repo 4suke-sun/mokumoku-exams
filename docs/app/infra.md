@@ -41,7 +41,7 @@ Cognito に許す操作は、管理者の画面が使う `ListUsers`・`AdminDis
   Lambda には載せません。入口の proxy を通らないので、この 3 つの経路のファイルは、ログインなしで取れます(公開してよいものだけを置きます)。
   `public/` のほかの場所にファイルを足すときは、CloudFront の振り分け(`packages/infra/lib/web-stack.ts` の `PUBLIC_ASSET_PATHS`)にも足します。
 - 問題データ(正解と解説を含む)は、静的ファイルとしては配りません。出題・結果・ブックマークの画面は、開いたあとに、表示に要る問題だけを、
-  ログインが必要な API(`POST /api/questions`)で取ります。
+  API(`POST /api/questions`)で取ります。この API はログインなしでも呼べます([ゲストの仕様](./specs/guest.md))。回数の制限は入れず、予算の通知と、Lambda の同時実行の上限で見ます。
 - それ以外は Lambda の Function URL へ渡します。Function URL は認証なし(`authType: NONE`)で、CloudFront が付ける合言葉のヘッダー(`x-origin-verify`)を、
   アプリ(`packages/app/src/proxy.ts`)が確かめます。合言葉のないリクエスト(Function URL への直接のアクセス)は、403 で断ります。
 - 独自ドメインは任意です。`.env` に値がなければ、CloudFront の標準のドメインで配信します(「独自ドメイン」)。

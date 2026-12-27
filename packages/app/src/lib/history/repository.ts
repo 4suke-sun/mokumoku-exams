@@ -11,7 +11,6 @@ import { EXAM_CODE, QUESTION_ID } from "@mokumoku-exams/data-schema/exam-data/sh
 import { NOTEBOOK_ENTRY_ID, NOTEBOOK_UNIT_ID } from "@mokumoku-exams/data-schema/notebook-data/schema";
 import { z } from "zod";
 import { type Prefs, PrefsSchema } from "@/lib/prefs.ts";
-import { RECENT_STAT_LIMIT } from "@/lib/question-stats.ts";
 import {
   mergeSectionProgress,
   type Result,
@@ -21,7 +20,14 @@ import {
 } from "@/lib/storage.ts";
 import { isValidDate, jstDate, type StudyDay } from "@/lib/study-days.ts";
 import { RESULTS_PAGE_SIZE } from "./limits.ts";
-import { MASTER_STREAK } from "./schema.ts";
+import {
+  addRecent,
+  type DayTally,
+  type QuestionOutcome,
+  type RecentEntry,
+  type ReviewChange,
+  reviewAfterCorrect,
+} from "./rules.ts";
 
 /** 履歴の保存先。利用者の識別子(`sub`)は、検証済みのものだけを渡す。 */
 export interface HistoryRepository {
@@ -108,24 +114,14 @@ export type NotebookEntryCompletion = { unit: string; entry: string; completedAt
 
 export type NotebookRecords = { units: NotebookCompletion[]; entries: NotebookEntryCompletion[] };
 
-/** 1 回の結果の学習量(解いた問題の数と、そのうちの正解の数)。 */
-export type DayTally = { answered: number; correct: number };
-
-/** 復習プールの更新。`at` は、もとにした結果の完了時刻。 */
-export type ReviewChange = { wrong: readonly string[]; correct: readonly string[]; at: string };
-
 /** 復習の項目。`streak` は連続正解の数(古い保存で持たないときは 0) */
 export type ReviewItem = { examCode: string; questionId: string; streak: number; mastered: boolean };
 
+export type { DayTally, QuestionOutcome, ReviewChange };
 export { RESULTS_PAGE_SIZE };
-
-/** 1 回の結果での、1 問の正誤 */
-export type QuestionOutcome = { questionId: string; correct: boolean };
 
 /** 問題ごとの解答回数と、直近の正誤(古い順。true が正解) */
 export type QuestionStat = { questionId: string; count: number; recent: boolean[] };
-
-type RecentEntry = { at: string; correct: boolean };
 
 /** 保存した直近の正誤を読む(壊れた値は除く) */
 function recentOf(value: unknown): RecentEntry[] {
@@ -134,12 +130,6 @@ function recentOf(value: unknown): RecentEntry[] {
     (e): e is RecentEntry =>
       typeof e === "object" && e !== null && typeof e.at === "string" && typeof e.correct === "boolean",
   );
-}
-
-/** 直近の正誤に 1 回分を足す(同じ時刻は足さない)。完了時刻の順に並べ、新しい `RECENT_STAT_LIMIT` 回分を残す */
-export function addRecent(recent: readonly RecentEntry[], entry: RecentEntry): RecentEntry[] | null {
-  if (recent.some((e) => e.at === entry.at)) return null;
-  return [...recent, entry].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0)).slice(-RECENT_STAT_LIMIT);
 }
 
 /** 復習の項目の、連続正解とマスターを読む(古い保存は、連続正解 0・未マスター) */
@@ -413,13 +403,12 @@ export function createDynamoRepository(options: { tableName: string; client: Doc
       await inChunks(change.correct, async (id) => {
         const item = await get(sub, `${prefix}${id}`);
         if (!item) return;
-        const state = reviewStateOf(item);
-        if (state.mastered) return;
-        const streak = state.streak + 1;
+        const next = reviewAfterCorrect(reviewStateOf(item));
+        if (!next) return;
         await put(sub, `${prefix}${id}`, {
           ...item,
-          streak,
-          ...(streak >= MASTER_STREAK ? { mastered: true, masteredAt: change.at } : {}),
+          streak: next.streak,
+          ...(next.mastered ? { mastered: true, masteredAt: change.at } : {}),
         });
       });
     },
@@ -653,10 +642,8 @@ export function createMemoryRepository(): HistoryRepository {
       const own = mapOf(review, sub, examCode);
       for (const id of change.wrong) own.set(id, { streak: 0, mastered: false });
       for (const id of change.correct) {
-        const state = own.get(id);
-        if (!state || state.mastered) continue;
-        const streak = state.streak + 1;
-        own.set(id, { streak, mastered: streak >= MASTER_STREAK });
+        const next = reviewAfterCorrect(own.get(id));
+        if (next) own.set(id, next);
       }
     },
     async removeReview(sub, examCode, questionId) {

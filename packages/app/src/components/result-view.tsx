@@ -9,6 +9,7 @@ import { Confetti } from "@/components/confetti.tsx";
 import { type BarRow, DomainBars } from "@/components/domain-bars.tsx";
 import { EmptyState } from "@/components/empty-state.tsx";
 import { ExplanationView } from "@/components/explanation-view.tsx";
+import { GuestNotice } from "@/components/guest-notice.tsx";
 import { MoreResults } from "@/components/more-results.tsx";
 import { Notice } from "@/components/notice.tsx";
 import { ResultSkeleton } from "@/components/page-skeletons.tsx";
@@ -189,7 +190,7 @@ export function ResultView({ exam, outline }: Props) {
     if (state.status !== "ready" || migration === "busy") return;
     setMigration("busy");
     for (const result of state.pending) {
-      if (!(await postServerResult(result))) {
+      if (!(await postServerResult(result, outline))) {
         setMigration("failed");
         return;
       }
@@ -318,6 +319,7 @@ export function ResultView({ exam, outline }: Props) {
 
   return (
     <section className="space-y-8">
+      <GuestNotice>この結果は、この端末にだけ保存されています。登録すると、ほかの端末でも見られます。</GuestNotice>
       {state.source === "local" ? (
         <Notice kind="info">サーバーに接続できないため、この端末に保存した記録を表示しています。</Notice>
       ) : null}

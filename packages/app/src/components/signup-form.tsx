@@ -6,6 +6,7 @@ import { postJson } from "@/lib/auth/client.ts";
 import { SEND_LIMIT_NOTE } from "@/lib/auth/messages.ts";
 import { navigateWithReload } from "@/lib/auth/navigate.ts";
 import { PASSWORD_RULE_TEXT, passwordProblem } from "@/lib/auth/password.ts";
+import { loginHref } from "@/lib/auth/redirect.ts";
 import { Field, FormError, SubmitButton } from "./form-parts.tsx";
 import { Notice } from "./notice.tsx";
 
@@ -58,7 +59,7 @@ export function ConfirmCodeForm({ email, password, next = "/" }: { email: string
         <h1 className="h1">メールアドレスを確認しました</h1>
         <p className="text-muted">登録したメールアドレスとパスワードで、ログインしてください。</p>
         <Link
-          href="/login"
+          href={loginHref(next)}
           className="inline-block rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
         >
           ログインへ
@@ -86,7 +87,7 @@ export function ConfirmCodeForm({ email, password, next = "/" }: { email: string
         コードを送り直す
       </button>
       <p className="text-sm">
-        <Link href="/login" className="text-primary underline">
+        <Link href={loginHref(next)} className="text-primary underline">
           ログインへ戻る
         </Link>
       </p>
@@ -94,8 +95,8 @@ export function ConfirmCodeForm({ email, password, next = "/" }: { email: string
   );
 }
 
-/** 新規登録: メールアドレスとパスワードを登録し、同じ画面のまま、確認コードの入力に切り替える。 */
-export function SignupForm() {
+/** 新規登録: メールアドレスとパスワードを登録し、同じ画面のまま、確認コードの入力に切り替える。`next` は、登録のあとに移る場所。 */
+export function SignupForm({ next = "/" }: { next?: string }) {
   const [step, setStep] = useState<"register" | "confirm">("register");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -116,7 +117,7 @@ export function SignupForm() {
     setStep("confirm");
   }
 
-  if (step === "confirm") return <ConfirmCodeForm email={email.trim()} password={password} />;
+  if (step === "confirm") return <ConfirmCodeForm email={email.trim()} password={password} next={next} />;
 
   return (
     <form onSubmit={submit} className="space-y-5" noValidate>
@@ -150,7 +151,7 @@ export function SignupForm() {
       <FormError message={error} />
       <SubmitButton busy={busy}>登録する</SubmitButton>
       <p className="text-sm">
-        <Link href="/login" className="text-primary underline">
+        <Link href={loginHref(next)} className="text-primary underline">
           ログインへ戻る
         </Link>
       </p>

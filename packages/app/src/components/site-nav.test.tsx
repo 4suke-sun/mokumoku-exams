@@ -167,3 +167,22 @@ describe("リリースノートの未読の目印", () => {
     expect(screen.queryByText("(新しい更新があります)")).toBeNull();
   });
 });
+
+describe("ゲストの表示", () => {
+  it("ログインしていない_サイドバーとシートに_ゲストの印とログインと新規登録を出し_アカウントとログアウトは出さない", async () => {
+    pathname = "/exams/EX-SMP-XX";
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ ok: true, status: 200, json: async () => ({ signedIn: false }) }),
+    );
+    renderNav();
+    expect(await within(screen.getByTestId("sidebar")).findByText("ゲスト")).toBeTruthy();
+    for (const area of [screen.getByTestId("sidebar"), openSheet()]) {
+      const next = encodeURIComponent("/exams/EX-SMP-XX");
+      expect(within(area).getByRole("link", { name: "ログイン" }).getAttribute("href")).toBe(`/login?next=${next}`);
+      expect(within(area).getByRole("link", { name: "新規登録" }).getAttribute("href")).toBe(`/signup?next=${next}`);
+      expect(within(area).queryByRole("link", { name: "アカウント" })).toBeNull();
+      expect(within(area).queryByRole("button", { name: "ログアウト" })).toBeNull();
+    }
+  });
+});
