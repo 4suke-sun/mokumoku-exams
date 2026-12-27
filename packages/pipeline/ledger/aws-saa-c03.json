@@ -1,0 +1,7352 @@
+{
+  "examCode": "AWS-SAA-C03",
+  "guide": {
+    "agent": {
+      "definitionHash": "6c8e7bcff5f40397d65f6d90eed2cffba5bd4b3587aff43f5d9eb7889d3b4402",
+      "model": "claude-haiku-5-5",
+      "role": "guide-extractor"
+    },
+    "contentHash": "96a76e0e25a15b8167dd808e1ec99dd61fd8790e2772fe42b18c64beea0842e9",
+    "domains": [
+      {
+        "code": "domain1",
+        "name": "安全性の高い構成を設計する",
+        "scope": [
+          "AWS リソースへの安全なアクセスを設計する。複数アカウントの管理、フェデレーション、役割ベースのアクセス制御、リソースポリシーの使い分けなどを扱う",
+          "安全なワークロードとアプリケーションを設計する。ネットワークの構成、外部からの脅威への備え、サービスの統合、外部との接続の保護などを扱う",
+          "データを守るための適切な管理策を決める。暗号化と鍵の管理、データの復旧、保持と分類、ライフサイクル、証明書の更新などを扱う"
+        ],
+        "weight": 0.3
+      },
+      {
+        "code": "domain2",
+        "name": "回復力のあるアーキテクチャを設計する",
+        "scope": [
+          "拡張性があり疎結合な構成を設計する。API、マネージドサービス、コンテナ、サーバーレス、メッセージングなどを、要件に応じて選ぶ",
+          "高可用性と耐障害性のある構成を設計する。災害対策の方式、フェイルオーバー、単一障害点の解消、データの耐久性などを扱う"
+        ],
+        "weight": 0.26
+      },
+      {
+        "code": "domain3",
+        "name": "高性能なアーキテクチャを設計する",
+        "scope": [
+          "高性能でスケールするストレージを選ぶ。ストレージの種類と特性、用途に合ったサービス、将来の拡張への備えを扱う",
+          "高性能で弾力性のあるコンピュートを設計する。コンピュートの選択、スケーリングの指標と条件、サーバーレスやコンテナの使い分けを扱う",
+          "高性能なデータベースを選ぶ。データベースの種類とエンジン、読み取り用の複製、キャッシュの統合などを扱う",
+          "高性能でスケールするネットワークを設計する。エッジのサービス、ネットワーク構成、接続方式、負荷分散の方式などを扱う",
+          "高性能なデータの取り込みと変換の方式を選ぶ。分析・可視化、転送、変換、ストリーミングのサービスと、データレイクの構築などを扱う"
+        ],
+        "weight": 0.24
+      },
+      {
+        "code": "domain4",
+        "name": "コストを最適化したアーキテクチャを設計する",
+        "scope": [
+          "コストを最適化したストレージを設計する。ストレージの階層化、データのライフサイクル、バックアップ、データ移行の方法の選択などを扱う",
+          "コストを最適化したコンピュートを設計する。購入オプション、インスタンスの種類とサイズ、スケーリング、サービスの選択などを扱う",
+          "コストを最適化したデータベースを設計する。データベースの種類とエンジン、保持方針、レプリケーション、移行などを扱う",
+          "コストを最適化したネットワークを設計する。NAT の構成、接続方式、通信料の抑え方、CDN の活用、帯域の割り当てなどを扱う"
+        ],
+        "weight": 0.2
+      }
+    ],
+    "exam": {
+      "passingScore": 720,
+      "questionCount": 65,
+      "scoredQuestionCount": 50,
+      "totalScore": 1000
+    },
+    "excludedServices": [
+      "Amazon Managed Workflows for Apache Airflow (Amazon MWAA)",
+      "Amazon Lightsail",
+      "Amazon RDS on VMware",
+      "AWS CDK",
+      "AWS CloudShell",
+      "AWS CodeArtifact",
+      "AWS CodeBuild",
+      "AWS CodeCommit",
+      "AWS CodeDeploy",
+      "Amazon Corretto",
+      "AWS Fault Injection Service (AWS FIS)",
+      "AWS Tools and SDKs",
+      "Amazon Location Service",
+      "Amazon GameLift",
+      "Apache MXNet on AWS",
+      "AWS Deep Learning AMIs (DLAMI)",
+      "AWS Deep Learning Containers",
+      "Amazon HealthLake",
+      "AWS Inferentia",
+      "Amazon Personalize",
+      "PyTorch on AWS",
+      "TensorFlow on AWS",
+      "AWS Console Mobile Application",
+      "AWS Distro for OpenTelemetry",
+      "AWS Elemental Appliances and Software",
+      "AWS Elemental MediaConnect",
+      "AWS Elemental MediaConvert",
+      "AWS Elemental MediaLive",
+      "AWS Elemental MediaPackage",
+      "AWS Elemental MediaTailor",
+      "Amazon Interactive Video Service (Amazon IVS)",
+      "Migration Evaluator",
+      "AWS Cloud Map",
+      "Amazon Braket",
+      "AWS Ground Station"
+    ],
+    "importedAt": "2026-12-27",
+    "pages": [
+      {
+        "contentHash": "c39ab96e1be867f6caece99175d7a8604e930e6d3ebd6ddf31ab1fbaeb07b8b2",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html"
+      },
+      {
+        "contentHash": "1f314e904c20be19cdc88615ca29402db6af5ab601f4f9a77b7d402b514dd575",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html"
+      },
+      {
+        "contentHash": "476b15db2986b31468c786a7bd41de7aec96f237407af127951af144f8b1f374",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+      },
+      {
+        "contentHash": "8bf61b44b9a24f78ae38be9c1bba4275521eee20fce786295a32823361bf87ff",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html"
+      },
+      {
+        "contentHash": "1f8761654d8df9175120e28fdbb86b53314f57b21c156d7a8ea534034b8bee2b",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-technologies-concepts.html"
+      },
+      {
+        "contentHash": "035512dcfd43d578d11d40d9a23ddee89f41a73f5db1fd59f7f7dd6bd0f5e7ad",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-service-mentions.html"
+      },
+      {
+        "contentHash": "07c566eb371732ae90c8514628d94077f71f40a9d6a47bc653ab51b91932551c",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html"
+      },
+      {
+        "contentHash": "09d7b54409760b6f7290ce710a3df5e4793cb9a9d729e920de7cc0b2a60793fc",
+        "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-out-of-scope-services.html"
+      }
+    ],
+    "services": [
+      "Amazon Athena",
+      "AWS Data Exchange",
+      "AWS Data Pipeline",
+      "Amazon EMR",
+      "AWS Glue",
+      "Amazon Kinesis",
+      "AWS Lake Formation",
+      "Amazon Managed Streaming for Apache Kafka (Amazon MSK)",
+      "Amazon OpenSearch Service",
+      "Amazon Quick",
+      "Amazon Redshift",
+      "Amazon AppFlow",
+      "Amazon EventBridge",
+      "Amazon MQ",
+      "Amazon SNS",
+      "Amazon SQS",
+      "AWS Step Functions",
+      "AWS Budgets",
+      "AWS Cost and Usage Report",
+      "AWS Cost Explorer",
+      "Savings Plans",
+      "AWS Batch",
+      "Amazon EC2",
+      "Amazon EC2 Auto Scaling",
+      "AWS Elastic Beanstalk",
+      "AWS Outposts",
+      "AWS Serverless Application Repository",
+      "VMware Cloud on AWS",
+      "AWS Wavelength",
+      "Amazon ECR",
+      "Amazon ECS",
+      "Amazon ECS Anywhere",
+      "Amazon EKS",
+      "Amazon EKS Anywhere",
+      "Amazon EKS Distro",
+      "Amazon Aurora",
+      "Amazon Aurora Serverless",
+      "Amazon DocumentDB",
+      "Amazon DynamoDB",
+      "Amazon ElastiCache",
+      "Amazon Keyspaces",
+      "Amazon Neptune",
+      "Amazon RDS",
+      "AWS X-Ray",
+      "AWS Amplify",
+      "Amazon API Gateway",
+      "AWS Device Farm",
+      "Amazon Comprehend",
+      "Amazon Lex",
+      "Amazon Polly",
+      "Amazon Rekognition",
+      "Amazon SageMaker AI",
+      "Amazon Textract",
+      "Amazon Transcribe",
+      "Amazon Translate",
+      "AWS Auto Scaling",
+      "AWS CLI",
+      "AWS CloudFormation",
+      "AWS CloudTrail",
+      "Amazon CloudWatch",
+      "AWS Compute Optimizer",
+      "AWS Config",
+      "AWS Control Tower",
+      "AWS Health Dashboard",
+      "AWS License Manager",
+      "Amazon Managed Grafana",
+      "Amazon Managed Service for Prometheus",
+      "AWS Management Console",
+      "AWS Organizations",
+      "AWS Proton",
+      "AWS Service Catalog",
+      "AWS Systems Manager",
+      "AWS Well-Architected Tool",
+      "Amazon Kinesis Video Streams",
+      "AWS Application Discovery Service",
+      "AWS Application Migration Service",
+      "AWS DataSync",
+      "AWS DMS",
+      "AWS Snow Family",
+      "AWS Transfer Family",
+      "AWS Client VPN",
+      "Amazon CloudFront",
+      "AWS Direct Connect",
+      "Elastic Load Balancing (ELB)",
+      "AWS Global Accelerator",
+      "AWS PrivateLink",
+      "Amazon Route 53",
+      "AWS Site-to-Site VPN",
+      "AWS Transit Gateway",
+      "Amazon VPC",
+      "AWS Artifact",
+      "AWS Certificate Manager (ACM)",
+      "AWS CloudHSM",
+      "Amazon Cognito",
+      "Amazon Detective",
+      "AWS Directory Service",
+      "AWS Firewall Manager",
+      "Amazon GuardDuty",
+      "AWS IAM Identity Center",
+      "Amazon Inspector",
+      "AWS KMS",
+      "Amazon Macie",
+      "AWS Network Firewall",
+      "AWS Resource Access Manager (AWS RAM)",
+      "AWS Secrets Manager",
+      "AWS Security Hub",
+      "AWS Shield",
+      "AWS WAF",
+      "IAM",
+      "AWS Fargate",
+      "AWS Lambda",
+      "AWS Backup",
+      "Amazon EBS",
+      "Amazon EFS",
+      "Amazon FSx (for all types)",
+      "Amazon S3",
+      "Amazon S3 Glacier",
+      "AWS Storage Gateway"
+    ],
+    "sourceUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+  },
+  "recheck": {
+    "facts": [],
+    "questions": []
+  },
+  "sources": [
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "200f1b8cc65e0943944bc984531c8cba2956ad2f973d0c7bf5c0de9f5377f508",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Hibernate your Amazon EC2 instance - Amazon Elastic Compute Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Hibernate.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "0739860731ba9f004ca2eff04cc6d763af9d3cbf2ac5cb00fac0c38e468ee08d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Instance store temporary block storage for EC2 instances - Amazon Elastic Compute Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f5853b2a07594233e08a1fe8b55d9130411c2bf4453b4afb136258854a3806fc",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon EC2 billing and purchasing options - Amazon Elastic Compute Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-purchasing-options.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "9cecf5498fe75c531e5443fc0ea213b3a40500a43fb58fc65368fac98e19a6a7",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon EC2 instance types - Amazon Elastic Compute Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "9226eb67ba2ef3565edd4f6fcf21ea1c862ed3e3200d48107cfbc1ae75b232f0",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Placement groups for your Amazon EC2 instances - Amazon Elastic Compute Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/placement-groups.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "73416b2f193e348429031a9b0ea047d9a916b861e657c8433260397cf2046769",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Best practices for Amazon EC2 Spot - Amazon Elastic Compute Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/spot-best-practices.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "dcbb658afe1e1b0d3783677b618acd227a922a5e99c74fc3d3fe129a1b7405ce",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon SQS FIFO queues - Amazon Simple Queue Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c17e08c1fa2a6ab54d96023f538560dfede23c09431c2ef396f369c10e8b3dd1",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Using dead-letter queues in Amazon SQS - Amazon Simple Queue Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f9cdfdef8a3d3a00ca5bed4e8638828a55293fa1af352d52cce9175bbfdff2d9",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon SQS visibility timeout - Amazon Simple Queue Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "e3526cdec56eaff51e33ef24855ff653687a84e2e7eaf79b1330fd7fbd4994c7",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Simple Queue Service? - Amazon Simple Queue Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "6a5de211535fbaafd7a7e3a7b23781626b61df9a547dae7589a8380457e5a043",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon CloudFront? - Amazon CloudFront",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "608de9f5da16e811d46e4ae7adf621a0d41dfd35da58300ecd7634ddb545916a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Serve private content with signed URLs and signed cookies - Amazon CloudFront",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/PrivateContent.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c7082e4bb9e0c4b7bc0b33f436ef2202db348d35fb1230face9f52ca6b1ff2db",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Optimize high availability with CloudFront origin failover - Amazon CloudFront",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/high_availability_origin_failover.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "73c9c1087167a223485671563c45af17d501176bb62f585ccf540184a610f2ac",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Restrict access to an Amazon S3 origin - Amazon CloudFront",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "15f5426cc3301e4a3431f90bb0e5918833aab1f1c2aa31263d6538be616e7291",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Architect for AWS Fargate for Amazon ECS - Amazon Elastic Container Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/AWS_Fargate.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "49acb76f2f2a2bd01deb6cfcbb890a99cbce4a4537cd29f0d701028c8f2afe47",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Elastic Container Service? - Amazon Elastic Container Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d98b5276b7f03947d46bd31aab8b31988017f9b3b525572fb73d4482ac161b50",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon Amazon ECS launch types and capacity providers - Amazon Elastic Container Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-launch-type-comparison.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "bf5da3a057bb084d4911befb48e87580b6e2f94d48ae92a499f25fd1e99b6f8f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Caching strategies for Memcached - Amazon ElastiCache",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "a5632db20365e74433c41870ea65deb9b330958357b3a8f13dd310d8d779a7cf",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon ElastiCache? - Amazon ElastiCache",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ec7c494e3fdc7db68feedaa49a57587c07e48b6f63cbc1cadddc59918524181a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Aurora? - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "06810e60cf52d497058a414fe0c1409bac8309fe5f4e7ed1c8703145ea3d7eb4",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "High availability for Amazon Aurora - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Concepts.AuroraHighAvailability.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "119ffce5b3156f5b7a9bd39a541eb25974dfe1687a19b3de2104e1d9cda0e346",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Using Amazon Aurora Global Database - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "5da5b5af5a372e32ae6d6a7ff209943af48cd33bc8f6667063906794bc8aa9e8",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "How Aurora serverless works - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.how-it-works.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "64c4901c9293f6e7eb0b6a622ce550d7d24d25b0fff6370c6c6d1e1d50c43a22",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Configuring and managing a Multi-AZ deployment for Amazon RDS - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "fbce42468e1138d52d555989e6ea43d35e507dd4e66292a3f559e243999e5b61",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Encrypting Amazon RDS resources - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3357f0954cab98bb578c477bd1bed2a0382de7841212a86800690fda58839dc9",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Working with storage for Amazon RDS DB instances - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_PIOPS.StorageTypes.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "dcb1bdaecd8ea0fb6f83230667a373758dc1dbb972545fdd5eb24d8aab78d31c",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Working with DB instance read replicas - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ae33a18dd3f968d7b1f445db19a86fcea593b81dc648612155dfa786f2e8193f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Introduction to backups - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "329fc1c5a5c39147cd24b0495379d70c80c79cad19e0182fc7f6ef39464b6476",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Reserved DB instances for Amazon RDS - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithReservedDBInstances.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "4fcf1917dc0c31dc47b9acd88bc62bbf2d2e25eb602d4c828c7b0359f5a64e88",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Multi-AZ DB cluster deployments for Amazon RDS - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/multi-az-db-clusters-concepts.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "acaacf6bdf195dd7eb4a251446ff07bcc49483e3aaa68c0d9a954ce77570d36a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon RDS Proxy - Amazon Relational Database Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "476423c7b1d97f237ce49f594eb872ccc974f392bcc3892d22c4712382151666",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon S3 Event Notifications - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "bbfd7d1c24801795108a139c0ca35208ff2b74beab03e61fe005213a49e970f5",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Using Requester Pays general purpose buckets for storage transfers and usage - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "adedaf205b21339d7922cd7b35aab3ce6fc45b8c1cf09f04cf5a9bafac9bf204",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Retaining multiple versions of objects with S3 Versioning - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b3fe02791b4782d15e3f2915ddcd4aaae286e8e1a3460a7558572ad0ad03c4a8",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Blocking public access to your Amazon S3 storage - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "53f79dab45c03b9c6630f706e1e553b19eb4c99231325979bc447f7c9b2a3df4",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Managing access to shared datasets with access points - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "34cc1864d0fb86a1c067e445fea50402f12bfc1702c4f0a9c8e590e5ae47a53e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "How S3 Intelligent-Tiering works - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/intelligent-tiering-overview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "36357d609318e3f1330c65265b85c7e7d061321e58137bbfe7f4f879ad5cb98e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Managing the lifecycle of objects - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "53abc00409600a096c8e0451d4718fd4cbf14649925ede9df8e42da1b8d5db4f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Locking objects with Object Lock - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "92dcff145326e06856fe5e63434ab6b4d80d1b4a4b70feafdf3a2ad96d385586",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Best practices design patterns: optimizing Amazon S3 performance - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/optimizing-performance.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "62b7446a5d64d7bf402d1edac8d59664a95399231a6f85f934dff0dbb08d83c0",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Replicating objects within and across Regions - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1a82100e04b8cf852a63c7bc4f660a264e7f5fa312bfd17661de68c1fb6dc26d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Understanding archive retrieval options - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "e865784615f1b809176e90dd1f3ebf073947b5e4b478d450c6eb030eb3f312cd",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Protecting data with server-side encryption - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/serv-side-encryption.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "0bf34aa40c6b1dbe74aea78e1efd1cba3b579c41630137245e2f9d2815c35375",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Understanding and managing Amazon S3 storage classes - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "960f1ce99312d01fd23ae109835019e8bbdbca5c3a8ddc647aa63cf2f8fb7fed",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Configuring fast, secure file transfers using Amazon S3 Transfer Acceleration - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ae62a4b4450b8516f2a4d306e0d88bdd926bf849085b50e38298a27a08914687",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Download and upload objects with presigned URLs - Amazon Simple Storage Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f23a2f623ae58b3779802cfb050342031c33e32ff3555ba02b4b31309d6b443b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Permissions boundaries for IAM entities - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "89ea33f2631c0099272c1e2fb6299b372d1cf65a8cbbeb73cd40aaa9382df2bc",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Identity-based policies and resource-based policies - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "7e517b50a1ea1cbc9c17cbc6075c340f6e8ed0efb0cf53c9b603a3677c403cc6",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Security best practices in IAM - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "96578ab8ef44d7a6a9cb2e6bfb698cf6cf07bcaf1457184beef24e0845aa8d56",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "IAM roles - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1bd3425352c45348ae5a17f5bf8ece37592560f55e6c8d231e16785ae4546feb",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Access for an IAM user in another AWS account that you own - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_common-scenarios_aws-accounts.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "9508814da50d1073732a90ff24d9f6924e327b013a18f619555032bc5bfeba8e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Identity providers and federation into AWS - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "4dddadd50c06cd3c4258eedaf5a59576e4f5008fc0380243fa2835fe40da5263",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Policy evaluation logic - AWS Identity and Access Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "4a5f02b5739562781aef49687526b7d978a69bb268e921d3b349dc831f0ffd5a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Creating Amazon Route 53 health checks - Amazon Route 53",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "58aa3ac57e3454c2b663188ab5a8225436710d121c23c877ab4da0812890c3c1",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Choosing between alias and non-alias records - Amazon Route 53",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-choosing-alias-non-alias.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ff473d714b7bd46a8ce66b133aa724dbc07c737d321a1ba7e1857dfdc8838816",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Choosing a routing policy - Amazon Route 53",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "51fd2e4c3e963c9e9b0406f305fb36de7a3fc34d13884ff28d89005d591fbb20",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Certificate Manager? - AWS Certificate Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f4b31213394b3a5afa442b55748ad5b9bfb45bc7ef99363f081c62a97bc8199c",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Managed certificate renewal in AWS Certificate Manager - AWS Certificate Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/acm/latest/userguide/managed-renewal.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "dc8c97f461d0ec35e4cbd6c681af213998a89dd2b731570f2cc1c641c6bf91f6",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon MQ? - Amazon MQ",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "aa9e4118b7738f24de08792052a860858fbecf98887ba132438940c8e3ba9e7f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "In-memory acceleration with DynamoDB Accelerator (DAX) - Amazon DynamoDB",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "9d298b19862ba3fe7c3651d53285af85a1281734629a976fab317efbc1023ac2",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Global tables - multi-active, multi-Region replication - Amazon DynamoDB",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GlobalTables.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "626bd49110902e49da42b1bfe3fcf95dfce8d1a3b5619e30cb7cc83a568633ba",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon DynamoDB? - Amazon DynamoDB",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "510915cbd2d50035ec9ee4888509660abd4489fd56056f2b0b276e3d48af6f10",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Point-in-time backups for DynamoDB - Amazon DynamoDB",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "6943d127d73586188ffda477116341752dc121ea7652034ba7f9b68b567750c4",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Considerations when choosing a table class in DynamoDB - Amazon DynamoDB",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithTables.tableclasses.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "4e6d46c72d3462abeef85abe86695132f05d20a11da9378c6c36934e4bd1b021",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "DynamoDB throughput capacity - Amazon DynamoDB",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "95fe4fa673db86db01c7a12b978f61fc270338c26d97a2cfc5e7855a90f9fdc1",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Throttle requests to your REST APIs for better throughput in API Gateway - Amazon API Gateway",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "30fac690ae46b9cd5b305917221024a8ca7c4d6dc5b3db1069811cd7247f7a80",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Choose between REST APIs and HTTP APIs - Amazon API Gateway",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-vs-rest.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon AppFlow? - Amazon AppFlow",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "e236b5d5e42777599e05ecc7fe957c63c7ddf1753bd0f93fa295d0697d3a2572",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Artifact? - AWS Artifact",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "2adc80e55fe024a4a792452a0e4e86bed03ddd04b3e44727099a8707c4b9d0e9",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Athena? - Amazon Athena",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "881a427aaabcf9ab338ead620ff11400177a9e6a166b119299a4525c6f364f70",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Target tracking scaling policies for Amazon EC2 Auto Scaling - Amazon EC2 Auto Scaling",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "7b616376f11efe0d94e7e203928171e2c7703b81e868fa2392cb43d65d4648eb",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Scaling policy based on Amazon SQS - Amazon EC2 Auto Scaling",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "560523a14dcca706611ba5af19806566ac332df8c4af680b97d7c1581c96ea35",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Health checks for instances in an Auto Scaling group - Amazon EC2 Auto Scaling",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-health-checks.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "68e762862d31e8f0489ac04328fb3feb77b8a3531428ddf494b05c2fb0675f08",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Predictive scaling for Amazon EC2 Auto Scaling - Amazon EC2 Auto Scaling",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "20f7829e1e7b3077a71293f0e1cc7ee2db22f24fad107b1eeb048c31a96a1ec0",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Scheduled scaling for Amazon EC2 Auto Scaling - Amazon EC2 Auto Scaling",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "99c9bca4d264337eed8a0d6c0ab1cd0ec548dcf02ec6f24c6424123b372a4be8",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon EC2 Auto Scaling? - Amazon EC2 Auto Scaling",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "54776f711202ddbaa4a3dbc928427f11be036639c9f65d8b01a66eb7b1bd0e17",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Backup Vault Lock - AWS Backup",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Backup? - AWS Backup",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "07c566eb371732ae90c8514628d94077f71f40a9d6a47bc653ab51b91932551c",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "In-Scope AWS Services - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-in-scope-services.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "09d7b54409760b6f7290ce710a3df5e4793cb9a9d729e920de7cc0b2a60793fc",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Out-of-Scope AWS Services - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-03-out-of-scope-services.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "035512dcfd43d578d11d40d9a23ddee89f41a73f5db1fd59f7f7dd6bd0f5e7ad",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Mentions of AWS Services on the Exam - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-service-mentions.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1f8761654d8df9175120e28fdbb86b53314f57b21c156d7a8ea534034b8bee2b",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Technologies and Concepts - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/saa-technologies-concepts.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c39ab96e1be867f6caece99175d7a8604e930e6d3ebd6ddf31ab1fbaeb07b8b2",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Content Domain 1: Design Secure Architectures - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain1.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1f314e904c20be19cdc88615ca29402db6af5ab601f4f9a77b7d402b514dd575",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Content Domain 2: Design Resilient Architectures - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain2.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "476b15db2986b31468c786a7bd41de7aec96f237407af127951af144f8b1f374",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Content Domain 3: Design High-Performing Architectures - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain3.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "8bf61b44b9a24f78ae38be9c1bba4275521eee20fce786295a32823361bf87ff",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Content Domain 4: Design Cost-Optimized Architectures - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03-domain4.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "96a76e0e25a15b8167dd808e1ec99dd61fd8790e2772fe42b18c64beea0842e9",
+      "fetchedAt": "2026-12-27",
+      "kind": "exam-guide",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Certified Solutions Architect - Associate (SAA-C03) - AWS Certified Solutions Architect - Associate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b5b5effe9518f07cc662dd4b24ab491cb25419bf0992415de5d6181095d8049f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Consolidating billing for AWS Organizations - AWS Billing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/consolidated-billing.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c30db3ddbc35da5c775c6d987bee182459f9cc6e6104b0d8c1afa38366fa72e1",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Organizing and tracking costs using AWS cost allocation tags - AWS Billing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c7ab3cede0451ae4fcaa64390e539e4d3e29b615b2d451f091ec6f70f1ccea73",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Batch? - AWS Batch",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "fbc509d21a777aa9b7d1a358eaf03de6c7bfd1dbe9832581ffe090960b5f6576",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS CloudHSM? - AWS CloudHSM",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "eb979eb081df4af1e7b403f3ada78954fe699f337480f026f826a98c4dd46457",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Cognito? - Amazon Cognito",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f3c3142908c5fd1779f80c463b6aef3b325df1bfd79f933b967c2723e557a5fc",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Comprehend? - Amazon Comprehend",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/comprehend/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b78e4aca6fc1044e0012baab640192734866851fefb312653afaf9f9f62ce855",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Compute Optimizer? - AWS Compute Optimizer",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/what-is-compute-optimizer.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What Is AWS Config? - AWS Config",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "7af28523abefc8dd4ffdaa6cf31f70376c3637b4eb8881b9dd141c1559697673",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What Is AWS Control Tower? - AWS Control Tower",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "94cb1cc9c003ddd44e70ae040b1f24591f22afc96067ff00318b5afe6d5ae6a5",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Managing your costs with AWS Budgets - AWS Cost Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "bc5548f5f420199851176b924ee0ce4cef26ffc614e659afd1ae048a0b434ec8",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Analyzing your costs and usage with AWS Cost Explorer - AWS Cost Management",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/ce-what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "e49cd29fc08ec31a9f60bc3ee27c8c2364340b1231c58ba5db40341347c219c3",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What are AWS Cost and Usage Reports? - AWS Data Exports",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cur/latest/userguide/what-is-cur.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS DataSync? - AWS DataSync",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "25ed3ea85154ce81dd21883e274940fdd461d87925d6ce2c9c502dec4c074965",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Detective? - Amazon Detective",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d8350920c6e12b918f27e77766b612f2c555b94d3f92b3adaab880190bfbd63d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Direct Connect? - AWS Direct Connect",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/Welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "8ab7eae64b2cc5b19d785e1871734002ff99734d8b598f91231ea23d55908c66",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Direct Connect Resiliency Toolkit - AWS Direct Connect",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/directconnect/latest/UserGuide/resiliency_toolkit.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "46d484ea161376fbf936d83bb99e6e719ce625875263e877ba89c9971c022401",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Managed Microsoft AD - AWS Directory Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "643d5c81c4d7c8622abc05206b107c781e1945a7624196ebff72335f5887227b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Directory Service? - AWS Directory Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "4d830cf91ec6bc94f861b977c6d1812885ed8168baf30418dd29bb898c95508d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Database Migration Service? - AWS Database Migration Service",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "911f60da03ce60d583e736843ce4c79f057c6bb43a66befd3633ba90459b823e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon DocumentDB (with MongoDB compatibility) - Amazon DocumentDB",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c7e2ec517922009ae8bf1e4b0a4e04ae496429bea8a883a4d35b2444bdc3f209",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon EBS encryption - Amazon EBS",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-encryption.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "19a767364aa3bd47d09efbb12607e3f067bd15167bc6829e221181eaf368cf42",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon EBS snapshots - Amazon EBS",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-snapshots.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1d802f5dc10603489a8d15f65a63b39b7a2317d3520a9d78d94a909b23030a44",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon EBS volume types - Amazon EBS",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ab289677525a4981327c4a87068795dae31c088b8c7bc9aecf69a2217d63bc4e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Attach an EBS volume to multiple EC2 instances using Multi-Attach - Amazon EBS",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c79ac82ef18d287424070fa8e7d83c5fcb5010584680c9f3ff963abda22b500a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Features of Amazon EFS - Amazon Elastic File System",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/features.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d81eac77567545dab21be2ca947a98316e4daa9719327c74c33fdf03daa2221a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Managing storage lifecycle - Amazon Elastic File System",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/lifecycle-management-efs.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "6f7e77ff7d7a2091f1a0b8cdab326bd4784aa1a3a94e0308e925da54d6e59383",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Amazon EFS performance specifications - Amazon Elastic File System",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/efs/latest/ug/performance.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d4a6ca6da0a5b3304f1582f988d39b519fc5c6e8988896d135d77cad6824914a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon EKS? - Amazon EKS",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "cda5214f725ed656bee1210442376a9096f38ec9c8b54bdbfec72b9789f236af",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Elastic Beanstalk? - AWS Elastic Beanstalk",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/Welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d9a02ab529875d5134a21cc4d951b683ff3bf77479be5e24908000e9bc094d3b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is an Application Load Balancer? - Elastic Load Balancing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1b179190f19640e34778b776bcc411a500ffffad48e20173cfa5a6d5a2e67a9c",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is a Gateway Load Balancer? - Elastic Load Balancing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/gateway/introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "855f31f06772d5506783101d2456ce7e93f69a1edddc4ef372b3ac4553b890e3",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is a Network Load Balancer? - Elastic Load Balancing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/network/introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "a1e27fc9c6ce00e88d0cfe5f8d7aa4caeeb30551cc0948d0554e6dc5931ed2ac",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon EMR? - Amazon EMR",
+      "updatedAt": "2026-12-26",
+      "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-what-is-emr.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "54295a62e645152ea10a2c7745315e83823ea6da1c3b41ce352b1f1f4d8bfb53",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What Is Amazon EventBridge? - Amazon EventBridge",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "03f68d03935dc2a272e548a34d80c48a44c86a18455c3b36b139f84e1504ba23",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon S3 File Gateway - AWS Storage Gateway",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/filegateway/latest/files3/what-is-file-s3.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b15348bd08c6319459e53e579f84748425c98f0af85fa787908af9a9f3404a2f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Data Firehose? - Amazon Data Firehose",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "70af979f973fa74eabb05401dcd82aa7f894c2b81dbaf184672f6d326317e40b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon FSx for Lustre? - FSx for Lustre",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/fsx/latest/LustreGuide/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "5dea5782a474754be3bf19e6a50ee2f970fc4d4414cf8a3c41c2b49e6be740e4",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon FSx for NetApp ONTAP? - FSx for ONTAP",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/what-is-fsx-ontap.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "df08596aa14414abf9d4e30d3d477d4710d025b93f530e4709df435b37f81c99",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is FSx for Windows File Server? - Amazon FSx for Windows File Server",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/fsx/latest/WindowsGuide/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "33ae2db0b3d327a2b4ed212fdcf03dff5884a37b96cb07121a33bb44e6011caf",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Global Accelerator? - AWS Global Accelerator",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/global-accelerator/latest/dg/what-is-global-accelerator.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "34db24f03418960f6cd308a7df54792fbc255f359bde3f4455c1058bad7740bc",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Glue? - AWS Glue",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/what-is-glue.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "42746a39fc773c19911751eef98189c26c435e7420a19e1684404469d2a6d203",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Managed Grafana? - Amazon Managed Grafana",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "2d70c60a651538454ccc4314ac975f817f476a59450ac08f0574df6480299a07",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon GuardDuty? - Amazon GuardDuty",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/guardduty/latest/ug/what-is-guardduty.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "4f80f27a5702f2b4c96d0d751655c3ef6521c115e0e83fbd4b4cbf81fd0f1703",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Health? - AWS Health",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/health/latest/ug/what-is-aws-health.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "83836c9c44ba86013d45546f59577af0fff390ae43a4a937dc27060d0e45f627",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Inspector? - Amazon Inspector",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/inspector/latest/user/what-is-inspector.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "96fa6d2064684ee92075a1d4a269b520f284adaadd6653a8a70f6937cf83445f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Keyspaces (for Apache Cassandra)? - Amazon Keyspaces (for Apache Cassandra)",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b166c5afdb23eeadf3e53d328eb0fab1b83a28c4fac4f96d04ac403163d45fb3",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Kinesis Video Streams? - Amazon Kinesis Video Streams",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b3710b76f8dd32f86bc9d8dcb49a5324f922343d085d8db470ee6c279cdb3a8e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Key policies in AWS KMS - AWS Key Management Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "5135fa2e4f277a03d5246f7a428179b952b78bf5c7ffe0c14fe4d6ca204bfba3",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Multi-Region keys in AWS KMS - AWS Key Management Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "83034bb1334152740c8145c3e31e354e6ba45bba9b105540722a7792517f247d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Key Management Service - AWS Key Management Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ab70e92aefdd191341f7fef84f2981ca05d23732f1b70ec93a1fbd7973e7cfcb",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Rotate AWS KMS keys - AWS Key Management Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "55ff8ffaa93c939ab0e0453158011624f0b294cbe9404ce6ad3307b068f77a19",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Lake Formation? - AWS Lake Formation",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "cc540873013851c238330de3b6d0bb69c03a802615f515b405c3d86f5ea1870c",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Configure Lambda Event Function memory - AWS Lambda",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Understanding Lambda Event Function scaling - AWS Lambda",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "1d50a765e378fe4bc9d4532df412c991084465381862a2d8d0fb41bcd444aeed",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Lex V2? - Amazon Lex",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "38ed8885b51ada151ea12b883a2c4502e7b6c08539af065f7d5c29815b7b2b90",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS License Manager? - AWS License Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/license-manager/latest/userguide/license-manager.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "323dc2714e18736c9e569604f1ba1030ed3bad9a57aad19bb0a99a94c57eec99",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Macie? - Amazon Macie",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "77bf8f9eb9457fd7ed373bba9c508ea53f32d580d5804be5136c75c11ca7afb5",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Welcome to the Amazon MSK Developer Guide - Amazon Managed Streaming for Apache Kafka",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/what-is-msk.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "33b833b41afcf0dd6b2ddaec9bb061cf9a92916de99d159a668d9f681cea8cc8",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What Is Amazon Neptune? - Amazon Neptune",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "917b63bb11be7562b4d45551a5c9a06915b42d0eeeed03bce90efb1f1205f034",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Network Firewall? - AWS Network Firewall",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/network-firewall/latest/developerguide/what-is-aws-network-firewall.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "65480ce177f25821f100f150d8ecf3521c80c3bc1bacb549908f23a77b12cab5",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon OpenSearch Service? - Amazon OpenSearch Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "47242488009b90dce9b233c0dc9e144eda14356322a6f3f62501fb7d74272463",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Organizations? - AWS Organizations",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ca4e4f1384494e671afd59c824708c49f311117f2a60cfca08ae7a3a44e22f1b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Service control policies (SCPs) - AWS Organizations",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "92bb9e97e1e93ae5ab69d8a61a722862054baf7e9ce098225c8a0bbbde3a6db3",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Outposts? - AWS Outposts",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/outposts/latest/userguide/what-is-outposts.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d557f73c475746ee072a290450e88b455547b9f9c01dada78f02648421fdfdb6",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What Is Amazon Polly? - Amazon Polly",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/polly/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "a114b28f0bc5e2eafa097b484db41d93c204b3259c8433db426dc0e1bfb00944",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Managed Service for Prometheus? - Amazon Managed Service for Prometheus",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d2b791d932fa285dd81a312737995b46f3b3a09cc2d85c8b728e7ac4eae9fc41",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Resource Access Manager? - AWS Resource Access Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/ram/latest/userguide/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "043c25da2257e0826c94bb8496b90cebbc87d321dc3f4c4b380e1002f3e1db0d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Redshift? - Amazon Redshift",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "026f19cc3b1b6c204121e73acaf073828fc73b2cc0ce9c268ccd4caa6886f72b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Rekognition? - Amazon Rekognition",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "2fd404b63e6ca1670138956d6766f9d74f89eb6ae42a5f72f2cd60e586c69fca",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What are Savings Plans? - Savings Plans",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3c31ee9febff5ce163c4cc61b5239ee1523ddc3c32d5e5749d366e36a5936034",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Secrets Manager? - AWS Secrets Manager",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d8c8d506f9ff8cf65d9b3c68feb16e63b3f66251b7c6ffe1aaa13f66da15fc1e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Rotate AWS Secrets Manager secrets - AWS Secrets Manager",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "7ce4d580a3ba58fb501cdab4863de883d244b298ade5225ee27d7c0798d5b8c0",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Introduction to AWS Security Hub CSPM - AWS Security Hub",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/what-is-securityhub.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "45a8acad2f72e4f10902b60592d8478b4f825cf7544af81c9e03c30a96f7418e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What Is Service Catalog? - AWS Service Catalog",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/servicecatalog/latest/adminguide/introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "197a9a846a69b66646d6330c4fa6b12069a9491df943ab7f73bb32ab51ce17ed",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Service Quotas? - Service Quotas",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/servicequotas/latest/userguide/intro.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "a594ce3c6edb1f6cc7fd8f45f690daee9abf5f3ee415dd7df5b87a69d0cfe36c",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is IAM Identity Center? - AWS IAM Identity Center",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "accdbf92342d49be57a44efb2dc48d32d8ba640b54fcfa7114e540f5c621ff3e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon SNS? - Amazon Simple Notification Service",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/sns/latest/dg/welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d0fb46bd2a385cdfc4a2fe7b131fa626a318045a0176678d6047882f6b1d80af",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Choosing workflow type in Step Functions - AWS Step Functions",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b4f3633d6b69b57502802c55ec4f8866eea0266fa9e1d12ec880749c82c3b3e2",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Step Functions? - AWS Step Functions",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3a2cdbd5963790ab754f7fd78d5cf5972f513d793832210ef12a6473f9772d67",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Volume Gateway? - AWS Storage Gateway",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/storagegateway/latest/vgw/WhatIsStorageGateway.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "cd3845c7a4ce4d891cfb691e2e16acd3efbab4b8878e29d85366df0988e4c7dd",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Kinesis Data Streams? - Amazon Kinesis Data Streams",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "5971d0cf44b2d1df9134d34d3824a553680ea1549d6a43a9f41fc16c6d3377bd",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Systems Manager Session Manager - AWS Systems Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "5e4c7550f73e85c3c9024897959d1e29c91f0f899ba711c162e97802d85dc37b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Systems Manager Parameter Store - AWS Systems Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "47872fab5607b8a959eaa873be7a3ec3206391720dff466adbd09023dc6e060a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Systems Manager? - AWS Systems Manager",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "b68dda8d998605d193023223de43cf4860ec3af98dbc4f3f7debfce716cb9889",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Textract? - Amazon Textract",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/textract/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "de02615c642bf5eba77220b09739ca6787270f6b208b77dba1cfda15e6ce823a",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Transcribe? - Amazon Transcribe",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Transfer Family? - AWS Transfer Family",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "51121dc68077fa990a7b7ddd4baa029c10ed25d47c908431c9f785a0e7380069",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is Amazon Translate? - Amazon Translate",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/translate/latest/dg/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "dd0135a820663da403db508e23b9782fabdf64fd44019213f560575327b8cb9e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "How VPC peering connections work - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "19c2bdac45a4007c6ce5d8c23e08a7924c572c28aa77d216c1e67b599956efdb",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Gateway endpoints - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/gateway-endpoints.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "22b32b253a636d9098f3105aea7b2ea9e68249a562717219041bd9ac8f7fe080",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "697df71c0c5181cb1dae5a3b3d778b83a62b0c0f38446b960a822eb0bd2401e0",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Transit Gateway for Amazon VPC? - Amazon VPC",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f7a2286d65367fcb8c8ff22ac1e67602f7a0b1295ae8e90c81206cadb10a3695",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Configure route tables - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "69f654e5cd2448696f265411b45087f4de6992d3e750af19189756ffac44d780",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Subnets for your VPC - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/configure-subnets.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "f4fad7869648350e7b94e426f570be9a7e7705b6c59c76b45b0bb62343148fac",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Enable outbound IPv6 traffic using an egress-only internet gateway - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "829a22562b71c9969477c63c9460e7a0288112344a67f6381f2f1a9560f15602",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Logging IP traffic using VPC Flow Logs - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "998696faed0b9f05a65d3dc35f25fde21e05633484ef20e72e4bbc81c2830949",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "NAT gateway basics - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/nat-gateway-basics.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "de31e2324d1cf779612358082c5596c2e480b0620c4fa23ebdcb6ddc9a17fb1c",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Compare NAT gateways and NAT instances - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-comparison.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "d5a74529bba37e09605dcfc917642f5c527ef34cb3a6d6a4d05ff08da57478ef",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Control subnet traffic with network access control lists - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c556614905f094dfb4c753e58e9b7a699e89a1930cae0782e2408c10d9a4af22",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Control traffic to your AWS resources using security groups - Amazon Virtual Private Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "a50141fc5091bbafef641d8ece1e293506b8f6df81fecf3360a59a5769adb859",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Client VPN? - AWS Client VPN",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/what-is.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "67a6a8137d6dd38a959a4cc9e35528d6a30896a0f70bcb6b3d85dd057b47568f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Site-to-Site VPN? - AWS Site-to-Site VPN",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/VPC_VPN.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "fb510e19f1f65c4c6590564b6900f1f19540de09e3dd9d0062fbd52946d981a4",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Redundant AWS Site-to-Site VPN connections for failover - AWS Site-to-Site VPN",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "81c564ec4f0dcd650c99db0df29177975205768ff75b6567fe363882082ae754",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Shield Advanced overview - AWS WAF, AWS Firewall Manager, and AWS Shield Advanced",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3f80aac288621ba38a53d82c49c67aecf686a7404293d94abb19ae14e424f9e6",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "How AWS Shield and Shield Advanced work - AWS WAF, AWS Firewall Manager, and AWS Shield Advanced",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-overview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "59ef15d72e59039d4155eefa671b6c97286d6df18bc1435e08652faa28b201e6",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "AWS Firewall Manager - AWS WAF, AWS Firewall Manager, and AWS Shield Advanced",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "0e4c41bd309cc0a9262bccf922d885ade1a6cdbea12f28bae9c963139fedbe42",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager? - AWS WAF, AWS Firewall Manager, and AWS Shield Advanced",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3a34401371bb927402076dab5e3d4dc898a064ede3ee53fab1e6fa41b79ad336",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS Wavelength? - AWS Wavelength",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/wavelength/latest/developerguide/what-is-wavelength.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "e9bf23065a74e0abf76e2fd9b88279adf0896e8dd42f9051d4a55323fb63dfc8",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "Disaster recovery options in the cloud - Disaster Recovery of Workloads on AWS: Recovery in the Cloud",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "633131179ab468b29e27376b6beeb2070919fb58936d475a151a87384a02f540",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-SAA-C03"
+      },
+      "title": "What is AWS X-Ray? - AWS X-Ray",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/xray/latest/devguide/aws-xray.html"
+    }
+  ]
+}

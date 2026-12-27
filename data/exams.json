@@ -212,10 +212,35 @@
       "examCode": "AWS-SAA-C03",
       "status": "coming-soon",
       "vendor": "AWS",
+      "edition": "C03",
       "name": "AWS Certified Solutions Architect - Associate",
       "shortName": "Solutions Architect - Associate",
       "level": "Associate",
-      "abbr": "SAA"
+      "abbr": "SAA",
+      "officialQuestionCount": 65,
+      "domains": [
+        {
+          "code": "domain1",
+          "name": "セキュアなアーキテクチャの設計",
+          "weight": 0.3
+        },
+        {
+          "code": "domain2",
+          "name": "レジリエントなアーキテクチャの設計",
+          "weight": 0.26
+        },
+        {
+          "code": "domain3",
+          "name": "高パフォーマンスなアーキテクチャの設計",
+          "weight": 0.24
+        },
+        {
+          "code": "domain4",
+          "name": "コストを最適化したアーキテクチャの設計",
+          "weight": 0.2
+        }
+      ],
+      "idPrefix": "SAA"
     },
     {
       "examCode": "AWS-SOA-C03",

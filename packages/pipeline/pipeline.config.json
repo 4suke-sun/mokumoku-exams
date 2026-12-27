@@ -101,6 +101,260 @@
         "targetTotal": 457,
         "services": { "minPerService": 2, "maxShare": 0.15, "minMultiServiceShare": 0.3 }
       },
+      "AWS-SAA-C03": {
+        "targetTotal": 200,
+        "services": { "minPerService": 2, "maxShare": 0.15, "minMultiServiceShare": 0.3 },
+        "focus": [
+          {
+            "id": "add-artifact",
+            "domain": "domain1",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/artifact/",
+              "https://docs.aws.amazon.com/config/",
+              "https://docs.aws.amazon.com/inspector/"
+            ],
+            "instruction": "AWS Artifact のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-directory",
+            "domain": "domain1",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/directoryservice/",
+              "https://docs.aws.amazon.com/singlesignon/"
+            ],
+            "instruction": "AWS Directory Service のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-vpn-directory",
+            "domain": "domain1",
+            "difficulty": "easy",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/vpn/latest/clientvpn-admin/",
+              "https://docs.aws.amazon.com/directoryservice/"
+            ],
+            "instruction": "AWS Client VPN、AWS Directory Service のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-firewall-manager",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html",
+              "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+              "https://docs.aws.amazon.com/organizations/"
+            ],
+            "instruction": "AWS Firewall Manager のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-detective",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/detective/",
+              "https://docs.aws.amazon.com/guardduty/",
+              "https://docs.aws.amazon.com/inspector/"
+            ],
+            "instruction": "Amazon Detective のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-service-catalog",
+            "domain": "domain1",
+            "difficulty": "hard",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/servicecatalog/",
+              "https://docs.aws.amazon.com/systems-manager/",
+              "https://docs.aws.amazon.com/controltower/"
+            ],
+            "instruction": "AWS Service Catalog、AWS Systems Manager のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-health",
+            "domain": "domain2",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/health/", "https://docs.aws.amazon.com/eventbridge/"],
+            "instruction": "AWS Health Dashboard のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-lex-polly",
+            "domain": "domain2",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/lexv2/",
+              "https://docs.aws.amazon.com/polly/",
+              "https://docs.aws.amazon.com/comprehend/"
+            ],
+            "instruction": "Amazon Lex のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-transcribe",
+            "domain": "domain2",
+            "difficulty": "easy",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/transcribe/",
+              "https://docs.aws.amazon.com/rekognition/",
+              "https://docs.aws.amazon.com/translate/"
+            ],
+            "instruction": "Amazon Transcribe、Amazon Rekognition のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-xray",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/xray/",
+              "https://docs.aws.amazon.com/health/",
+              "https://docs.aws.amazon.com/step-functions/"
+            ],
+            "instruction": "AWS X-Ray のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-rekognition",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/rekognition/",
+              "https://docs.aws.amazon.com/textract/",
+              "https://docs.aws.amazon.com/transcribe/"
+            ],
+            "instruction": "Amazon Rekognition、Amazon Textract のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-storage-gateway",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/storagegateway/",
+              "https://docs.aws.amazon.com/filegateway/",
+              "https://docs.aws.amazon.com/aws-backup/"
+            ],
+            "instruction": "AWS Storage Gateway のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-dms-migration",
+            "domain": "domain2",
+            "difficulty": "hard",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/dms/", "https://docs.aws.amazon.com/datasync/"],
+            "instruction": "AWS DMS のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-gateway-dms",
+            "domain": "domain2",
+            "difficulty": "hard",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/storagegateway/",
+              "https://docs.aws.amazon.com/dms/",
+              "https://docs.aws.amazon.com/datasync/"
+            ],
+            "instruction": "AWS Storage Gateway、AWS DMS のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-keyspaces",
+            "domain": "domain3",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/keyspaces/",
+              "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html",
+              "https://docs.aws.amazon.com/documentdb/"
+            ],
+            "instruction": "Amazon Keyspaces のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-video-streams",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/kinesisvideostreams/",
+              "https://docs.aws.amazon.com/streams/",
+              "https://docs.aws.amazon.com/rekognition/"
+            ],
+            "instruction": "Amazon Kinesis Video Streams のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-prometheus",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/prometheus/",
+              "https://docs.aws.amazon.com/grafana/",
+              "https://docs.aws.amazon.com/opensearch-service/"
+            ],
+            "instruction": "Amazon Managed Service for Prometheus、Amazon Managed Grafana のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-wavelength",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 2,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/wavelength/", "https://docs.aws.amazon.com/outposts/"],
+            "instruction": "AWS Wavelength のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-cost-report",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 3,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/cur/",
+              "https://docs.aws.amazon.com/cost-management/",
+              "https://docs.aws.amazon.com/athena/",
+              "https://docs.aws.amazon.com/license-manager/"
+            ],
+            "instruction": "AWS Cost and Usage Report、AWS License Manager のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "add-managed-cost",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 3,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/opensearch-service/",
+              "https://docs.aws.amazon.com/keyspaces/",
+              "https://docs.aws.amazon.com/storagegateway/",
+              "https://docs.aws.amazon.com/translate/"
+            ],
+            "instruction": "Amazon OpenSearch Service、Amazon Keyspaces のどれかを、正答か誤答の決め手にする。設問文か選択肢に、そのサービスの名前をこの表記で書く。状況に合うサービスか機能を選ばせ、名前だけを問う形にしない。"
+          }
+        ]
+      },
       "AWS-SOA-C03": { "targetTotal": 130, "typeMix": { "single": 0.7, "multiple": 0.3, "free-text": 0 } },
       "DBX-DEA-2605": { "targetTotal": 180, "typeMix": { "single": 0.9, "multiple": 0.1, "free-text": 0 } }
     }
