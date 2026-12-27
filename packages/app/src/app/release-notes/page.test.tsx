@@ -80,10 +80,18 @@ describe("ReleaseNotesPage", () => {
       expect(link).toBe(links[0]);
       const url = new URL(link.getAttribute("href") ?? "");
       expect(url.origin + url.pathname).toBe("https://x.com/intent/tweet");
-      expect(url.searchParams.get("text")).toBe("【もくもく問題集 v0.0.3】\n・要約 1\n・要約 2");
-      expect(url.searchParams.get("url")).toBe("https://example.com/release-notes/v0.0.3");
+      expect(url.searchParams.get("text")).toBe(
+        "【もくもく問題集 v0.0.3】\n・要約 1\n・要約 2\nhttps://example.com/release-notes/v0.0.3\n\n#もくもく問題集",
+      );
+      expect(url.searchParams.has("url")).toBe(false);
       expect(link.getAttribute("target")).toBe("_blank");
       expect(link.getAttribute("rel")).toBe("noopener noreferrer");
+    });
+
+    it("公開の URL が CloudFront の既定のドメイン_出さない", () => {
+      vi.stubEnv("SITE_URL", "https://example.cloudfront.net");
+      render(ReleaseNotesPage());
+      expect(screen.queryByRole("link", { name: SHARE })).toBeNull();
     });
 
     it("公開の URL がない_出さない", () => {
