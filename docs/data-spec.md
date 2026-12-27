@@ -205,6 +205,7 @@
 | --- | --- | --- |
 | `docs.aws.amazon.com` | AWS の公式ドキュメント | AWS |
 | `aws.amazon.com` | AWS の公式サイト | AWS |
+| `kiro.dev` | Kiro の公式サイト(AWS が提供する開発ツールの公式ドキュメント) | AWS |
 | `www.nist.gov` | NIST の公式サイト | AWS |
 | `docs.databricks.com` | Databricks の公式ドキュメント | Databricks |
 | `www.databricks.com` | Databricks の公式サイト | Databricks |

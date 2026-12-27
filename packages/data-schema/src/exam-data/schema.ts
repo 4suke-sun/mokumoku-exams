@@ -234,6 +234,7 @@ const ChoiceSchema = z.strictObject({
 export const ALLOWED_REFERENCE_HOSTS: readonly string[] = [
   "docs.aws.amazon.com",
   "aws.amazon.com",
+  "kiro.dev",
   "www.nist.gov",
   "docs.databricks.com",
   "www.databricks.com",
@@ -253,6 +254,7 @@ export const REFERENCES_MAX = 10;
 export const REFERENCE_HOST_VENDORS: Readonly<Record<string, readonly string[]>> = {
   "docs.aws.amazon.com": ["AWS"],
   "aws.amazon.com": ["AWS"],
+  "kiro.dev": ["AWS"],
   "www.nist.gov": ["AWS"],
   "docs.databricks.com": ["Databricks"],
   "www.databricks.com": ["Databricks"],
