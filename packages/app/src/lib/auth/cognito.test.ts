@@ -123,6 +123,7 @@ describe("createCognitoProvider", () => {
     ["CodeDeliveryFailureException", "send-limit"],
     ["LimitExceededException", "send-limit"],
     ["UsernameExistsException", "already-exists"],
+    ["NotAuthorizedException", "sign-up-disabled"],
     ["InvalidPasswordException", "password-policy"],
     ["TooManyRequestsException", "limit-exceeded"],
   ])("登録の失敗の種類が%sのとき_%sとして扱う", async (type, expected) => {

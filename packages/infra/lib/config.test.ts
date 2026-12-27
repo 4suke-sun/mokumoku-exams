@@ -11,6 +11,7 @@ describe("loadConfig", () => {
   it("必須の値がそろっていて_接頭辞は既定になる", () => {
     expect(loadConfig(valid)).toEqual({
       stackPrefix: "mokumoku-exams",
+      selfSignUp: true,
       webAdapterLayerArn: valid.WEB_ADAPTER_LAYER_ARN,
       originVerifyValue: valid.ORIGIN_VERIFY_VALUE,
     });
@@ -18,6 +19,12 @@ describe("loadConfig", () => {
 
   it("接頭辞を指定すると_その値を使う", () => {
     expect(loadConfig({ ...valid, STACK_PREFIX: "dev-a" }).stackPrefix).toBe("dev-a");
+  });
+
+  it("自己登録を disabled にすると_許さない設定になり_ほかの値なら失敗する", () => {
+    expect(loadConfig({ ...valid, SELF_SIGN_UP: "disabled" }).selfSignUp).toBe(false);
+    expect(loadConfig({ ...valid, SELF_SIGN_UP: "enabled" }).selfSignUp).toBe(true);
+    expect(() => loadConfig({ ...valid, SELF_SIGN_UP: "false" })).toThrow(/SELF_SIGN_UP/);
   });
 
   it("通知先のメールを指定すると_その値を使う", () => {

@@ -34,6 +34,7 @@ import {
 
 const config: InfraConfig = {
   stackPrefix: "test",
+  selfSignUp: true,
   webAdapterLayerArn: "arn:aws:lambda:us-east-1:123456789012:layer:LambdaAdapterLayerX86:25",
   originVerifyValue: "o".repeat(32),
 };
@@ -102,8 +103,10 @@ const synthesizer = new DefaultStackSynthesizer({ qualifier: "example" });
 const USER_POOL_ARN = "arn:aws:cognito-idp:us-east-1:123456789012:userpool/pool-example";
 const fixture = (name: string) => fileURLToPath(new URL(`./testdata/${name}`, import.meta.url));
 
-function authTemplate(): Template {
-  return Template.fromStack(new AuthStack(new App(), "Auth", { env, synthesizer, stackPrefix: config.stackPrefix }));
+function authTemplate(selfSignUp = true): Template {
+  return Template.fromStack(
+    new AuthStack(new App(), "Auth", { env, synthesizer, stackPrefix: config.stackPrefix, selfSignUp }),
+  );
 }
 
 function dataTemplate(): Template {
@@ -164,6 +167,12 @@ describe("AuthStack", () => {
     authTemplate().hasResourceProperties("AWS::Cognito::UserPool", {
       AdminCreateUserConfig: { AllowAdminCreateUserOnly: false },
       AutoVerifiedAttributes: ["email"],
+    });
+  });
+
+  it("自己登録を許さない設定にすると_管理者だけがユーザーを作れる", () => {
+    authTemplate(false).hasResourceProperties("AWS::Cognito::UserPool", {
+      AdminCreateUserConfig: { AllowAdminCreateUserOnly: true },
     });
   });
 
@@ -685,7 +694,7 @@ describe("共通のタグ", () => {
   it("アプリに付ける_各スタックのリソースに同じタグが付く", () => {
     const app = new App();
     addCommonTags(app);
-    const auth = new AuthStack(app, "Auth", { env, synthesizer, stackPrefix: config.stackPrefix });
+    const auth = new AuthStack(app, "Auth", { env, synthesizer, stackPrefix: config.stackPrefix, selfSignUp: true });
     const data = new DataStack(app, "Data", { env, synthesizer });
     Template.fromStack(auth).hasResourceProperties("AWS::Cognito::UserPool", {
       UserPoolTags: { [SERVICE_TAG.key]: SERVICE_TAG.value },

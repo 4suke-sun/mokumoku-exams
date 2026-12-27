@@ -14,6 +14,7 @@ export const ERROR_MESSAGES: Record<AuthErrorCode, string> = {
   "not-confirmed": "メールアドレスの確認が済んでいません。届いた確認コードを入力してください。",
   "already-exists":
     "このメールアドレスでは登録できません。登録済みなら、ログインかパスワードの再設定をお使いください。",
+  "sign-up-disabled": "いまは新規登録を受け付けていません。",
   "password-policy": "このパスワードは使えません。規則を確認してください。",
   "code-invalid": "確認コードが正しくありません。",
   "code-expired": "確認コードの期限が切れています。もう一度、コードを送ってください。",
