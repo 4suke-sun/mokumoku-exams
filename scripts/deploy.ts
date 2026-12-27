@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * デプロイの手順(スキル: .claude/skills/dev-deploy、.claude/skills/dev-cycle)。
- *   node scripts/deploy.ts --staging [--accept <ハッシュ>]   検証環境: 静的な確認 → 差分 → 判定 → デプロイ → スモーク
+ *   node scripts/deploy.ts --staging [--accept <ハッシュ>]   検証環境: main の取り込みの確認 → 静的な確認 → 差分 → 判定 → デプロイ → スモーク
  *   node scripts/deploy.ts --preview                         本番に出る差分を調べる(何も変えない)。マージの許可を求めるときに見せる
  *   node scripts/deploy.ts <版> --run                        本番: マージの許可の印と、内容と差分の一致を確かめて、デプロイ → スモーク
  *   node scripts/deploy.ts <版>                              本番の前提 → 要否 → 静的な確認 → 差分まで(何も変えない)
@@ -35,6 +35,7 @@ import {
 } from "./lib/deploy-plan.ts";
 import { type DeployTarget, deployEnv, distributionDomain, envFileName, stagingProblems } from "./lib/deploy-target.ts";
 import { git } from "./lib/git-check.ts";
+import { mainRelationProblem } from "./lib/main-relation.ts";
 import { humanItemsAfterSmoke, parseSmokeTable } from "./lib/smoke-plan.ts";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -220,11 +221,20 @@ function branchPrerequisites(): string {
   return tryGit(["rev-parse", "HEAD"]) ?? "";
 }
 
+/** origin/main を取り込んでいなければ止まる。main が進んでいると、マージ後の内容が、確かめた内容と変わる */
+function requireMainIncluded(): void {
+  const problem = mainRelationProblem(tryGit);
+  if (problem !== null) record("main との関係", "fail", problem);
+  record("main との関係", "ok", "origin/main をすべて含む");
+}
+
 const versionTags = (): string[] => (tryGit(["tag", "--list", "v*"]) ?? "").split("\n").filter(Boolean);
 
 mkdirSync(out, { recursive: true });
 
 if (mode === "staging") {
+  // 時間のかかる確認とデプロイの前に止める
+  requireMainIncluded();
   branchPrerequisites();
   staticChecks(STATIC);
   const { reasons, hash, changed } = examineDiff(".drafts/deploy/diff-staging.masked.txt");
@@ -243,12 +253,7 @@ if (mode === "staging") {
 if (mode === "preview") {
   rmSync(`${root}${PREVIEW_PATH}`, { force: true });
   const head = branchPrerequisites();
-  if (tryGit(["fetch", "--quiet", "origin", "main", "--tags"]) === null)
-    record("main との関係", "fail", "origin/main を取得できない");
-  // main が進んでいると、マージ後の内容が、確かめた内容と変わる
-  if (tryGit(["merge-base", "--is-ancestor", "origin/main", "HEAD"]) === null)
-    record("main との関係", "fail", "origin/main の変更を取り込んでいない。取り込んで、検証環境からやり直す");
-  record("main との関係", "ok", "origin/main をすべて含む");
+  requireMainIncluded();
   const latest = latestTag();
   const files = (tryGit(["diff", "--name-only", "--no-renames", `${latest}..HEAD`]) ?? "").split("\n").filter(Boolean);
   const needed = latest === "" || judgeDeployNeed(files).needed;
