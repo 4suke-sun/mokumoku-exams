@@ -35,6 +35,12 @@ const SEND_ERROR_CODES: Record<string, AuthErrorCode> = {
   LimitExceededException: "send-limit",
 };
 
+/** 登録だけの対応。SignUp の NotAuthorizedException は、資格情報の誤りではなく、UserPool が自己登録を許していないことを表す */
+const SIGN_UP_ERROR_CODES: Record<string, AuthErrorCode> = {
+  ...SEND_ERROR_CODES,
+  NotAuthorizedException: "sign-up-disabled",
+};
+
 /** 存在しない宛先でも成功として扱う操作で、それでも利用者に伝える失敗 */
 const isReportedSendFailure = (error: unknown) =>
   error instanceof AuthError && (error.code === "send-limit" || error.code === "limit-exceeded");
@@ -149,7 +155,7 @@ export function createCognitoProvider(options: Options): AuthProvider {
       await call(
         "SignUp",
         { Username: email, Password: password, UserAttributes: [{ Name: "email", Value: email }] },
-        SEND_ERROR_CODES,
+        SIGN_UP_ERROR_CODES,
       );
     },
 

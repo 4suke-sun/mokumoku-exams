@@ -21,7 +21,15 @@ export const envFileName = (target: DeployTarget): string =>
   target === "staging" ? STAGING_ENV_FILE : PRODUCTION_ENV_FILE;
 
 /** ファイルに書いていなくても、シェルに残った値を使わない名前 */
-const FROM_FILE_ONLY = ["STACK_PREFIX", "SITE_URL", "FUNCTION_URL", "DOMAIN_NAME", "CERTIFICATE_ARN", "HOSTED_ZONE_ID"];
+const FROM_FILE_ONLY = [
+  "STACK_PREFIX",
+  "SELF_SIGN_UP",
+  "SITE_URL",
+  "FUNCTION_URL",
+  "DOMAIN_NAME",
+  "CERTIFICATE_ARN",
+  "HOSTED_ZONE_ID",
+];
 
 /**
  * デプロイの子プロセスに渡す環境。設定ファイルにある名前は、シェルに残った値を消し、必ずデプロイ先のファイルから読ませる
@@ -54,6 +62,8 @@ export function stagingProblems(productionText: string, stagingText: string): st
   if (!staging.STACK_PREFIX) problems.push("STACK_PREFIX がない(本番のスタックを書き換えてしまう)");
   else if (staging.STACK_PREFIX === (production.STACK_PREFIX || DEFAULT_PREFIX))
     problems.push("STACK_PREFIX が本番と同じ");
+  // 書き忘れると、検証環境の URL を知るだれでもアカウントを作れる状態に戻る
+  if (staging.SELF_SIGN_UP !== "disabled") problems.push("SELF_SIGN_UP が disabled でない(だれでも登録できる)");
   for (const name of MUST_DIFFER)
     if (staging[name] && staging[name] === production[name]) problems.push(`${name} が本番と同じ`);
   for (const name of NOT_IN_STAGING) if (staging[name]) problems.push(`${name} は検証環境に書かない`);
