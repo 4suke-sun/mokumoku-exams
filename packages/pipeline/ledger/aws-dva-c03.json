@@ -1588,6 +1588,42 @@
         }
       ],
       "claims": [],
+      "contentHash": "ff78ef3c6ff4edf23803a044d8c7f4e6b4b77620787868ec2289042a77f9c651",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Which Metrics Should I Monitor? - Amazon ElastiCache",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheMetrics.WhichShouldIMonitor.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
       "contentHash": "bf5da3a057bb084d4911befb48e87580b6e2f94d48ae92a499f25fd1e99b6f8f",
       "fetchedAt": "2026-12-27",
       "kind": "official-doc",
@@ -1599,6 +1635,150 @@
       "title": "Caching strategies for Memcached - Amazon ElastiCache",
       "updatedAt": "2026-12-27",
       "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c0af7db0a238f7dc9539c2c482c49d598d4f1757ed9df4a1562894859c1cdd1d",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "IAM database authentication - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "edc8da4c188f3d0891283c20a4725ac0e17fdf0dc28f703bb8013d0c37b1dd60",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Overview of Amazon Aurora Blue/Green Deployments - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-overview.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3f083f6536a2235d5013ab0a4f0a88e89ea3220acc23643e264d78b7f0cb0651",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Calling the Amazon RDS Data API - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.calling.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "3f84d4bacb363bf59ec2235717041a2c0dc840fb92bebe6005a1591a4b6f8486",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Troubleshooting Amazon RDS Data API - Amazon Aurora",
+      "updatedAt": "2026-12-27",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.troubleshooting.html"
     },
     {
       "checks": [
@@ -2139,6 +2319,42 @@
       "title": "AWS Signature Version 4 for API requests - AWS Identity and Access Management",
       "updatedAt": "2026-12-25",
       "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "355d7d66b1b61f4cfa22cf66eb4efb3d14cd1a078a17923a00d34b54696f2866",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "How Amazon Route 53 checks the health of your resources - Amazon Route 53",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html"
     },
     {
       "checks": [
@@ -3136,6 +3352,42 @@
         }
       ],
       "claims": [],
+      "contentHash": "8815dd7cbc4448f8fde5f9f06af86d7d293211911d851219ff180af3c62cd264",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Configure custom health checks for DNS failover for an API Gateway API - Amazon API Gateway",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/dns-failover.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
       "contentHash": "aabd2012413fbf56a290f3de7559a3475a688187a81b89381f0e0aaa7b6c56f8",
       "fetchedAt": "2026-12-27",
       "kind": "official-doc",
@@ -3471,6 +3723,78 @@
       "title": "Using AWS AppConfig Agent with AWS Lambda - AWS AppConfig",
       "updatedAt": "2026-12-25",
       "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "ebb8ca434e4f6e91e95f5a9d62dd33b107d61ceb32aa83efbecf2b6ce02bc51e",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Query AWS CloudTrail logs - Amazon Athena",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "0ad7f4142e626bd18d06eb7cb712399295cbf809642eed8fd8e9241a7c5e33ea",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Use parameterized queries - Amazon Athena",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-with-prepared-statements.html"
     },
     {
       "checks": [
@@ -4540,6 +4864,78 @@
         }
       ],
       "claims": [],
+      "contentHash": "7ad2e6dc20aa3918078a2464b974e4ef7e2b3de8efd3910c2de1806d06ba7e6b",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Service quotas and restrictions for AWS CloudShell - AWS CloudShell",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "7401441883b0a2d8e2d71b7f91f567dd008818952f9bb3779dcc2af4c15472a6",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "AWS CloudShell compute environment: specifications and software - AWS CloudShell",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/vm-specs.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
       "contentHash": "89fff180f9bd7950569deb39cfdf1dbce704195338b65f98feab9c80b0bb556a",
       "fetchedAt": "2026-12-27",
       "kind": "official-doc",
@@ -5307,6 +5703,78 @@
       "title": "Authenticate users using an Application Load Balancer - Elastic Load Balancing",
       "updatedAt": "2026-12-25",
       "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "0cdab9ec90b4d1c2ee1eb2bf65fb3d45346def79e71e7208f1f33de6716b981f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Troubleshoot your Application Load Balancers - Elastic Load Balancing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "c1bfaff6afafcf10312ca814436fb321af5430319997bfc29a39d69cb09eb3eb",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Action types for listener rules - Elastic Load Balancing",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html"
     },
     {
       "checks": [
@@ -7323,6 +7791,42 @@
       "title": "What is AWS PrivateLink? - Amazon Virtual Private Cloud",
       "updatedAt": "2026-12-25",
       "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html"
+    },
+    {
+      "checks": [
+        {
+          "name": "official",
+          "result": "pass"
+        },
+        {
+          "name": "target",
+          "result": "pass"
+        },
+        {
+          "name": "deprecation",
+          "result": "pass"
+        },
+        {
+          "name": "freshness",
+          "result": "pass"
+        },
+        {
+          "name": "liveness",
+          "result": "pass"
+        }
+      ],
+      "claims": [],
+      "contentHash": "22f09dd70ac41709b8bfa00520caa459d12f2aaa420b6917372a79a40616799f",
+      "fetchedAt": "2026-12-27",
+      "kind": "official-doc",
+      "status": "active",
+      "target": {
+        "edition": "C03",
+        "examCode": "AWS-DVA-C03"
+      },
+      "title": "Update DNS Routing with Amazon Route 53 - Blue/Green Deployments on AWS",
+      "updatedAt": "2026-12-25",
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/update-dns-routing-with-amazon-route-53.html"
     },
     {
       "checks": [

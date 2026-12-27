@@ -2,58 +2,6 @@
   "examCode": "AWS-DVA-C03",
   "entries": [
     {
-      "draftId": "d-022476e12f84",
-      "factIds": [
-        "f-3104b1673aff"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "232a83a3ed68f3a0e1238023f005341d4fb59dc21783873fcb5151673a6f197d"
-        }
-      ]
-    },
-    {
-      "draftId": "d-047db2fe16f5",
-      "factIds": [
-        "f-22b62c6913d6"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "fceb4493f89518bfe95e39dfe802be13ed29dfae6ff04d1529bb76747edb7140"
-        }
-      ]
-    },
-    {
-      "draftId": "d-04d8e3fdd8a4",
-      "factIds": [
-        "f-17150258101a"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "ffe801d420d262dbd05218dcfddfaf6cef2a902602a5da3bbc0503287d83cab9"
-        }
-      ]
-    },
-    {
-      "draftId": "d-05ea5ffbe318",
-      "factIds": [
-        "f-b7ca6272bd6c"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "6d291359fb235276990683bea5860ebf1569c95f02dff76c486f752a25ad06f1"
-        }
-      ]
-    },
-    {
       "draftId": "d-09ecbe0e3d45",
       "factIds": [
         "f-16b2ab0b626d"
@@ -93,6 +41,20 @@
       ]
     },
     {
+      "draftId": "d-0b9c6ff36419",
+      "factIds": [
+        "f-3ab36cd206ef",
+        "f-f5fa2e173a8e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "f4a97b801bbc597a5d2625f063413cc8fb9ff7d2401910eb41d207c0dab88f15"
+        }
+      ]
+    },
+    {
       "draftId": "d-0c689f024612",
       "factIds": [
         "f-0415e2a1eb2a",
@@ -125,6 +87,42 @@
       ]
     },
     {
+      "draftId": "d-0d33523063fb",
+      "factIds": [
+        "f-065ca3d01a12",
+        "f-11908c02938e",
+        "f-22d863543815",
+        "f-6d33dd1f646e",
+        "f-76e510fe4948",
+        "f-7b94dc00243f",
+        "f-ec609193c95d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/update-dns-routing-with-amazon-route-53.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "22f09dd70ac41709b8bfa00520caa459d12f2aaa420b6917372a79a40616799f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0d5e84fbcb6c",
+      "factIds": [
+        "f-5615a24babc4",
+        "f-6cd1657b8e42",
+        "f-753856db55a8",
+        "f-b517f4936ac0",
+        "f-b7ca6272bd6c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/vpc-interface-endpoints.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "6d291359fb235276990683bea5860ebf1569c95f02dff76c486f752a25ad06f1"
+        }
+      ]
+    },
+    {
       "draftId": "d-0e4c36c8e0d0",
       "factIds": [
         "f-8a6caeffd193",
@@ -150,15 +148,19 @@
       ]
     },
     {
-      "draftId": "d-10dea74acaf3",
+      "draftId": "d-0eab2a8b5262",
       "factIds": [
-        "f-514a285747f4"
+        "f-01254dfb08ea",
+        "f-065e009941f1",
+        "f-09be1afdfad6",
+        "f-16dd67214592",
+        "f-21273b95fc1e"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
+          "url": "https://docs.aws.amazon.com/eks/latest/best-practices/application.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "74e019fce19d14a0612b3a2ef35f3a01defceb88f4646e78d339843eb2fa9413"
+          "contentHash": "ac17880bd6f2454c9ba74f93005082a0fe10edfe036474e4c6d0b80aebf0cf54"
         }
       ]
     },
@@ -214,6 +216,42 @@
       ]
     },
     {
+      "draftId": "d-14b25fbc8fd3",
+      "factIds": [
+        "f-52c4a12797bb",
+        "f-622a59bb5983",
+        "f-c8debc47726f",
+        "f-e664544ee9c9",
+        "f-ee9b6f94f7f7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "e0b00a96d3544da163137dad070f25cbc8841ab23a6b61527b5fb81973eafc5c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-15b011a9a5bf",
+      "factIds": [
+        "f-0ba4ead7f20f",
+        "f-430e6da425af",
+        "f-7af03d570fde",
+        "f-7cd67c0b0416",
+        "f-8beec1c91d51",
+        "f-d49a3ee841bd",
+        "f-ee8793d6b66c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0"
+        }
+      ]
+    },
+    {
       "draftId": "d-15e16f6620cd",
       "factIds": [
         "f-90fa135b3c4e"
@@ -246,19 +284,6 @@
       ]
     },
     {
-      "draftId": "d-1798d4c68618",
-      "factIds": [
-        "f-f5fa2e173a8e"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "f4a97b801bbc597a5d2625f063413cc8fb9ff7d2401910eb41d207c0dab88f15"
-        }
-      ]
-    },
-    {
       "draftId": "d-1949564e6e68",
       "factIds": [
         "f-06adecbe2c1f"
@@ -272,21 +297,16 @@
       ]
     },
     {
-      "draftId": "d-1b2f8cce86dc",
+      "draftId": "d-19e4326a1cae",
       "factIds": [
-        "f-023dcc48e74f",
-        "f-850ad08601f9"
+        "f-0c9129454e42",
+        "f-700ec58158e4"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "b15348bd08c6319459e53e579f84748425c98f0af85fa787908af9a9f3404a2f"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "65480ce177f25821f100f150d8ecf3521c80c3bc1bacb549908f23a77b12cab5"
+          "contentHash": "352352cd2bc36151c914024c01d4796472f9bdfad44f45332ef35ce5a69ba908"
         }
       ]
     },
@@ -323,40 +343,24 @@
       ]
     },
     {
-      "draftId": "d-1c256c413100",
+      "draftId": "d-1bf7cb496c8c",
       "factIds": [
-        "f-044f166e5bc9",
-        "f-0ddce389c2e0",
-        "f-0e0294afb3de"
+        "f-060583927d7e",
+        "f-09e6d5e2610d",
+        "f-1ed90fa7bfdf",
+        "f-216ff0d1bff3",
+        "f-49eb09b09521"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/stack-failure-options.html",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "224b69ec47d2092e100de4af997b4c09c6ad34d881101028942367d108c1e8fe"
+          "contentHash": "7b52638a423c5009ad54634e30dc6aed46f729b639b3b17d799b777f2e0cb6b7"
         },
         {
-          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "69354ff1e6553a0b61f72d4b1213bbf2103d05206d911fd02cb8a1287a568f94"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "514548d485f86f901f1f3cdc3b61d712abdbbe93fbed467240c021ad07ae3b23"
-        }
-      ]
-    },
-    {
-      "draftId": "d-1d780834f0aa",
-      "factIds": [
-        "f-19f89dbcb4d4"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "64456dad074a04936e91a73e0c2d724960bc9fb4a28eae2c6286771b73ff0c10"
+          "contentHash": "eeffd03cbfddf9a2729c04ec0ef79025b91daf45fb1fd79b0935c5c8bc7c0537"
         }
       ]
     },
@@ -405,6 +409,28 @@
       ]
     },
     {
+      "draftId": "d-2256b5073413",
+      "factIds": [
+        "f-032951b95c31",
+        "f-561d7152bc7f",
+        "f-720bc9ad8735",
+        "f-8f199209cb58",
+        "f-c2e75024e63b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/vm-specs.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "7401441883b0a2d8e2d71b7f91f567dd008818952f9bb3779dcc2af4c15472a6"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "89fff180f9bd7950569deb39cfdf1dbce704195338b65f98feab9c80b0bb556a"
+        }
+      ]
+    },
+    {
       "draftId": "d-22ff269ba951",
       "factIds": [
         "f-14848354041a"
@@ -444,50 +470,6 @@
       ]
     },
     {
-      "draftId": "d-278ce3f9f14a",
-      "factIds": [
-        "f-02393daaab2f",
-        "f-044f166e5bc9",
-        "f-051caedc4666",
-        "f-0dd2fbcf0f1f"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "abab3e97b54fef28cd45c03fef3c122ec48e55e4f412d682be7cff5b6fbf9fd4"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/cdk/v2/guide/testing.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "070f7813a77b0b395119b3c698a3b2af222c2570590ef76c52fdbc29f3f8cc62"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "514548d485f86f901f1f3cdc3b61d712abdbbe93fbed467240c021ad07ae3b23"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "7d39ab0cfa7280231d98d7395165615e97f75bf35f9beb5bd0ed96534c6df223"
-        }
-      ]
-    },
-    {
-      "draftId": "d-29261e679e50",
-      "factIds": [
-        "f-60f98b4de48e"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "f4a97b801bbc597a5d2625f063413cc8fb9ff7d2401910eb41d207c0dab88f15"
-        }
-      ]
-    },
-    {
       "draftId": "d-2b41379fac3a",
       "factIds": [
         "f-063da1331e4d"
@@ -514,6 +496,20 @@
       ]
     },
     {
+      "draftId": "d-2df7ef5e60c6",
+      "factIds": [
+        "f-03ec7089f405",
+        "f-b8ba813d5fda"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "4dddadd50c06cd3c4258eedaf5a59576e4f5008fc0380243fa2835fe40da5263"
+        }
+      ]
+    },
+    {
       "draftId": "d-2e3ecc836392",
       "factIds": [
         "f-1d3f793d8d84"
@@ -527,15 +523,18 @@
       ]
     },
     {
-      "draftId": "d-2e72d336fb0e",
+      "draftId": "d-2f46cfe4c165",
       "factIds": [
-        "f-0ba4ead7f20f"
+        "f-22b62c6913d6",
+        "f-af024c81b05f",
+        "f-c850ae7e8375",
+        "f-cc90514ca3fe"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+          "url": "https://docs.aws.amazon.com/acm/latest/userguide/dns-validation.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0"
+          "contentHash": "fceb4493f89518bfe95e39dfe802be13ed29dfae6ff04d1529bb76747edb7140"
         }
       ]
     },
@@ -559,37 +558,6 @@
       ]
     },
     {
-      "draftId": "d-2fdb0fe34a7b",
-      "factIds": [
-        "f-11de48c171fe",
-        "f-19f74e1d86c3",
-        "f-2b4def1767ff",
-        "f-363a301b8b00"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "8aa64447640119c6f93a4e0bfa323c8c0433d44c42f97e26749996c912fc6c4b"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/eks/latest/best-practices/application.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "ac17880bd6f2454c9ba74f93005082a0fe10edfe036474e4c6d0b80aebf0cf54"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/best-practices.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "66ecc2a5383d37a3426637256cf4592528c051bca1122987769ee0bd226de4ff"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-concepts.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "d6ad1562b128e724de2c5e488713bf120eb5d30d1095f47542f1cf9b7ac5639f"
-        }
-      ]
-    },
-    {
       "draftId": "d-3366e6f6aafa",
       "factIds": [
         "f-103b9d4f7b4d"
@@ -599,19 +567,6 @@
           "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "8aa64447640119c6f93a4e0bfa323c8c0433d44c42f97e26749996c912fc6c4b"
-        }
-      ]
-    },
-    {
-      "draftId": "d-338d4cdfb4ea",
-      "factIds": [
-        "f-559c15c220f8"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "675d4a1b698bc69b0fc52de43a3c972b8bf78a8ee6a24e114380c773c1ed09b2"
         }
       ]
     },
@@ -635,21 +590,24 @@
       ]
     },
     {
-      "draftId": "d-348cb2f2a57d",
+      "draftId": "d-35bf3f98cd4b",
       "factIds": [
-        "f-6a22b56340aa",
-        "f-6dc91ea030ff"
+        "f-03923384f391",
+        "f-7379d3304665",
+        "f-74e24cfb48ef",
+        "f-80fb912380e4",
+        "f-cd1d717b1e88"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "232a83a3ed68f3a0e1238023f005341d4fb59dc21783873fcb5151673a6f197d"
+          "contentHash": "f5b760143f3dc966346036027956d5c5a5a4a38ad96467a0165751ded8ba638a"
         },
         {
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "ff4dbdf57229cca40d50e1bcc08b19c0eb3517d7e354da29c9a127fe8c0adbc0"
+          "contentHash": "28374bb628f09a8218916d7fcdf49edec2018f59ee8526fde887350dfbcb0fc5"
         }
       ]
     },
@@ -692,6 +650,21 @@
       ]
     },
     {
+      "draftId": "d-36120d7817db",
+      "factIds": [
+        "f-0b83187d30fc",
+        "f-264ee1b9de71",
+        "f-60f98b4de48e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "f4a97b801bbc597a5d2625f063413cc8fb9ff7d2401910eb41d207c0dab88f15"
+        }
+      ]
+    },
+    {
       "draftId": "d-36dd1039b608",
       "factIds": [
         "f-b479a17db9b0"
@@ -705,15 +678,22 @@
       ]
     },
     {
-      "draftId": "d-3a5ef8efc38d",
+      "draftId": "d-398d297ae727",
       "factIds": [
-        "f-256bcc227bc8"
+        "f-26fcc814e8e6",
+        "f-6001a4e198c4",
+        "f-67b56ea8adf8"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "0a4ba08f5be4ebe3705904e93fc9ee6a9cf8bc3605062f87b79f49668d7e905a"
+          "contentHash": "13617a9145a7db060b38d7d42abe104361e653fbf7431f500a943dbf2d2c5197"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "0f7403df8364fb99f407a0723ebd94ab3f27711eddfa33c1adaf364ecbda94ca"
         }
       ]
     },
@@ -782,6 +762,31 @@
       ]
     },
     {
+      "draftId": "d-3d06d7b4c8cb",
+      "factIds": [
+        "f-05b4600376cb",
+        "f-0719a0a22b37",
+        "f-596790b8396f",
+        "f-6e68f1dcb2de",
+        "f-7776d18a0a0f",
+        "f-7bfcd958eca3",
+        "f-82a88fee8932",
+        "f-cceb8e403819"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "355d7d66b1b61f4cfa22cf66eb4efb3d14cd1a078a17923a00d34b54696f2866"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/dns-failover.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "8815dd7cbc4448f8fde5f9f06af86d7d293211911d851219ff180af3c62cd264"
+        }
+      ]
+    },
+    {
       "draftId": "d-3d275c911fba",
       "factIds": [
         "f-0391a42f5d36"
@@ -795,19 +800,6 @@
       ]
     },
     {
-      "draftId": "d-3d3796379c1b",
-      "factIds": [
-        "f-19c3034473eb"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "b49856187ccc929ebd5886590e888c4cd3bfbb961673bae56684ed50b18abd70"
-        }
-      ]
-    },
-    {
       "draftId": "d-3dd67054a839",
       "factIds": [
         "f-697f461f7c95"
@@ -817,25 +809,6 @@
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-sensitive-filters.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "6e1765f8ab8a0360d6b89ec1b9be3ee9c8d2bb9d92a654d5b07a4eac818113b5"
-        }
-      ]
-    },
-    {
-      "draftId": "d-3f0401bdf09b",
-      "factIds": [
-        "f-0ba4ead7f20f",
-        "f-0c9129454e42"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "352352cd2bc36151c914024c01d4796472f9bdfad44f45332ef35ce5a69ba908"
         }
       ]
     },
@@ -868,6 +841,27 @@
           "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "3c49e1c512e232147ea4f261847e24f34b4a1f601fcd85a2bee34dfe4b87f4b9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-45918a798328",
+      "factIds": [
+        "f-54512c00d57e",
+        "f-7b022dba9bf6",
+        "f-d3699eb7684d",
+        "f-e6ca943297c8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "a5b0e1eb6b452ecd4982f9a26a9efd1b7b4859b623bbf91c807ea730bceceae6"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "d8c8d506f9ff8cf65d9b3c68feb16e63b3f66251b7c6ffe1aaa13f66da15fc1e"
         }
       ]
     },
@@ -929,6 +923,20 @@
       ]
     },
     {
+      "draftId": "d-525a2d0ef792",
+      "factIds": [
+        "f-19f89dbcb4d4",
+        "f-6a1cf55ff42f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "64456dad074a04936e91a73e0c2d724960bc9fb4a28eae2c6286771b73ff0c10"
+        }
+      ]
+    },
+    {
       "draftId": "d-52cf11befaf9",
       "factIds": [
         "f-2ff1d47fbb94"
@@ -961,21 +969,16 @@
       ]
     },
     {
-      "draftId": "d-552d7fcea550",
+      "draftId": "d-54bc46378feb",
       "factIds": [
-        "f-4de852bcdb78",
-        "f-5e4529f9b86b"
+        "f-169a0efd1f9a",
+        "f-d7e467a3b4a9"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Assist.html",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "ab71932ebe4a909af089e3f20a789bff418ef6264ece8c49ca28805f34ff5eba"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "069c95c67d9563911bc0f848db8d642391dd65c14b1908c691a65d3bd5cb266f"
+          "contentHash": "3fd1de1df7b373bd33423921181534a3472044bcb0d84ffc38b4bd6bc44cbc4b"
         }
       ]
     },
@@ -1012,6 +1015,34 @@
       ]
     },
     {
+      "draftId": "d-584e1551a07f",
+      "factIds": [
+        "f-1d58478b0f31",
+        "f-3f7ae0d2239d",
+        "f-5c2b460fcf2b",
+        "f-8002b80c488b",
+        "f-953a75a68906",
+        "f-97fbe0191149"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "774fe00f9d49d01b06eafafe9ded798eb1bfa8c8b263a9edd5361bb14306431a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "a683d5afc0c1e2d8416e54ae1e4f615d6e022c2a46bded235b95fb088f71d57e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "1f728eeb2c8a7b8f0cfb11b0f4893f5905a6597733ee7c8bb45568bbd5d82e4d"
+        }
+      ]
+    },
+    {
       "draftId": "d-5b9f7f0a7ffe",
       "factIds": [
         "f-4822fb654f43"
@@ -1025,34 +1056,19 @@
       ]
     },
     {
-      "draftId": "d-5d7d4fae7f28",
+      "draftId": "d-5bbb6dded3f2",
       "factIds": [
-        "f-6001a4e198c4",
-        "f-67b56ea8adf8"
+        "f-1bfd719f2868",
+        "f-2f124afee56d",
+        "f-72f17b59d71a",
+        "f-88b544dfd7f9",
+        "f-a2a9ec2390f0"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-circuit-breaker.html",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "13617a9145a7db060b38d7d42abe104361e653fbf7431f500a943dbf2d2c5197"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/deployment-type-ecs.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "0f7403df8364fb99f407a0723ebd94ab3f27711eddfa33c1adaf364ecbda94ca"
-        }
-      ]
-    },
-    {
-      "draftId": "d-5dc04f75bf40",
-      "factIds": [
-        "f-090beaea89a8"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/LogsAnomalyDetection.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "ed2a61e87929465114ee5dd9bfb86e121653397bad48fa62600efc1ab4325af6"
+          "contentHash": "f2a2bff7c75c5b32a6f010f7b844327d927149aaa15fc09f9e99f76739ec6ece"
         }
       ]
     },
@@ -1083,34 +1099,52 @@
       ]
     },
     {
-      "draftId": "d-61176238ac41",
+      "draftId": "d-5f44e867b283",
       "factIds": [
-        "f-169a0efd1f9a"
+        "f-00ead87f353c",
+        "f-75d5ec036b98",
+        "f-a1af0f4f6843",
+        "f-aaccc73fe5a1",
+        "f-d7b2cfc5ed9f"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-retain-records.html",
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-with-prepared-statements.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "3fd1de1df7b373bd33423921181534a3472044bcb0d84ffc38b4bd6bc44cbc4b"
+          "contentHash": "0ad7f4142e626bd18d06eb7cb712399295cbf809642eed8fd8e9241a7c5e33ea"
         }
       ]
     },
     {
-      "draftId": "d-6319a3f0aa35",
+      "draftId": "d-5ff81ef99eb6",
       "factIds": [
-        "f-316bb94e92d6",
-        "f-80f800d86a77"
+        "f-1ceba28fdf5b",
+        "f-662b26df68ff",
+        "f-81b991309b99",
+        "f-88b683b09c53",
+        "f-cb765680f4b2",
+        "f-fba9ee8b3dd8"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-overview.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "01d0bd71d887ae19599198959dfde33d434261d27cc31499442801fc64042cb9"
-        },
+          "contentHash": "edc8da4c188f3d0891283c20a4725ac0e17fdf0dc28f703bb8013d0c37b1dd60"
+        }
+      ]
+    },
+    {
+      "draftId": "d-64956cd1eeb7",
+      "factIds": [
+        "f-2fc74ccc1355",
+        "f-4524f5c6a928",
+        "f-93fc0771d07c"
+      ],
+      "sources": [
         {
-          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+          "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11"
+          "contentHash": "51fd2e4c3e963c9e9b0406f305fb36de7a3fc34d13884ff28d89005d591fbb20"
         }
       ]
     },
@@ -1124,6 +1158,25 @@
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "e74599fb591bce510cfd7f27d37e92669f66af2e19c1e7bda66aba19a4327635"
+        }
+      ]
+    },
+    {
+      "draftId": "d-664aab15d57c",
+      "factIds": [
+        "f-02c4291af80b",
+        "f-02c60d298e08",
+        "f-247619c9cb02",
+        "f-28a8165adf9c",
+        "f-5858c3222e5d",
+        "f-7603453a6b9c",
+        "f-c1a9a699dfe0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheMetrics.WhichShouldIMonitor.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ff78ef3c6ff4edf23803a044d8c7f4e6b4b77620787868ec2289042a77f9c651"
         }
       ]
     },
@@ -1204,19 +1257,6 @@
       ]
     },
     {
-      "draftId": "d-6f039051e959",
-      "factIds": [
-        "f-0504fa84e436"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
-        }
-      ]
-    },
-    {
       "draftId": "d-6f85187b66f9",
       "factIds": [
         "f-4ad1351c96bc"
@@ -1226,6 +1266,24 @@
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "774fe00f9d49d01b06eafafe9ded798eb1bfa8c8b263a9edd5361bb14306431a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6f96ec9d771f",
+      "factIds": [
+        "f-3635773070ac",
+        "f-3cc1572b629e",
+        "f-48f8ef0e6bb3",
+        "f-75f25a0e3e95",
+        "f-8f56684475da",
+        "f-bda8476616d5"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "728fe96e41e359ceaadd40abb88abc6af9ee7fde45257024ba8e088bad3b2f3a"
         }
       ]
     },
@@ -1249,15 +1307,17 @@
       ]
     },
     {
-      "draftId": "d-7080afb548c1",
+      "draftId": "d-7218fdef168a",
       "factIds": [
-        "f-1b65d7bbcb0d"
+        "f-19c3034473eb",
+        "f-679fd6582370",
+        "f-8c0e5b7f4ed7"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "64456dad074a04936e91a73e0c2d724960bc9fb4a28eae2c6286771b73ff0c10"
+          "contentHash": "b49856187ccc929ebd5886590e888c4cd3bfbb961673bae56684ed50b18abd70"
         }
       ]
     },
@@ -1318,25 +1378,6 @@
       ]
     },
     {
-      "draftId": "d-744f9cc6d472",
-      "factIds": [
-        "f-2aec83029ff8",
-        "f-888e8ac291ef"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "1273be70acc600068ad23e5e51b92307ac857306cb9e08a90ff0a70c1eeb9a96"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "5de8156e457b9bf45a2662dc2b8c910acbadd828c289c3ba4b9c23b26bfbc42f"
-        }
-      ]
-    },
-    {
       "draftId": "d-7655db4e1dda",
       "factIds": [
         "f-d6a3ee579688"
@@ -1382,15 +1423,23 @@
       ]
     },
     {
-      "draftId": "d-78ac6314a629",
+      "draftId": "d-77476b35d5ce",
       "factIds": [
-        "f-2754098495a6"
+        "f-023dcc48e74f",
+        "f-1dfabdfa1370",
+        "f-850ad08601f9",
+        "f-fad133009417"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "1273be70acc600068ad23e5e51b92307ac857306cb9e08a90ff0a70c1eeb9a96"
+          "contentHash": "b15348bd08c6319459e53e579f84748425c98f0af85fa787908af9a9f3404a2f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "65480ce177f25821f100f150d8ecf3521c80c3bc1bacb549908f23a77b12cab5"
         }
       ]
     },
@@ -1547,21 +1596,37 @@
       ]
     },
     {
-      "draftId": "d-83bc3f6031c6",
+      "draftId": "d-80e85b8c07ce",
       "factIds": [
-        "f-622a59bb5983",
-        "f-6dc91ea030ff"
+        "f-333976274002",
+        "f-e59f00cd0c78",
+        "f-f1c8b58d054a"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-logging.html",
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "e0b00a96d3544da163137dad070f25cbc8841ab23a6b61527b5fb81973eafc5c"
-        },
+          "contentHash": "2819ddb92049a5d3a56b42237186925deadcf7b3e0f40ecb017884fd7ac8f66c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-858a8a6783f1",
+      "factIds": [
+        "f-2b1d105175eb",
+        "f-32f0507d1c02",
+        "f-4bd4a7094c57",
+        "f-6399b343f576",
+        "f-820d3943440c",
+        "f-af99bd4bef8f",
+        "f-bdace2f18cd0",
+        "f-e0d68d404b9b"
+      ],
+      "sources": [
         {
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "ff4dbdf57229cca40d50e1bcc08b19c0eb3517d7e354da29c9a127fe8c0adbc0"
+          "contentHash": "bf5da3a057bb084d4911befb48e87580b6e2f94d48ae92a499f25fd1e99b6f8f"
         }
       ]
     },
@@ -1603,15 +1668,35 @@
       ]
     },
     {
-      "draftId": "d-898955005eac",
+      "draftId": "d-897c6a21ae8e",
       "factIds": [
-        "f-06da6827fc7d"
+        "f-5bc26b0f2925",
+        "f-62d110105ee4",
+        "f-87a24c66e12d",
+        "f-c29b69fa5ea5"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html",
+          "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "8902a16de24863dd5a3752b5e1835fb3f219f37ef2182548623bf37155c879f7"
+          "contentHash": "c1bfaff6afafcf10312ca814436fb321af5430319997bfc29a39d69cb09eb3eb"
+        }
+      ]
+    },
+    {
+      "draftId": "d-89da1597be3d",
+      "factIds": [
+        "f-d7bd08fd6700",
+        "f-d9a39737a530",
+        "f-e1f390d2610e",
+        "f-f0b9b6f7bf2c",
+        "f-fad133009417"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "b15348bd08c6319459e53e579f84748425c98f0af85fa787908af9a9f3404a2f"
         }
       ]
     },
@@ -1625,6 +1710,23 @@
           "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-short-and-long-polling.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "3a9886ce715aa93d13748ab434baca3e7f7685d977a1b401dbbefe17fc6cf6e3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8aca0582ea23",
+      "factIds": [
+        "f-02a9fc402616",
+        "f-17916f7af8da",
+        "f-25dcb5a5c637",
+        "f-25de8711999f",
+        "f-500f90f2a1de"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "8aa64447640119c6f93a4e0bfa323c8c0433d44c42f97e26749996c912fc6c4b"
         }
       ]
     },
@@ -1648,27 +1750,16 @@
       ]
     },
     {
-      "draftId": "d-8c99d1af5cfc",
+      "draftId": "d-8d36922b7289",
       "factIds": [
-        "f-1dfabdfa1370",
-        "f-df49c89e4c93",
-        "f-e1f390d2610e"
+        "f-044f166e5bc9",
+        "f-0775a13e538a"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/athena/latest/ug/what-is.html",
+          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "2adc80e55fe024a4a792452a0e4e86bed03ddd04b3e44727099a8707c4b9d0e9"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "b15348bd08c6319459e53e579f84748425c98f0af85fa787908af9a9f3404a2f"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "65480ce177f25821f100f150d8ecf3521c80c3bc1bacb549908f23a77b12cab5"
+          "contentHash": "514548d485f86f901f1f3cdc3b61d712abdbbe93fbed467240c021ad07ae3b23"
         }
       ]
     },
@@ -1692,21 +1783,34 @@
       ]
     },
     {
-      "draftId": "d-929e2d07e850",
+      "draftId": "d-91e8fabe8c96",
       "factIds": [
-        "f-02dc1ecfc4e8",
-        "f-23d419ce45ff"
+        "f-1dc0e28c74fe",
+        "f-38ccef00c5fe",
+        "f-44d05293a3f5",
+        "f-4ad99431c31f",
+        "f-95a3c155dc72",
+        "f-a7299a3ba377"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.html",
+          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "c9353342b840fb01b947b775d499c6c0e918049b572eeaff84170d2efe851f90"
-        },
+          "contentHash": "881a427aaabcf9ab338ead620ff11400177a9e6a166b119299a4525c6f364f70"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9251bc733f9b",
+      "factIds": [
+        "f-1fd404a9ebc1",
+        "f-514a285747f4"
+      ],
+      "sources": [
         {
-          "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "2c0354cb1f5b7f689fd266634822326a8bf63643e4abc4d6af074a4acd57a6c7"
+          "contentHash": "74e019fce19d14a0612b3a2ef35f3a01defceb88f4646e78d339843eb2fa9413"
         }
       ]
     },
@@ -1724,6 +1828,26 @@
       ]
     },
     {
+      "draftId": "d-9359c2c87f09",
+      "factIds": [
+        "f-2aec83029ff8",
+        "f-2c43bf26aab2",
+        "f-888e8ac291ef"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "1273be70acc600068ad23e5e51b92307ac857306cb9e08a90ff0a70c1eeb9a96"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Programming.Errors.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "5de8156e457b9bf45a2662dc2b8c910acbadd828c289c3ba4b9c23b26bfbc42f"
+        }
+      ]
+    },
+    {
       "draftId": "d-938a9a32703b",
       "factIds": [
         "f-2fc74ccc1355"
@@ -1733,37 +1857,6 @@
           "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "51fd2e4c3e963c9e9b0406f305fb36de7a3fc34d13884ff28d89005d591fbb20"
-        }
-      ]
-    },
-    {
-      "draftId": "d-960ac188f579",
-      "factIds": [
-        "f-353ed09ac62c",
-        "f-3ab36cd206ef",
-        "f-3b4626a2fe4e",
-        "f-3ed24598babc"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-control-access-aws-waf.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "ac0b9147b25d2059ccb508f94e6f2bba14336520b4cc7081fc25d5841541e94a"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "758349e7965181cf6f1854b496e72dcb06145136f0ce0d4d020b0c872d2c3653"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "81c73b5ea8869ffc22b0d0eac0dd6c9dff926a21df62c1ff69744973ec77005c"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "f4a97b801bbc597a5d2625f063413cc8fb9ff7d2401910eb41d207c0dab88f15"
         }
       ]
     },
@@ -1877,6 +1970,29 @@
       ]
     },
     {
+      "draftId": "d-9ac57659baaa",
+      "factIds": [
+        "f-5a54a23e8439",
+        "f-6c9a140eea05",
+        "f-8a17fee925c1",
+        "f-9fc663b94cc9",
+        "f-ad07430daeaa",
+        "f-c4f1d362f528"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.calling.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "3f083f6536a2235d5013ab0a4f0a88e89ea3220acc23643e264d78b7f0cb0651"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.troubleshooting.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "3f84d4bacb363bf59ec2235717041a2c0dc840fb92bebe6005a1591a4b6f8486"
+        }
+      ]
+    },
+    {
       "draftId": "d-9b9ee4bb8249",
       "factIds": [
         "f-29e286ddbf0d"
@@ -1899,31 +2015,6 @@
           "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/rds-proxy.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "acaacf6bdf195dd7eb4a251446ff07bcc49483e3aaa68c0d9a954ce77570d36a"
-        }
-      ]
-    },
-    {
-      "draftId": "d-9cd9785e4e93",
-      "factIds": [
-        "f-1823347b6af0",
-        "f-2916122bcf11",
-        "f-315a47172861"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "f2a2bff7c75c5b32a6f010f7b844327d927149aaa15fc09f9e99f76739ec6ece"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "ffe801d420d262dbd05218dcfddfaf6cef2a902602a5da3bbc0503287d83cab9"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/eks/latest/best-practices/application.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "ac17880bd6f2454c9ba74f93005082a0fe10edfe036474e4c6d0b80aebf0cf54"
         }
       ]
     },
@@ -2098,6 +2189,22 @@
       ]
     },
     {
+      "draftId": "d-a21af0fac9c0",
+      "factIds": [
+        "f-03a188c60bad",
+        "f-0b254de58a2b",
+        "f-29194a29665f",
+        "f-3b59928f0ef7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "0cdab9ec90b4d1c2ee1eb2bf65fb3d45346def79e71e7208f1f33de6716b981f"
+        }
+      ]
+    },
+    {
       "draftId": "d-a2b1259e5326",
       "factIds": [
         "f-10217ef31df0"
@@ -2137,19 +2244,6 @@
       ]
     },
     {
-      "draftId": "d-a47fdccb5d0c",
-      "factIds": [
-        "f-02a9fc402616"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "8aa64447640119c6f93a4e0bfa323c8c0433d44c42f97e26749996c912fc6c4b"
-        }
-      ]
-    },
-    {
       "draftId": "d-a4cf8f595ec4",
       "factIds": [
         "f-2459bc769a95",
@@ -2165,6 +2259,23 @@
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/troubleshooting-deployment.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "d9534f3e482640e5fcfa9d63c72a293b6938184e35fa9318e760e48cdbe064e5"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a5853f32602a",
+      "factIds": [
+        "f-256bcc227bc8",
+        "f-2aa0c0adbd72",
+        "f-63ec43f21aef",
+        "f-c9704a5b0ec4",
+        "f-f1b0faddd3d3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "0a4ba08f5be4ebe3705904e93fc9ee6a9cf8bc3605062f87b79f49668d7e905a"
         }
       ]
     },
@@ -2210,6 +2321,20 @@
           "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/stage-variables.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "25aff0c2d1e35832a1d9278a94c161f09932cb3b6675d91732b35bdedd693f46"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ab2320220189",
+      "factIds": [
+        "f-0504fa84e436",
+        "f-998bee1c871b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
         }
       ]
     },
@@ -2271,6 +2396,21 @@
       ]
     },
     {
+      "draftId": "d-aef6b4524cd9",
+      "factIds": [
+        "f-1c6b1a13a781",
+        "f-3104b1673aff",
+        "f-709734a717a9"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "232a83a3ed68f3a0e1238023f005341d4fb59dc21783873fcb5151673a6f197d"
+        }
+      ]
+    },
+    {
       "draftId": "d-afa30e6867ae",
       "factIds": [
         "f-389ea5a2b6c5",
@@ -2292,32 +2432,6 @@
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-xray.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "0a4ba08f5be4ebe3705904e93fc9ee6a9cf8bc3605062f87b79f49668d7e905a"
-        }
-      ]
-    },
-    {
-      "draftId": "d-b18cb76533b0",
-      "factIds": [
-        "f-3cc1572b629e"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "728fe96e41e359ceaadd40abb88abc6af9ee7fde45257024ba8e088bad3b2f3a"
-        }
-      ]
-    },
-    {
-      "draftId": "d-b1f0b9afc9e5",
-      "factIds": [
-        "f-f1c8b58d054a"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "2819ddb92049a5d3a56b42237186925deadcf7b3e0f40ecb017884fd7ac8f66c"
         }
       ]
     },
@@ -2457,28 +2571,19 @@
       ]
     },
     {
-      "draftId": "d-bbda8e14c2d2",
+      "draftId": "d-bb9a2f39a31b",
       "factIds": [
-        "f-cd1d717b1e88"
+        "f-0c886a7799fc",
+        "f-1298e8789328",
+        "f-17ad32b8436c",
+        "f-2a91f87a6867",
+        "f-38167447f65b"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway.html",
+          "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "f5b760143f3dc966346036027956d5c5a5a4a38ad96467a0165751ded8ba638a"
-        }
-      ]
-    },
-    {
-      "draftId": "d-bc046c4f5a2c",
-      "factIds": [
-        "f-1dc0e28c74fe"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "881a427aaabcf9ab338ead620ff11400177a9e6a166b119299a4525c6f364f70"
+          "contentHash": "e2aa977acd1b8b2968af996cb90d9697dbd60665b9cb6e7e22148ea7e55c5349"
         }
       ]
     },
@@ -2515,21 +2620,18 @@
       ]
     },
     {
-      "draftId": "d-be87b71a2d31",
+      "draftId": "d-c0a7e5df84b5",
       "factIds": [
-        "f-1ed90fa7bfdf",
-        "f-216ff0d1bff3"
+        "f-0746f19d5854",
+        "f-3b145519b7f0",
+        "f-5b6e0b1fa5e4",
+        "f-c36d4bbbbe47"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-vpc.html",
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "7b52638a423c5009ad54634e30dc6aed46f729b639b3b17d799b777f2e0cb6b7"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "eeffd03cbfddf9a2729c04ec0ef79025b91daf45fb1fd79b0935c5c8bc7c0537"
+          "contentHash": "e76044ab214eddf781af3bbad0b5a908cded4c0348b11da2386fd1f95a265275"
         }
       ]
     },
@@ -2543,6 +2645,38 @@
           "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-concepts.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "8aa64447640119c6f93a4e0bfa323c8c0433d44c42f97e26749996c912fc6c4b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c26e1398172c",
+      "factIds": [
+        "f-019069c68036",
+        "f-090beaea89a8",
+        "f-4f33100b0b66"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/LogsAnomalyDetection.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ed2a61e87929465114ee5dd9bfb86e121653397bad48fa62600efc1ab4325af6"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c33551449904",
+      "factIds": [
+        "f-559c15c220f8",
+        "f-57991355f731",
+        "f-59fd255ad2e3",
+        "f-6bbe86a91cef",
+        "f-6fb954ac5829"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-eventfiltering.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "675d4a1b698bc69b0fc52de43a3c972b8bf78a8ee6a24e114380c773c1ed09b2"
         }
       ]
     },
@@ -2588,6 +2722,27 @@
           "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/troubleshooting-deployments.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "4dad7262a96aac11bf279efabf0937b423f20d717481eb016ab6fe9f75e73875"
+        }
+      ]
+    },
+    {
+      "draftId": "d-cc77a0c9e7c9",
+      "factIds": [
+        "f-316bb94e92d6",
+        "f-60dd135784f1",
+        "f-80f800d86a77",
+        "f-ac2c45fcd32e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/ebs/latest/userguide/what-is-ebs.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "01d0bd71d887ae19599198959dfde33d434261d27cc31499442801fc64042cb9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11"
         }
       ]
     },
@@ -2649,15 +2804,25 @@
       ]
     },
     {
-      "draftId": "d-ce61a20977e4",
+      "draftId": "d-cec0f8b2d448",
       "factIds": [
-        "f-1bfd719f2868"
+        "f-2b02a720b934",
+        "f-2f22370c7738",
+        "f-3ab36cd206ef",
+        "f-3ed24598babc",
+        "f-5cd4f21409e5",
+        "f-72c9eb267a5a"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "f2a2bff7c75c5b32a6f010f7b844327d927149aaa15fc09f9e99f76739ec6ece"
+          "contentHash": "81c73b5ea8869ffc22b0d0eac0dd6c9dff926a21df62c1ff69744973ec77005c"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "f4a97b801bbc597a5d2625f063413cc8fb9ff7d2401910eb41d207c0dab88f15"
         }
       ]
     },
@@ -2671,6 +2836,25 @@
           "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-rule-dlq.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "d0c4f525c97dfa45455b0a9b25d24e5a986e6a88284e6dbef1d9db46aecec872"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d11952f836a7",
+      "factIds": [
+        "f-06da6827fc7d",
+        "f-36702d01aa40"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-mock-integration.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "8902a16de24863dd5a3752b5e1835fb3f219f37ef2182548623bf37155c879f7"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/models-mappings.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "cccc2ad81ff33ea43329dc5a32d14f789c7eeec4cef9827a561833f28c1b2cb9"
         }
       ]
     },
@@ -2800,25 +2984,6 @@
       ]
     },
     {
-      "draftId": "d-d881c5077333",
-      "factIds": [
-        "f-4524f5c6a928",
-        "f-6e50966238e9"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/acm/latest/userguide/acm-overview.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "51fd2e4c3e963c9e9b0406f305fb36de7a3fc34d13884ff28d89005d591fbb20"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-custom-domains.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "9dccc5dced8bbe35e3e33aae3a50cc32622a8ad0cdb053c51726605693735ff7"
-        }
-      ]
-    },
-    {
       "draftId": "d-d899a67e8721",
       "factIds": [
         "f-17744aca0979"
@@ -2872,6 +3037,23 @@
           "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "7d39ab0cfa7280231d98d7395165615e97f75bf35f9beb5bd0ed96534c6df223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-dcabcd107973",
+      "factIds": [
+        "f-1fadedb102f9",
+        "f-2116472480ee",
+        "f-283b0c013f60",
+        "f-4538038a4943",
+        "f-cc54edc1a9ad"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "c0af7db0a238f7dc9539c2c482c49d598d4f1757ed9df4a1562894859c1cdd1d"
         }
       ]
     },
@@ -2952,6 +3134,27 @@
       ]
     },
     {
+      "draftId": "d-e03e8c9c81ad",
+      "factIds": [
+        "f-044f166e5bc9",
+        "f-0ddce389c2e0",
+        "f-13694ab91a2f",
+        "f-21889f445f85"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "69354ff1e6553a0b61f72d4b1213bbf2103d05206d911fd02cb8a1287a568f94"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "514548d485f86f901f1f3cdc3b61d712abdbbe93fbed467240c021ad07ae3b23"
+        }
+      ]
+    },
+    {
       "draftId": "d-e14ae591ae1f",
       "factIds": [
         "f-0650dc47db4e"
@@ -3009,6 +3212,21 @@
       ]
     },
     {
+      "draftId": "d-e2e0b004c3e3",
+      "factIds": [
+        "f-17150258101a",
+        "f-835d41351eef",
+        "f-edec1891b95b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/stopped-task-errors.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ffe801d420d262dbd05218dcfddfaf6cef2a902602a5da3bbc0503287d83cab9"
+        }
+      ]
+    },
+    {
       "draftId": "d-e32e3e51c857",
       "factIds": [
         "f-1dbb787d5d66"
@@ -3050,31 +3268,6 @@
           "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/troubleshooting.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "06b24162bcaaef9d5e133e1092ef66b0d2d71e53e0fe994acbe80cb38fc54d7c"
-        }
-      ]
-    },
-    {
-      "draftId": "d-e6a5465aa3ed",
-      "factIds": [
-        "f-3f7ae0d2239d",
-        "f-5c2b460fcf2b",
-        "f-8002b80c488b"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "774fe00f9d49d01b06eafafe9ded798eb1bfa8c8b263a9edd5361bb14306431a"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/automating-updates-to-serverless-apps.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "a683d5afc0c1e2d8416e54ae1e4f615d6e022c2a46bded235b95fb088f71d57e"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "1f728eeb2c8a7b8f0cfb11b0f4893f5905a6597733ee7c8bb45568bbd5d82e4d"
         }
       ]
     },
@@ -3161,6 +3354,22 @@
       ]
     },
     {
+      "draftId": "d-ee0bcf49e5d5",
+      "factIds": [
+        "f-090c2fb7aae9",
+        "f-23ffb797426b",
+        "f-70998393c3b4",
+        "f-ea2fe52435db"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ebb8ca434e4f6e91e95f5a9d62dd33b107d61ceb32aa83efbecf2b6ce02bc51e"
+        }
+      ]
+    },
+    {
       "draftId": "d-ee46ec769668",
       "factIds": [
         "f-04d1b762825f",
@@ -3207,6 +3416,47 @@
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-memory.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "cc540873013851c238330de3b6d0bb69c03a802615f515b405c3d86f5ea1870c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ef29bf6d3104",
+      "factIds": [
+        "f-4de852bcdb78",
+        "f-5e4529f9b86b",
+        "f-f6dc275e0ee5"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Insights-Query-Assist.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ab71932ebe4a909af089e3f20a789bff418ef6264ece8c49ca28805f34ff5eba"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-intro-execution-role.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "069c95c67d9563911bc0f848db8d642391dd65c14b1908c691a65d3bd5cb266f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f122e27b202e",
+      "factIds": [
+        "f-2916122bcf11",
+        "f-2f124afee56d",
+        "f-315a47172861",
+        "f-4037f47f9678"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "f2a2bff7c75c5b32a6f010f7b844327d927149aaa15fc09f9e99f76739ec6ece"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/eks/latest/best-practices/application.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ac17880bd6f2454c9ba74f93005082a0fe10edfe036474e4c6d0b80aebf0cf54"
         }
       ]
     },
@@ -3274,6 +3524,48 @@
       ]
     },
     {
+      "draftId": "d-f3203493fb06",
+      "factIds": [
+        "f-075f579cc8b8",
+        "f-49db4a7c88ac",
+        "f-56620866834c",
+        "f-6a22b56340aa",
+        "f-6dc91ea030ff"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "232a83a3ed68f3a0e1238023f005341d4fb59dc21783873fcb5151673a6f197d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ff4dbdf57229cca40d50e1bcc08b19c0eb3517d7e354da29c9a127fe8c0adbc0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f3c59a786b6c",
+      "factIds": [
+        "f-02dc1ecfc4e8",
+        "f-23d419ce45ff",
+        "f-27a45131f97c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs-logformat.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "c9353342b840fb01b947b775d499c6c0e918049b572eeaff84170d2efe851f90"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "2c0354cb1f5b7f689fd266634822326a8bf63643e4abc4d6af074a4acd57a6c7"
+        }
+      ]
+    },
+    {
       "draftId": "d-f47f3600172e",
       "factIds": [
         "f-212a8d16abee",
@@ -3324,15 +3616,17 @@
       ]
     },
     {
-      "draftId": "d-f6f85760f68e",
+      "draftId": "d-f51323d71ed9",
       "factIds": [
-        "f-0746f19d5854"
+        "f-0408db8aebba",
+        "f-1b65d7bbcb0d",
+        "f-6a1cf55ff42f"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-method-request-validation.html",
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "e76044ab214eddf781af3bbad0b5a908cded4c0348b11da2386fd1f95a265275"
+          "contentHash": "64456dad074a04936e91a73e0c2d724960bc9fb4a28eae2c6286771b73ff0c10"
         }
       ]
     },
@@ -3382,21 +3676,19 @@
       ]
     },
     {
-      "draftId": "d-fa7b587d56c0",
+      "draftId": "d-fa7a566eda16",
       "factIds": [
-        "f-d3699eb7684d",
-        "f-e6ca943297c8"
+        "f-2754098495a6",
+        "f-2c43bf26aab2",
+        "f-31455d73bc8a",
+        "f-45309262a794",
+        "f-721358465c45"
       ],
       "sources": [
         {
-          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html",
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Expiration.html",
           "fetchedAt": "2026-12-27",
-          "contentHash": "a5b0e1eb6b452ecd4982f9a26a9efd1b7b4859b623bbf91c807ea730bceceae6"
-        },
-        {
-          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "d8c8d506f9ff8cf65d9b3c68feb16e63b3f66251b7c6ffe1aaa13f66da15fc1e"
+          "contentHash": "1273be70acc600068ad23e5e51b92307ac857306cb9e08a90ff0a70c1eeb9a96"
         }
       ]
     },
@@ -3442,19 +3734,6 @@
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "5e05b56270de6e818c2be536c3cbe26eddea23a3ad946d79edea677313b73352"
-        }
-      ]
-    },
-    {
-      "draftId": "d-ff0db47102ef",
-      "factIds": [
-        "f-03ec7089f405"
-      ],
-      "sources": [
-        {
-          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic.html",
-          "fetchedAt": "2026-12-27",
-          "contentHash": "4dddadd50c06cd3c4258eedaf5a59576e4f5008fc0380243fa2835fe40da5263"
         }
       ]
     }

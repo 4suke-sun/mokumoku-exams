@@ -22,10 +22,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-aliases.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html",
       "kind": "official-doc"
     },
@@ -43,10 +39,6 @@
     },
     {
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/snapstart.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-function-zip.html",
       "kind": "official-doc"
     },
     {
@@ -194,10 +186,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-api-endpoint-types.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-cors.html",
       "kind": "official-doc"
     },
@@ -218,10 +206,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/glacier-storage-classes.html",
       "kind": "official-doc"
     },
@@ -235,10 +219,6 @@
     },
     {
       "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html",
       "kind": "official-doc"
     },
     {
@@ -270,10 +250,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/firehose/latest/dev/what-is-this-service.html",
       "kind": "official-doc"
     },
@@ -295,10 +271,6 @@
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/circuit-breaker.html",
       "kind": "official-doc"
     },
     {
@@ -330,10 +302,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-content-filters.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html",
       "kind": "official-doc"
     },
@@ -350,15 +318,7 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-userconfirmation.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/security-iam.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html",
       "kind": "official-doc"
     },
     {
@@ -447,10 +407,6 @@
     },
     {
       "url": "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html",
       "kind": "official-doc"
     },
     {
@@ -590,10 +546,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-Application-Monitoring-Sections.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Anomaly_Detection.html",
       "kind": "official-doc"
     },
@@ -682,10 +634,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/how-to-test-method.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/set-up-lambda-proxy-integrations.html",
       "kind": "official-doc"
     },
@@ -715,10 +663,6 @@
     },
     {
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/agents-returncontrol.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions.html",
       "kind": "official-doc"
     },
     {
@@ -799,6 +743,62 @@
     },
     {
       "url": "https://docs.aws.amazon.com/compute-optimizer/latest/ug/view-lambda-recommendations.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.calling.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-overview.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/update-dns-routing-with-amazon-route-53.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/dns-failover.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-with-prepared-statements.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/limits.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/cloudshell/latest/userguide/vm-specs.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheMetrics.WhichShouldIMonitor.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api.troubleshooting.html",
       "kind": "official-doc"
     }
   ],

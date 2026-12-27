@@ -101,7 +101,149 @@
         "targetTotal": 457,
         "services": { "minPerService": 2, "maxShare": 0.15, "minMultiServiceShare": 0.3 }
       },
-      "AWS-DVA-C03": { "services": { "minPerService": 2, "maxShare": 0.15, "minMultiServiceShare": 0.3 } },
+      "AWS-DVA-C03": {
+        "services": {
+          "minPerService": 2,
+          "maxShare": 0.15,
+          "minMultiServiceShare": 0.3
+        },
+        "focus": [
+          {
+            "id": "aurora-data-api",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/data-api."],
+            "instruction": "Amazon Aurora のデータベースを、アプリケーションのコードから Data API で操作するときの呼び出し方を問う。設問文か選択肢に「Aurora」の名前を書く。"
+          },
+          {
+            "id": "elasticache-caching-strategy",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html"],
+            "instruction": "Amazon ElastiCache を使うアプリケーションのコードで、要件に合うキャッシュの読み書きの方式を問う。設問文か選択肢に「ElastiCache」の名前を書く。"
+          },
+          {
+            "id": "cloudshell-development",
+            "domain": "domain1",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/cloudshell/latest/userguide/"],
+            "instruction": "開発者が AWS CloudShell で作業するときの、環境の性質か使い方を問う。設問文か選択肢に「CloudShell」の名前を書く。"
+          },
+          {
+            "id": "athena-parameterized-query",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/athena/latest/ug/querying-with-prepared-statements.html"],
+            "instruction": "アプリケーションのコードから Amazon Athena のクエリに値を渡して実行する方法を問う。設問文か選択肢に「Athena」の名前を書く。"
+          },
+          {
+            "id": "elb-user-authentication",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/listener-authenticate-users.html"
+            ],
+            "instruction": "Elastic Load Balancing の Application Load Balancer で、アプリケーションの利用者を認証するときの設定か、アプリケーションでの扱いを問う。設問文か選択肢に「Elastic Load Balancing」の名前を書く。"
+          },
+          {
+            "id": "aurora-iam-authentication",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/UsingWithRDS.IAMDBAuth.html"
+            ],
+            "instruction": "アプリケーションが Amazon Aurora のデータベースへ IAM の認証で接続するときの性質か設定を問う。設問文か選択肢に「Aurora」の名前を書く。"
+          },
+          {
+            "id": "aurora-blue-green",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/blue-green-deployments-overview.html"
+            ],
+            "instruction": "Amazon Aurora のデータベースの変更を、ブルー/グリーンデプロイで安全に出す作業を問う。設問文か選択肢に「Aurora」の名前を書く。"
+          },
+          {
+            "id": "route53-weighted-release",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/update-dns-routing-with-amazon-route-53.html"
+            ],
+            "instruction": "Amazon Route 53 の DNS の切り替えで、アプリケーションの新しい版へ通信を移す作業を問う。設問文か選択肢に「Route 53」の名前を書く。"
+          },
+          {
+            "id": "elb-weighted-forward",
+            "domain": "domain3",
+            "difficulty": "hard",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/rule-action-types.html"
+            ],
+            "instruction": "Elastic Load Balancing の Application Load Balancer のリスナールールで、通信の振り分けを変えてデプロイを進める作業を問う。設問文か選択肢に「Elastic Load Balancing」の名前を書く。"
+          },
+          {
+            "id": "elb-troubleshooting",
+            "domain": "domain4",
+            "difficulty": "hard",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-troubleshooting.html"
+            ],
+            "instruction": "Elastic Load Balancing の Application Load Balancer で起きたエラーの原因を、症状から切り分けさせる。設問文か選択肢に「Elastic Load Balancing」の名前を書く。"
+          },
+          {
+            "id": "route53-health-check",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/welcome-health-checks.html",
+              "https://docs.aws.amazon.com/apigateway/latest/developerguide/dns-failover.html"
+            ],
+            "instruction": "Amazon Route 53 のヘルスチェックで、アプリケーションの状態を監視する作業を問う。設問文か選択肢に「Route 53」の名前を書く。"
+          },
+          {
+            "id": "athena-log-search",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html"],
+            "instruction": "Amazon Athena でログを検索し、調査に必要な記録を見つける作業を問う。設問文か選択肢に「Athena」の名前を書く。"
+          },
+          {
+            "id": "elasticache-metrics",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/CacheMetrics.WhichShouldIMonitor.html"
+            ],
+            "instruction": "Amazon ElastiCache のメトリクスから、性能の問題の原因か対処を判断させる。設問文か選択肢に「ElastiCache」の名前を書く。"
+          }
+        ]
+      },
       "AWS-SOA-C03": { "targetTotal": 130, "typeMix": { "single": 0.7, "multiple": 0.3, "free-text": 0 } },
       "DBX-DEA-2605": { "targetTotal": 180, "typeMix": { "single": 0.9, "multiple": 0.1, "free-text": 0 } }
     }
