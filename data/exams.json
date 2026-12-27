@@ -202,11 +202,20 @@
       "examCode": "AWS-DVA-C03",
       "status": "coming-soon",
       "vendor": "AWS",
+      "edition": "C03",
       "name": "AWS Certified Developer - Associate",
       "shortName": "Developer",
       "level": "Associate",
       "abbr": "DVA",
-      "note": "DVA-C02 の後継の版です。近日公開予定です。"
+      "note": "DVA-C02 の後継の版です。近日公開予定です。",
+      "officialQuestionCount": 65,
+      "domains": [
+        { "code": "domain1", "name": "AWS のサービスによる開発", "weight": 0.3 },
+        { "code": "domain2", "name": "セキュリティ", "weight": 0.26 },
+        { "code": "domain3", "name": "テストとデプロイ", "weight": 0.22 },
+        { "code": "domain4", "name": "トラブルシューティングと最適化", "weight": 0.22 }
+      ],
+      "idPrefix": "DVA3"
     },
     {
       "examCode": "AWS-SAA-C03",
