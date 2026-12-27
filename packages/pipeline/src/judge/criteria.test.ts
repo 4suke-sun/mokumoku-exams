@@ -1,5 +1,6 @@
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
+import { PROFILED_EXAMS } from "../scorecard/profiles.ts";
 import { extractCriteria, readCriteria, withScope } from "./criteria.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
@@ -31,17 +32,14 @@ describe("判定の基準の取り出し", () => {
 });
 
 describe("資格の判定の基準", () => {
-  it.each(["AWS-CLF-C02", "AWS-DVA-C02", "AWS-AIB-C01", "AWS-SOA-C03", "DBX-DEA-2605"])(
-    "%s_資格別の文書に節があり_ハッシュが 64 桁で決まる",
-    (code) => {
-      const a = readCriteria(repoRoot, code);
-      const b = readCriteria(repoRoot, code);
-      expect(a).not.toBeNull();
-      expect(a?.hash).toMatch(/^[0-9a-f]{64}$/);
-      expect(b?.hash).toBe(a?.hash);
-      expect(a?.path).toMatch(/^docs\/exam-style\/(aws|dbx)-[a-z]+\.md$/);
-    },
-  );
+  it.each(PROFILED_EXAMS)("%s_資格別の文書に節があり_ハッシュが 64 桁で決まる", (code) => {
+    const a = readCriteria(repoRoot, code);
+    const b = readCriteria(repoRoot, code);
+    expect(a).not.toBeNull();
+    expect(a?.hash).toMatch(/^[0-9a-f]{64}$/);
+    expect(b?.hash).toBe(a?.hash);
+    expect(a?.path).toMatch(/^docs\/exam-style\/(aws|dbx)-[a-z]+\.md$/);
+  });
 
   it("帯のない資格・文書がない資格_null", () => {
     expect(readCriteria(repoRoot, "EX-SMP-XX")).toBeNull();

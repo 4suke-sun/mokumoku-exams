@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { hasDescription } from "../reasons/catalog.ts";
-import { PASSING } from "../scorecard/profiles.ts";
+import { PASSING, PROFILED_EXAMS } from "../scorecard/profiles.ts";
 import { readCriteria } from "./criteria.ts";
 import { JUDGE_CODES, JUDGE_VERDICTS, REWRITABLE_CODES, UNPUBLISH_CODES } from "./schema.ts";
 
@@ -10,7 +10,7 @@ const repoRoot = resolve(import.meta.dirname, "../../../..");
 const read = (path: string) => readFileSync(resolve(repoRoot, path), "utf8");
 
 describe("判定の基準の文書", () => {
-  it.each(["AWS-CLF-C02", "AWS-DVA-C02", "AWS-AIB-C01", "AWS-SOA-C03", "DBX-DEA-2605"])(
+  it.each(PROFILED_EXAMS)(
     "%s_判定の基準の節に_機械の観点と LLM の観点があり_観点 J1〜J5 の行がそろい_合格点が実装と同じ",
     (code) => {
       const criteria = readCriteria(repoRoot, code);
@@ -24,17 +24,14 @@ describe("判定の基準の文書", () => {
     },
   );
 
-  it.each(["AWS-CLF-C02", "AWS-DVA-C02", "AWS-AIB-C01", "AWS-SOA-C03", "DBX-DEA-2605"])(
-    "%s_機械の観点の節に帯の値を重ねて書かない(値の食い違いを防ぐ)",
-    (code) => {
-      const text = readCriteria(repoRoot, code)?.text ?? "";
-      const machine = text.slice(text.indexOf("### 機械の観点"), text.indexOf("### LLM の観点"));
-      // 帯の値(字数・倍率・割合)は、「1. 要点」の表にだけある。節には、合格点以外の数値の表現を置かない
-      expect(machine).not.toMatch(/\d+〜\d+/);
-      expect(machine).not.toMatch(/\d+ 倍/);
-      expect(machine).not.toMatch(/\d+%/);
-    },
-  );
+  it.each(PROFILED_EXAMS)("%s_機械の観点の節に帯の値を重ねて書かない(値の食い違いを防ぐ)", (code) => {
+    const text = readCriteria(repoRoot, code)?.text ?? "";
+    const machine = text.slice(text.indexOf("### 機械の観点"), text.indexOf("### LLM の観点"));
+    // 帯の値(字数・倍率・割合)は、「1. 要点」の表にだけある。節には、合格点以外の数値の表現を置かない
+    expect(machine).not.toMatch(/\d+〜\d+/);
+    expect(machine).not.toMatch(/\d+ 倍/);
+    expect(machine).not.toMatch(/\d+%/);
+  });
 
   it("書き方の指針の README_判定と理由コードの表が、実装の一覧と同じ", () => {
     const readme = read("docs/exam-style/README.md");

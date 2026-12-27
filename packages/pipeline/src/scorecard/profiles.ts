@@ -219,6 +219,9 @@ export const EXAM_OVERRIDES: Readonly<Record<string, ExamOverride>> = {
   },
 };
 
+/** 点数票の帯のある資格。資格を足すときは、EXAM_OVERRIDES に足せば、この一覧を回すテストの対象にもなる */
+export const PROFILED_EXAMS: readonly string[] = Object.keys(EXAM_OVERRIDES);
+
 /** 資格の書き方の指針の文書(リポジトリ直下からの相対パス)。ベンダー共通の文書、資格別の文書の順。帯のない資格は null */
 export function styleGuidePaths(examCode: string): string[] | null {
   if (resolveProfile(examCode) === null) return null;

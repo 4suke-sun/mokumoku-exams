@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync } from "node:fs";
+import { cpSync, mkdirSync, readdirSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { agentDefinitionPath, PIPELINE_ROLES, type PipelineRole, readAgentStamp } from "./agents.ts";
 
@@ -8,6 +8,17 @@ const repoRoot = resolve(import.meta.dirname, "../../../..");
 export function installAgentDefinitions(root: string): void {
   mkdirSync(join(root, ".claude", "agents"), { recursive: true });
   for (const role of PIPELINE_ROLES) cpSync(agentDefinitionPath(repoRoot, role), agentDefinitionPath(root, role));
+}
+
+/**
+ * 作業ディレクトリ(一時)に、リポジトリの公開中の問題のファイルを写す。テストで例に使う試験(except)は写さない。
+ * 公開中の資格のすべてに問題のファイルがあることを、書き出しの検査が求めるため。資格を足しても、テストを直さずに済む
+ */
+export function copyPublishedQuestions(root: string, except: string): void {
+  for (const file of readdirSync(join(repoRoot, "data"))) {
+    if (!/^questions\.[a-z0-9-]+\.json$/.test(file) || file === `questions.${except.toLowerCase()}.json`) continue;
+    cpSync(join(repoRoot, "data", file), join(root, "data", file));
+  }
 }
 
 /**

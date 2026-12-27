@@ -13,7 +13,7 @@ import { requestKey } from "../facts/extract.ts";
 import { factsPath, readFacts } from "../facts/schema.ts";
 import { factsFixture } from "../facts/test-helpers.ts";
 import { main } from "../main.ts";
-import { installAgentDefinitions, repoDefinitionHash } from "../shared/test-helpers.ts";
+import { copyPublishedQuestions, installAgentDefinitions, repoDefinitionHash } from "../shared/test-helpers.ts";
 
 /**
  * 収集から書き出しまでの通し。ネットワークとモデルを使わない(取得は固定の応答、エージェントの出力はテストがファイルとして書く)。
@@ -60,11 +60,7 @@ function setupRoot(plan: unknown) {
   mkdirSync(join(root, "data"));
   cpSync(join(repoRoot, "data/exams.json"), join(root, "data/exams.json"));
   installAgentDefinitions(root);
-  cpSync(join(repoRoot, "data/questions.ex-smp-xx.json"), join(root, "data/questions.ex-smp-xx.json"));
-  cpSync(join(repoRoot, "data/questions.aws-clf-c02.json"), join(root, "data/questions.aws-clf-c02.json"));
-  cpSync(join(repoRoot, "data/questions.aws-dva-c02.json"), join(root, "data/questions.aws-dva-c02.json"));
-  cpSync(join(repoRoot, "data/questions.dbx-dea-2605.json"), join(root, "data/questions.dbx-dea-2605.json"));
-  cpSync(join(repoRoot, "data/questions.aws-soa-c03.json"), join(root, "data/questions.aws-soa-c03.json"));
+  copyPublishedQuestions(root, CODE);
   writeFileSync(
     join(root, "data/questions.aws-aib-c01.json"),
     JSON.stringify({ examCode: CODE, questions: published(90) }),
