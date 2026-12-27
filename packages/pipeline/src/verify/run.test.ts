@@ -159,6 +159,36 @@ describe("verify の依頼", () => {
     expect(first(root).verification).toBeUndefined();
   });
 
+  it("事実カードを抽出し直して根拠のカードが入れ替わった_検証は止まらず、別の件数で報告し、合格にもしない", async () => {
+    const root = await withDraft();
+    const factsFile = join(root, baseConfig.factsDir, "aws-aib-c01.json");
+    const facts = JSON.parse(readFileSync(factsFile, "utf8"));
+    writeFileSync(
+      factsFile,
+      JSON.stringify({
+        ...facts,
+        cards: facts.cards.map((c: { id: string }, i: number) => ({ ...c, id: `f-${String(i).padStart(12, "b")}` })),
+      }),
+    );
+    const r = await runMain(root, ["verify", EXAM]);
+    expect(r.code).toBe(EXIT.ok);
+    expect(r.out).toContain(`検証の根拠なし: ${first(root).id} fact-not-found`);
+    expect(r.out).toContain("検証できない下書き 1 件(うち書き出し済み 0 件)");
+    expect(verifyRequests(root)).toEqual([]);
+    expect(first(root).verification).toBeUndefined();
+    // 書き出していない下書きは、来歴の検査で止まったまま(検証しないまま書き出されない)
+    expect((await runMain(root, ["draft", EXAM, "--check"])).code).toBe(EXIT.checkFailed);
+    // 書き出し済みの下書きは、件数だけを報告する
+    const provenanceFile = join(root, baseConfig.provenanceDir, "aws-aib-c01.json");
+    const provenance = JSON.parse(readFileSync(provenanceFile, "utf8"));
+    provenance.entries[0].questionId = "AIB-9001";
+    writeFileSync(provenanceFile, JSON.stringify(provenance));
+    const exported = await runMain(root, ["verify", EXAM]);
+    expect(exported.code).toBe(EXIT.ok);
+    expect(exported.out).toContain("検証できない下書き 1 件(うち書き出し済み 1 件)");
+    expect(exported.out).not.toContain("検証の根拠なし");
+  });
+
   it("根拠の本文がキャッシュにない_依頼を出さず、body-not-cached で止まる", async () => {
     const root = await withDraft();
     rmSync(join(root, baseConfig.workDir, "cache"), { recursive: true, force: true });

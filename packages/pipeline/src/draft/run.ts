@@ -39,7 +39,7 @@ import {
   listRequestFiles,
   reportStop,
 } from "../shared/request-flow.ts";
-import { scopeFindings, scopeListsOf } from "../shared/scope.ts";
+import { mentionsOutOfScope, scopeFindings, scopeListsOf } from "../shared/scope.ts";
 import { readTerms, type Terms, TermsError } from "../shared/terms.ts";
 import { copyCheck } from "./copy.ts";
 import { candidateOf, findDuplicates, maxSimilarity, readPublishedCandidates, readPublishedChoices } from "./dedupe.ts";
@@ -54,6 +54,7 @@ import {
   type ProvenanceFile,
   provenancePath,
   readProvenance,
+  splitReplacedFacts,
   unprovenanced,
   usableFact,
   writeProvenance,
@@ -463,6 +464,12 @@ function requestStep(
     return EXIT.checkFailed;
   }
   const styleGuides = requestStyleGuides(rootDir, examCode);
+  // 主張に試験ガイドの対象外のサービスが出るカードは、依頼に載せない(それを主題にした下書きは、取り込みの範囲の検査で不採用になる)
+  const scopeLists = scopeListsOf(ledger.guide);
+  const outOfScope = new Set(facts.cards.filter((c) => mentionsOutOfScope(c.claim, scopeLists)).map((c) => c.id));
+  const excludedCards = new Set<string>();
+  // この実行の依頼(待ちの依頼を含む)に渡したカードの組。組どうしが大きく重ならないように選ぶ
+  const handed: Set<string>[] = [];
   let requested = 0;
   let satisfied = 0;
   let cached = 0;
@@ -490,13 +497,15 @@ function requestStep(
     // 再検証の印がある事実カードと、根拠の出典が active でないか本文が変わった事実カードは、根拠の候補にしない
     // 論点の枠の項目は、枠の出典の範囲のカードだけを候補にする(分野は問わない)
     const focus = item.focus;
-    const cards = facts.cards.filter(
+    const usable = facts.cards.filter(
       (c) =>
         usableFact(c, ledger) &&
         (focus === undefined
           ? c.domain === item.domain
           : c.sources.some((s) => focus.sourcePrefixes.some((p) => s.url.startsWith(p)))),
     );
+    const cards = usable.filter((c) => !outOfScope.has(c.id));
+    for (const c of usable) if (outOfScope.has(c.id)) excludedCards.add(c.id);
     if (cards.length === 0) {
       const scope = focus === undefined ? item.domain : `focus:${focus.id}`;
       if (!noFacts.has(scope)) report(output, "下書きの誤り", `no-facts ${scope}`);
@@ -511,7 +520,7 @@ function requestStep(
       exhausted++;
       continue;
     }
-    const selected = selectFacts(cards, usage, settings.maxFactsPerRequest, sourceUsage, priority);
+    const selected = selectFacts(cards, usage, settings.maxFactsPerRequest, sourceUsage, priority, handed);
     const count = Math.min(remaining, settings.maxPerRequest);
     // 人の却下は、出し直しの回数(上限の maxRounds)に数えず、鍵に入れて足りない分の依頼を出す
     const humanRejected = drafts.drafts.filter(
@@ -538,13 +547,17 @@ function requestStep(
       continue;
     }
     const requestPath = join(paths.requestsDir, `${key}.json`);
-    // 同じ実行の次の依頼は、まだ使われていない事実カードを先に選ぶ(同じ根拠の下書きが並ばないようにする)。
+    // 同じ実行の次の依頼は、まだ渡していない事実カードを先に選ぶ(同じ根拠の下書きが並ばないようにする)。
+    // 作成役は、渡したどのカードも決め手にできるので、渡したカードはすべて数える。先頭の、書かせる数の分は、決め手になりやすいので重ねて数える
+    // (カードの少ない分野で、次の依頼の先頭に、前の依頼の先頭と同じカードが来ないように)。出典の偏りは、書かせる数の分だけ数える。
     // 待ちの依頼の事実カードも足す。足さないと、後ろの項目の選び方と鍵が初回の実行と変わり、別の鍵の依頼が重ねて書かれる
     const countUsage = () => {
+      for (const c of selected) usage.set(c.id, (usage.get(c.id) ?? 0) + 1);
       for (const c of selected.slice(0, count)) {
         usage.set(c.id, (usage.get(c.id) ?? 0) + 1);
         sourceUsage.set(factSource(c), (sourceUsage.get(factSource(c)) ?? 0) + 1);
       }
+      handed.push(new Set(selected.map((c) => c.id)));
     };
     if (existsSync(requestPath)) {
       countUsage();
@@ -595,6 +608,9 @@ function requestStep(
     "情報",
     `依頼 ${requested} 件、依頼済みで待っている ${pending} 件、計画を満たして飛ばした ${satisfied} 件、取り込み済みの入力で飛ばした ${cached} 件`,
   );
+  if (excludedCards.size > 0) {
+    report(output, "情報", `主張に対象外のサービスが出るので、候補から外した事実カード ${excludedCards.size} 件`);
+  }
   // 今回見なかった項目(件数の上限で止まった後ろの項目)は、前の記録を残す。計画にない項目は外す
   const planIds = new Set(plan.items.map((i) => i.id));
   for (const [id, reasons] of Object.entries(state.unmet)) {
@@ -1253,7 +1269,22 @@ function checkStep(
   if (skip === "invalid") return EXIT.checkFailed;
   reportReviewCounts(output, reviewCounts(drafts, decisions, plan, skip));
   // 形と根拠の検査に、再検証の検査(来歴と台帳の今の状態の比較)を足す
-  const problems = [...checkProvenance(provenance, facts, vendor), ...checkRecheck(provenance, ledger)];
+  // 書き出し済みと不採用の下書きの根拠のカードが、抽出し直しで入れ替わったものは、誤りにせず、件数だけを報告する。
+  // 下書きの置き場は作業ツリーごとで、却下した下書きが手元にないことがあるので、コミットした判断の記録も見る
+  const closed = new Set([
+    ...provenance.entries.filter((e) => e.questionId !== undefined).map((e) => e.draftId),
+    ...drafts.drafts.filter((d) => d.status === "rejected").map((d) => d.id),
+    ...provenance.entries.filter((e) => draftDecision(decisions, e.draftId) === "reject").map((e) => e.draftId),
+  ]);
+  const checked = splitReplacedFacts(checkProvenance(provenance, facts, vendor), closed);
+  const problems = [...checked.problems, ...checkRecheck(provenance, ledger)];
+  if (checked.replaced.length > 0) {
+    report(
+      output,
+      "情報",
+      `根拠の事実カードが入れ替わった、書き出し済みか不採用の下書き ${checked.replaced.length} 件(誤りに数えない)`,
+    );
+  }
   for (const p of problems) report(output, "来歴の誤り", `${p.draftId} ${p.code}`);
   const missing = unprovenanced(drafts.drafts, provenance);
   for (const id of missing) report(output, "来歴なし", id);

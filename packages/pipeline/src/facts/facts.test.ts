@@ -203,6 +203,89 @@ describe("facts: 抽出の依頼", () => {
   });
 });
 
+describe("facts: 長い本文の分割", () => {
+  const split = { facts: { ...config.facts, maxCharsPerRequest: 200 } };
+  type Request = { requestKey: string; bodyPath: string; outputPath: string; part?: { index: number; count: number } };
+  const requests = (root: string): Request[] =>
+    readdirSync(join(workDir(root), "requests"))
+      .map((f) => ({
+        ...JSON.parse(readFileSync(join(workDir(root), "requests", f), "utf8")),
+        requestKey: f.replace(/\.json$/, ""),
+      }))
+      .sort((a, b) => (a.part?.index ?? 0) - (b.part?.index ?? 0));
+
+  it("本文が上限を超える_部分ごとに依頼を書き_分けた本文を読ませる", async () => {
+    const root = setupRoot();
+    const r = await run(root, ["facts", CODE], split);
+    expect(r.code).toBe(EXIT.ok);
+    const parts = requests(root);
+    expect(parts.length).toBeGreaterThan(1);
+    expect(parts.map((p) => p.part)).toEqual(parts.map((_, index) => ({ index, count: parts.length })));
+    for (const p of parts) {
+      expect(p.bodyPath).toBe(`pipeline-work/facts/aws-aib-c01/parts/${p.requestKey}.html`);
+      expect(existsSync(join(root, p.bodyPath))).toBe(true);
+    }
+  });
+
+  it("一部の部分の出力しかない_済んだ扱いにせず_全部そろうと取り込んで片づける", async () => {
+    const root = setupRoot();
+    await run(root, ["facts", CODE], split);
+    const parts = requests(root);
+    const [head, ...rest] = parts;
+    writeOut(root, [good], {}, head?.requestKey);
+    const partial = await run(root, ["facts", CODE, "--import"], split);
+    expect(partial.err).toContain(`事実カードの部分の不足: ${DOC_URL} 1/${parts.length}`);
+    expect(partial.facts().extracted).toEqual([]);
+    expect(partial.facts().cards).toEqual([]);
+    // 出力のある部分は残り、依頼の段は残りの部分だけを数える
+    expect(existsSync(outFile(root, head?.requestKey))).toBe(true);
+    const again = await run(root, ["facts", CODE], split);
+    expect(again.out).toContain(`依頼 ${rest.length} 件`);
+    expect(again.out).toContain("残りの部分を待っている 1 件");
+    // 同じカードが 2 つの部分に出ても、1 件にする
+    for (const p of rest) writeOut(root, [good, rate], {}, p.requestKey);
+    const done = await run(root, ["facts", CODE, "--import"], split);
+    expect(done.code).toBe(EXIT.ok);
+    expect(done.facts().cards.map((c) => c.status)).toEqual(["passed", "passed"]);
+    expect(done.facts().extracted).toEqual([{ url: DOC_URL, contentHash: DOC_HASH, agent: FACT_AGENT }]);
+    expect(readdirSync(join(workDir(root), "requests"))).toEqual([]);
+    expect(readdirSync(join(workDir(root), "parts"))).toEqual([]);
+  });
+
+  it("部分の数が 1 回の上限より多い_出力のある部分を数えず_続きの部分へ進む", async () => {
+    const root = setupRoot();
+    const limited = { ...split, maxItemsPerRun: 1 };
+    const first = await run(root, ["facts", CODE], limited);
+    expect(first.err).toContain("件数の上限");
+    const [head] = requests(root);
+    writeOut(root, [good], {}, head?.requestKey);
+    await run(root, ["facts", CODE], limited);
+    expect(requests(root).map((p) => p.part?.index)).toEqual([0, 1]);
+  });
+
+  it("分けずに出した長い本文の依頼の出力_本文の一部かもしれないので取り込まず_依頼を作り直す", async () => {
+    const root = setupRoot();
+    await run(root, ["facts", CODE]);
+    writeOut(root, [good]);
+    const r = await run(root, ["facts", CODE, "--import"], split);
+    expect(r.err).toContain(`${KEY} request-stale`);
+    expect(r.facts().extracted).toEqual([]);
+  });
+
+  it("1 つの部分が再試行の上限に達した_その出典の依頼を出さない", async () => {
+    const root = setupRoot();
+    const once = { facts: { ...split.facts, maxAttempts: 1 } };
+    await run(root, ["facts", CODE], once);
+    const [head] = requests(root);
+    mkdirSync(join(workDir(root), "out"), { recursive: true });
+    writeFileSync(outFile(root, head?.requestKey), "{ broken json");
+    await run(root, ["facts", CODE, "--import"], once);
+    const r = await run(root, ["facts", CODE], once);
+    expect(r.err).toContain(`再試行の上限: ${DOC_URL}`);
+    expect(r.out).toContain("依頼 0 件");
+  });
+});
+
 describe("facts --import", () => {
   it("抽出の結果を検査して取り込む_通過・不採用・重複・保留を理由コードつきで記録する", async () => {
     const root = setupRoot();

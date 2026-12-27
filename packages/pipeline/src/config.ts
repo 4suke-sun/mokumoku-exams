@@ -57,6 +57,8 @@ export const ConfigSchema = z.strictObject({
   facts: z.strictObject({
     /** 出典 1 件の抽出を、検査に通らずにやり直せる回数の上限 */
     maxAttempts: z.number().int().positive(),
+    /** 1 件の依頼で抽出役に読ませる本文の文字数の上限。超える本文は、節の区切りで分けて依頼する */
+    maxCharsPerRequest: z.number().int().positive(),
     /** レビューレポートの抜き取りの乱数の種(同じ種なら同じ抜き取り) */
     sampleSeed: z.number().int().min(0),
     /** 抜き取りで、分野ごとに選ぶ件数の上限 */

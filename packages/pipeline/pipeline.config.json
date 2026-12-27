@@ -23,6 +23,7 @@
   },
   "facts": {
     "maxAttempts": 3,
+    "maxCharsPerRequest": 40000,
     "sampleSeed": 1,
     "samplePerDomain": 3
   },

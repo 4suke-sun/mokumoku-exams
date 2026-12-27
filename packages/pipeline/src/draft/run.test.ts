@@ -3,14 +3,15 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ledgerPath, readLedger, writeLedger } from "../collect/ledger.ts";
 import { CRITERION_NAME_MAX, KEYWORD_MAX } from "../contract.ts";
+import { decisionsPath, writeDecisions } from "../decisions/decisions.ts";
 import { EXIT } from "../exit-codes.ts";
 import { card, DOC_HASH, DOC_URL } from "../facts/test-helpers.ts";
 import { focusItemId } from "../plan/plan.ts";
 import { planPath, readPlan } from "../plan/schema.ts";
 import { readAgentStamp } from "../shared/agents.ts";
-import { DraftRequestSchema } from "./request.ts";
+import { DraftRequestSchema, MAX_SHARED_FACTS } from "./request.ts";
 import { pathCode } from "./run.ts";
-import { readDrafts, readState } from "./store.ts";
+import { readDrafts, readState, writeDrafts } from "./store.ts";
 import {
   baseConfig,
   choiceDraft,
@@ -231,6 +232,26 @@ describe("draft の依頼", () => {
         .map((r) => r.requestKey)
         .sort(),
     ).toEqual(keys);
+  });
+
+  it("同じ分野の項目が並び、カードが足りない_どの 2 つの依頼も、共通するカードが基準を超えない", async () => {
+    const cards = Array.from({ length: 60 }, (_, i) =>
+      card({
+        id: `f-${(i + 1).toString(16).padStart(12, "0")}`,
+        domain: `domain${(i % 4) + 1}`,
+        claim: `架空の主張 ${i + 1}`,
+      }),
+    );
+    const root = setupDraftRoot({ cards });
+    expect((await prepare(root)).code).toBe(EXIT.ok);
+    const sets = readRequests(root).map((r) => new Set(r.facts.map((f) => f.id)));
+    // 1 分野の 15 枚を、2 つ以上の項目で分け合う(重ならないカードだけでは足りない)
+    expect(sets.length).toBeGreaterThan(4);
+    for (const [i, a] of sets.entries()) {
+      for (const b of sets.slice(i + 1)) {
+        expect([...a].filter((id) => b.has(id)).length).toBeLessThanOrEqual(MAX_SHARED_FACTS);
+      }
+    }
   });
 
   it("--dry-run_何も書かない", async () => {
@@ -817,6 +838,47 @@ describe("draft の来歴", () => {
     expect(r.err).toContain("fact-not-found");
   });
 
+  it("--check_書き出し済みか不採用の下書きの根拠のカードが、抽出し直しで入れ替わった_誤りにせず_件数を報告する", async () => {
+    const root = setupDraftRoot();
+    await imported(root);
+    const { emptyFacts, factsPath, writeFacts } = await import("../facts/schema.ts");
+    writeFacts(factsPath(join(root, baseConfig.factsDir), EXAM), emptyFacts(EXAM));
+    const original = readFileSync(provenanceFile(root), "utf8");
+    const file = JSON.parse(original);
+    file.entries[0].questionId = "AIB-9001";
+    writeFileSync(provenanceFile(root), JSON.stringify(file));
+    const exported = await runMain(root, ["draft", EXAM, "--check"]);
+    expect(exported.code).toBe(EXIT.ok);
+    expect(exported.out).toContain("書き出し済みか不採用の下書き 1 件(誤りに数えない)");
+    // 人が却下した下書き(本文を持たず、根拠のカードの ID だけを残す)
+    writeFileSync(provenanceFile(root), original);
+    const path = workPath(root, "drafts.json");
+    const drafts = readDrafts(path, EXAM);
+    writeDrafts(path, {
+      ...drafts,
+      drafts: drafts.drafts.map((d) => ({
+        ...d,
+        status: "rejected" as const,
+        reasons: ["human-rejected"],
+        draft: null,
+        factIds: d.draft?.factIds ?? [],
+      })),
+    });
+    const rejected = await runMain(root, ["draft", EXAM, "--check"]);
+    expect(rejected.code).toBe(EXIT.ok);
+    expect(rejected.err).not.toContain("fact-not-found");
+    expect(rejected.err).not.toContain("source-not-from-facts");
+    // 却下した下書きが、手元の下書きの置き場にない(ほかの作業ツリーで作った)。判断の記録で見分ける
+    const id = drafts.drafts[0]?.id as string;
+    writeDrafts(path, { ...drafts, drafts: [] });
+    expect((await runMain(root, ["draft", EXAM, "--check"])).code).toBe(EXIT.checkFailed);
+    writeDecisions(decisionsPath(join(root, baseConfig.decisionsDir), EXAM), {
+      examCode: EXAM,
+      decisions: [{ target: "draft", id, decision: "reject", reason: "duplicate-topic" }],
+    });
+    expect((await runMain(root, ["draft", EXAM, "--check"])).code).toBe(EXIT.ok);
+  });
+
   it("--check_許可していないドメインの出典は失敗する", async () => {
     const root = setupDraftRoot();
     await imported(root);
@@ -950,8 +1012,11 @@ describe("draft の誤答の検査", () => {
 
 describe("draft の範囲の検査", () => {
   /** 試験ガイドの一覧を台帳に持つ資格で、取り込みの依頼まで進める。lists がなければ一覧を持たない */
-  async function setup(lists?: { services?: string[]; excludedServices?: string[] }) {
-    const root = setupDraftRoot();
+  async function setup(
+    lists?: { services?: string[]; excludedServices?: string[] },
+    options: Parameters<typeof setupDraftRoot>[0] = {},
+  ) {
+    const root = setupDraftRoot(options);
     if (lists !== undefined) {
       const path = ledgerPath(join(root, baseConfig.ledgerDir), EXAM);
       writeLedger(path, {
@@ -966,13 +1031,27 @@ describe("draft の範囲の検査", () => {
         },
       });
     }
-    await prepare(root);
+    const requested = await prepare(root);
     const request = readChoiceRequests(root)[0] as ReturnType<typeof readRequests>[number];
-    return { root, request };
+    return { root, request, requested };
   }
   const LISTS = { services: ["Widget Store"], excludedServices: ["Amazon Kinesis"] };
   const withChoice = (key: string, text: string) =>
     choiceDraft().choices.map((c) => (c.key === key ? { ...c, text } : c));
+
+  it("主張に対象外のサービスが出る事実カード_依頼に載せず_外した件数を報告する(名前は出さない)", async () => {
+    const cards = [1, 2, 3, 4].flatMap((n) => [
+      card({ id: `f-${String(n).repeat(12)}`, domain: `domain${n}`, claim: `架空の主張 ${n}` }),
+      card({ id: `f-${String(n + 4).repeat(12)}`, domain: `domain${n}`, claim: `Amazon Kinesis の主張 ${n}` }),
+    ]);
+    const { root, requested } = await setup(LISTS, { cards });
+    expect(readRequests(root).length).toBeGreaterThan(0);
+    expect(readRequests(root).flatMap((q) => q.facts.map((f) => f.claim))).not.toContainEqual(
+      expect.stringContaining("Kinesis"),
+    );
+    expect(requested.out).toContain("候補から外した事実カード 4 件");
+    expect(requested.out + requested.err).not.toContain("Kinesis");
+  });
 
   it("対象外のサービスが設問文に出る下書き_不採用になり_理由コードで報告される", async () => {
     const { root, request } = await setup(LISTS);
