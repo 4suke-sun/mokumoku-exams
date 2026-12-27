@@ -293,7 +293,9 @@ test("X で共有のボタン_ログインなしでも一般の利用者でも�
   const href = new URL((await share.getAttribute("href")) ?? "");
   expect(href.origin + href.pathname).toBe("https://x.com/intent/tweet");
   expect(href.searchParams.get("text")).toContain("【もくもく問題集 v0.96.0】");
-  expect(href.searchParams.get("url")).toBe("https://example.com/release-notes/v0.96.0");
+  expect(href.searchParams.get("text")).toMatch(
+    /\nhttps:\/\/example\.com\/release-notes\/v0\.96\.0\n\n#もくもく問題集$/,
+  );
   await expect(share).toHaveAttribute("target", "_blank");
   await expect(share).toHaveAttribute("rel", "noopener noreferrer");
 });
