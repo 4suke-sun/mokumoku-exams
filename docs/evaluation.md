@@ -124,7 +124,7 @@ npm run pipeline -- judge-eval <試験コード> --import   # 判定役の出力
 
 #### 誤検出を人が読む
 
-誤検出率が目標を下回ったときは、誤検出に数えた対照を人が 1 件ずつ読み、判断を `packages/pipeline/decisions/<コード>.judge-eval.json` に手で書いてコミットします(本文は書きません)。
+誤検出率が目標を超えたときは、誤検出に数えた対照を人が 1 件ずつ読み、判断を `packages/pipeline/decisions/<コード>.judge-eval.json` に手で書いてコミットします(本文は書きません)。
 
 | 項目 | 内容 |
 | --- | --- |
