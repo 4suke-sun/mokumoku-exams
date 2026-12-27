@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ReleaseSection } from "@/components/release-section.tsx";
 import { MarkReleasesSeen } from "@/components/release-seen.tsx";
 import { listReleases } from "@/lib/release-notes.ts";
-import { isShareable } from "@/lib/release-share.ts";
+import { isShareable, shareOriginOf } from "@/lib/release-share.ts";
 import { siteUrl } from "@/lib/site.ts";
 
 export const metadata: Metadata = { title: "リリースノート" };
@@ -12,8 +12,8 @@ export const dynamic = "force-dynamic";
 
 export default function ReleaseNotesPage() {
   const releases = listReleases();
-  // 「X で共有」は、ログインなしを含む全員に出す。共有の URL を作る起点(SITE_URL)がない環境では出さない
-  const shareOrigin = siteUrl();
+  // 「X で共有」は、ログインなしを含む全員に出す。独自ドメインの公開の URL(SITE_URL)がない環境では出さない
+  const shareOrigin = shareOriginOf(siteUrl());
 
   return (
     <article className="space-y-8">
