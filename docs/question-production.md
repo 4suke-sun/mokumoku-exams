@@ -202,7 +202,7 @@
 | | |
 | --- | --- |
 | コマンド | `judge-eval <試験コード>`(依頼)→ エージェント `question-judge` → `judge-eval <試験コード> --import` |
-| 入力 | 人が承認し、点数票の機械の観点を満たす選択式の下書き(人の判断の記録)、判定の基準 |
+| 入力 | 人が承認し、点数票の機械の観点を満たす選択式の下書き(人の判断の記録)、誤検出を人が読んだ判断の記録(`packages/pipeline/decisions/<コード>.judge-eval.json`。あるときだけ)、判定の基準 |
 | 出力 | 評価用のデータ(`pipeline-work/judge-eval/<コード>/dataset.json`、コミットしない)、レポート(`report.json` と `report.md`) |
 | いつ使うか | 判定役の指示かモデル、判定の基準を変えたとき |
 

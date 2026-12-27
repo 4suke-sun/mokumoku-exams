@@ -1,0 +1,97 @@
+{
+  "examCode": "DBX-DEA-2605",
+  "reviews": [
+    {
+      "draftId": "d-5ed12c88ef50",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-afef380d17d2",
+      "codes": [
+        "situation-unnatural"
+      ],
+      "ruling": "acceptable"
+    },
+    {
+      "draftId": "d-25508dc58129",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "acceptable"
+    },
+    {
+      "draftId": "d-f80b96b623d1",
+      "codes": [
+        "choices-weak",
+        "situation-unnatural"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-aa4122d3a640",
+      "codes": [
+        "situation-unnatural"
+      ],
+      "ruling": "acceptable"
+    },
+    {
+      "draftId": "d-1a9497f9b9e1",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-f95c058326b7",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-da62bc572277",
+      "codes": [
+        "situation-unnatural"
+      ],
+      "ruling": "acceptable"
+    },
+    {
+      "draftId": "d-2fe714146425",
+      "codes": [
+        "explanation-inconsistent"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-42e6a6aae013",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-d2eaf2f0c665",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "defective"
+    },
+    {
+      "draftId": "d-cc58e63d795a",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "acceptable"
+    },
+    {
+      "draftId": "d-08efadb08caa",
+      "codes": [
+        "choices-weak"
+      ],
+      "ruling": "defective"
+    }
+  ]
+}

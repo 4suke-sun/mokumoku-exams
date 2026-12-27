@@ -20,12 +20,14 @@ import {
   EXPECTED_CODES,
   type JudgeEvalCase,
   JudgeEvalDataError,
+  MISSING_FIGURE_SENTENCE,
   NOISE_CHOICE,
   parseJudgeDataset,
   UNNATURAL_SENTENCE,
   unknownExpectedCodes,
 } from "./dataset.ts";
 import { caseVerdictOf, computeJudgeMetrics, type JudgeCaseResult, type JudgeTargets } from "./metrics.ts";
+import { JudgeReviewsError, judgeReviewsPath, readJudgeReviews } from "./reviews.ts";
 
 const EXAM = "AWS-AIB-C01";
 
@@ -97,6 +99,14 @@ describe("判定役の評価用のデータ", () => {
       expect(c.expected).toBe("not-publish");
     }
     expect(dataset.cases.filter((c) => c.kind === "control").every((c) => c.expected === "publish")).toBe(true);
+  });
+
+  it("知識の問も正しい型とする試験_型を崩す欠陥は、状況を載っていない図への参照に置き換える", () => {
+    const { dataset } = buildJudgeDataset(EXAM, bases(8), { seed: 1, perKind: 1, knowledgeQuestions: true });
+    const broken = dataset.cases.find((c) => c.kind === "type-broken") as JudgeEvalCase;
+    expect(broken.input.questionText).toBe(
+      `${MISSING_FIGURE_SENTENCE}\n\nこれらの要件を満たすために、最初に実施すべきことはどれですか。`,
+    );
   });
 
   it("対照_元の問題と同じ内容(事例の ID だけが違う)", () => {
@@ -407,6 +417,49 @@ describe("judge-eval コマンド", () => {
     expect(requests).toHaveLength(dataset.cases.length);
     expect(requests.every((q) => q.questionId.startsWith("e-"))).toBe(true);
     expect(r.out).toContain("評価用のデータ: 対照");
+  });
+
+  it("人が欠陥ありと判断した下書き_評価用のデータの元にせず_このままでよいと判断した下書きは残す", async () => {
+    const root = withApproved(8);
+    const path = judgeReviewsPath(join(root, baseConfig.decisionsDir), EXAM);
+    const review = (n: number, ruling: string) => ({ draftId: `d-aaaaaaaaaaa${n}`, codes: ["choices-weak"], ruling });
+    writeFileSync(path, JSON.stringify({ examCode: EXAM, reviews: [review(1, "defective"), review(2, "acceptable")] }));
+    const r = await runMain(root, ["judge-eval", EXAM]);
+    expect(r.code, r.err).toBe(EXIT.ok);
+    expect(r.out).toContain("人が欠陥ありと判断して外した 1 件");
+    const dataset = parseJudgeDataset(JSON.parse(readFileSync(evalDir(root, "dataset.json"), "utf8")));
+    const ids = dataset.cases.map((c) => c.baseDraftId);
+    expect(ids).not.toContain("d-aaaaaaaaaaa1");
+    expect(ids).toContain("d-aaaaaaaaaaa2");
+  });
+
+  it("人の判断の記録が壊れている・別の資格・同じ下書きが重なる_止まり_データを作らない", async () => {
+    const row = { draftId: "d-aaaaaaaaaaa1", codes: ["choices-weak"], ruling: "defective" };
+    for (const body of [
+      "{",
+      JSON.stringify({ examCode: "DBX-DEA-2605", reviews: [row] }),
+      JSON.stringify({ examCode: EXAM, reviews: [row, row] }),
+      JSON.stringify({ examCode: EXAM, reviews: [{ ...row, ruling: "unknown" }] }),
+    ]) {
+      const root = withApproved(8);
+      const path = judgeReviewsPath(join(root, baseConfig.decisionsDir), EXAM);
+      writeFileSync(path, body);
+      expect(() => readJudgeReviews(path, EXAM)).toThrow(JudgeReviewsError);
+      const r = await runMain(root, ["judge-eval", EXAM]);
+      expect(r.code).toBe(EXIT.checkFailed);
+      expect(r.err).toContain("判断の記録の誤り");
+      expect(existsSync(evalDir(root, "dataset.json"))).toBe(false);
+    }
+  });
+
+  it("コミットした判断の記録_どの資格のものも読める", () => {
+    const dir = join(import.meta.dirname, "../../decisions");
+    const files = readdirSync(dir).filter((f) => f.endsWith(".judge-eval.json"));
+    expect(files.length).toBeGreaterThan(0);
+    for (const f of files) {
+      const examCode = f.replace(".judge-eval.json", "").toUpperCase();
+      expect(readJudgeReviews(join(dir, f), examCode).reviews.length).toBeGreaterThan(0);
+    }
   });
 
   it("承認した下書きがない・機械の観点を満たす下書きがない_入力の誤りとして止まる", async () => {

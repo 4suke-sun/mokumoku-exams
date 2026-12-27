@@ -43,6 +43,7 @@ import {
   JudgeCaseResultSchema,
   type JudgeMetrics,
 } from "./metrics.ts";
+import { JudgeReviewsError, judgeReviewsPath, readJudgeReviews } from "./reviews.ts";
 
 /**
  * judge-eval コマンド: 判定役(question-judge)の見落としと誤検出を数字で測る(ADR 0021)。
@@ -67,6 +68,7 @@ export interface JudgeEvalOptions {
 interface Paths {
   drafts: string;
   decisions: string;
+  reviews: string;
   dir: string;
   dataset: string;
   results: string;
@@ -83,6 +85,7 @@ function pathsFor(config: Config, rootDir: string, examCode: string): Paths {
   return {
     drafts: join(draftWorkDir(work, examCode), "drafts.json"),
     decisions: decisionsPath(resolve(rootDir, config.decisionsDir), examCode),
+    reviews: judgeReviewsPath(resolve(rootDir, config.decisionsDir), examCode),
     dir,
     dataset: join(dir, "dataset.json"),
     results: join(dir, "results.json"),
@@ -151,7 +154,10 @@ export function runJudgeEval(options: JudgeEvalOptions): ExitCode {
   return options.mode === "request" ? requestStep(ctx) : importStep(ctx);
 }
 
-/** 人が承認した選択式の下書きのうち、点数票の機械の観点を満たすものから、評価用のデータを作って書く */
+/**
+ * 人が承認した選択式の下書きのうち、点数票の機械の観点を満たすものから、評価用のデータを作って書く。
+ * 評価のあとに人が「問題に欠陥がある」と判断した下書きは、元にしない(基準を満たす対照にも、仕込む元にもならない)
+ */
 function createDataset(
   options: JudgeEvalOptions,
   paths: Paths,
@@ -160,20 +166,28 @@ function createDataset(
   const { config, examCode, output, dryRun } = options;
   let bases: { id: string; input: JudgeInput }[];
   let approved = 0;
+  let defective = 0;
   try {
     const drafts = readDrafts(paths.drafts, examCode);
     const decisions = readDecisions(paths.decisions, examCode);
+    const reviews = readJudgeReviews(paths.reviews, examCode).reviews;
+    const excluded = new Set(reviews.filter((r) => r.ruling === "defective").map((r) => r.draftId));
     bases = drafts.drafts.flatMap((d) => {
       const draft = d.draft;
       if (draft === null || !("choices" in draft) || draftDecision(decisions, d.id) !== "approve") return [];
       approved++;
+      if (excluded.has(d.id)) {
+        defective++;
+        return [];
+      }
       const input = inputFromDraft(d.id, draft);
       // 機械の観点を満たさない下書きは、「基準を満たす」対照にしない
       return questionPasses(scoreQuestion(toScoreInput(input), profile)) ? [{ id: d.id, input }] : [];
     });
   } catch (error) {
     if (error instanceof DraftsError) for (const p of error.paths) report(output, "下書きの誤り", p);
-    else if (error instanceof DecisionsError) for (const p of error.paths) report(output, "判断の記録の誤り", p);
+    else if (error instanceof DecisionsError || error instanceof JudgeReviewsError)
+      for (const p of error.paths) report(output, "判断の記録の誤り", p);
     else throw error;
     return EXIT.checkFailed;
   }
@@ -184,6 +198,8 @@ function createDataset(
   const { dataset, skipped } = buildJudgeDataset(examCode, bases, {
     seed: config.judge.eval.seed,
     perKind: config.judge.eval.perKind,
+    // 状況の問だけで束を作れる試験(割合の上限が 1)でなければ、知識の問も正しい型
+    knowledgeQuestions: profile.batch.situationShare[1] < 1,
   });
   for (const kind of DEFECT_KINDS) {
     if (skipped[kind] > 0) report(output, "情報", `評価用のデータ: ${kind} は ${skipped[kind]} 件を作れなかった`);
@@ -191,7 +207,7 @@ function createDataset(
   report(
     output,
     "情報",
-    `評価用のデータ: 対照 ${dataset.cases.filter((c) => c.kind === "control").length} 件、欠陥のある例 ${dataset.cases.filter((c) => c.kind !== "control").length} 件(種 ${dataset.seed}、元の下書き ${bases.length} 件、承認した選択式 ${approved} 件)`,
+    `評価用のデータ: 対照 ${dataset.cases.filter((c) => c.kind === "control").length} 件、欠陥のある例 ${dataset.cases.filter((c) => c.kind !== "control").length} 件(種 ${dataset.seed}、元の下書き ${bases.length} 件、承認した選択式 ${approved} 件、人が欠陥ありと判断して外した ${defective} 件)`,
   );
   if (!dryRun) writeJson(paths.dataset, dataset);
   return dataset;

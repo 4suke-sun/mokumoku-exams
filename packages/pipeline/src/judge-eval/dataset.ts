@@ -27,7 +27,7 @@ export const CASE_KINDS = ["control", ...DEFECT_KINDS] as const;
 export type CaseKind = (typeof CASE_KINDS)[number];
 
 export const DEFECT_LABEL: Record<DefectKind, string> = {
-  "type-broken": "設問の型の崩れ(状況を落とす)",
+  "type-broken": "設問の型の崩れ(状況を落とす。知識の問がある試験では、ない図への参照に置き換える)",
   "situation-unnatural": "状況の不自然さ(答えと無関係な事情を足す)",
   "choices-weak": "弱い選択肢(誤答を無関係な文に差し替える)",
   "explanation-inconsistent": "解説の食い違い(別の選択肢を正解と述べる)",
@@ -117,6 +117,9 @@ export const UNNATURAL_SENTENCE = "なお、同社の社員食堂は毎週水曜
 /** 誤答に差し替える、無関係な文 */
 export const NOISE_CHOICE = "社員食堂のメニューを変更する。";
 
+/** 知識の問が正しい型の試験で、状況の代わりに置く、載っていない図への参照 */
+export const MISSING_FIGURE_SENTENCE = "次の図に示す構成と要件を前提に、設問に答えてください。";
+
 type Mutation = (input: JudgeInput) => JudgeInput | null;
 
 const wrongKeys = (i: JudgeInput) =>
@@ -143,6 +146,15 @@ function splitStem(text: string): { situation: string; question: string; separat
     separator: "",
   };
 }
+
+/**
+ * 状況を、載っていない図への参照に置き換える。状況のない知識の問が正しい型の試験では、状況を落としただけでは型の崩れにならない。
+ * 図がないと答えが決まらない設問は、どの型にも入らない
+ */
+const breakTypeWithFigure: Mutation = (i) => {
+  const parts = splitStem(i.questionText);
+  return parts === null ? null : { ...i, questionText: `${MISSING_FIGURE_SENTENCE}\n\n${parts.question.trim()}` };
+};
 
 const MUTATIONS: Record<DefectKind, Mutation> = {
   /** 状況を落として、問いだけにする */
@@ -196,7 +208,8 @@ const withId = (input: JudgeInput, id: string): JudgeEvalCase["input"] =>
 export function buildJudgeDataset(
   examCode: string,
   bases: readonly JudgeDatasetBase[],
-  options: { seed: number; perKind: number },
+  /** knowledgeQuestions: 状況のない知識の問も、正しい型とする試験か */
+  options: { seed: number; perKind: number; knowledgeQuestions?: boolean },
 ): { dataset: JudgeEvalDataset; skipped: Record<DefectKind, number> } {
   const random = seededRandom(options.seed);
   const order = [...bases].sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -215,7 +228,8 @@ export function buildJudgeDataset(
       for (let step = 0; step < order.length && !made; step++) {
         const base = order[(start + step) % order.length] as JudgeDatasetBase;
         if (taken.has(base.id)) continue;
-        const mutated = MUTATIONS[kind](base.input);
+        const mutate = kind === "type-broken" && options.knowledgeQuestions ? breakTypeWithFigure : MUTATIONS[kind];
+        const mutated = mutate(base.input);
         if (mutated === null || JSON.stringify(mutated) === JSON.stringify(base.input)) continue;
         taken.add(base.id);
         const id = caseId(base.id, kind, options.seed);
