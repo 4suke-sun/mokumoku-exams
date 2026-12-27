@@ -20,6 +20,13 @@ import type { FeedbackConfig, InfraConfig } from "./config.ts";
 import { HISTORY_TABLE_ACTIONS } from "./data-stack.ts";
 import { grantReadVapidPrivateKey, VAPID_PRIVATE_KEY_ACTIONS, vapidEnvironment } from "./push-stack.ts";
 
+/**
+ * アプリの Lambda の呼び出しが急に増えたとみなす回数(1 時間の合計)。ログインなしで解けるので、呼び出しはだれでもできる。
+ * エラーも実行の制限も出ないまま費用が増えるのに、予算の通知より早く気づくためのもの
+ */
+export const APP_INVOCATIONS_SPIKE_THRESHOLD = 3000;
+export const APP_INVOCATIONS_SPIKE_PERIOD = Duration.hours(1);
+
 /** Lambda に渡す、送信フォームの GitHub App の設定。秘密鍵は値ではなく、パラメーターの名前だけを渡す。 */
 export function feedbackEnvironment(feedback: FeedbackConfig): Record<string, string> {
   return {
@@ -324,6 +331,13 @@ export class WebStack extends Stack {
         alarmDescription: "アプリが 5xx を返しています(API と、入口の認証の検証)",
         metric: apiFailures.metric({ period: Duration.minutes(5), statistic: "Sum" }),
         threshold: 1,
+        evaluationPeriods: 1,
+        treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
+      }),
+      new cloudwatch.Alarm(this, "AppInvocationsSpikeAlarm", {
+        alarmDescription: "アプリの Lambda の呼び出しが急に増えています",
+        metric: appFunction.metricInvocations({ period: APP_INVOCATIONS_SPIKE_PERIOD, statistic: "Sum" }),
+        threshold: APP_INVOCATIONS_SPIKE_THRESHOLD,
         evaluationPeriods: 1,
         treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
       }),

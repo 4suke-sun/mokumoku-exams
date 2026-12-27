@@ -8,7 +8,7 @@
 
 - `<接頭辞>-web` のスタックの Lambda(関数名は `<接頭辞>-app`。Node.js 22、x86_64、1024 MB)に、Lambda Web Adapter のレイヤーを付け、`run.sh` から Next.js の standalone の `server.js` を起動します([インフラの構築とデプロイ](./infra.md))。
 - CloudFront のオリジンは Function URL(`authType: NONE`)で、CloudFront が付ける合言葉のヘッダー(`x-origin-verify`)を、アプリの `proxy.ts` が確かめます。
-- 同時実行の上限は、設定したときだけ、予約済みの同時実行で決めます。アラームは、Lambda の `Errors`・`Throttles` と、API の失敗の記録のうち 5xx の件数(アプリのログから数える)です。
+- 同時実行の上限は、設定したときだけ、予約済みの同時実行で決めます。アラームは、Lambda の `Errors`・`Throttles`・`Invocations`(1 時間の合計)と、API の失敗の記録のうち 5xx の件数(アプリのログから数える)です。
 
 ## 確かめた事実
 
@@ -122,7 +122,7 @@
 | コードの置き場 | `cdkd` のアセット | 版管理を有効にした S3 のバケット(古い版を消さない) |
 | 入口の保護 | Function URL(`NONE`)+ `x-origin-verify` | `IamAuth` + OAC(合言葉のヘッダーと `proxy.ts` の確認は外す) |
 | 同時実行の上限 | 予約済みの同時実行 | `maxEnvironments` と `rateLimit` |
-| アラーム | Lambda の `Errors`・`Throttles` と、API の失敗の記録のうち 5xx の件数(アプリのログから数える) | `HTTPResponseStatusClass5XX` と、`AWS/Lambda/Web/Usage` の制限の数。API の失敗の記録のうち 5xx の件数は、ロググループを指定して続けられる見込み |
+| アラーム | Lambda の `Errors`・`Throttles`・`Invocations`(1 時間の合計)と、API の失敗の記録のうち 5xx の件数(アプリのログから数える) | `HTTPResponseStatusClass5XX` と、`AWS/Lambda/Web/Usage` の制限の数。API の失敗の記録のうち 5xx の件数は、ロググループを指定して続けられる見込み |
 | 切り戻し | 前のコードで再デプロイ | エンドポイントの重みを前のリビジョンへ |
 
 成果物は、`npm run build:lambda` の `dist/lambda` に `index.js` を足し、`run.sh` を外す形で作れます。
