@@ -23,6 +23,7 @@
   },
   "facts": {
     "maxAttempts": 3,
+    "maxCharsPerRequest": 40000,
     "sampleSeed": 1,
     "samplePerDomain": 3
   },
@@ -65,7 +66,7 @@
     "maxAttempts": 3,
     "eval": {
       "seed": 1,
-      "perKind": 3,
+      "perKind": 5,
       "targets": {
         "detectionOverall": 0.9,
         "detectionPerKind": 0.8,

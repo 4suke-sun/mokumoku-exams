@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { FactCard } from "../facts/schema.ts";
 import { card } from "../facts/test-helpers.ts";
-import { assignAnswerPositions, factSource, positionKey, requestKey, selectFacts } from "./request.ts";
+import {
+  assignAnswerPositions,
+  factSource,
+  MAX_SHARED_FACTS,
+  positionKey,
+  requestKey,
+  selectFacts,
+} from "./request.ts";
 
 const URL_A = "https://docs.aws.amazon.com/guide/a.html";
 const URL_B = "https://docs.aws.amazon.com/guide/b.html";
@@ -51,6 +58,16 @@ describe("事実カードの選び方", () => {
     const priority = (c: FactCard) => (c.id === "f-00000000000a" ? 1 : 0);
     const selected = selectFacts(cards, new Map([["f-00000000000b", 1]]), 1, new Map(), priority);
     expect(selected.map((c) => c.id)).toEqual(["f-00000000000a"]);
+  });
+
+  it("ほかの依頼の組を渡す_どの組とも 1 枚を超えて重ならず_足りなければ少ない枚数を返す", () => {
+    const cards = ["a", "b", "c", "d", "e"].map((n) => cardFrom(`f-00000000000${n}`, URL_A));
+    const handed = [new Set(["f-00000000000a", "f-00000000000b"]), new Set(["f-00000000000c", "f-00000000000d"])];
+    const selected = selectFacts(cards, new Map(), 5, new Map(), () => 0, handed).map((c) => c.id);
+    expect(selected).toEqual(["f-00000000000a", "f-00000000000c", "f-00000000000e"]);
+    for (const set of handed) {
+      expect(selected.filter((id) => set.has(id)).length).toBeLessThanOrEqual(MAX_SHARED_FACTS);
+    }
   });
 });
 

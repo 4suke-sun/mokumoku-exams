@@ -176,6 +176,27 @@ export function checkProvenance(file: ProvenanceFile, facts: FactsFile, vendor: 
 }
 
 /**
+ * 来歴の検査の結果から、事実カードを抽出し直して根拠のカードが入れ替わっただけの、用の済んだ下書き(closed。書き出し済みと不採用)を分ける。
+ * カードの ID は内容から決まるので、抽出し直すと前の ID のカードは台帳からなくなる。用の済んだ下書きは、もう先の段階へ進まないので、
+ * 誤りにしない。カードがないと、出典がカードのものかも言えないので、その誤り(source-not-from-facts)も一緒に外す。
+ * これから書き出す下書きは分けない(根拠を確かめられないまま、先へ進めない)。
+ */
+export function splitReplacedFacts(
+  problems: readonly ProvenanceProblem[],
+  closed: ReadonlySet<string>,
+): { problems: ProvenanceProblem[]; replaced: string[] } {
+  const replaced = new Set(
+    problems.filter((p) => p.code === "fact-not-found" && closed.has(p.draftId)).map((p) => p.draftId),
+  );
+  return {
+    problems: problems.filter(
+      (p) => !(replaced.has(p.draftId) && (p.code === "fact-not-found" || p.code === "source-not-from-facts")),
+    ),
+    replaced: [...replaced].sort(byString),
+  };
+}
+
+/**
  * 再検証の検査(来歴と、台帳の今の状態を比べる)。下書き・問題の印は持たず、検査のたびに判定する。
  * - 根拠の事実カードに、再検証の印がある: recheck-fact
  * - 書き出した問題に、再検証の印がある: recheck-question

@@ -810,6 +810,33 @@ exports[`WebStack > 合成すると_スナップショットと一致する 1`] 
       },
       "Type": "AWS::Lambda::Permission",
     },
+    "AppInvocationsSpikeAlarmE6A668EE": {
+      "Properties": {
+        "AlarmActions": [
+          {
+            "Ref": "AlarmTopicD01E77F9",
+          },
+        ],
+        "AlarmDescription": "アプリの Lambda の呼び出しが急に増えています",
+        "ComparisonOperator": "GreaterThanOrEqualToThreshold",
+        "Dimensions": [
+          {
+            "Name": "FunctionName",
+            "Value": {
+              "Ref": "AppFunction05AF654E",
+            },
+          },
+        ],
+        "EvaluationPeriods": 1,
+        "MetricName": "Invocations",
+        "Namespace": "AWS/Lambda",
+        "Period": 3600,
+        "Statistic": "Sum",
+        "Threshold": 3000,
+        "TreatMissingData": "notBreaching",
+      },
+      "Type": "AWS::CloudWatch::Alarm",
+    },
     "AppLogGroup7D8CD952": {
       "DeletionPolicy": "Delete",
       "Properties": {

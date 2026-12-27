@@ -1,5 +1,5 @@
-import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { unpairedWrongParagraphs } from "../contract.ts";
 import { decisionsPath, writeDecisions } from "../decisions/decisions.ts";
@@ -18,9 +18,8 @@ import {
   writeOutput,
 } from "../draft/test-helpers.ts";
 import { EXIT } from "../exit-codes.ts";
+import { copyPublishedQuestions } from "../shared/test-helpers.ts";
 import { allocateIds, references } from "./export.ts";
-
-const repoRoot = resolve(import.meta.dirname, "../../../..");
 
 function existing(id: string, text: string, correct = "A") {
   return {
@@ -45,11 +44,7 @@ function publishedSet(count: number) {
 /** 書き出しの検査に通る data/ を置く(公開中の資格のすべてに、問題のファイルがある) */
 function exportRoot() {
   const root = setupDraftRoot({ questions: { examCode: EXAM, questions: publishedSet(90) } });
-  cpSync(join(repoRoot, "data/questions.ex-smp-xx.json"), join(root, "data/questions.ex-smp-xx.json"));
-  cpSync(join(repoRoot, "data/questions.aws-clf-c02.json"), join(root, "data/questions.aws-clf-c02.json"));
-  cpSync(join(repoRoot, "data/questions.aws-dva-c02.json"), join(root, "data/questions.aws-dva-c02.json"));
-  cpSync(join(repoRoot, "data/questions.dbx-dea-2605.json"), join(root, "data/questions.dbx-dea-2605.json"));
-  cpSync(join(repoRoot, "data/questions.aws-soa-c03.json"), join(root, "data/questions.aws-soa-c03.json"));
+  copyPublishedQuestions(root, EXAM);
   return root;
 }
 

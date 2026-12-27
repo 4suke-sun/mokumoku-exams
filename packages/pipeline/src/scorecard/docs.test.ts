@@ -1,18 +1,19 @@
 import { readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { PASSING, resolveProfile } from "./profiles.ts";
+import { PASSING, PROFILED_EXAMS, resolveProfile, styleGuidePaths } from "./profiles.ts";
 import { BATCH_ITEMS, QUESTION_ITEMS } from "./score.ts";
 
 const docsDir = resolve(import.meta.dirname, "../../../../docs/exam-style");
 const read = (name: string) => readFileSync(resolve(docsDir, name), "utf8");
 
-const clf = resolveProfile("AWS-CLF-C02");
-const dva = resolveProfile("AWS-DVA-C02");
-const aib = resolveProfile("AWS-AIB-C01");
-const soa = resolveProfile("AWS-SOA-C03");
-const dea = resolveProfile("DBX-DEA-2605");
-if (clf === null || dva === null || aib === null || soa === null || dea === null) throw new Error("帯がない");
+/** 帯のある資格の、コード・帯・資格別の文書のファイル名 */
+const exams = PROFILED_EXAMS.map((code) => {
+  const profile = resolveProfile(code);
+  const doc = styleGuidePaths(code)?.at(-1);
+  if (profile === null || doc === undefined) throw new Error("帯がない");
+  return { code, profile, file: basename(doc) };
+});
 
 describe("点数票の文書と実装の一致", () => {
   const text = read("scorecard.md");
@@ -27,13 +28,7 @@ describe("点数票の文書と実装の一致", () => {
     expect(text).toContain(`${PASSING.batchMinQuestions} 問以上`);
   });
 
-  it.each([
-    ["AWS-CLF-C02", clf],
-    ["AWS-DVA-C02", dva],
-    ["AWS-AIB-C01", aib],
-    ["AWS-SOA-C03", soa],
-    ["DBX-DEA-2605", dea],
-  ] as const)("資格別の配点 %s_文書の表が実装と同じ", (code, profile) => {
+  it.each(exams)("資格別の配点 $code_文書の表が実装と同じ", ({ code, profile }) => {
     const p = profile.points;
     const row = [
       p.stemLength,
@@ -51,13 +46,7 @@ describe("点数票の文書と実装の一致", () => {
 });
 
 describe("資格別の文書と帯の一致", () => {
-  it.each([
-    ["aws-clf.md", clf],
-    ["aws-dva.md", dva],
-    ["aws-aib.md", aib],
-    ["aws-soa.md", soa],
-    ["dbx-dea.md", dea],
-  ] as const)("%s_帯の値が実装と同じ", (file, profile) => {
+  it.each(exams)("$file_帯の値が実装と同じ", ({ file, profile }) => {
     const doc = read(file);
     const { full, partial } = profile.stemLength;
     expect(doc).toContain(`${full[0]}〜${full[1]}(満点)、${partial[0]}〜${partial[1]}(部分点)`);
@@ -77,16 +66,7 @@ describe("資格別の文書と帯の一致", () => {
 
   it("書き方の文書_README から資格別の文書と点数票へたどれる", () => {
     const readme = read("README.md");
-    for (const name of [
-      "aws-common.md",
-      "aws-clf.md",
-      "aws-dva.md",
-      "aws-aib.md",
-      "aws-soa.md",
-      "dbx-common.md",
-      "dbx-dea.md",
-      "scorecard.md",
-    ])
-      expect(readme).toContain(`./${name}`);
+    const guides = PROFILED_EXAMS.flatMap((code) => styleGuidePaths(code) ?? []).map((path) => basename(path));
+    for (const name of [...new Set(guides), "scorecard.md"]) expect(readme).toContain(`./${name}`);
   });
 });

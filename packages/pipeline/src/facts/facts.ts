@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, relative, resolve } from "node:path";
 import { BodyCache } from "../collect/cache.ts";
 import { clearRecheck } from "../collect/changes.ts";
@@ -31,9 +31,10 @@ import {
 } from "../shared/request-flow.ts";
 import { computeCoverage } from "./coverage.ts";
 import { detectConflicts, mergeDuplicates } from "./dedupe.ts";
-import { buildCards, FactsOutputSchema, type FactsRequest, requestKey } from "./extract.ts";
+import { type BuiltCard, buildCards, FactsOutputSchema, type FactsRequest, partKey, requestKey } from "./extract.ts";
 import { checkGrounding } from "./grounding.ts";
 import { COPY_PLACEHOLDER } from "./overlap.ts";
+import { splitBody } from "./parts.ts";
 import { buildReview, renderCardTable, renderReview } from "./review.ts";
 import {
   checkFactsContext,
@@ -76,6 +77,8 @@ interface Paths {
   cacheDir: string;
   requestsDir: string;
   outDir: string;
+  /** 長い本文を分けた部分の置き場 */
+  partsDir: string;
   stateFile: string;
   reviewJson: string;
   reviewMd: string;
@@ -95,6 +98,7 @@ function pathsFor(config: Config, rootDir: string, examCode: string): Paths {
     cacheDir: join(resolve(rootDir, config.workDir), "cache"),
     requestsDir: join(work, "requests"),
     outDir: join(work, "out"),
+    partsDir: join(work, "parts"),
     stateFile: join(work, "state.json"),
     reviewJson: join(work, "review.json"),
     reviewMd: join(work, "review.md"),
@@ -204,6 +208,7 @@ function requestStep(
   let skipped = 0;
   let exhausted = 0;
   let missingBody = 0;
+  let waiting = 0;
   let limited = false;
   for (const source of [...ledger.sources].sort((a, b) => (a.url < b.url ? -1 : 1))) {
     if (source.status !== "active" || source.contentHash === null || source.kind === "exam-guide") continue;
@@ -212,7 +217,8 @@ function requestStep(
       skipped++;
       continue;
     }
-    if (!cache.has(hash)) {
+    const body = cache.has(hash) ? (cache.read(hash)?.toString("utf8") ?? null) : null;
+    if (body === null) {
       report(output, "事実カードの本文なし", source.url);
       missingBody++;
       continue;
@@ -223,33 +229,73 @@ function requestStep(
       exhausted++;
       continue;
     }
-    if (requested >= config.maxItemsPerRun) {
-      limited = true;
-      break;
+    // 長い本文は、節の区切りで分けて、部分ごとに依頼する(1 件の依頼が読む量に上限を置く)
+    const texts = splitBody(body, config.facts.maxCharsPerRequest);
+    for (const [index, text] of texts.entries()) {
+      const split = texts.length > 1;
+      const fileKey = split ? partKey(key, index, texts.length, text) : key;
+      // 出力のある部分は、残りの部分がそろうのを待っている。数えると、上限より多く分かれた出典が先へ進まない
+      if (split && existsSync(join(paths.outDir, `${fileKey}.json`))) {
+        waiting++;
+        continue;
+      }
+      if (requested >= config.maxItemsPerRun) {
+        limited = true;
+        break;
+      }
+      const partPath = join(paths.partsDir, `${fileKey}.html`);
+      const request: FactsRequest = {
+        examCode,
+        sourceUrl: source.url,
+        contentHash: hash,
+        bodyPath: relative(rootDir, split ? partPath : join(paths.cacheDir, `${hash}.body`)),
+        ...(split ? { part: { index, count: texts.length } } : {}),
+        outputPath: relative(rootDir, join(paths.outDir, `${fileKey}.json`)),
+        target: {
+          ...(source.target.edition !== undefined ? { edition: source.target.edition } : {}),
+          ...(source.target.region !== undefined ? { region: source.target.region } : {}),
+        },
+        domains,
+        agent: stamp,
+      };
+      const requestPath = join(paths.requestsDir, `${fileKey}.json`);
+      if (!dryRun) {
+        if (split) {
+          mkdirSync(paths.partsDir, { recursive: true });
+          writeFileSync(partPath, text);
+        }
+        writeJson(requestPath, request);
+      }
+      report(output, "事実カードの依頼", relative(rootDir, requestPath));
+      requested++;
     }
-    const request: FactsRequest = {
-      examCode,
-      sourceUrl: source.url,
-      contentHash: hash,
-      bodyPath: relative(rootDir, join(paths.cacheDir, `${hash}.body`)),
-      outputPath: relative(rootDir, join(paths.outDir, `${key}.json`)),
-      target: {
-        ...(source.target.edition !== undefined ? { edition: source.target.edition } : {}),
-        ...(source.target.region !== undefined ? { region: source.target.region } : {}),
-      },
-      domains,
-      agent: stamp,
-    };
-    const requestPath = join(paths.requestsDir, `${key}.json`);
-    if (!dryRun) writeJson(requestPath, request);
-    report(output, "事実カードの依頼", relative(rootDir, requestPath));
-    requested++;
+    if (limited) break;
   }
   report(output, "情報", `依頼 ${requested} 件、抽出済みで飛ばした ${skipped} 件`);
+  if (waiting > 0) report(output, "情報", `分けた依頼のうち、出力があり、残りの部分を待っている ${waiting} 件`);
   if (dryRun) report(output, "書き込みをしない(dry-run)");
   if (limited) report(output, "件数の上限", "maxItemsPerRun(再実行で続きから進む)");
   // 本文がない出典は、依頼を書けなかった失敗として数える(ほかの出典の依頼は書く)
   return limited || exhausted > 0 || missingBody > 0 ? EXIT.checkFailed : EXIT.ok;
+}
+
+/** 検査に通った出力 1 件(分けた依頼では、部分 1 つ) */
+interface Accepted {
+  file: string;
+  request: FactsRequest;
+  source: LedgerFile["sources"][number];
+  body: string | null;
+  cards: BuiltCard[];
+}
+
+/** 依頼が、今の本文の分け方のとおりか。分けない本文では部分を持たず、分ける本文では、部分の番号と中身が今の分け方と同じ */
+function currentSplit(request: FactsRequest, key: string, body: string, max: number, stamp: AgentStamp): boolean {
+  const texts = splitBody(body, max);
+  if (texts.length === 1) return request.part === undefined;
+  const text = request.part === undefined ? undefined : texts[request.part.index];
+  if (request.part === undefined || text === undefined) return false;
+  const sourceKey = requestKey(request.sourceUrl, request.contentHash, stamp.definitionHash);
+  return key === partKey(sourceKey, request.part.index, texts.length, text);
 }
 
 function importStep(
@@ -270,7 +316,13 @@ function importStep(
   const incoming: FactCard[] = [];
   const extracted: FactsFile["extracted"] = [];
   const doneFiles: string[] = [];
+  // 検査に通った出力。長い本文を分けた出典は、部分がすべてそろうまで取り込まない
+  const accepted = new Map<string, Accepted[]>();
   let failures = 0;
+  const discard = (key: string, file: string, outPath: string) => {
+    discardStale(ctx, key, join(paths.requestsDir, file), outPath);
+    if (!dryRun) rmSync(join(paths.partsDir, `${key}.html`), { force: true });
+  };
 
   for (const file of requestFiles) {
     const key = file.replace(/\.json$/, "");
@@ -291,12 +343,16 @@ function importStep(
     }
     // 依頼のあとにエージェントの定義が変わった(記録のない古い依頼を含む)。出力の形を見る前に、依頼を作り直す
     if (definitionChanged(request, stamp)) {
-      discardStale(ctx, key, join(paths.requestsDir, file), outPath);
+      discard(key, file, outPath);
       continue;
     }
     const fail = (reason: string) => {
       failOutput(ctx, key, reason, outPath, state);
       failures++;
+      // 分けた部分の 1 つが上限に達したら、出典ごと上限に達したものとして数える(残りがそろっても取り込めない)
+      if (request.part !== undefined && (state[key] ?? 0) >= config.facts.maxAttempts) {
+        state[requestKey(request.sourceUrl, request.contentHash, stamp.definitionHash)] = state[key] ?? 0;
+      }
     };
     let raw: unknown;
     try {
@@ -318,13 +374,32 @@ function importStep(
     const source = initialLedger.sources.find((s) => s.url === request.sourceUrl);
     // 収集が進んで、依頼のもとにした本文が古くなった。依頼を作り直す
     if (source?.status !== "active" || source.contentHash !== request.contentHash) {
-      discardStale(ctx, key, join(paths.requestsDir, file), outPath);
+      discard(key, file, outPath);
       continue;
     }
     const body = cache.has(request.contentHash) ? (cache.read(request.contentHash)?.toString("utf8") ?? null) : null;
+    // 依頼の分け方が、今の分け方と違う(分けずに出した長い本文の依頼を含む)。本文の一部だけで済んだ扱いにしないよう、依頼を作り直す
+    if (body !== null && !currentSplit(request, key, body, config.facts.maxCharsPerRequest, stamp)) {
+      discard(key, file, outPath);
+      continue;
+    }
     const cards = buildCards(out, { url: source.url, contentHash: request.contentHash, target: source.target });
-    const guide = initialLedger.guide?.domains;
-    for (const { card, quote } of cards) {
+    accepted.set(source.url, [...(accepted.get(source.url) ?? []), { file, request, source, body, cards }]);
+  }
+
+  const guide = initialLedger.guide?.domains;
+  for (const group of accepted.values()) {
+    const { request, source, body } = group[0] as Accepted;
+    const count = request.part?.count ?? 1;
+    if (group.length < count) {
+      report(output, "事実カードの部分の不足", `${source.url} ${group.length}/${count}`);
+      continue;
+    }
+    // 部分の先頭に足した見出しから、同じカードが 2 つの部分に出ることがある。最初の 1 件だけを残す
+    const seen = new Set<string>();
+    for (const { card, quote } of group.flatMap((g) => g.cards)) {
+      if (seen.has(card.id)) continue;
+      seen.add(card.id);
       const reasons = new Set<string>();
       if (!domains.includes(card.domain)) reasons.add("unknown-domain");
       const size = guide?.find((g) => g.code === card.domain)?.scope.length;
@@ -341,7 +416,7 @@ function importStep(
       });
     }
     extracted.push({ url: source.url, contentHash: request.contentHash, agent: stamp });
-    doneFiles.push(file);
+    doneFiles.push(...group.map((g) => g.file));
   }
 
   // 再抽出した出典の古いカードは、新しい抽出で置き換える(複数の出典を持つカードは、その出典の根拠だけを外す)
@@ -430,6 +505,7 @@ function importStep(
     writeLedger(paths.ledger, clearRecheck(initialLedger, { facts: removedIds }));
   }
   cleanupImported(doneFiles, paths.requestsDir, paths.outDir);
+  for (const file of doneFiles) rmSync(join(paths.partsDir, file.replace(/\.json$/, ".html")), { force: true });
   return failures > 0 ? EXIT.checkFailed : EXIT.ok;
 }
 

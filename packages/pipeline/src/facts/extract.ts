@@ -44,8 +44,10 @@ export interface FactsRequest {
   examCode: string;
   sourceUrl: string;
   contentHash: string;
-  /** 本文(キャッシュ)の場所。リポジトリ直下からの相対パス */
+  /** 抽出役が読む本文の場所(キャッシュ。分けた依頼では、分けた本文)。リポジトリ直下からの相対パス */
   bodyPath: string;
+  /** 長い本文を分けた依頼だけが持つ。何番目(0 から)の部分で、全部でいくつか(parts.ts) */
+  part?: { index: number; count: number };
   /** 抽出の結果を書く場所。リポジトリ直下からの相対パス */
   outputPath: string;
   /** 出典の対象の版・リージョン。カードに適用範囲がなければ、これを使う */
@@ -59,6 +61,11 @@ export interface FactsRequest {
 /** 依頼と結果のファイル名。出典・本文のハッシュ・エージェントの定義のハッシュから決まる(定義が変わると鍵が変わる) */
 export function requestKey(url: string, contentHash: string, definitionHash: string): string {
   return sha256(Buffer.from(`${url}\n${contentHash}\n${definitionHash}`)).slice(0, 16);
+}
+
+/** 分けた依頼のファイル名。出典の鍵と、何番目か、部分の本文から決まる(分け方が変わると鍵が変わる) */
+export function partKey(sourceKey: string, index: number, count: number, text: string): string {
+  return sha256(Buffer.from(`${sourceKey}\n${index}/${count}\n${sha256(Buffer.from(text))}`)).slice(0, 16);
 }
 
 /** カードの ID。出典・見出し・主張・分野から決まるので、同じ抽出なら同じ ID になる */

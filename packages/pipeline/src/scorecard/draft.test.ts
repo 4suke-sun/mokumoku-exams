@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { DraftRequestSchema } from "../draft/request.ts";
 import { choiceDraft } from "../draft/test-helpers.ts";
 import { scorecardWarnings } from "./draft.ts";
-import { styleGuidePaths } from "./profiles.ts";
+import { PROFILED_EXAMS, styleGuidePaths } from "./profiles.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
 
@@ -65,7 +65,7 @@ describe("出題スタイルの指針の文書", () => {
     expect(styleGuidePaths("AWS-DVA-C02")).toEqual(["docs/exam-style/aws-common.md", "docs/exam-style/aws-dva.md"]);
     expect(styleGuidePaths("AWS-AIB-C01")).toEqual(["docs/exam-style/aws-common.md", "docs/exam-style/aws-aib.md"]);
     expect(styleGuidePaths("DBX-DEA-2605")).toEqual(["docs/exam-style/dbx-common.md", "docs/exam-style/dbx-dea.md"]);
-    for (const code of ["AWS-CLF-C02", "AWS-DVA-C02", "AWS-AIB-C01", "AWS-SOA-C03", "DBX-DEA-2605"]) {
+    for (const code of PROFILED_EXAMS) {
       for (const path of styleGuidePaths(code) ?? []) {
         expect(existsSync(resolve(repoRoot, path)), path).toBe(true);
       }

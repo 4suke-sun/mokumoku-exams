@@ -174,6 +174,12 @@ export function requestKey(input: {
 
 const CONFIDENCE_ORDER = { high: 0, medium: 1, low: 2 } as const;
 
+/**
+ * 同じ実行の 2 つの依頼に、共通して渡してよい事実カードの枚数。2 枚以上の同じ組が別々の依頼に入ると、
+ * 作成役が同じ論点の問題を書き、取り込みの重複の検出で落ちる(下書きと検証の呼び出しがむだになる)ので、1 枚までにする
+ */
+export const MAX_SHARED_FACTS = 1;
+
 /** 事実カードの出典の URL(先頭の出典)。出典の偏りを数える単位 */
 export function factSource(card: FactCard): string {
   return card.sources[0]?.url ?? "";
@@ -184,6 +190,8 @@ export function factSource(card: FactCard): string {
  * 重み(priority。対象サービスの目標。plan/services.ts)の小さいものを先に、
  * 根拠にされた回数の少ない出典のものを先に、確度の高いものを先に、ID の順に並べる。
  * そのうえで、同じ出典のカードが続かないよう、出典を 1 巡ずつ回して上限まで取る。同じ入力なら同じ選び方になる。
+ * 同じ実行のほかの依頼に渡したカードの組(handed)を渡すと、どの組とも MAX_SHARED_FACTS 枚を超えて重ならないように選ぶ。
+ * 重ならないカードが足りなければ、上限より少ない枚数を返す。
  */
 export function selectFacts(
   cards: readonly FactCard[],
@@ -191,6 +199,7 @@ export function selectFacts(
   max: number,
   sourceUsage: ReadonlyMap<string, number> = new Map(),
   priority: (card: FactCard) => number = () => 0,
+  handed: readonly ReadonlySet<string>[] = [],
 ): FactCard[] {
   const sorted = [...cards].sort(
     (a, b) =>
@@ -201,6 +210,15 @@ export function selectFacts(
       (a.id < b.id ? -1 : a.id > b.id ? 1 : 0),
   );
   const selected: FactCard[] = [];
+  // ほかの依頼の組ごとの、いま選んだカードとの重なりの枚数
+  const shared = handed.map(() => 0);
+  const take = (card: FactCard): boolean => {
+    const hits = handed.flatMap((set, i) => (set.has(card.id) ? [i] : []));
+    if (hits.some((i) => (shared[i] ?? 0) >= MAX_SHARED_FACTS)) return false;
+    for (const i of hits) shared[i] = (shared[i] ?? 0) + 1;
+    selected.push(card);
+    return true;
+  };
   let rest = sorted;
   while (selected.length < max && rest.length > 0) {
     const seen = new Set<string>();
@@ -208,8 +226,8 @@ export function selectFacts(
     for (const card of rest) {
       const source = factSource(card);
       if (selected.length < max && !seen.has(source)) {
-        seen.add(source);
-        selected.push(card);
+        // 重なりの上限を超えるカードは、あとの巡でも選べないので外す
+        if (take(card)) seen.add(source);
       } else {
         next.push(card);
       }

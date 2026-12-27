@@ -408,9 +408,9 @@ describe("WebStack", () => {
     webTemplate().hasResourceProperties("AWS::Logs::LogGroup", { RetentionInDays: 30 });
   });
 
-  it("エラーと実行制限と 5xx のアラームが_通知先のトピックにつながる", () => {
+  it("エラーと実行制限と 5xx と呼び出しの急増のアラームが_通知先のトピックにつながる", () => {
     const template = webTemplate();
-    template.resourceCountIs("AWS::CloudWatch::Alarm", 3);
+    template.resourceCountIs("AWS::CloudWatch::Alarm", 4);
     template.hasResourceProperties("AWS::CloudWatch::Alarm", {
       MetricName: API_FAILURE_METRIC,
       Namespace: config.stackPrefix,
@@ -427,6 +427,21 @@ describe("WebStack", () => {
         AlarmActions: [{ Ref: Match.stringLikeRegexp("AlarmTopic") }],
       });
     }
+  });
+
+  it("アプリの Lambda の呼び出しが 1 時間に 3,000 回以上_アラームが鳴り_データがないときは鳴らない", () => {
+    webTemplate().hasResourceProperties("AWS::CloudWatch::Alarm", {
+      MetricName: "Invocations",
+      Namespace: "AWS/Lambda",
+      Dimensions: [{ Name: "FunctionName", Value: { Ref: Match.stringLikeRegexp("AppFunction") } }],
+      Statistic: "Sum",
+      Period: 3600,
+      Threshold: 3000,
+      EvaluationPeriods: 1,
+      ComparisonOperator: "GreaterThanOrEqualToThreshold",
+      TreatMissingData: "notBreaching",
+      AlarmActions: [{ Ref: Match.stringLikeRegexp("AlarmTopic") }],
+    });
   });
 
   it("同時実行の上限_設定したときだけアプリの Lambda に付ける", () => {

@@ -188,6 +188,8 @@ function requestStep(ctx: Context): ExitCode {
   let pending = 0;
   let exhausted = 0;
   let missingSection = 0;
+  let missingFact = 0;
+  let missingFactExported = 0;
   let limited = false;
   let changed = false;
   const replace = (next: DraftRecord) => {
@@ -215,6 +217,17 @@ function requestStep(ctx: Context): ExitCode {
       continue;
     }
     const found = collectSections(draft, facts, cache);
+    if (!found.ok && found.reason === "fact-not-found") {
+      // 事実カードを抽出し直して、根拠のカードが入れ替わった。検証はできないが、ほかの下書きの検証は止めない
+      // (書き出していない下書きは、来歴の検査に落ちるので、検証しないまま書き出されることはない)
+      missingFact++;
+      if (ctx.provenance.entries.some((e) => e.draftId === record.id && e.questionId !== undefined)) {
+        missingFactExported++;
+      } else {
+        report(output, "検証の根拠なし", `${record.id} ${found.reason}`);
+      }
+      continue;
+    }
     if (!found.ok) {
       report(output, "検証の節なし", `${record.id} ${found.reason}`);
       missingSection++;
@@ -282,6 +295,13 @@ function requestStep(ctx: Context): ExitCode {
     requested++;
   }
   report(output, "情報", `依頼 ${requested} 件、依頼済みで待っている ${pending} 件、検証済みで飛ばした ${current} 件`);
+  if (missingFact > 0) {
+    report(
+      output,
+      "情報",
+      `根拠の事実カードが入れ替わって検証できない下書き ${missingFact} 件(うち書き出し済み ${missingFactExported} 件)`,
+    );
+  }
   if (dryRun) report(output, "書き込みをしない(dry-run)");
   else if (changed) writeDrafts(paths.drafts, { ...ctx.drafts, drafts: records });
   if (limited) report(output, "件数の上限", "maxItemsPerRun(再実行で続きから進む)");

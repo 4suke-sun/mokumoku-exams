@@ -38,6 +38,11 @@ export function hasScopeLists(lists: ScopeLists): boolean {
   return lists.inScope.length > 0 || lists.outOfScope.length > 0;
 }
 
+/** 文(事実カードの主張など)に、対象外のサービスが出るか。照合は、問題の範囲の検査(scopeFindings)と同じ */
+export function mentionsOutOfScope(text: string, lists: ScopeLists): boolean {
+  return scopeFindings({ stem: text, choices: [], correct: [] }, lists).outOfScopeSubject;
+}
+
 /** サービスの名前らしい表記: 「Amazon」か「AWS」で始まり、大文字で始まる語が続く(英数字のみの語) */
 const SERVICE_LIKE = /\b(?:Amazon|AWS) [A-Z][A-Za-z0-9]*(?: [A-Z][A-Za-z0-9]*)*/g;
 
