@@ -1,7 +1,8 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { listExams, listPublishedExams, loadQuestions, visibleExams } from "./exam-data.ts";
+import { findSuccessor, listExams, listPublishedExams, loadQuestions, visibleExams } from "./exam-data.ts";
+import type { Exam, PublishedExam } from "./types.ts";
 
 describe("visibleExams", () => {
   const exams = listExams();
@@ -17,6 +18,24 @@ describe("visibleExams", () => {
   it("開発とテスト_動作確認用の架空の資格も出す", () => {
     expect(visibleExams(exams, true)).toEqual(exams);
     expect(exams.some((exam) => exam.vendor === "Example")).toBe(true);
+  });
+});
+
+describe("findSuccessor", () => {
+  const old = { examCode: "EX-SMP-S01", status: "published", successorCode: "EX-SMP-S02" } as PublishedExam;
+  const next = (status: Exam["status"]) => ({ examCode: "EX-SMP-S02", status }) as Exam;
+
+  it("後継が公開中_コードと、ベンダーの略称を除いた名前を返す", () => {
+    expect(findSuccessor(old, [old, next("published")])).toEqual({ examCode: "EX-SMP-S02", label: "SMP-S02" });
+  });
+
+  it("後継が近日公開_null を返す", () => {
+    expect(findSuccessor(old, [old, next("coming-soon")])).toBeNull();
+  });
+
+  it("後継の指定がない_null を返す", () => {
+    const { successorCode: _, ...none } = old;
+    expect(findSuccessor(none as PublishedExam, [none as Exam, next("published")])).toBeNull();
   });
 });
 

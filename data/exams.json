@@ -187,7 +187,8 @@
         "lastExamDate": "2026-11-30",
         "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/developer-associate-02/developer-associate-02.html"
       },
-      "idPrefix": "DVA"
+      "idPrefix": "DVA",
+      "successorCode": "AWS-DVA-C03"
     },
     {
       "examCode": "AWS-AIF-C01",
