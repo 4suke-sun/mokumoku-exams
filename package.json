@@ -42,7 +42,7 @@
     "synth": "npm run synth -w @mokumoku-exams/infra"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@mokumoku-exams/data-schema": "*",
     "@types/node": "22.20.8",
     "@vitest/coverage-v8": "5.1.2",
