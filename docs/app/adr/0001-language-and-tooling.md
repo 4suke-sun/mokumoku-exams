@@ -16,16 +16,16 @@
 ## 理由
 
 - フロントエンドとバックエンドで型を共有できます。
-- Biome は、リンターと整形ツールが 1 つで、設定が 1 ファイルで済みます。TypeScript の最新版にも、そのまま対応できます。
+- Biome は、リンターと整形ツールが 1 つで、設定が 1 ファイルで済みます。TypeScript の最新バージョンにも、そのまま対応できます。
 - Vitest は TypeScript をそのまま扱え、Next.js のアプリ側でも同じ設定で使えます。
 
 ## 採用しなかった選択肢
 
-- ESLint + Prettier: 設定とパッケージが多くなります。ESLint の TypeScript 用プラグインは、対応する TypeScript の版が限られます。
+- ESLint + Prettier: 設定とパッケージが多くなります。ESLint の TypeScript 用プラグインは、対応する TypeScript のバージョンが限られます。
 - Jest: TypeScript の追加設定が必要で、Vitest の方が設定が少なく済みます。
 - JavaScript(.mjs)のスクリプト: 型検査の対象外になり、アプリ側との型の共有ができません。
 
 ## 影響
 
-- Node.js 22.18 以上が必要です(TypeScript をそのまま実行できる版)。
+- Node.js 22.18 以上が必要です(TypeScript をそのまま実行できるバージョン)。
 - Biome は、型情報を使う検査の範囲が、ESLint の TypeScript 用プラグインより狭くなります。型の誤りは `tsc` が検出します。

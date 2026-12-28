@@ -48,7 +48,7 @@ jobs:
             all=true
           fi
           flag() { if [ "$all" = true ] || matches "$1"; then echo true; else echo false; fi; }
-          # e2e は、版ごとに変わるリリースノートだけの変更では動かさない(app のビルドとテストは、アプリがこのファイルを読むので動かす)
+          # e2e は、バージョンごとに変わるリリースノートだけの変更では動かさない(app のビルドとテストは、アプリがこのファイルを読むので動かす)
           flag_e2e() {
             if [ "$all" = true ] || printf '%s\n' "$files" | grep -v '^data/release-notes\.json$' | grep -Eq "$1"; then
               echo true
@@ -84,7 +84,7 @@ jobs:
       - run: npx vitest run
       - run: npm test -w @mokumoku-exams/data-schema
       - run: npm run check:release-notes
-      # 配信するデータを変える PR は、新しい版のエントリを伴う(版・リリースノート・タグなしで配信に出さない)
+      # 配信するデータを変える PR は、新しいバージョンのエントリを伴う(バージョン・リリースノート・タグなしで配信に出さない)
       - if: github.event_name == 'pull_request'
         run: npm run check:data-release -- --base "$BASE_SHA"
         env:
@@ -189,7 +189,7 @@ jobs:
         working-directory: packages/app
       - run: npm run test:e2e
 
-  # PR の Closes の Issue と、マイルストーン・リリースノートの版の対応。Issue と PR を読むだけなので、権限は読み取りに限る
+  # PR の Closes の Issue と、マイルストーン・リリースノートのバージョンの対応。Issue と PR を読むだけなので、権限は読み取りに限る
   pr-closes:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

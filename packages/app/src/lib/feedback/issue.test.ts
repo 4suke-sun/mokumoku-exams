@@ -22,7 +22,7 @@ describe("buildFeedbackIssue", () => {
     );
     expect(issue.title).toBe("お問い合わせ: 不具合");
     expect(issue.labels).toEqual(["user", "bug"]);
-    expect(issue.body).toContain("アプリの版: v0.84.0");
+    expect(issue.body).toContain("アプリのバージョン: v0.84.0");
     expect(issue.body).toContain("```text\n@someone #12 が動かない\n```");
   });
 
@@ -49,7 +49,7 @@ describe("buildFeedbackIssue", () => {
       "フォーム: お問い合わせ",
       "種類: 機能改善の要望",
       "資格コード: EX-SMP-XX",
-      "アプリの版: v0.86.0",
+      "アプリのバージョン: v0.86.0",
     ]);
     expect(issue.labels).toEqual(["user", "feat"]);
   });

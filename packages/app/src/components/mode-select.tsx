@@ -407,12 +407,12 @@ export function ModeSelect({
         {exam.info?.lastExamDate ? (
           <Notice kind="info">
             {isExamEnded(exam.info.lastExamDate)
-              ? `この版(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}で受験が終わりました。問題とこれまでの記録は、引き続き使えます。`
-              : `この版(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}まで受験できます。それ以降は新しい版に切り替わります。`}
+              ? `このバージョン(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}で受験が終わりました。問題とこれまでの記録は、引き続き使えます。`
+              : `このバージョン(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}まで受験できます。それ以降は新しいバージョンに切り替わります。`}
             {successor && isExamEnded(exam.info.lastExamDate) ? (
               <>
                 <Link href={`/exams/${successor.examCode}`} className="text-primary underline">
-                  新しい版({successor.label})の問題
+                  新しいバージョン({successor.label})の問題
                 </Link>
                 もあります。
               </>

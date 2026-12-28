@@ -42,10 +42,10 @@ Cognito UserPool による認証です。利用者は、メールアドレスと
   資格コードを含む経路は、階層ごとに、名前か ID の形(資格コード、問題 ID、中分類・見出し・単元・分野の ID)と照合します。末尾のスラッシュ、空の階層、`..`・`%`・`\` を含む経路は通しません。一覧にない画面は、ログインが要ります。
   ログインなしで呼べる API は、`lib/api/endpoint.ts` の `acceptGuestBody` を入口にします。ログインが要る API の `Access` には、「ログインなし」の値を置きません(指定の誤りで、ほかの API が開かないように)。
   この画面の一覧は、検索エンジンに案内する画面(`PUBLIC_PAGE_PATHS`。robots の許可と sitemap)とは別です。
-- **ログインなしで開ける経路**: `/login`、`/signup`、`/forgot-password`、`/privacy`、`/help`、`/release-notes`、版ごとの公開ページ `/release-notes/<版>` とそのカード画像 `/release-notes/<版>/card`(`<版>` は `vX.Y.Z` の形)、`/contact`、`/_next/*`、認証の API のうち列挙した 10 個(`login`・`new-password`・`forgot-password`・`reset-password`・`refresh`・`logout`・`session`・`sign-up`・`confirm-sign-up`・`resend-code`)と、
+- **ログインなしで開ける経路**: `/login`、`/signup`、`/forgot-password`、`/privacy`、`/help`、`/release-notes`、バージョンごとの公開ページ `/release-notes/<バージョン>` とそのカード画像 `/release-notes/<バージョン>/card`(`<バージョン>` は `vX.Y.Z` の形)、`/contact`、`/_next/*`、認証の API のうち列挙した 10 個(`login`・`new-password`・`forgot-password`・`reset-password`・`refresh`・`logout`・`session`・`sign-up`・`confirm-sign-up`・`resend-code`)と、
   ブラウザや検索エンジンが Cookie なしで取りに来るファイル(`/manifest.webmanifest`、`/robots.txt`、`/sitemap.xml`、`/sw.js`、`/icons/` の列挙した 3 つ。`icon-512.png` は、共有のカードの画像にも使う)と、ログインの画面にも出すロゴ(`/brand/` の 2 つ)だけです。どのファイルも、秘密の情報を含みません。
   公開する画面は、ログインと登録に要る画面と、利用者のデータを使わない読み物(使い方、リリースノート、利用規約とプライバシーポリシー)と、お問い合わせの画面です。
-  版ごとの公開ページとカード画像は、共有のリンクを X が読むための経路です(`lib/release-path.ts` の `isReleaseSharePath`。`vX.Y.Z` の形だけを通し、末尾のスラッシュ、`%`、`..`、別の名前を含む形は通しません)。共有できる版(利用者向けの項目とサマリがある版)だけが開け、ほかの版は見つからない扱いです。検索エンジンには出さず(`noindex`)、sitemap にも載せません。
+  バージョンごとの公開ページとカード画像は、共有のリンクを X が読むための経路です(`lib/release-path.ts` の `isReleaseSharePath`。`vX.Y.Z` の形だけを通し、末尾のスラッシュ、`%`、`..`、別の名前を含む形は通しません)。共有できるバージョン(利用者向けの項目とサマリがあるバージョン)だけが開け、ほかのバージョンは見つからない扱いです。検索エンジンには出さず(`noindex`)、sitemap にも載せません。
   お問い合わせの画面は開けても、送信の API(`/api/feedback`)は保護したままで、ログインしていなければ、画面はフォームの代わりにログインへの案内を出します(`components/login-required.tsx` の `LoginRequired`)。
   ゲストも使える経路のほかは、すべて検証が通らないと開けません(`/api/auth/change-password`・`/api/auth/delete-account`・`/api/feedback`・`/api/history/*` や、アカウント・問題の誤りの報告の画面も同じです)。Next の静的ファイル(`/_next/static/`)だけは、動的な経路の名前の `[` と `]` がエンコードされた形(`%5B`・`%5D`)を通します(通さないと、ゲストの画面の JavaScript が、ログインの画面に置き換わります)。列挙は完全一致で、大文字小文字、末尾のスラッシュ、`..`・`%`・`\` を含むものでは広げられません。新しい認証の API とファイルは、列挙に足さない限り保護されます。
   画面・API・ファイルの経路の一覧は `packages/app/src/authorization.test.ts` に固定してあり、新しい画面や API、`public/` のファイルを足すと、一覧に足すまでテストが落ちます(公開するか、保護するかを、意識して決めるためです)。

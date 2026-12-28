@@ -16,7 +16,7 @@
 | 2〜4. 配信元・認証・画面の部品 | `npm run lint`・`typecheck`・`test`(スナップショットと認可の経路の一覧を含む) | 差分が意図どおりか(スナップショットの差分の読み) |
 | 5. `cdkd` の引数 | スクリプトが決まった形のコマンドを示す | — |
 | 6. 差分 | 伏せた出力の要約と、止まる差分の判定(削除、データの置き換え、IAM、公開の設定) | マージの許可のときに、本番に出る差分の要約を読む |
-| 7. ビルドとテスト | 版が最新のタグで、先頭がそのコミットで変更がないこと、入っている依存が `package-lock.json` と同じこと、`build`・`build:lambda`・`check:unpublished-bundle` | — |
+| 7. ビルドとテスト | バージョンが最新のタグで、先頭がそのコミットで変更がないこと、入っている依存が `package-lock.json` と同じこと、`build`・`build:lambda`・`check:unpublished-bundle` | — |
 
 以降の節は、手で通すときの項目の一覧です。
 
@@ -74,7 +74,7 @@
 
 | 項目 | 確認の方法 |
 | --- | --- |
-| デプロイする作業ツリーの先頭が、最新のタグと同じコミットである | `git describe --tags --exact-match HEAD` が成功し、最新のタグ(`git tag --list 'v*' --sort=-v:refname` の先頭)を指す。未コミットの変更がない(`git status --short` が空)。一致しないときは、タグのない変更を含むので、デプロイしない(版を切ってからデプロイする) |
+| デプロイする作業ツリーの先頭が、最新のタグと同じコミットである | `git describe --tags --exact-match HEAD` が成功し、最新のタグ(`git tag --list 'v*' --sort=-v:refname` の先頭)を指す。未コミットの変更がない(`git status --short` が空)。一致しないときは、タグのない変更を含むので、デプロイしない(リリースしてからデプロイする) |
 | ルートの検査が通る | `npm run lint`、`npm run typecheck`、`npm test`、`npm run build` が通る |
 | Lambda に載せる成果物を作れる | `npm run build:lambda` が成功する(CI の `app` ジョブも、`npm run build` のあとに実行する。先に `npm run build` が要る) |
 | 非公開の問題が配信に含まれない | `npm run check:unpublished-bundle` が通る(`npm run build` のあとに実行する。非公開の問題(`data/unpublished.<コード>.json`)の設問文と ID が、`.next` にないこと(設問文が 12 文字未満の問題は、設問文を探さず、ID だけを探す(偶然の一致を避けるため))。CI の `app` ジョブも実行する) |

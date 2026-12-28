@@ -34,7 +34,7 @@
 - [0007 作問を段階に分け、段階ごとに関門を置く](./0007-stages-and-gates.md)
 - [0008 問題の来歴を台帳で結び、公開データの正は `data/` に置く](./0008-provenance-and-data-source-of-truth.md)
 - [0009 モデルを使う段階は、Claude Code のエージェントで実行する](./0009-execution-via-claude-code-agents.md)
-- [0010 pipeline の版はアプリと同じ版で運用し、切り出しは v1.0.0 以降に判断する](./0010-pipeline-versioning-and-extraction.md)
+- [0010 pipeline のバージョンはアプリと同じバージョンで運用し、切り出しは v1.0.0 以降に判断する](./0010-pipeline-versioning-and-extraction.md)
 - [0011 データの契約を共有パッケージ(`packages/data-schema`)に置く](./0011-data-contract-shared-package.md)
 - [0012 パイプラインで作る問題は、公開済みの問題に足す](./0012-pipeline-adds-to-published-questions.md)
 - [0013 解説は下書きの段階で書き、別の段階を持たない](./0013-explanation-in-draft-stage.md)

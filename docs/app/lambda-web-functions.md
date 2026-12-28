@@ -19,8 +19,8 @@
   ([開発者ガイド](https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html)、[ランタイム](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.md))
 - ランタイムは `nodejs24.x` と `nodejs26.x`(Python はプレビュー)。アーキテクチャは Arm64 だけで、選べません。
   1 つの実行環境は、2 vCPU・2 GB に固定です。([ランタイム](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-runtimes.md)、[設定](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-configuration.md)、[クォータ](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.md#web-functions-quotas))
-- コードは、版管理を有効にした S3 のバケットに置いた .zip だけです(コンテナーイメージは使えません)。展開後で 512 MB まで。
-  オブジェクトの版を消すか、Lambda の読み取りの権限を外すと、そのリビジョンは失敗の状態になり、戻りません。
+- コードは、バージョン管理を有効にした S3 のバケットに置いた .zip だけです(コンテナーイメージは使えません)。展開後で 512 MB まで。
+  オブジェクトのバージョンを消すか、Lambda の読み取りの権限を外すと、そのリビジョンは失敗の状態になり、戻りません。
   ([S3 のコード](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-code-s3.md))
 - サーバーは、Lambda が設定する `AWS_LAMBDA_HTTP_ENDPOINT`(`ホスト:ポート`)で、10 秒以内に待ち受けます。入口は、既定でパッケージ直下の `index.js`
   (`AWS_LAMBDA_NODEJS_ENTRYPOINT` で変えられます)。Next.js の standalone は、自分の変数で待ち受け先を決めるので、
@@ -66,7 +66,7 @@
 ### ロールバック
 
 - エンドポイントの `revisionWeights` を、前のリビジョンに 100 を与える形へ 1 回更新すれば戻せます(`autoDeploymentMode` を `Disabled` にします)。
-  戻す先のリビジョンは、有効な状態のままで、コードの S3 のオブジェクトの版と実行ロールが残っている必要があります。
+  戻す先のリビジョンは、有効な状態のままで、コードの S3 のオブジェクトのバージョンと実行ロールが残っている必要があります。
   重みが 0 でないリビジョンは消せません。リビジョンは、1 つの関数で 50 を目安に自動で片づけられます。
   ([デプロイ](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-deployment.md)、[リビジョン](https://docs.aws.amazon.com/lambda/latest/dg/web-functions-revisions.md)、[クォータ](https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.md#web-functions-quotas))
 - 今の構成へ戻すには、移行の間、今の関数と Function URL を残しておき、CloudFront のオリジンを戻します。オリジンの切り替えは、CloudFront の配信の更新を待つ必要があります。
@@ -82,9 +82,9 @@
   `aws-lambda` に L2 の構成があります(型定義で確かめました)。
   - `WebFunction` は、本体・リビジョン・エンドポイント(`endpoint`)を 1 つの構成で作ります。ランタイム(`WebFunctionRuntime.NODEJS_24_X` など)、入口のファイル(`entryPoint`)、
     環境変数、実行ロール、ロググループ、タイムアウト、`maxConcurrencyPerEnvironment` を指定できます。`addEndpoint()` でエンドポイントを足せます。
-  - `WebFunctionCode` は、コードの置き場を選びます。`fromAssetToManagedBucket()` は、版管理と SSE-S3 の暗号化と、`lambda.amazonaws.com` の読み取りの許可を備えたバケットを、スタックごとに作ります。
+  - `WebFunctionCode` は、コードの置き場を選びます。`fromAssetToManagedBucket()` は、バージョン管理と SSE-S3 の暗号化と、`lambda.amazonaws.com` の読み取りの許可を備えたバケットを、スタックごとに作ります。
     自分のバケットに置くのは `fromAssetToProvidedBucket()`、すでにあるバケットのオブジェクト(バケットとキー)を使うのは `fromBucket()` です。
-    版管理のないバケットは、この app で定義したバケットなら合成の時点で、取り込んだバケットなら配備の時点で失敗します。
+    バージョン管理のないバケットは、この app で定義したバケットなら合成の時点で、取り込んだバケットなら配備の時点で失敗します。
   - エンドポイントの `grants.invoke()` は、サービスプリンシパルなどへの許可を、関数のリソースベースのポリシー(`AWS::Lambda::ResourcePolicy`)に書きます。
     CloudFront に呼ばせる許可は、これか `addToResourcePolicy()` で書けます。
   - エンドポイントの主な設定は、認証(`defaultEndpointAuth`)、名前(`endpointName`)、説明(`endpointDescription`)、場所(`endpointLocation`)、`maxEnvironments`、`rateLimit` です。
@@ -119,7 +119,7 @@
 | --- | --- | --- |
 | 起動 | Lambda Web Adapter のレイヤー + `run.sh` | `index.js` で `AWS_LAMBDA_HTTP_ENDPOINT` を写して `server.js` を読み込む |
 | ランタイム | Node.js 22、x86_64、1024 MB | Node.js 24 以降、Arm64、2 vCPU・2 GB 固定 |
-| コードの置き場 | `cdkd` のアセット | 版管理を有効にした S3 のバケット(古い版を消さない) |
+| コードの置き場 | `cdkd` のアセット | バージョン管理を有効にした S3 のバケット(古いバージョンを消さない) |
 | 入口の保護 | Function URL(`NONE`)+ `x-origin-verify` | `IamAuth` + OAC(合言葉のヘッダーと `proxy.ts` の確認は外す) |
 | 同時実行の上限 | 予約済みの同時実行 | `maxEnvironments` と `rateLimit` |
 | アラーム | Lambda の `Errors`・`Throttles`・`Invocations`(1 時間の合計)と、API の失敗の記録のうち 5xx の件数(アプリのログから数える) | `HTTPResponseStatusClass5XX` と、`AWS/Lambda/Web/Usage` の制限の数。API の失敗の記録のうち 5xx の件数は、ロググループを指定して続けられる見込み |

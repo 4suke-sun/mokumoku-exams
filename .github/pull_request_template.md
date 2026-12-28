@@ -10,5 +10,5 @@ Closes #
 ## 確認
 
 - [ ] `npm run lint`、`npm run typecheck`、`npm run build`、`npm test` が通る
-- [ ] 版を切る PR の場合: `data/release-notes.json` にその版のエントリを足した(`npm run check:release-notes` が通る)
+- [ ] リリースする PR の場合: `data/release-notes.json` にそのバージョンのエントリを足した(`npm run check:release-notes` が通る)
 - [ ] 環境固有の値・個人情報・認証情報が、差分・コミットメッセージ・この本文にない

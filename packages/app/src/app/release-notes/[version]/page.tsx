@@ -13,7 +13,7 @@ import {
 } from "@/lib/release-share.ts";
 import { siteUrl } from "@/lib/site.ts";
 
-// 公開の URL(SITE_URL)を、ビルドのときではなく、実行の環境から読む。版ごとのページは、アクセスされたときに作る(全版の事前生成はしない)
+// 公開の URL(SITE_URL)を、ビルドのときではなく、実行の環境から読む。バージョンごとのページは、アクセスされたときに作る(全バージョンの事前生成はしない)
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ version: string }> };
