@@ -44,6 +44,9 @@ describe("deploy --staging の main の取り込みの確認", () => {
     for (const path of ["scripts/deploy.ts", "scripts/lib", "packages/app/src/lib/auth"])
       cpSync(join(repoRoot, path), join(work, path), { recursive: true });
     writeFileSync(join(work, "package.json"), '{ "type": "module" }\n');
+    // 入っていない依存を 1 つ書いておく(依存の確認で、違いとして出る)
+    const lock = { packages: { "node_modules/example-lib": { version: "1.0.0" } } };
+    writeFileSync(join(work, "package-lock.json"), `${JSON.stringify(lock)}\n`);
     writeFileSync(join(work, ".gitignore"), ".drafts/\n");
     git(work, "add", "-A");
     git(work, "commit", "-q", "-m", "chore: base");
@@ -71,6 +74,15 @@ describe("deploy --staging の main の取り込みの確認", () => {
     const result = staging(work);
     expect(result.stdout).toContain("origin/main をすべて含む");
     expect(result.stdout).toContain("前提の確認: .env.staging がない");
+  });
+
+  it("依存がロックファイルと違う_静的な確認の前に、終了コード1で止まる", () => {
+    const work = repoBehindMain();
+    git(work, "merge", "-q", "--ff-only", "main");
+    const result = staging(work);
+    expect(result.status, result.stderr).toBe(1);
+    expect(result.stdout).toContain("入っている依存が package-lock.json と違う(example-lib)");
+    expect(result.stdout).not.toContain("静的な確認");
   });
 
   it("origin/main を取得できない_止まる", () => {
