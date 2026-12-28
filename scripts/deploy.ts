@@ -3,9 +3,9 @@
  * デプロイの手順(スキル: .claude/skills/dev-deploy、.claude/skills/dev-cycle)。
  *   node scripts/deploy.ts --staging [--accept <ハッシュ>]   検証環境: main の取り込みの確認 → 静的な確認 → 差分 → 判定 → デプロイ → スモーク
  *   node scripts/deploy.ts --preview                         本番に出る差分を調べる(何も変えない)。マージの許可を求めるときに見せる
- *   node scripts/deploy.ts <版> --run                        本番: マージの許可の印と、内容と差分の一致を確かめて、デプロイ → スモーク
- *   node scripts/deploy.ts <版>                              本番の前提 → 要否 → 静的な確認 → 差分まで(何も変えない)
- *   node scripts/deploy.ts <版> --after                      本番のスモークと、人が確かめる項目の一覧
+ *   node scripts/deploy.ts <バージョン> --run                本番: マージの許可の印と、内容と差分の一致を確かめて、デプロイ → スモーク
+ *   node scripts/deploy.ts <バージョン>                      本番の前提 → 要否 → 静的な確認 → 差分まで(何も変えない)
+ *   node scripts/deploy.ts <バージョン> --after              本番のスモークと、人が確かめる項目の一覧
  * 検証環境の差分に、削除、データの置き換え、IAM か公開の設定の変更、解釈できない形があるときは、人に聞くために止まる。
  * 人が認めたら、表示したハッシュを --accept に渡す。
  * 出力はすべて `npm run -s mask` を通す。記録には、場所と種類だけを書き、値は載せない。再実行してよい。
@@ -35,6 +35,7 @@ import {
 } from "./lib/deploy-plan.ts";
 import { type DeployTarget, deployEnv, distributionDomain, envFileName, stagingProblems } from "./lib/deploy-target.ts";
 import { git } from "./lib/git-check.ts";
+import { installedDepsProblem } from "./lib/installed-deps.ts";
 import { mainRelationProblem } from "./lib/main-relation.ts";
 import { humanItemsAfterSmoke, parseSmokeTable } from "./lib/smoke-plan.ts";
 
@@ -53,7 +54,7 @@ const validArgs = isVersionArg
     (mode === "staging" && (rest.length === 1 || (rest.length === 3 && /^[0-9a-f]{12}$/.test(accepted ?? ""))));
 if (!validArgs) {
   process.stderr.write(
-    "使い方: node scripts/deploy.ts --staging [--accept <ハッシュ>] | --preview | <版 vX.Y.Z> [--run | --after]\n",
+    "使い方: node scripts/deploy.ts --staging [--accept <ハッシュ>] | --preview | <バージョン vX.Y.Z> [--run | --after]\n",
   );
   process.exit(2);
 }
@@ -120,6 +121,14 @@ function latestTag(): string {
   return latestVersionTag(versionTags());
 }
 
+/** 入っている依存が、ロックファイルと違うか。違えば、指定と違う版をビルドしてしまう */
+function dependencyProblem(): string | null {
+  return installedDepsProblem(readFileSync(`${root}package-lock.json`, "utf8"), (path) => {
+    const file = `${root}${path}/package.json`;
+    return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")).version ?? "") : null;
+  });
+}
+
 function prerequisites(): void {
   const errors = checkPrerequisites({
     version,
@@ -131,6 +140,9 @@ function prerequisites(): void {
     envTracked: (tryGit(["ls-files", ".env"]) ?? "") !== "",
     awsAuthorized: after ? true : awsAuthorized(),
   });
+  // デプロイのあとの確認(--after)は、ビルドしないので見ない
+  const dependencies = after ? null : dependencyProblem();
+  if (dependencies !== null) errors.push(dependencies);
   if (errors.length > 0) record("前提の確認", "fail", errors.join(" / "));
   record("前提の確認", "ok", "最新のタグのコミットで、変更がなく、.env がある");
 }
@@ -215,6 +227,8 @@ function branchPrerequisites(): string {
   else if (target === "staging")
     errors.push(...stagingProblems(readFileSync(`${root}.env`, "utf8"), readFileSync(`${root}${file}`, "utf8")));
   if ((tryGit(["ls-files", file]) ?? "") !== "") errors.push(`${file} が git に追跡されている`);
+  const dependencies = dependencyProblem();
+  if (dependencies !== null) errors.push(dependencies);
   if (errors.length === 0 && awsAuthorized() === false) errors.push("AWS の認証が使えない");
   if (errors.length > 0) record("前提の確認", "fail", errors.join(" / "));
   record("前提の確認", "ok", `${file} があり、未コミットの変更がない`);

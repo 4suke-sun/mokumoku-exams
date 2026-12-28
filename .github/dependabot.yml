@@ -1,5 +1,5 @@
 # 依存の更新。週に 1 回、npm(すべてのワークスペースが共有する、リポジトリ直下のロックファイル)と GitHub Actions を、
-# それぞれ 1 件の PR にまとめて出す。更新の PR は、そのままはマージせず、版のブランチに取り込む(CONTRIBUTING.md の「依存の更新」)。
+# それぞれ 1 件の PR にまとめて出す。更新の PR は、そのままはマージせず、バージョンのブランチに取り込む(CONTRIBUTING.md の「依存の更新」)。
 version: 2
 updates:
   - package-ecosystem: npm
@@ -10,7 +10,7 @@ updates:
     groups:
       npm:
         patterns: ["*"]
-    # 型の版を、アプリの Lambda の Node 22 に合わせる(手元と CI は Node 24)。Lambda のランタイムを上げるときは、この設定を外して @types/node も上げる。
+    # 型のバージョンを、アプリの Lambda の Node 22 に合わせる(手元と CI は Node 24)。Lambda のランタイムを上げるときは、この設定を外して @types/node も上げる。
     ignore:
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]

@@ -13,12 +13,12 @@ const SHARE_HASHTAG = `#${SHARE_BRAND}`;
 /** X の投稿画面の入口(本文を渡して開く。API のキーは要らない) */
 const X_INTENT_URL = "https://x.com/intent/tweet";
 
-/** 共有できる版か: 利用者向けの項目があり、サマリがある。開発者向けだけの版と、サマリのない版は、共有しない。 */
+/** 共有できるバージョンか: 利用者向けの項目があり、サマリがある。開発者向けだけのバージョンと、サマリのないバージョンは、共有しない。 */
 export function isShareable(release: Pick<Release, "items" | "summary">): boolean {
   return userItems(release).length > 0 && (release.summary?.length ?? 0) > 0;
 }
 
-/** 版の名前から、共有できる版を返す。ない版、共有できない版は null。 */
+/** バージョンの名前から、共有できるバージョンを返す。ないバージョン、共有できないバージョンは null。 */
 export function shareableRelease(version: string): Release | null {
   const release = listReleases().find((r) => r.version === version);
   return release && isShareable(release) ? release : null;
@@ -42,7 +42,7 @@ export function shareOriginOf(origin: string | null): string | null {
   return origin && !DEFAULT_DISTRIBUTION_HOST.test(new URL(origin).hostname) ? origin : null;
 }
 
-/** 版ごとの公開ページの絶対 URL */
+/** バージョンごとの公開ページの絶対 URL */
 export function releasePageUrl(origin: string, version: string): string {
   return `${origin}${releasePagePath(version)}`;
 }

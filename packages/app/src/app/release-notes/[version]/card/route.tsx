@@ -11,8 +11,8 @@ const FONT_FILE = join(process.cwd(), "src/assets/fonts/NotoSansJP-Bold.subset.w
 const MASCOT_FILE = join(process.cwd(), "src/assets/brand/mascot.png");
 
 /**
- * 版ごとの共有のカード画像(ログインなしで取れる)。共有できない版・版の形でない名前は 404。
- * 見た目は、すべて雛形(`lib/release-card.tsx`)が決める。ここは、版を引き、素材を読み、画像にするだけ。
+ * バージョンごとの共有のカード画像(ログインなしで取れる)。共有できないバージョン・バージョンの形でない名前は 404。
+ * 見た目は、すべて雛形(`lib/release-card.tsx`)が決める。ここは、バージョンを引き、素材を読み、画像にするだけ。
  */
 export async function GET(_request: Request, { params }: { params: Promise<{ version: string }> }) {
   const { version } = await params;

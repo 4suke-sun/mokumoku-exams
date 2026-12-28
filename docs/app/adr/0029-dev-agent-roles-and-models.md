@@ -22,7 +22,7 @@ commit・push・PR・Issue の前に、文面を書く側と、確かめる側�
 | 検査役(深め) | `inspector-deep` | Sonnet 5.5 | 差分に `scripts/`、`.githooks/`、`.github/workflows/`、`.claude/` を含むとき、`inspector` と併せて使い、最も重い判定を採用する |
 | バッチでの生成 | `batch-generator` | Sonnet 5.5 | 体系ノートの書き直し、図の下書き、問題データのタグ付け、出題の傾向の蒸留など(割り当ては `docs/subagent-usage.md`) |
 | 体系ノートの文体の直し | `notebook-reviser` | Sonnet 5.5 | 体系ノートの本文を、文体の規則に沿って直す |
-| 版ごとの実装・リベース、保留の再判定、生成物の検証、レビュー | 定義を持たない(`general-purpose`) | メインのセッションと同じ | 用途ごとの割り当ては `docs/subagent-usage.md`。保留の再判定と生成物の検証は、Sonnet に下げられるかを、同じ入力の突き合わせで確かめてから決める |
+| バージョンごとの実装・リベース、保留の再判定、生成物の検証、レビュー | 定義を持たない(`general-purpose`) | メインのセッションと同じ | 用途ごとの割り当ては `docs/subagent-usage.md`。保留の再判定と生成物の検証は、Sonnet に下げられるかを、同じ入力の突き合わせで確かめてから決める |
 | 開発本体 | メインのセッション | Sonnet 5.5 または Opus 5.5 | 実装・設計 |
 
 作問パイプラインの役のモデルは、ADR 0015 と ADR 0021 が決めます。

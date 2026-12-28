@@ -34,6 +34,7 @@ import {
   isQuestionCorrect,
   labelKeys,
   orderChoices,
+  passLineMessage,
   passLinePercent,
   requestedResultAt,
   resultDetailHref,
@@ -431,9 +432,7 @@ export function ResultView({ exam, outline }: Props) {
                   <p className="text-sm text-muted">平均回答時間 {formatAnswerTime(average)}/問</p>
                 ) : null}
                 <p className={`font-bold ${reached ? "text-correct" : "text-warn"}`}>
-                  {reached
-                    ? `合格ライン(${passLine}%)に達しています。この調子です。`
-                    : `合格ライン(${passLine}%)まであと少しです。間違えた問題を見直しましょう。`}
+                  {passLineMessage(result.percent, passLine)}
                 </p>
               </div>
             </div>

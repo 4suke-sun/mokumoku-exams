@@ -16,7 +16,7 @@ export type FeedbackDeps = {
   questionExists: (examCode: string, questionId: string) => Promise<boolean>;
   /** 公開中の資格に、その資格コードがあるか(試験についてのお問い合わせ) */
   examExists: (examCode: string) => Promise<boolean>;
-  /** Issue の本文に書く、アプリの版 */
+  /** Issue の本文に書く、アプリのバージョン */
   appVersion: string;
   now?: () => number;
 };

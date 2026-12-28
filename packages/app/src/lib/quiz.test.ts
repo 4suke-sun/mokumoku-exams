@@ -14,6 +14,7 @@ import {
   newOfficialSession,
   newSession,
   orderChoices,
+  passLineMessage,
   passLinePercent,
   pickQuestions,
   relabelText,
@@ -170,6 +171,33 @@ describe("passLinePercent", () => {
   it("合格点を満点で割った割合を返す", () => {
     expect(passLinePercent({ passingScore: 70, totalScore: 100 })).toBe(70);
     expect(passLinePercent({ passingScore: 700, totalScore: 1000 })).toBe(70);
+  });
+});
+
+describe("passLineMessage", () => {
+  it("合格ラインちょうどと、それより上_達していると伝える", () => {
+    expect(passLineMessage(72, 72)).toContain("達しています");
+    expect(passLineMessage(100, 72)).toContain("達しています");
+  });
+
+  it.each([
+    [71.9, 72],
+    [62, 72],
+    [56.7, 66.7],
+  ])("合格ラインまで 10 ポイント以内(ちょうどを含む)_あと少しと伝える_%s と %s", (percent, passLine) => {
+    expect(passLineMessage(percent, passLine)).toBe(
+      `合格ライン(${passLine}%)まであと少しです。間違えた問題を見直しましょう。`,
+    );
+  });
+
+  it.each([
+    [61.9, 72],
+    [56.6, 66.7],
+    [0, 72],
+  ])("合格ラインまで 10 ポイントを超える_届かなかったと伝え、あと少しと言わない_%s と %s", (percent, passLine) => {
+    expect(passLineMessage(percent, passLine)).toBe(
+      `合格ライン(${passLine}%)に届きませんでした。間違えた問題を見直しましょう。`,
+    );
   });
 });
 

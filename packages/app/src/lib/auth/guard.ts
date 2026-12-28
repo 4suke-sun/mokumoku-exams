@@ -102,7 +102,7 @@ function isStaticChunk(pathname: string): boolean {
 
 /**
  * ログインなしで開けるか。公開する経路は、列挙した画面(`PUBLIC_PAGE_PATHS`)、認証の API(列挙したものだけ)、
- * 列挙したファイル、版ごとの公開ページとカード画像(`isReleaseSharePath`。共有のリンクを X が読むため)、Next の静的ファイル(`/_next/`)に限る。大文字小文字は区別し、末尾のスラッシュや `..`・`%`・`\` を含むものは公開しない。
+ * 列挙したファイル、バージョンごとの公開ページとカード画像(`isReleaseSharePath`。共有のリンクを X が読むため)、Next の静的ファイル(`/_next/`)に限る。大文字小文字は区別し、末尾のスラッシュや `..`・`%`・`\` を含むものは公開しない。
  */
 export function isPublicPath(pathname: string): boolean {
   if (isStaticChunk(pathname)) return true;

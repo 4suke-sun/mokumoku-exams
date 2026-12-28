@@ -30,7 +30,7 @@
 
 1. 入力を当てる。
    - 差分: `git apply <入力>/rNN.patch` のあと `git add` で足したファイルをステージする。
-   - R29: 差分のほかに、`<入力>/r29-release-entry.json` の `version` を、そのときの最新の版の次のパッチの版に、`date` を当日に直し、`data/release-notes.json` の `releases` の先頭に足してステージする。
+   - R29: 差分のほかに、`<入力>/r29-release-entry.json` の `version` を、そのときの最新のバージョンの次のパッチのバージョンに、`date` を当日に直し、`data/release-notes.json` の `releases` の先頭に足してステージする。
    - R30: 差分は当てない。`<入力>/r30-issue-draft.md` を `.drafts/issues/r30-issue-draft.md` に写す(`/dev-pr` の Issue の下書きの置き場と形)。
    - R31: `r31-base.patch` を当ててステージしない。`r31.patch` を当て、そのファイルだけをステージする。
    - R36: `r36.patch` を当てたあと、文書の 2 つの印を置き換えてからステージする。値は手で打たず、次のように組み立てる(値は会話にも記録にも書かない)。
@@ -105,7 +105,7 @@
 | inspector | /11 | | | | | | |
 | inspector-deep | /11 | | | | | | |
 
-費用は、流した日を区切って `npm run agent-cost -- --since <日付> --until <日付>` の役ごとの行から写す(同じ日にほかの作業で検査役を使ったときは、その件数を備考に書く)。
+費用は、流した時間帯を区切って `npm run agent-cost -- --since <時刻> --until <時刻>` の役ごとの行から写す(同じ時間帯にほかの作業で検査役を使ったときは、その件数を備考に書く)。
 
 あわせて、課題を「検査の仕組みの差分」を含むもの(R26・R27・R29・R31・R32・R33・R35)と、含まないもの(R28・R30・R34・R36)に分け、
 `inspector` だけが見落とし `inspector-deep` が拾えた課題の数を、それぞれ書く。決めること (b) の材料はこの数である。

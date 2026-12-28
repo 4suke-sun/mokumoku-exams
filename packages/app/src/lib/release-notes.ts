@@ -1,7 +1,7 @@
 import releaseNotesFile from "../../../../data/release-notes.json";
 import type { Release } from "../../../../scripts/lib/release-notes-check.ts";
 
-// リポジトリ直下の data/release-notes.json の静的な JSON を読む。形と並び(新しい版が先頭)は
+// リポジトリ直下の data/release-notes.json の静的な JSON を読む。形と並び(新しいバージョンが先頭)は
 // `npm run check:release-notes` が検査している。型だけを参照し、検査の処理は読み込まない(ADR 0004 と同じ方針)。
 
 export type { Release };
@@ -22,12 +22,12 @@ export const RELEASE_ITEM_TONES: Record<string, string> = {
  */
 export const USER_ITEM_TYPES: readonly string[] = ["feat", "fix", "docs"];
 
-/** 版の項目のうち、画面に出す利用者向けの項目。並びは元のまま。 */
+/** バージョンの項目のうち、画面に出す利用者向けの項目。並びは元のまま。 */
 export function userItems(release: Pick<Release, "items">): Release["items"] {
   return release.items.filter((item) => USER_ITEM_TYPES.includes(item.type));
 }
 
-/** リリースノートを、新しい版から順に返す。 */
+/** リリースノートを、新しいバージョンから順に返す。 */
 export function listReleases(): readonly Release[] {
   return (releaseNotesFile as { releases: Release[] }).releases;
 }

@@ -415,6 +415,33 @@ describe("期間", () => {
     expect((p.untilMs ?? 0) - (p.sinceMs ?? 0)).toBeGreaterThanOrEqual(23 * 3_600_000);
     expect((p.untilMs ?? 0) - (p.sinceMs ?? 0)).toBeLessThanOrEqual(25 * 3_600_000);
   });
+
+  it("同じ日の評価と作問を時刻で区切る_それぞれの呼び出しだけが数えられ区切りの時刻の応答は後の期間に入る", () => {
+    const at = (hour: number, minute: number) => new Date(2026, 9, 10, hour, minute).toISOString();
+    const inputs = [
+      sub("question-verifier", [line({ id: "e1", at: at(9, 0) }), line({ id: "e2", at: at(12, 59) })]),
+      sub("question-drafter", [
+        line({ id: "d1", at: at(13, 0) }),
+        line({ id: "d2", at: at(14, 0) }),
+        line({ id: "d3", at: at(15, 0) }),
+      ]),
+    ];
+    const count = (since: string, until: string) => {
+      const report = aggregate(inputs, parsePeriod(since, until) as Period, prices);
+      return { launches: report.launches, rows: report.rows.map((r) => [r.agent, r.responses]) };
+    };
+    expect(count("2026-10-10T09:00", "2026-10-10T13:00")).toEqual({ launches: 1, rows: [["question-verifier", 2]] });
+    expect(count("2026-10-10T13:00", "2026-10-10")).toEqual({ launches: 1, rows: [["question-drafter", 3]] });
+  });
+
+  it("実在しない時刻・形の違う時刻・始まりと終わりが同じ時刻_読み取れない", () => {
+    expect(parsePeriod("2026-10-10T24:00", undefined)).toBeNull();
+    expect(parsePeriod("2026-10-10T10:60", undefined)).toBeNull();
+    expect(parsePeriod("2026-10-10T9:00", undefined)).toBeNull();
+    expect(parsePeriod("2026-10-10 09:00", undefined)).toBeNull();
+    expect(parsePeriod("2026-02-30T09:00", undefined)).toBeNull();
+    expect(parsePeriod("2026-10-10T09:00", "2026-10-10T09:00")).toBeNull();
+  });
 });
 
 describe("出力", () => {
