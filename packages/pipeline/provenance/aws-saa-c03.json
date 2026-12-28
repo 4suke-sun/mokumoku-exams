@@ -841,6 +841,19 @@
       ]
     },
     {
+      "draftId": "d-3409ace74617",
+      "factIds": [
+        "f-29f0fa4ba4ab"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ab70e92aefdd191341f7fef84f2981ca05d23732f1b70ec93a1fbd7973e7cfcb"
+        }
+      ]
+    },
+    {
       "draftId": "d-34462eef5dbe",
       "factIds": [
         "f-1e9fceb81323"
@@ -987,6 +1000,25 @@
           "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "1a82100e04b8cf852a63c7bc4f660a264e7f5fa312bfd17661de68c1fb6dc26d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3ac85e5c29b5",
+      "factIds": [
+        "f-4e6c95e91b3f",
+        "f-f840fe7db18d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "53f79dab45c03b9c6630f706e1e553b19eb4c99231325979bc447f7c9b2a3df4"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/transfer-acceleration.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "960f1ce99312d01fd23ae109835019e8bbdbca5c3a8ddc647aa63cf2f8fb7fed"
         }
       ]
     },
@@ -1689,6 +1721,39 @@
       ]
     },
     {
+      "draftId": "d-5d843d04090e",
+      "factIds": [
+        "f-00c181b74941",
+        "f-00e0a17799b0",
+        "f-30fdddb76431",
+        "f-b7c40ef3ba6d",
+        "f-d1bdc48a4f08",
+        "f-db153296e65e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ae62a4b4450b8516f2a4d306e0d88bdd926bf849085b50e38298a27a08914687"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "f23a2f623ae58b3779802cfb050342031c33e32ff3555ba02b4b31309d6b443b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "25ed3ea85154ce81dd21883e274940fdd461d87925d6ce2c9c502dec4c074965"
+        }
+      ]
+    },
+    {
       "draftId": "d-5fb06e762dac",
       "factIds": [
         "f-58ed1d56ac7c",
@@ -1952,6 +2017,19 @@
           "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "4e6d46c72d3462abeef85abe86695132f05d20a11da9378c6c36934e4bd1b021"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7a7671c779e2",
+      "factIds": [
+        "f-10a0dd4af97d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "1d802f5dc10603489a8d15f65a63b39b7a2317d3520a9d78d94a909b23030a44"
         }
       ]
     },
@@ -2379,6 +2457,19 @@
           "url": "https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "829a22562b71c9969477c63c9460e7a0288112344a67f6381f2f1a9560f15602"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8d1cc2b8f202",
+      "factIds": [
+        "f-75f0f1a9c881"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "476423c7b1d97f237ce49f594eb872ccc974f392bcc3892d22c4712382151666"
         }
       ]
     },
@@ -2883,6 +2974,49 @@
       ]
     },
     {
+      "draftId": "d-a8ab88c185b6",
+      "factIds": [
+        "f-29d7bb4de26d",
+        "f-58318794bc06",
+        "f-7315793f6dab",
+        "f-86c39acc305c",
+        "f-9f05419760b8",
+        "f-b1fa2a1cdffb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/detective/latest/userguide/what-is-detective.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "25ed3ea85154ce81dd21883e274940fdd461d87925d6ce2c9c502dec4c074965"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/overview.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "83034bb1334152740c8145c3e31e354e6ba45bba9b105540722a7792517f247d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "1d50a765e378fe4bc9d4532df412c991084465381862a2d8d0fb41bcd444aeed"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/rekognition/latest/dg/what-is.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "026f19cc3b1b6c204121e73acaf073828fc73b2cc0ce9c268ccd4caa6886f72b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "de02615c642bf5eba77220b09739ca6787270f6b208b77dba1cfda15e6ce823a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/translate/latest/dg/what-is.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "51121dc68077fa990a7b7ddd4baa029c10ed25d47c908431c9f785a0e7380069"
+        }
+      ]
+    },
+    {
       "draftId": "d-aac402a98b30",
       "factIds": [
         "f-609361a02874"
@@ -3269,6 +3403,19 @@
       ]
     },
     {
+      "draftId": "d-c15a4963879c",
+      "factIds": [
+        "f-360c7d838331"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/PointInTimeRecovery.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "510915cbd2d50035ec9ee4888509660abd4489fd56056f2b0b276e3d48af6f10"
+        }
+      ]
+    },
+    {
       "draftId": "d-c2f41416258c",
       "factIds": [
         "f-112d66d8faa6",
@@ -3311,6 +3458,19 @@
           "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "6a5de211535fbaafd7a7e3a7b23781626b61df9a547dae7589a8380457e5a043"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c58fbdaa2c6a",
+      "factIds": [
+        "f-2d3ee1f46bf2"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "ab70e92aefdd191341f7fef84f2981ca05d23732f1b70ec93a1fbd7973e7cfcb"
         }
       ]
     },
@@ -3605,6 +3765,19 @@
           "url": "https://docs.aws.amazon.com/transcribe/latest/dg/what-is.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "de02615c642bf5eba77220b09739ca6787270f6b208b77dba1cfda15e6ce823a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d06f15808722",
+      "factIds": [
+        "f-1dbc93560365"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-redundant-connection.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "fb510e19f1f65c4c6590564b6900f1f19540de09e3dd9d0062fbd52946d981a4"
         }
       ]
     },
@@ -4255,6 +4428,19 @@
           "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/what-is-lake-formation.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "55ff8ffaa93c939ab0e0453158011624f0b294cbe9404ce6ad3307b068f77a19"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ee6b18f45fc9",
+      "factIds": [
+        "f-0b6938d225a4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/ddos-advanced-summary.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "81c564ec4f0dcd650c99db0df29177975205768ff75b6567fe363882082ae754"
         }
       ]
     },

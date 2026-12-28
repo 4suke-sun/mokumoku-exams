@@ -103,6 +103,7 @@
       },
       "AWS-SAA-C03": {
         "targetTotal": 200,
+        "typeMix": { "single": 0.8, "multiple": 0.2, "free-text": 0 },
         "services": { "minPerService": 2, "maxShare": 0.15, "minMultiServiceShare": 0.3 },
         "focus": [
           {
