@@ -314,12 +314,36 @@
     },
     {
       "examCode": "AWS-DEA-C01",
-      "status": "coming-soon",
+      "status": "published",
       "vendor": "AWS",
+      "edition": "C01",
       "name": "AWS Certified Data Engineer - Associate",
       "shortName": "Data Engineer",
       "level": "Associate",
-      "abbr": "DEA"
+      "abbr": "DEA",
+      "category": "Data Engineering",
+      "passingScore": 720,
+      "totalScore": 1000,
+      "officialQuestionCount": 65,
+      "officialTimeMinutes": 130,
+      "domains": [
+        { "code": "domain1", "name": "データの取り込みと変換", "weight": 0.34 },
+        { "code": "domain2", "name": "データストアの管理", "weight": 0.26 },
+        { "code": "domain3", "name": "データの運用とサポート", "weight": 0.22 },
+        { "code": "domain4", "name": "データのセキュリティとガバナンス", "weight": 0.18 }
+      ],
+      "info": {
+        "checkedAt": "2026-12-28",
+        "format": "択一選択式と複数選択式",
+        "languages": ["日本語", "英語"],
+        "fee": {
+          "amount": 150,
+          "currency": "USD"
+        },
+        "validityYears": 3,
+        "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html"
+      },
+      "idPrefix": "ADEA"
     },
     {
       "examCode": "AWS-MLA-C02",
