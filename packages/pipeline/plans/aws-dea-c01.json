@@ -646,10 +646,6 @@
       "kind": "official-doc"
     },
     {
-      "url": "https://docs.aws.amazon.com/config/latest/developerguide/evaluate-config.html",
-      "kind": "official-doc"
-    },
-    {
       "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/projects.html",
       "kind": "official-doc"
     },
@@ -691,10 +687,6 @@
     },
     {
       "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
-      "kind": "official-doc"
-    },
-    {
-      "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/what-is.html",
       "kind": "official-doc"
     },
     {
@@ -743,6 +735,62 @@
     },
     {
       "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/graph-get-started.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/athena/latest/ug/data-sources-glue.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps_examples.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/data-mesh.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/characteristics.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modern-data-centric-use-cases/data-engineering-principles.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modern-data-centric-use-cases/data-lifecycle.html",
+      "kind": "official-doc"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
       "kind": "official-doc"
     }
   ],

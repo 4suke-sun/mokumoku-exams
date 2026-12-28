@@ -1,0 +1,5124 @@
+{
+  "examCode": "AWS-DEA-C01",
+  "entries": [
+    {
+      "draftId": "d-03aa72489653",
+      "questionId": "ADEA-0001",
+      "factIds": [
+        "f-82ccadaa0f31"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/t-apache-airflow-202.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d5fa4ae4b70eaeb7698404bce1ddba1af9b6ff0b48726e5240ffae8799512763"
+        }
+      ]
+    },
+    {
+      "draftId": "d-044d7554d2cd",
+      "questionId": "ADEA-0002",
+      "factIds": [
+        "f-292bfc603ac2"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f10b6fb18898e851e393858bb76512dd0bbde9aa5370a06426228e550a84aa30"
+        }
+      ]
+    },
+    {
+      "draftId": "d-04710169c29a",
+      "questionId": "ADEA-0003",
+      "factIds": [
+        "f-30129e56221e",
+        "f-60c59e3f800a",
+        "f-6fe10b0b59a5",
+        "f-714c074d8315"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-consumers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a3818e52b30bd3c1ada5f53e8f55191ab0c369d2ecb8d270e38dddbdcb85d594"
+        }
+      ]
+    },
+    {
+      "draftId": "d-04ece8e8f4ba",
+      "questionId": "ADEA-0004",
+      "factIds": [
+        "f-34ba4b5ad339",
+        "f-734cfe665c21"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/about-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1e4ffef3d899b2d98ec760ec1b2f56d2d0315eced4327cead75024b037e9076b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "effa1edb7b51ba493a4ee9816f43560151e54369b084c8af27818f90b1998e9d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0a2a9f1df2c2",
+      "questionId": "ADEA-0005",
+      "factIds": [
+        "f-0757ee95bbba"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d6ffe425695abfa3368b1d494f476100820ebd84f4e8f61881541d2337ab7441"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0aa556de2d1f",
+      "questionId": "ADEA-0006",
+      "factIds": [
+        "f-5b473a42dc68",
+        "f-70657f44633b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_Concurrent_writes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "81db2a0fb34ac03e2332a8985d2692cf7bb424682e2e35a2692f3453cd0f182d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "7b092bd877d174e37b23ed53ee9b4cbbead57537495f2cd333643d8b23c3bece"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0b7a7a5d31e4",
+      "factIds": [
+        "f-081c88d93ed0",
+        "f-2ad006cc3330"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6e95bbbcddc7329c93570fc1b25e03a41b0546015ce2b05f449d9cefaca98d57"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0a929ae856fc69e88b4b4677530009ef12d96323de112924411da0cd490ed790"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0c329ab07a61",
+      "questionId": "ADEA-0007",
+      "factIds": [
+        "f-13f236c9e90c",
+        "f-1404e5e067b8",
+        "f-47636ab60074",
+        "f-a0c4564aea6a",
+        "f-b3f9523d780c",
+        "f-ef78b40220fe"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cccc6f8d6983eef67b61fa001ddd65157282338b883d38954f7450c255913035"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0cc540561bed",
+      "questionId": "ADEA-0008",
+      "factIds": [
+        "f-129725a70823"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/spice.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "497a2e2259bac4f203a6f741c1eef939ca9f0cf1751dfab81b976792900c6809"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0dd3668d06fa",
+      "questionId": "ADEA-0009",
+      "factIds": [
+        "f-279d6ff2122a",
+        "f-299edc73469a",
+        "f-2f172d4c37e1",
+        "f-dff9c09bdb58",
+        "f-ec17b2fdf23c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "eba8aa3937deb13e766ce3f0c60de816576dbdccf831f61f0c379edad6a77f7d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0e92af9e2ad9",
+      "questionId": "ADEA-0010",
+      "factIds": [
+        "f-077b79631975"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-queue-types.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d80e5f159547e89e3e9b7142e2400271d74359b74c26a5a56c3ab0ae7a2531c5"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0ec784e7670d",
+      "factIds": [
+        "f-4e18ee841ed0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "50d03b2d862595b1f8f6946bba074f8395a4f9766f3c22762dba7e2d491e26b3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0ff70bc2cafb",
+      "factIds": [
+        "f-4df8ab45c4a8",
+        "f-51d78e2876ba",
+        "f-6790518fa4f6",
+        "f-6828725fbb79"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "345bcf085248323e709648fa3134253f383940a561ec72913744bd864986fd64"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f51c0584c2de9cf32809cb4c1446be24670ce118e8223a8a366678ed541ea0fa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/neptune/latest/userguide/graph-get-started.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ca4ba01ce2b3694039dc1fadcea1a613424c7197b719afa491ef791f27d781ed"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3c49e1c512e232147ea4f261847e24f34b4a1f601fcd85a2bee34dfe4b87f4b9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-10538ec41aa2",
+      "questionId": "ADEA-0011",
+      "factIds": [
+        "f-3563ab136081",
+        "f-4525b8c264a9"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1d802f5dc10603489a8d15f65a63b39b7a2317d3520a9d78d94a909b23030a44"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d4a6ca6da0a5b3304f1582f988d39b519fc5c6e8988896d135d77cad6824914a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-11fb9b41adc0",
+      "questionId": "ADEA-0012",
+      "factIds": [
+        "f-19ebeeaa6a21",
+        "f-238f4f01cb61",
+        "f-247b2dcf306c",
+        "f-387679365935"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "74528969450983b5ca9b54a7ba8a6dbbbd80e0b0f29b4c44aabca9b7afc26098"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/cross-account-permissions.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "21bd272f8ea6cbf460819f77d2bf9884b6a800b92ca00cd16419e4f4d0d01c5d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/tag-based-access-control.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e1ed4a094d938539c068b8ce61868918f8ad7586bbc3a2e9668e94730332f99"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ca4e4f1384494e671afd59c824708c49f311117f2a60cfca08ae7a3a44e22f1b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-1297eee0505d",
+      "questionId": "ADEA-0013",
+      "factIds": [
+        "f-06a2fe2dd6e8",
+        "f-30646d42f0e2",
+        "f-631749ebfd25",
+        "f-64a9f74d3e46",
+        "f-ac73b2c69e4d",
+        "f-adf669e2dfbb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-1307aa317140",
+      "questionId": "ADEA-0014",
+      "factIds": [
+        "f-2a80fb158272"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4adb33c870aaa265589c38d007753c4db2634c3dfb675940461ec1f340b332d3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-1356818769b2",
+      "questionId": "ADEA-0015",
+      "factIds": [
+        "f-25cc25cfea7d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "bf90e24dd6ed7f2d546df198a1586107ae79030176c9e67e194205946106ee2c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-135b206214ce",
+      "questionId": "ADEA-0016",
+      "factIds": [
+        "f-305d3259e587",
+        "f-3864597829cf"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-whatis.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "52c1c8195e8753928647bd4f49e7d8006e0b22810d83539dc6d381f4724eef22"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cd3845c7a4ce4d891cfb691e2e16acd3efbab4b8878e29d85366df0988e4c7dd"
+        }
+      ]
+    },
+    {
+      "draftId": "d-157328396fd9",
+      "questionId": "ADEA-0017",
+      "factIds": [
+        "f-00da0c890393",
+        "f-338a326999a5",
+        "f-45ce7d4616f6",
+        "f-5d368e31e2b1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d046aa28bd21ca8ccb7557e9fc15d733c53d4571bbb650871c15f12cf116f377"
+        }
+      ]
+    },
+    {
+      "draftId": "d-17273d41a6d5",
+      "questionId": "ADEA-0018",
+      "factIds": [
+        "f-6f32fd1e625c",
+        "f-c467b78ca954",
+        "f-d4d8b48b32b9"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e98d4310e6537a4ff1f22f8db426991ae1c4a87b5faa5a951e7e9442187c9223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-191dfc71a115",
+      "questionId": "ADEA-0019",
+      "factIds": [
+        "f-0554117ef6c6",
+        "f-0778435b4df0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "08cd75ef16a189bee334ae0257262495b78f354cb3dccb56658a8ec83c79d4e0"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "96fa6d2064684ee92075a1d4a269b520f284adaadd6653a8a70f6937cf83445f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-1d6b8eb43512",
+      "questionId": "ADEA-0020",
+      "factIds": [
+        "f-11bc94b3d05f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b7b960e4b4ccf64c5832b68e7019e2a5b1dfec69c438aed5f63403964467be3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2023de26c0e7",
+      "factIds": [
+        "f-423e144c72ca",
+        "f-4df8ab45c4a8",
+        "f-51d78e2876ba",
+        "f-5d3a50bb1710",
+        "f-8e62f7ec9d98"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f51c0584c2de9cf32809cb4c1446be24670ce118e8223a8a366678ed541ea0fa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0d8e1e64cf1d629a23715c6961fdde1c4c7ced0bc64a7707b4b6e9e4379fff1a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/neptune/latest/userguide/graph-get-started.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ca4ba01ce2b3694039dc1fadcea1a613424c7197b719afa491ef791f27d781ed"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "18b89617eb7dd4ffa109cb09d3dcbc53cca2593ce0a6397dbecb077d3b952563"
+        }
+      ]
+    },
+    {
+      "draftId": "d-213e01ce3967",
+      "questionId": "ADEA-0021",
+      "factIds": [
+        "f-1051a4186501",
+        "f-195e0cabb1be",
+        "f-3995921d4d09",
+        "f-5ecbdc4c7172"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-24d389ca2d39",
+      "questionId": "ADEA-0022",
+      "factIds": [
+        "f-1148fb2d63e7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d0fb46bd2a385cdfc4a2fe7b131fa626a318045a0176678d6047882f6b1d80af"
+        }
+      ]
+    },
+    {
+      "draftId": "d-24ed99c40eaf",
+      "factIds": [
+        "f-08f569b518dc"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "16ed7f255ec8a951cc8c4c48cc616b1e12a037df718f5df6481af7e43d74a0d8"
+        }
+      ]
+    },
+    {
+      "draftId": "d-25464b33a216",
+      "questionId": "ADEA-0023",
+      "factIds": [
+        "f-1a8c3a337ac8",
+        "f-2253b9e10fbe",
+        "f-3f05103168e1",
+        "f-440c84d3d7a2",
+        "f-59d29ac8f01f",
+        "f-8b94b726fed1",
+        "f-cc20cb68955d",
+        "f-f234bcd9ee32"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "abab3e97b54fef28cd45c03fef3c122ec48e55e4f412d682be7cff5b6fbf9fd4"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dd20865827b2d1b671cf85c30d8d4c6bbc10707b999a9f52e5da8c4cda3b6dc7"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1157c347c4c3face4a9b657d046aa05ffc202ec250bc2ed813f10747af0078e5"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1f728eeb2c8a7b8f0cfb11b0f4893f5905a6597733ee7c8bb45568bbd5d82e4d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-260db7bb2a1e",
+      "questionId": "ADEA-0024",
+      "factIds": [
+        "f-67bac8a10fd3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c17e08c1fa2a6ab54d96023f538560dfede23c09431c2ef396f369c10e8b3dd1"
+        }
+      ]
+    },
+    {
+      "draftId": "d-264a9adb1ab7",
+      "factIds": [
+        "f-8723ba099be6",
+        "f-a584463e08f9",
+        "f-a584c65b9d71"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/cm-c-implementing-workload-management.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5a57c9bdd04266631baadf739a39a85b7048ddeeea2d3578f78cfb902be61715"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/concurrency-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d20e7e71d49f18f8e85062ec5badaff25f64c88d03ba23a70c1f4b3f6a170dde"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/r_FROM_clause-pivot-unpivot-examples.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "75fea7596d63dd0ca816cda78f12a9b6ba701b282568665adf099f3110a51840"
+        }
+      ]
+    },
+    {
+      "draftId": "d-265d4dd70ad1",
+      "questionId": "ADEA-0025",
+      "factIds": [
+        "f-01b3de25836c",
+        "f-40723956d4ad",
+        "f-72fbe03a5248",
+        "f-8076b590b1d6",
+        "f-950817f2d969",
+        "f-afcdd78dec77",
+        "f-b5b3588b95a4",
+        "f-ceef3c1d9d9b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "eba8aa3937deb13e766ce3f0c60de816576dbdccf831f61f0c379edad6a77f7d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "31f63ed3c560889cbfba606d48a60e144205cfd5cd912848decd51dfe3880253"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2838d4bde1cf",
+      "questionId": "ADEA-0026",
+      "factIds": [
+        "f-ac0ae07437d4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "05f3bbc617ada670d507c3ced0cbb6732d4b7c5f00e9bbb0d6d3fb5f5ea76824"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2b3b86309e9d",
+      "questionId": "ADEA-0027",
+      "factIds": [
+        "f-36284f841a0e",
+        "f-3ed1f70c8273"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "345bcf085248323e709648fa3134253f383940a561ec72913744bd864986fd64"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/best-practices-general.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "62d71b6b47fea74f6c08e1dd05be6ee72dcdebeb0b99aace5708aa10dcba3779"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2bf9553ed2c6",
+      "questionId": "ADEA-0028",
+      "factIds": [
+        "f-166dda619edc",
+        "f-1acd17f8bf07"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/encryption.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "308ae92188d68d0921f732fb27b5a7d3fb06454e334827ffd3c25f748aed1fd2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cadd6209804ec6a28c9eaa1d7fae60aeb456e3c8924907f59995c56046af41a0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2c3f68c48344",
+      "questionId": "ADEA-0029",
+      "factIds": [
+        "f-4056feec642e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "bf90e24dd6ed7f2d546df198a1586107ae79030176c9e67e194205946106ee2c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2c89424539e6",
+      "questionId": "ADEA-0030",
+      "factIds": [
+        "f-219b69675c4d",
+        "f-31490d5eef5f",
+        "f-632380a45772",
+        "f-7a20cc2e3e24",
+        "f-8012c8dc8572",
+        "f-9ecd20a16321"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-launch-type-comparison.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d98b5276b7f03947d46bd31aab8b31988017f9b3b525572fb73d4482ac161b50"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2c91b5ef3734",
+      "factIds": [
+        "f-3b171a36722c",
+        "f-4108df74dbcf"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42e46a528d03927060fe5581b62a5c1fedeca9f21082b6a4127d20191d4491fd"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6629ab372d0fc6350e0265321693fa22c1ce7353f974095537039f32e003efee"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2c9ffb4afb29",
+      "factIds": [
+        "f-031548f9e174",
+        "f-084eb08d2b7b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0c65a363b59b58f97db0df61fc3bc0a667acc21a473c9eb99d5c7d5942e9e543"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a740e7191a61764b814c1e46d8512d840cbf62a71af92e5fb9f45cc94a929779"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2ce42a8f4e2e",
+      "questionId": "ADEA-0031",
+      "factIds": [
+        "f-1cce0c6aaf73"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2edad514c778",
+      "questionId": "ADEA-0032",
+      "factIds": [
+        "f-11ce963dd817",
+        "f-770d6c990d49"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/best-practices-tuning.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "50b7d025bf0599651e9aa1c2305961bd3d09e696b1edce160247281207b68b8b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/t-apache-airflow-202.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d5fa4ae4b70eaeb7698404bce1ddba1af9b6ff0b48726e5240ffae8799512763"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2f3fbd1b154b",
+      "factIds": [
+        "f-19f9a2bb7fb3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a110a269b07b352755e4af266ad8ae608a7c8beb9f2d1f9df6b19e58d5e8f341"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2f865105c8fd",
+      "questionId": "ADEA-0033",
+      "factIds": [
+        "f-217cbbe3abc7",
+        "f-479f64a94881",
+        "f-56bceb6b4bb7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "323dc2714e18736c9e569604f1ba1030ed3bad9a57aad19bb0a99a94c57eec99"
+        }
+      ]
+    },
+    {
+      "draftId": "d-2fb216632c75",
+      "questionId": "ADEA-0034",
+      "factIds": [
+        "f-0f1581c07ff5",
+        "f-216e10caa123",
+        "f-235cfaedd418",
+        "f-4341330da32c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8638b0b0b7259f587dc66e86a98765588f108c125457c5d83e9f9472d7e35a6e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3057372570b1",
+      "questionId": "ADEA-0035",
+      "factIds": [
+        "f-01645bef39cb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/federated-queries.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "b96cacb11505ba973418c08ccc7e07944cc45f62596e20d184b7830d3d02ccd0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-32024b19833e",
+      "questionId": "ADEA-0036",
+      "factIds": [
+        "f-c357fe7835f6"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6ae7894e079027a7d55b9eee412164307fdd27a3c2c221edcd8e2fe30c5846e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3218891386a6",
+      "questionId": "ADEA-0037",
+      "factIds": [
+        "f-1f15478aed5d",
+        "f-1fea723c4049",
+        "f-221722d411ae"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-32785dfddc22",
+      "questionId": "ADEA-0038",
+      "factIds": [
+        "f-149b70239734",
+        "f-1f15478aed5d",
+        "f-1fea723c4049",
+        "f-221722d411ae"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e794ca9d2be02f0dd88dce31f8279f897f88e4ebb0b05be16904eb1b69777533"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-32cacecb7f82",
+      "questionId": "ADEA-0039",
+      "factIds": [
+        "f-9b0e7111806a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "65046d6774581f931568ffda0d65c5d76fa9b4401fec7c6b196f16e21efb6251"
+        }
+      ]
+    },
+    {
+      "draftId": "d-33a6702b41b5",
+      "questionId": "ADEA-0040",
+      "factIds": [
+        "f-70e4abd52694"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42735d4dd95d6ddfd25ee437fa5c140bc665ed704380d9f39dff08322a1a641b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-342592b41a7b",
+      "factIds": [
+        "f-92070d74322b",
+        "f-d2bb343f75f4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3ec6260ad03e21ce101fc207782cf969caeea2697727ed5e4dbcd6b531c7c3c3"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f571b02c756d98891342de45ed62ed9079b39d40c1b0034ef74f1c868d91e410"
+        }
+      ]
+    },
+    {
+      "draftId": "d-35699c13c85c",
+      "factIds": [
+        "f-042b83dbf4a8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Streams.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4442b8655f1f2c2b84b165fb06c20fd8f538af391fe9e8fae624453daf60224d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-36b7b323a37d",
+      "questionId": "ADEA-0041",
+      "factIds": [
+        "f-34e77ac31427"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "476423c7b1d97f237ce49f594eb872ccc974f392bcc3892d22c4712382151666"
+        }
+      ]
+    },
+    {
+      "draftId": "d-376ca0ab6a52",
+      "questionId": "ADEA-0042",
+      "factIds": [
+        "f-3df6dd4365bb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e794ca9d2be02f0dd88dce31f8279f897f88e4ebb0b05be16904eb1b69777533"
+        }
+      ]
+    },
+    {
+      "draftId": "d-37e30c0c9c5c",
+      "questionId": "ADEA-0043",
+      "factIds": [
+        "f-3a12896330ab"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/best-practices-general.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "62d71b6b47fea74f6c08e1dd05be6ee72dcdebeb0b99aace5708aa10dcba3779"
+        }
+      ]
+    },
+    {
+      "draftId": "d-38a191558ec3",
+      "questionId": "ADEA-0044",
+      "factIds": [
+        "f-3a4c8bc6b38d",
+        "f-408df742e9fc",
+        "f-4ec23c4ee0f4",
+        "f-5707c3ba1844"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "33d48b987f755cf3f8bc0d96dfdec29b2cce4f22a4d5fcf063d5e99d6caafe55"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "237eea8656139287c0b6b429e92ddc20e55820a8af5b7f8753a546e00dca643d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "7b2d68d08e38be79e2e4faf5ac120a5f60a2899d835f2ef6e7fb02e52278b507"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6629ab372d0fc6350e0265321693fa22c1ce7353f974095537039f32e003efee"
+        }
+      ]
+    },
+    {
+      "draftId": "d-38fabdd5c640",
+      "questionId": "ADEA-0045",
+      "factIds": [
+        "f-02f3ee79bfad"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "33d48b987f755cf3f8bc0d96dfdec29b2cce4f22a4d5fcf063d5e99d6caafe55"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3ac59c58d131",
+      "questionId": "ADEA-0046",
+      "factIds": [
+        "f-0ee76acd0859",
+        "f-263449d91bf1",
+        "f-3780d43ec325",
+        "f-6f1729e88f1b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "418001c2c4c6ce86aae2041cfd688e2390ca041e0b6b05972bfbc60068cef4ed"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/introduction.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d78be073a1627466ea44bc21f49e09d06fc895437f81825eb5498786217a22b9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker-unified-studio/latest/userguide/datazone-data-lineage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "b031af37157c70bb8192df77b866ada428691e232d718686de939e1d0482662f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3b03bc9729b7",
+      "questionId": "ADEA-0047",
+      "factIds": [
+        "f-47636ab60074"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cccc6f8d6983eef67b61fa001ddd65157282338b883d38954f7450c255913035"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3b46a0bce3c0",
+      "questionId": "ADEA-0048",
+      "factIds": [
+        "f-178ce7235b61",
+        "f-31490d5eef5f",
+        "f-56e5593d239d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/capacity-launch-type-comparison.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d98b5276b7f03947d46bd31aab8b31988017f9b3b525572fb73d4482ac161b50"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3b926796664a",
+      "questionId": "ADEA-0049",
+      "factIds": [
+        "f-159a50b37263",
+        "f-916b175e3c0d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ebb8ca434e4f6e91e95f5a9d62dd33b107d61ceb32aa83efbecf2b6ce02bc51e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e98d4310e6537a4ff1f22f8db426991ae1c4a87b5faa5a951e7e9442187c9223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3ca4b392b862",
+      "questionId": "ADEA-0050",
+      "factIds": [
+        "f-579837356f64"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3eaee3220351",
+      "factIds": [
+        "f-09eca5b7bb54",
+        "f-113c9ff1e98e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0c65a363b59b58f97db0df61fc3bc0a667acc21a473c9eb99d5c7d5942e9e543"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/msk/latest/developerguide/bestpractices.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b49faababa550aa7a6e52a51b033404c8c2df1bb473db10823513f7d6af9d85"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3f53a4d660d6",
+      "questionId": "ADEA-0051",
+      "factIds": [
+        "f-0d4a676e4936"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c2e87ede2475166155c188c626cb5e95285f93b4573a856cc8cfdd23ed3e6948"
+        }
+      ]
+    },
+    {
+      "draftId": "d-3f6d5d0500e6",
+      "questionId": "ADEA-0052",
+      "factIds": [
+        "f-209d01e196d9",
+        "f-22f31bfd00cd",
+        "f-327022533af7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42746a39fc773c19911751eef98189c26c435e7420a19e1684404469d2a6d203"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/spice.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "497a2e2259bac4f203a6f741c1eef939ca9f0cf1751dfab81b976792900c6809"
+        }
+      ]
+    },
+    {
+      "draftId": "d-400e502d2a39",
+      "questionId": "ADEA-0053",
+      "factIds": [
+        "f-13ccefc993fd",
+        "f-66dff9da2502",
+        "f-6b9c4a987fc0",
+        "f-d0aff1cc9653",
+        "f-d17e531b3147",
+        "f-e0962be5c5fe"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/grouping-input-files.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c26ee69123e95027910fd52cfa5ff40a4903c43cd253b3812ef088a200d55085"
+        }
+      ]
+    },
+    {
+      "draftId": "d-405ec3e4cbbc",
+      "questionId": "ADEA-0054",
+      "factIds": [
+        "f-37abaeb94f60",
+        "f-63bc4cf8ad69",
+        "f-7ad723aedd16"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "418001c2c4c6ce86aae2041cfd688e2390ca041e0b6b05972bfbc60068cef4ed"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4122865d5a0c",
+      "questionId": "ADEA-0055",
+      "factIds": [
+        "f-263498233abf",
+        "f-2cb0faa86ac3",
+        "f-34ede673572e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "84729ad9f669d350e8da8876e55013d926f77e383c2723ee53dbf43a6862e565"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a00b48d2577780475bb8a2490e7c0d7eb8aebbf6862af642191bd0fee155f44e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a740e7191a61764b814c1e46d8512d840cbf62a71af92e5fb9f45cc94a929779"
+        }
+      ]
+    },
+    {
+      "draftId": "d-415d10ac6269",
+      "questionId": "ADEA-0056",
+      "factIds": [
+        "f-735482930475",
+        "f-a279c2fa88ed",
+        "f-d289c0123c14",
+        "f-d45140c1171a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-43965bdb8502",
+      "questionId": "ADEA-0057",
+      "factIds": [
+        "f-0121bda4c5fc"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8036f0279eb03a87cff7af656e302b219222dad8ce8cc3fe7a1fe2f5a5398aca"
+        }
+      ]
+    },
+    {
+      "draftId": "d-43e6176df23a",
+      "factIds": [
+        "f-2de265acb68f",
+        "f-3b95a81d6991",
+        "f-3ea13e19cb19",
+        "f-45e26bf69561",
+        "f-4fc0f841e64a",
+        "f-792ae6c02b3c",
+        "f-8aca59d0bcbe",
+        "f-95fb8d9e0e85",
+        "f-dc22273691b5",
+        "f-efaf7397146c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "886e90e3fc0bc07bad5c4608b7595016e1b32e0bced23fe473800ff9491a886d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4b56b1900ecab75d010546c962a06a7a70bab7f96a6bdf511b8dbdea4c97cf89"
+        }
+      ]
+    },
+    {
+      "draftId": "d-490b2cadfd84",
+      "questionId": "ADEA-0058",
+      "factIds": [
+        "f-4a851973b622"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4a115c5dccad",
+      "questionId": "ADEA-0059",
+      "factIds": [
+        "f-92070d74322b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f571b02c756d98891342de45ed62ed9079b39d40c1b0034ef74f1c868d91e410"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4d8ec65190e9",
+      "questionId": "ADEA-0060",
+      "factIds": [
+        "f-18c6cb9a346f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cfad692e4f854cf0cee5f00d8b50ee6e6e1649a14e42cde207029bd450d4d218"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4e06f8092c1d",
+      "questionId": "ADEA-0061",
+      "factIds": [
+        "f-2b350753920f",
+        "f-575cc7648735"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "237eea8656139287c0b6b429e92ddc20e55820a8af5b7f8753a546e00dca643d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e98d4310e6537a4ff1f22f8db426991ae1c4a87b5faa5a951e7e9442187c9223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4e1609754d4a",
+      "questionId": "ADEA-0062",
+      "factIds": [
+        "f-5b2f195923a4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c7ab3cede0451ae4fcaa64390e539e4d3e29b615b2d451f091ec6f70f1ccea73"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4ea4586ac39d",
+      "questionId": "ADEA-0063",
+      "factIds": [
+        "f-ef44220f0cd3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-caching.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "69354ff1e6553a0b61f72d4b1213bbf2103d05206d911fd02cb8a1287a568f94"
+        }
+      ]
+    },
+    {
+      "draftId": "d-4f6ec8bc7709",
+      "factIds": [
+        "f-0529dfea2835",
+        "f-0f8b16c4ceb8",
+        "f-24ba71163a63",
+        "f-3193cc73f126",
+        "f-334015adbaee"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0ac3cbb95fe5908b702831e2193ed525990f72f73eafe301fe6336f8751ec1a1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ff454a0471bcde08b4d6a3b1f98580b320502a16b1b8f5c264d41393cc5ccd4f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "18b89617eb7dd4ffa109cb09d3dcbc53cca2593ce0a6397dbecb077d3b952563"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5072f58789fc",
+      "questionId": "ADEA-0064",
+      "factIds": [
+        "f-0a3633d8e013",
+        "f-0aba9cc9433d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "95fe4fa673db86db01c7a12b978f61fc270338c26d97a2cfc5e7855a90f9fdc1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-510c716178fb",
+      "questionId": "ADEA-0065",
+      "factIds": [
+        "f-8dd6e490fd0e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6ae7894e079027a7d55b9eee412164307fdd27a3c2c221edcd8e2fe30c5846e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-525a9fb9527c",
+      "questionId": "ADEA-0066",
+      "factIds": [
+        "f-2b01f10c11bf",
+        "f-3672b27f7357",
+        "f-51ab711a1703",
+        "f-553f68008059",
+        "f-7a50a19a4934",
+        "f-7ddf744f95dc"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3defe8314947590c653cc6257992ed6043e6e58d20dd756add4ce0809888c187"
+        }
+      ]
+    },
+    {
+      "draftId": "d-55926f9e7ea7",
+      "questionId": "ADEA-0067",
+      "factIds": [
+        "f-22d0bed88ed3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/auto-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "84f1b6c57d11eb65a2c9be169e0c30543f471ae936608c259b53ea603c78b372"
+        }
+      ]
+    },
+    {
+      "draftId": "d-566193c01e84",
+      "questionId": "ADEA-0068",
+      "factIds": [
+        "f-043f7a790d31",
+        "f-07896fd81d7e",
+        "f-207d7986e192",
+        "f-27f20b7fd03e",
+        "f-28a377a81011",
+        "f-4b555fdac568"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ReleaseGuide/UsingEMR_s3distcp.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "7890fe35748635cde6f10aa6ee25a71619adff86bc0dd6165f8550eaf13f10b9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5814afa39124",
+      "questionId": "ADEA-0069",
+      "factIds": [
+        "f-0145d4abf33e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "7b2d68d08e38be79e2e4faf5ac120a5f60a2899d835f2ef6e7fb02e52278b507"
+        }
+      ]
+    },
+    {
+      "draftId": "d-59603ea84dea",
+      "questionId": "ADEA-0070",
+      "factIds": [
+        "f-2faedf3889b4",
+        "f-37c7e9631ccf",
+        "f-39a86993ae16",
+        "f-d21cce56e9a3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/concurrency-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d20e7e71d49f18f8e85062ec5badaff25f64c88d03ba23a70c1f4b3f6a170dde"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5a6ad3b45b4a",
+      "questionId": "ADEA-0071",
+      "factIds": [
+        "f-1fcd8aca3db2"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dcb1bdaecd8ea0fb6f83230667a373758dc1dbb972545fdd5eb24d8aab78d31c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5ab8944b6431",
+      "questionId": "ADEA-0072",
+      "factIds": [
+        "f-047c64becf0a",
+        "f-1b744c95ea17"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "b011f0cb3c32d78a1c4c3ea6af879778cd565f9935e0e4b9585a65d9a979484b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f53860b7c823bcbfcbe4314ea37fd0b9ada1b85f02b1abb539d6f0a369f5258f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5b3889ddd5f1",
+      "questionId": "ADEA-0073",
+      "factIds": [
+        "f-351664605a07",
+        "f-35e8de96077f",
+        "f-3d7ad78c1056",
+        "f-47c77102287c",
+        "f-5c4b5ebeb616",
+        "f-5dd292787468"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a110a269b07b352755e4af266ad8ae608a7c8beb9f2d1f9df6b19e58d5e8f341"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5b7845ce273b",
+      "questionId": "ADEA-0074",
+      "factIds": [
+        "f-1c2137501be7",
+        "f-757089266f18",
+        "f-a72a852242a3",
+        "f-dbd79bd5e3cc"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "223ef044da9d477853de1013b7c4ff25392354b3ef86fd5f58ae1fca81ed10a1"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5bc076541bc7",
+      "questionId": "ADEA-0075",
+      "factIds": [
+        "f-03a2d0df943d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_Unloading_tables.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6e817ed129a991fafe4ec47ba3a5cfa00887f52a0ecbdf702319ca568a5267b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5c0b78139f1b",
+      "questionId": "ADEA-0076",
+      "factIds": [
+        "f-0d10f38b16c6",
+        "f-110bfcffbe58"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4adb33c870aaa265589c38d007753c4db2634c3dfb675940461ec1f340b332d3"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/introduction.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cd3845c7a4ce4d891cfb691e2e16acd3efbab4b8878e29d85366df0988e4c7dd"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5cb9de5584d0",
+      "questionId": "ADEA-0077",
+      "factIds": [
+        "f-0af429dfe92a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8ff8e838ac7e3d8a1eb9989c8ae72cf2f864759eaf7952deff9059cfc673e6ca"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5cf8f30ce25f",
+      "questionId": "ADEA-0078",
+      "factIds": [
+        "f-0bb106a791dd",
+        "f-238f4f01cb61",
+        "f-3bbc7e8a34f7",
+        "f-70dd0de473f8",
+        "f-7385c829a7a0",
+        "f-800f83cff3cb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "74528969450983b5ca9b54a7ba8a6dbbbd80e0b0f29b4c44aabca9b7afc26098"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5e700b0e7fd1",
+      "factIds": [
+        "f-12a3f062a60c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/data-transformation.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d6ffe425695abfa3368b1d494f476100820ebd84f4e8f61881541d2337ab7441"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5f4eaa7ed474",
+      "questionId": "ADEA-0079",
+      "factIds": [
+        "f-88c90ab449ff",
+        "f-8a195b27d78d",
+        "f-910d8a8199ae"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5b1fbee6bcb4a20073309d3dedd81389f4948a5db6542f42703a6b21d9a8ab9a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/crawler-schema-changes-prevent.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2557dd7b732fd729dffa0e0212fa1341420ed97d4c16cca947f2de4976d0cf58"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/c-using-spectrum.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "11f1489fe885a99277993ed4a63844fff67e93fd000fc8e0cea926c55d9bd465"
+        }
+      ]
+    },
+    {
+      "draftId": "d-5f5b68c3894a",
+      "questionId": "ADEA-0080",
+      "factIds": [
+        "f-372762f39aee",
+        "f-3b636599d06a",
+        "f-412cef5e0190"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "400be31feb55e3174bd0c6dc4f67adba0d612a52ee555da0c1feb0781405ce17"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "96578ab8ef44d7a6a9cb2e6bfb698cf6cf07bcaf1457184beef24e0845aa8d56"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d8c8d506f9ff8cf65d9b3c68feb16e63b3f66251b7c6ffe1aaa13f66da15fc1e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-60e6195d8544",
+      "questionId": "ADEA-0081",
+      "factIds": [
+        "f-1404e5e067b8",
+        "f-47636ab60074",
+        "f-7101f7ed8f0f",
+        "f-a0c4564aea6a",
+        "f-d1f389c4efb7",
+        "f-ef78b40220fe"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cccc6f8d6983eef67b61fa001ddd65157282338b883d38954f7450c255913035"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        }
+      ]
+    },
+    {
+      "draftId": "d-61182bb7d1bc",
+      "questionId": "ADEA-0082",
+      "factIds": [
+        "f-263498233abf",
+        "f-308dff6eafa5",
+        "f-3155917815ab",
+        "f-34ede673572e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "84729ad9f669d350e8da8876e55013d926f77e383c2723ee53dbf43a6862e565"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c5bb30189c37df29750d798c32026bad4523c3acd4934fb70a853a5abde22999"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b7b960e4b4ccf64c5832b68e7019e2a5b1dfec69c438aed5f63403964467be3"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/key-concepts.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a00b48d2577780475bb8a2490e7c0d7eb8aebbf6862af642191bd0fee155f44e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-614c6255c1b7",
+      "questionId": "ADEA-0083",
+      "factIds": [
+        "f-431f8c0eda1f",
+        "f-7d760d5db139",
+        "f-8ed1d68b4a11",
+        "f-dd6dab39f1a6"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6ee4ed273f5929a28e9ba4aad469e0caace88f376988be17fcf64c91fabe04dc"
+        }
+      ]
+    },
+    {
+      "draftId": "d-61adc8a9308d",
+      "factIds": [
+        "f-57f2358d05ef",
+        "f-5f68d279bf3b",
+        "f-6e9dbd983236",
+        "f-db200309d445"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0c65a363b59b58f97db0df61fc3bc0a667acc21a473c9eb99d5c7d5942e9e543"
+        }
+      ]
+    },
+    {
+      "draftId": "d-625b14c84d48",
+      "questionId": "ADEA-0084",
+      "factIds": [
+        "f-48e241370400"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-archive.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0c65a363b59b58f97db0df61fc3bc0a667acc21a473c9eb99d5c7d5942e9e543"
+        }
+      ]
+    },
+    {
+      "draftId": "d-63473517b71c",
+      "questionId": "ADEA-0085",
+      "factIds": [
+        "f-076bc43f6b9f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/r_FROM_clause-pivot-unpivot-examples.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "75fea7596d63dd0ca816cda78f12a9b6ba701b282568665adf099f3110a51840"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6385f77b28ee",
+      "questionId": "ADEA-0086",
+      "factIds": [
+        "f-4d592b8e4d65"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/incremental-crawls.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3e630ea3673743c6164e2ece06eac70907dec013d249ea05d18124bc95cbc1ba"
+        }
+      ]
+    },
+    {
+      "draftId": "d-64d69878292b",
+      "factIds": [
+        "f-afab73403a01",
+        "f-fe8a427c97ad"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b7b960e4b4ccf64c5832b68e7019e2a5b1dfec69c438aed5f63403964467be3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-66380a2333c2",
+      "questionId": "ADEA-0087",
+      "factIds": [
+        "f-6bbaa387270d",
+        "f-822a57f1ecb4",
+        "f-8c80aa7c5dc4",
+        "f-92f434178b46",
+        "f-b637ac5a6ecc",
+        "f-b89722d7b10b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6ae7894e079027a7d55b9eee412164307fdd27a3c2c221edcd8e2fe30c5846e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6668628af28f",
+      "questionId": "ADEA-0088",
+      "factIds": [
+        "f-1629416f65e5",
+        "f-17becb1a58d4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-pipes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8036f0279eb03a87cff7af656e302b219222dad8ce8cc3fe7a1fe2f5a5398aca"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d0fb46bd2a385cdfc4a2fe7b131fa626a318045a0176678d6047882f6b1d80af"
+        }
+      ]
+    },
+    {
+      "draftId": "d-66e37b661e72",
+      "questionId": "ADEA-0089",
+      "factIds": [
+        "f-03d9481188f6",
+        "f-1fcd8aca3db2",
+        "f-2429115e22f7",
+        "f-3ea13e19cb19",
+        "f-56aeab335247"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dcb1bdaecd8ea0fb6f83230667a373758dc1dbb972545fdd5eb24d8aab78d31c"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "886e90e3fc0bc07bad5c4608b7595016e1b32e0bced23fe473800ff9491a886d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4b56b1900ecab75d010546c962a06a7a70bab7f96a6bdf511b8dbdea4c97cf89"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6706a60a280e",
+      "questionId": "ADEA-0090",
+      "factIds": [
+        "f-739bce0aa38e",
+        "f-8b3e25d72a6a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "00741ec279349a7d066311c3eaa3627b118be5a27a5e52e0725c78ca575509f9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "33b833b41afcf0dd6b2ddaec9bb061cf9a92916de99d159a668d9f681cea8cc8"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6732b4cbd0c8",
+      "questionId": "ADEA-0091",
+      "factIds": [
+        "f-14eda6b7eecc",
+        "f-5f5415bd57b0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-streaming-ingestion.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8dc86244ffba040e6bb11eb34822997f4a463093118737d17f92a9388c9c4b18"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6779078ba602",
+      "questionId": "ADEA-0092",
+      "factIds": [
+        "f-34b151cbddfc"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/restrict-access-to-a-data-set-using-row-level-security.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9c042bf625ecce8d1682c8c208004b2e4805be8fa75e091977fb7637b22febd0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6a10d7e5eac8",
+      "factIds": [
+        "f-47bb68fb0467",
+        "f-4df8ab45c4a8",
+        "f-5d3a50bb1710",
+        "f-60c59e3f800a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f51c0584c2de9cf32809cb4c1446be24670ce118e8223a8a366678ed541ea0fa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "18b89617eb7dd4ffa109cb09d3dcbc53cca2593ce0a6397dbecb077d3b952563"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "834ac07798e4f1b9c744ef2018323b21f92c36b0d35c126157f21fa779c842de"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-consumers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a3818e52b30bd3c1ada5f53e8f55191ab0c369d2ecb8d270e38dddbdcb85d594"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6bee548b2f4c",
+      "questionId": "ADEA-0093",
+      "factIds": [
+        "f-8484ed8f09ce"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cedd7539636de4075d5b379ad34d6507d60b1af4efc30da320e2fc4a3f58a307"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6c24a9ecd107",
+      "questionId": "ADEA-0094",
+      "factIds": [
+        "f-1081ae098863"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3fa56ec953ca956fb3ac67caf7077d23b878e7177f176a3b24391391e5e332c9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6d03fd8392e6",
+      "questionId": "ADEA-0095",
+      "factIds": [
+        "f-41393e70487e",
+        "f-780dd079133d",
+        "f-d289c0123c14",
+        "f-fa9dd074b66b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6dbea950d535",
+      "questionId": "ADEA-0096",
+      "factIds": [
+        "f-0551b7c287ed",
+        "f-80e092345be0",
+        "f-97d5ae66b236"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/ctas.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "675c3cd6b42ced8aa00a0d2996a1619a30fc1a601ecb6ab75f8842b2def61750"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6ee871cad918",
+      "questionId": "ADEA-0097",
+      "factIds": [
+        "f-01e98f06c567"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-instances-guidelines.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d6ed40eba8090d2f09e95b992afb32cdf3b38a210fc7ffc2261501951334fa49"
+        }
+      ]
+    },
+    {
+      "draftId": "d-6fa49ee6c1f0",
+      "factIds": [
+        "f-6f32fd1e625c",
+        "f-cc56b5569071",
+        "f-cffcbaaecb39",
+        "f-d4d8b48b32b9"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e98d4310e6537a4ff1f22f8db426991ae1c4a87b5faa5a951e7e9442187c9223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-70561c729c28",
+      "questionId": "ADEA-0098",
+      "factIds": [
+        "f-37581e3bcf1c",
+        "f-379ffa1af8d9",
+        "f-4f23b6e46feb",
+        "f-5ae8c5be776c",
+        "f-6e5db745126e",
+        "f-89f1885628f3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/about-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1e4ffef3d899b2d98ec760ec1b2f56d2d0315eced4327cead75024b037e9076b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7086dae508e1",
+      "questionId": "ADEA-0099",
+      "factIds": [
+        "f-1d45d20fe261"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195"
+        }
+      ]
+    },
+    {
+      "draftId": "d-70db10667695",
+      "questionId": "ADEA-0100",
+      "factIds": [
+        "f-37d699935c3c",
+        "f-4595c34239d1",
+        "f-77044427921d",
+        "f-8f450581136a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c2e87ede2475166155c188c626cb5e95285f93b4573a856cc8cfdd23ed3e6948"
+        }
+      ]
+    },
+    {
+      "draftId": "d-71a278c31fae",
+      "questionId": "ADEA-0101",
+      "factIds": [
+        "f-156174658660",
+        "f-292a4d471ccb",
+        "f-394ed0feac80",
+        "f-494cc60c198e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-lake.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f51c0584c2de9cf32809cb4c1446be24670ce118e8223a8a366678ed541ea0fa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "89c2700b44ee253aca6e6ec94f52e11c332dd0730c74ce13689eba591c026a11"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "16ed7f255ec8a951cc8c4c48cc616b1e12a037df718f5df6481af7e43d74a0d8"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-71c719670707",
+      "factIds": [
+        "f-397f44ef0c38",
+        "f-56ac42ee26ef",
+        "f-6828725fbb79"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "345bcf085248323e709648fa3134253f383940a561ec72913744bd864986fd64"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e98d4310e6537a4ff1f22f8db426991ae1c4a87b5faa5a951e7e9442187c9223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-71f0e02a3f57",
+      "questionId": "ADEA-0102",
+      "factIds": [
+        "f-208d7dc422dd",
+        "f-57e5a973b7f1",
+        "f-ca4ccd1a1952"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d72e65084e493eed6040b1c7c36375269c1eed2f94c3bc1051aea17db2878c4a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-71f67111de63",
+      "questionId": "ADEA-0103",
+      "factIds": [
+        "f-1358e1b21987"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/mask-sensitive-log-data.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "22afe35355a9b980e18b31cbee38f39e0d8cb8cd11e61181803e0889fd8f0c3a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-72be722be738",
+      "questionId": "ADEA-0104",
+      "factIds": [
+        "f-104c8dfe4c74"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "058b84653028fa1517b9f78b74d0c00849fcf717543f40769c770bf27161e863"
+        }
+      ]
+    },
+    {
+      "draftId": "d-738ff45f22be",
+      "questionId": "ADEA-0105",
+      "factIds": [
+        "f-001f9135866c",
+        "f-311f64c420df",
+        "f-3b57e0b965dc",
+        "f-53a4d0466790",
+        "f-5f344818e9e1",
+        "f-67496e851590",
+        "f-841f55692598"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/managed-flink/latest/java/how-fault.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "20a6128857e8577c735d0a5c37e44dc387070800f3a11b23a732150cf728ee64"
+        }
+      ]
+    },
+    {
+      "draftId": "d-74e25d91b12a",
+      "questionId": "ADEA-0106",
+      "factIds": [
+        "f-5180db7fe99a",
+        "f-77e8b626b679",
+        "f-96a1ef54b4f3",
+        "f-be2a96975cf1",
+        "f-d761e75de035",
+        "f-df8ae746d841"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7757cdff933b",
+      "questionId": "ADEA-0107",
+      "factIds": [
+        "f-fa29affc3c0e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "36357d609318e3f1330c65265b85c7e7d061321e58137bbfe7f4f879ad5cb98e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-78b1b58feb1b",
+      "questionId": "ADEA-0108",
+      "factIds": [
+        "f-2c34e93492f4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1a82100e04b8cf852a63c7bc4f660a264e7f5fa312bfd17661de68c1fb6dc26d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-78dd0a809046",
+      "questionId": "ADEA-0109",
+      "factIds": [
+        "f-1c7184bd1ca3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "834ac07798e4f1b9c744ef2018323b21f92c36b0d35c126157f21fa779c842de"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7a9fdabb8f20",
+      "questionId": "ADEA-0110",
+      "factIds": [
+        "f-5e8312394960"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/change_streams.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e72641b442a74285212d430b4213ae4f98cb5ae9e292d813a63f73a22481db7"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7c0fe1095f52",
+      "questionId": "ADEA-0111",
+      "factIds": [
+        "f-1f6209e8693e",
+        "f-4d3489c2c9ea",
+        "f-6d816f118cf4",
+        "f-6e95a0cbbe46",
+        "f-9ade9da0c68f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/data-sources-glue.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9f941f2592dc1405dcaddd181ea305f86e793312fdcd2888946f64fa128b68a4"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/crawler-schema-changes-prevent.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2557dd7b732fd729dffa0e0212fa1341420ed97d4c16cca947f2de4976d0cf58"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7e234446fed7",
+      "questionId": "ADEA-0112",
+      "factIds": [
+        "f-00348843718f",
+        "f-01e4882bf530",
+        "f-0554117ef6c6",
+        "f-0d34c85eadb0",
+        "f-605d0dcb7fd4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "00741ec279349a7d066311c3eaa3627b118be5a27a5e52e0725c78ca575509f9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "96fa6d2064684ee92075a1d4a269b520f284adaadd6653a8a70f6937cf83445f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/federated-overview.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "29d944336fdb6978d1e86ae772b889c141b97e3ecff5b4eaee4d319a54557f1e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7f7105d14389",
+      "questionId": "ADEA-0113",
+      "factIds": [
+        "f-09a6fa62d9b4",
+        "f-13272070c360",
+        "f-1cb7529df89e",
+        "f-42f603c15326",
+        "f-5a2b7b263166",
+        "f-74f1b90991b3",
+        "f-7c48cdee90f3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0a929ae856fc69e88b4b4677530009ef12d96323de112924411da0cd490ed790"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "94cb1cc9c003ddd44e70ae040b1f24591f22afc96067ff00318b5afe6d5ae6a5"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7f9d218cc9c6",
+      "questionId": "ADEA-0114",
+      "factIds": [
+        "f-ae960fa6ab23"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/knn.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "50d03b2d862595b1f8f6946bba074f8395a4f9766f3c22762dba7e2d491e26b3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-7f9d407d5bcb",
+      "factIds": [
+        "f-4feb1e01cff8",
+        "f-524d773b544a",
+        "f-6e6cc54be26e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c17e08c1fa2a6ab54d96023f538560dfede23c09431c2ef396f369c10e8b3dd1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4325c81fbf0cbb3ccf4a167d99f53ca84d0dc15361245019ad8a16226a53161a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "38b15934b6cad836a640f1961afd088b640e7dc1a8f0c3ac71a4c41b55bbb447"
+        }
+      ]
+    },
+    {
+      "draftId": "d-80a1e4018cae",
+      "questionId": "ADEA-0115",
+      "factIds": [
+        "f-34901b76d068",
+        "f-4feb1e01cff8",
+        "f-6340f8b4cc65",
+        "f-74ef3a34a455"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "b011f0cb3c32d78a1c4c3ea6af879778cd565f9935e0e4b9585a65d9a979484b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b9efa2ae846b189f1d28260949ae5f83aa42db174e1157e39f79130dc345f1c"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3fa56ec953ca956fb3ac67caf7077d23b878e7177f176a3b24391391e5e332c9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4325c81fbf0cbb3ccf4a167d99f53ca84d0dc15361245019ad8a16226a53161a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8150d787ba5a",
+      "questionId": "ADEA-0116",
+      "factIds": [
+        "f-3b8aea51054a",
+        "f-58e0eb2b0145",
+        "f-958c3de7e2f0",
+        "f-b3d3683fa2db"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "84729ad9f669d350e8da8876e55013d926f77e383c2723ee53dbf43a6862e565"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/automating-awsglue-with-cloudwatch-events.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b7b960e4b4ccf64c5832b68e7019e2a5b1dfec69c438aed5f63403964467be3"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4325c81fbf0cbb3ccf4a167d99f53ca84d0dc15361245019ad8a16226a53161a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-81a170800283",
+      "factIds": [
+        "f-2bc2facfa448",
+        "f-8dd6e490fd0e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6ae7894e079027a7d55b9eee412164307fdd27a3c2c221edcd8e2fe30c5846e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-81d75009e2b5",
+      "questionId": "ADEA-0117",
+      "factIds": [
+        "f-31b38a4279e1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "834ac07798e4f1b9c744ef2018323b21f92c36b0d35c126157f21fa779c842de"
+        }
+      ]
+    },
+    {
+      "draftId": "d-81eadcc66607",
+      "questionId": "ADEA-0118",
+      "factIds": [
+        "f-1c2137501be7",
+        "f-3acddeb5d5ba",
+        "f-5551c3b46f49",
+        "f-a72a852242a3",
+        "f-b07115b1c6ea"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-automation.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "223ef044da9d477853de1013b7c4ff25392354b3ef86fd5f58ae1fca81ed10a1"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8241c1732390",
+      "factIds": [
+        "f-0f75093877f3",
+        "f-405774ea9dcd",
+        "f-693d6891c3d0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42735d4dd95d6ddfd25ee437fa5c140bc665ed704380d9f39dff08322a1a641b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5e4c7550f73e85c3c9024897959d1e29c91f0f899ba711c162e97802d85dc37b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-82e6e0d97ff8",
+      "factIds": [
+        "f-033689b28e69",
+        "f-2b25d833fee9",
+        "f-325442480dc0",
+        "f-35dfdcbd8201",
+        "f-3ed9ca89e9f1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/jobs.profile.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8c8f700f2910a4e4df3eb4fb014e4cfc0435240297981bb159b8732455a57992"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "834ac07798e4f1b9c744ef2018323b21f92c36b0d35c126157f21fa779c842de"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f571b02c756d98891342de45ed62ed9079b39d40c1b0034ef74f1c868d91e410"
+        }
+      ]
+    },
+    {
+      "draftId": "d-840d69eb19f2",
+      "questionId": "ADEA-0119",
+      "factIds": [
+        "f-04056985f9c6",
+        "f-057a695e6b25"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-plan-instances-guidelines.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d6ed40eba8090d2f09e95b992afb32cdf3b38a210fc7ffc2261501951334fa49"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6629ab372d0fc6350e0265321693fa22c1ce7353f974095537039f32e003efee"
+        }
+      ]
+    },
+    {
+      "draftId": "d-849f0740b20c",
+      "factIds": [
+        "f-07f307c5ff68"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-parameters.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "508fab56328375d3b9ff2942c994ff9b65699bc1ce993f88b4fe6f02379c7a6e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-85e5f182442e",
+      "questionId": "ADEA-0120",
+      "factIds": [
+        "f-3611893d00cb",
+        "f-3e1f238d6075"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-batchfailurereporting.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "488a64aa65028dd105194add45a07923e93fdd8b3a4e16c6cd6c47dc3a21fad1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1157c347c4c3face4a9b657d046aa05ffc202ec250bc2ed813f10747af0078e5"
+        }
+      ]
+    },
+    {
+      "draftId": "d-876556133fab",
+      "factIds": [
+        "f-9457ab563499"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/capacity-mode.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e6d46c72d3462abeef85abe86695132f05d20a11da9378c6c36934e4bd1b021"
+        }
+      ]
+    },
+    {
+      "draftId": "d-88a0854b6e80",
+      "factIds": [
+        "f-0b207be0fd52",
+        "f-0fa99a41fcca"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/about-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1e4ffef3d899b2d98ec760ec1b2f56d2d0315eced4327cead75024b037e9076b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d0fb46bd2a385cdfc4a2fe7b131fa626a318045a0176678d6047882f6b1d80af"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8a8a0249353a",
+      "questionId": "ADEA-0121",
+      "factIds": [
+        "f-07fcb26c3ff9",
+        "f-0a33f5f69481",
+        "f-0cd0d05bf564",
+        "f-104c8dfe4c74"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "058b84653028fa1517b9f78b74d0c00849fcf717543f40769c770bf27161e863"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dcd4786c5060d279b37cc89ed932b6c70fe5ac338d800b39d286d067970dea82"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6502f512cefb365a984934879f433d6841b4f4cffa3768af78ea6c9e84463886"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8a9e5b0e3649",
+      "questionId": "ADEA-0122",
+      "factIds": [
+        "f-45abba5cb4ec"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "058b84653028fa1517b9f78b74d0c00849fcf717543f40769c770bf27161e863"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8e120fac3442",
+      "questionId": "ADEA-0123",
+      "factIds": [
+        "f-e1db81d404f4",
+        "f-e8987f57db87",
+        "f-f578fe3625c0",
+        "f-fa64c831bfe1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/jobs.profile.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8c8f700f2910a4e4df3eb4fb014e4cfc0435240297981bb159b8732455a57992"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0ac3cbb95fe5908b702831e2193ed525990f72f73eafe301fe6336f8751ec1a1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3c49e1c512e232147ea4f261847e24f34b4a1f601fcd85a2bee34dfe4b87f4b9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ff454a0471bcde08b4d6a3b1f98580b320502a16b1b8f5c264d41393cc5ccd4f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-8f32cc3a2c6e",
+      "questionId": "ADEA-0124",
+      "factIds": [
+        "f-233016c36055"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2379c2e4122970f4920c8abdffe3367d4cc2b68cd6750e43cc26d4724a831f92"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9056a1301427",
+      "questionId": "ADEA-0125",
+      "factIds": [
+        "f-a27d5fb409fd"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/managed-flink/latest/java/how-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "01b34fdb82452ce3d2debb23ed24c8bfe8858ec03b21896fe72f9075d318c5a6"
+        }
+      ]
+    },
+    {
+      "draftId": "d-90e47fa5f619",
+      "factIds": [
+        "f-2fbf0f36acb8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-maintenance.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a329984a45501c8b2269cce222e64bd54174a288cee1cbfb62eb721d698af99b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-90f7ac7ee8fe",
+      "questionId": "ADEA-0126",
+      "factIds": [
+        "f-0adc4fcaf9c9"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "73c9c1087167a223485671563c45af17d501176bb62f585ccf540184a610f2ac"
+        }
+      ]
+    },
+    {
+      "draftId": "d-924b7de4a211",
+      "questionId": "ADEA-0127",
+      "factIds": [
+        "f-34a8123328f5",
+        "f-38027fcabc4d",
+        "f-522c9d83a74e",
+        "f-545ef45b6ecf",
+        "f-6592e0d8806a",
+        "f-a279c2fa88ed"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8638b0b0b7259f587dc66e86a98765588f108c125457c5d83e9f9472d7e35a6e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        }
+      ]
+    },
+    {
+      "draftId": "d-924fcd26c959",
+      "factIds": [
+        "f-1051a4186501",
+        "f-195e0cabb1be",
+        "f-3995921d4d09",
+        "f-a76e7d03df1b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/restrict-access-to-a-data-set-using-row-level-security.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9c042bf625ecce8d1682c8c208004b2e4805be8fa75e091977fb7637b22febd0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-95ddb0dbdb20",
+      "questionId": "ADEA-0128",
+      "factIds": [
+        "f-124cdfd8807e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/partition-projection.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "213917420f14582e4ce9e042e59f384220b6c090ec4ff4e7407b790c4ce49969"
+        }
+      ]
+    },
+    {
+      "draftId": "d-96d19821bfdf",
+      "questionId": "ADEA-0129",
+      "factIds": [
+        "f-399b4dd44d27",
+        "f-3f5e7b113d2a",
+        "f-4c394df13a55",
+        "f-6e1fe1449c94"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/cm-c-implementing-workload-management.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5a57c9bdd04266631baadf739a39a85b7048ddeeea2d3578f78cfb902be61715"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9801594935f3",
+      "questionId": "ADEA-0130",
+      "factIds": [
+        "f-0d988cb8dbcc",
+        "f-11cc1342ba0f",
+        "f-1434ff5e04d6"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_Concurrent_writes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "81db2a0fb34ac03e2332a8985d2692cf7bb424682e2e35a2692f3453cd0f182d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "7b092bd877d174e37b23ed53ee9b4cbbead57537495f2cd333643d8b23c3bece"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_Unloading_tables.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6e817ed129a991fafe4ec47ba3a5cfa00887f52a0ecbdf702319ca568a5267b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-999648b3deff",
+      "questionId": "ADEA-0131",
+      "factIds": [
+        "f-093d54478f78",
+        "f-185917154fb2",
+        "f-3f911b32c76e",
+        "f-9925e2ea7ba2",
+        "f-ac97521c638c",
+        "f-ad82d1809029"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/jobs.profile.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8c8f700f2910a4e4df3eb4fb014e4cfc0435240297981bb159b8732455a57992"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0ac3cbb95fe5908b702831e2193ed525990f72f73eafe301fe6336f8751ec1a1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ff454a0471bcde08b4d6a3b1f98580b320502a16b1b8f5c264d41393cc5ccd4f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "18b89617eb7dd4ffa109cb09d3dcbc53cca2593ce0a6397dbecb077d3b952563"
+        }
+      ]
+    },
+    {
+      "draftId": "d-99a19334e6ad",
+      "factIds": [
+        "f-23036421830a",
+        "f-248ccd0b1927",
+        "f-2bed62b692f9",
+        "f-2f53452bcd57",
+        "f-324241da8b77"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0a929ae856fc69e88b4b4677530009ef12d96323de112924411da0cd490ed790"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0d8e1e64cf1d629a23715c6961fdde1c4c7ced0bc64a7707b4b6e9e4379fff1a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42746a39fc773c19911751eef98189c26c435e7420a19e1684404469d2a6d203"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3c49e1c512e232147ea4f261847e24f34b4a1f601fcd85a2bee34dfe4b87f4b9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-99b2388afb68",
+      "questionId": "ADEA-0132",
+      "factIds": [
+        "f-0e5a2f63dacb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/analytics-lens/data-mesh.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a98deab1ecf905b3a225e943a414f8377c50b282991d5317e226cb9e2506a387"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9ad0f42403fa",
+      "questionId": "ADEA-0133",
+      "factIds": [
+        "f-0fe44303019b",
+        "f-1595bf6727e0",
+        "f-17e2ce998029",
+        "f-1b7703a3c737",
+        "f-1c66c912ec11",
+        "f-2b60a6b4d61e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cce48ed0dc3c1efc9d402ff985711c3b01b15b75d3eaa1b958f397bc4e148d1a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9af73f5529e6",
+      "questionId": "ADEA-0134",
+      "factIds": [
+        "f-0660cb913538"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-patterns.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a53e1c5670a19a09bd1d1620fb87755a8dc68d3d7a240e048105716aeaefcd8f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9ba8ae594c17",
+      "questionId": "ADEA-0135",
+      "factIds": [
+        "f-e8987f57db87",
+        "f-f578fe3625c0",
+        "f-fa64c831bfe1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/jobs.profile.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8c8f700f2910a4e4df3eb4fb014e4cfc0435240297981bb159b8732455a57992"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0ac3cbb95fe5908b702831e2193ed525990f72f73eafe301fe6336f8751ec1a1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3c49e1c512e232147ea4f261847e24f34b4a1f601fcd85a2bee34dfe4b87f4b9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9ddb2b06341f",
+      "questionId": "ADEA-0136",
+      "factIds": [
+        "f-0108db18a1c2",
+        "f-b6c71b3bc943"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/apigateway/latest/developerguide/api-gateway-request-throttling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "95fe4fa673db86db01c7a12b978f61fc270338c26d97a2cfc5e7855a90f9fdc1"
+        }
+      ]
+    },
+    {
+      "draftId": "d-9ff15525739f",
+      "questionId": "ADEA-0137",
+      "factIds": [
+        "f-04381e443dba",
+        "f-46987836b336",
+        "f-5378bb9485df"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/managed-flink/latest/java/how-fault.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "20a6128857e8577c735d0a5c37e44dc387070800f3a11b23a732150cf728ee64"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/managed-flink/latest/java/how-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "01b34fdb82452ce3d2debb23ed24c8bfe8858ec03b21896fe72f9075d318c5a6"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-connect.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2531c5218ed4bbae667718a5c66ec395e9811165f4ef7983b562530aa09bcfa1"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a2540b07b8f4",
+      "factIds": [
+        "f-1b21941be318",
+        "f-1bb8ff1bf832"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1a82100e04b8cf852a63c7bc4f660a264e7f5fa312bfd17661de68c1fb6dc26d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/best-practices-storage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9be3f2075250776b46f8d7db47349b1992c42080545863c240888ce7ba0a6720"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a3bf7c14d995",
+      "questionId": "ADEA-0138",
+      "factIds": [
+        "f-330061d6e6e8",
+        "f-371e49c0dd76",
+        "f-a4089a0604ec",
+        "f-ac7e1b39f053",
+        "f-c792c93f75e1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/grafana/latest/userguide/what-is-Amazon-Managed-Service-Grafana.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42746a39fc773c19911751eef98189c26c435e7420a19e1684404469d2a6d203"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e68f22b84e08828dc02f04636605dfe6c5545d4fc2c90dd1f7be325c13fe321"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a3ca791c441b",
+      "questionId": "ADEA-0139",
+      "factIds": [
+        "f-250132817c40",
+        "f-2e17d3e22316",
+        "f-3c140bc6cf0b",
+        "f-46cf3a81ce74"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/batch/latest/userguide/array_jobs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0389f9cef1139f7e97c6b0f962083d9a1e1080ded34c7832cff111ec8c287200"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a420d3b20d2a",
+      "factIds": [
+        "f-27aca4a7d4b9",
+        "f-2f222a8e2ea1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-master-core-task-nodes.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e98d4310e6537a4ff1f22f8db426991ae1c4a87b5faa5a951e7e9442187c9223"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/neptune/latest/userguide/intro.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "33b833b41afcf0dd6b2ddaec9bb061cf9a92916de99d159a668d9f681cea8cc8"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a492a092d606",
+      "factIds": [
+        "f-018b55ecd83d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/hybrid-access-mode.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "52f3fd4a02393178e3fbed8ea09d5a47d38226f2f6e82c1cac77a30067280227"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a53042c1aa29",
+      "questionId": "ADEA-0140",
+      "factIds": [
+        "f-0434807214d0",
+        "f-20bb93ab74f5",
+        "f-48c366b4f44d",
+        "f-d8704b29440b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a2412f6624a5f3f222f2bac59285cea2600fcded009c298a3fd501e8ebf2a811"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0e4c41bd309cc0a9262bccf922d885ade1a6cdbea12f28bae9c963139fedbe42"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a5317d8dde0f",
+      "questionId": "ADEA-0141",
+      "factIds": [
+        "f-28b2b28fc250",
+        "f-298e979d5676",
+        "f-308dff6eafa5",
+        "f-77a7bcf5cf28",
+        "f-cabe12baeab4",
+        "f-d03ad5d7b456"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dd20865827b2d1b671cf85c30d8d4c6bbc10707b999a9f52e5da8c4cda3b6dc7"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c5bb30189c37df29750d798c32026bad4523c3acd4934fb70a853a5abde22999"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/what-is-sam.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1f728eeb2c8a7b8f0cfb11b0f4893f5905a6597733ee7c8bb45568bbd5d82e4d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a6468df47137",
+      "questionId": "ADEA-0142",
+      "factIds": [
+        "f-5faeb4b06634"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0d8e1e64cf1d629a23715c6961fdde1c4c7ced0bc64a7707b4b6e9e4379fff1a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a7a2a75c693d",
+      "questionId": "ADEA-0143",
+      "factIds": [
+        "f-0b14ed79a9cc",
+        "f-0f8c9d463064",
+        "f-b308759e922d",
+        "f-dea799a80100"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a820c255d051",
+      "questionId": "ADEA-0144",
+      "factIds": [
+        "f-0a16a66e4185",
+        "f-0c375b0763a2",
+        "f-703b853ec8e3",
+        "f-8de6efe37204",
+        "f-f7bcaa8ba9c3"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-changesets.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "abab3e97b54fef28cd45c03fef3c122ec48e55e4f412d682be7cff5b6fbf9fd4"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1157c347c4c3face4a9b657d046aa05ffc202ec250bc2ed813f10747af0078e5"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a917f43519d2",
+      "factIds": [
+        "f-360100d164c7",
+        "f-4283226173ef"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "058b84653028fa1517b9f78b74d0c00849fcf717543f40769c770bf27161e863"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cfa297e99fc8af54caa307ea2c05e00caa89f5d10eafa046dd3abe11c6b0235f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a9f26668469e",
+      "questionId": "ADEA-0145",
+      "factIds": [
+        "f-06a2fe2dd6e8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-a9f7cecd0d33",
+      "questionId": "ADEA-0146",
+      "factIds": [
+        "f-0b8799d2cc6b",
+        "f-2278dbc1cd97",
+        "f-4fd6ec179c30"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/change_streams.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e72641b442a74285212d430b4213ae4f98cb5ae9e292d813a63f73a22481db7"
+        }
+      ]
+    },
+    {
+      "draftId": "d-aa5dfd46bc90",
+      "questionId": "ADEA-0147",
+      "factIds": [
+        "f-305048b0122c",
+        "f-49bb5c07ce8b",
+        "f-877111ccdf68",
+        "f-9ce668d29bf6",
+        "f-b633c3bba631",
+        "f-c917071ca6b5"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59"
+        }
+      ]
+    },
+    {
+      "draftId": "d-aa926b681a28",
+      "questionId": "ADEA-0148",
+      "factIds": [
+        "f-1ab8a664691e",
+        "f-4108df74dbcf",
+        "f-c45210ec1cba",
+        "f-c7ae0b95fb92"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d4a6ca6da0a5b3304f1582f988d39b519fc5c6e8988896d135d77cad6824914a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42e46a528d03927060fe5581b62a5c1fedeca9f21082b6a4127d20191d4491fd"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ac9ccdff8441",
+      "factIds": [
+        "f-146086f27d1d",
+        "f-193e984e2c3b",
+        "f-1bf8ad29357b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "058b84653028fa1517b9f78b74d0c00849fcf717543f40769c770bf27161e863"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5b1fbee6bcb4a20073309d3dedd81389f4948a5db6542f42703a6b21d9a8ab9a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/incremental-crawls.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3e630ea3673743c6164e2ece06eac70907dec013d249ea05d18124bc95cbc1ba"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ae9235ae84d4",
+      "questionId": "ADEA-0149",
+      "factIds": [
+        "f-34a8123328f5",
+        "f-735482930475",
+        "f-d289c0123c14",
+        "f-d45140c1171a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8638b0b0b7259f587dc66e86a98765588f108c125457c5d83e9f9472d7e35a6e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b0cfc205417b",
+      "factIds": [
+        "f-0170f38400e5"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/notebooks-spark.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6e95bbbcddc7329c93570fc1b25e03a41b0546015ce2b05f449d9cefaca98d57"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b124bed720f7",
+      "questionId": "ADEA-0150",
+      "factIds": [
+        "f-0b9d971b6eda",
+        "f-1886d70877b8",
+        "f-207d9c9ef895",
+        "f-2c34d2a7112d",
+        "f-3e88b46051f8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5135fa2e4f277a03d5246f7a428179b952b78bf5c7ffe0c14fe4d6ca204bfba3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b255edcc267f",
+      "factIds": [
+        "f-0d46cf7ff447"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "623d8b03b78149883f72ea1cae0963688d2852a208ef8fd1d2e02d550032b9c2"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b2a930a1a91a",
+      "questionId": "ADEA-0151",
+      "factIds": [
+        "f-26638833d6c1"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "31f63ed3c560889cbfba606d48a60e144205cfd5cd912848decd51dfe3880253"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b31d77db289b",
+      "questionId": "ADEA-0152",
+      "factIds": [
+        "f-077eb1431a49",
+        "f-135ded159977",
+        "f-19d2f852ee51",
+        "f-1f681b493f9e",
+        "f-3dbe3655ce82"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cadd6209804ec6a28c9eaa1d7fae60aeb456e3c8924907f59995c56046af41a0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b384715300d3",
+      "questionId": "ADEA-0153",
+      "factIds": [
+        "f-0554117ef6c6",
+        "f-0d34c85eadb0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "00741ec279349a7d066311c3eaa3627b118be5a27a5e52e0725c78ca575509f9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "96fa6d2064684ee92075a1d4a269b520f284adaadd6653a8a70f6937cf83445f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b487cdcef316",
+      "questionId": "ADEA-0154",
+      "factIds": [
+        "f-5aadbc96e584"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "73c9c1087167a223485671563c45af17d501176bb62f585ccf540184a610f2ac"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b58211fa6092",
+      "questionId": "ADEA-0155",
+      "factIds": [
+        "f-d8704b29440b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0e4c41bd309cc0a9262bccf922d885ade1a6cdbea12f28bae9c963139fedbe42"
+        }
+      ]
+    },
+    {
+      "draftId": "d-b751cae26d78",
+      "questionId": "ADEA-0156",
+      "factIds": [
+        "f-07b821e0ccba",
+        "f-1fe957295cd2",
+        "f-727a49af7920",
+        "f-aaaa6c98019c",
+        "f-cb3c7f320a57",
+        "f-e3e19dd87e3a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "97378fd877f0561c9277db6d203d9a5ac822fbf1d4915987c140a333b27d072d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-bb473c573353",
+      "questionId": "ADEA-0157",
+      "factIds": [
+        "f-148506882e8b",
+        "f-195e0cabb1be",
+        "f-3995921d4d09"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "323dc2714e18736c9e569604f1ba1030ed3bad9a57aad19bb0a99a94c57eec99"
+        }
+      ]
+    },
+    {
+      "draftId": "d-bb944dbc8e75",
+      "questionId": "ADEA-0158",
+      "factIds": [
+        "f-28fa10de734d",
+        "f-332a642a26f7",
+        "f-3411317768c4",
+        "f-6488028079cb",
+        "f-9b0e7111806a",
+        "f-ace544845232"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/LifecyclePolicies.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "707c1a4762236228993cb6b48d0bab06053122cea6ad31a8fe7b2985856436e3"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonECR/latest/userguide/what-is-ecr.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "65046d6774581f931568ffda0d65c5d76fa9b4401fec7c6b196f16e21efb6251"
+        }
+      ]
+    },
+    {
+      "draftId": "d-be24bd8fd3cd",
+      "questionId": "ADEA-0159",
+      "factIds": [
+        "f-0e72ea9d19fb",
+        "f-0ffa91a92364",
+        "f-35ba8ed33aa0",
+        "f-b39893d73014",
+        "f-cd54c6c327ed"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/datashare-overview.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9e105fbfbdb97f3767f6e0f13a68fef5df950ad01c06ea8795d3c7286257349c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-bf110bd23020",
+      "questionId": "ADEA-0160",
+      "factIds": [
+        "f-01fd3953be53",
+        "f-1ece3234c0aa",
+        "f-29f4c96278ee",
+        "f-2daad86c743c",
+        "f-8a294cfc4a86"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/best-practices-storage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9be3f2075250776b46f8d7db47349b1992c42080545863c240888ce7ba0a6720"
+        }
+      ]
+    },
+    {
+      "draftId": "d-bfa1be8ea0cd",
+      "factIds": [
+        "f-354887518c75",
+        "f-36a2f1b11c05"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "237eea8656139287c0b6b429e92ddc20e55820a8af5b7f8753a546e00dca643d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "7b2d68d08e38be79e2e4faf5ac120a5f60a2899d835f2ef6e7fb02e52278b507"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c051b0ec36e6",
+      "questionId": "ADEA-0161",
+      "factIds": [
+        "f-00348843718f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/federated-overview.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "29d944336fdb6978d1e86ae772b889c141b97e3ecff5b4eaee4d319a54557f1e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c09988bb09e8",
+      "questionId": "ADEA-0162",
+      "factIds": [
+        "f-1ab8a664691e"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d4a6ca6da0a5b3304f1582f988d39b519fc5c6e8988896d135d77cad6824914a"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c1495277916a",
+      "questionId": "ADEA-0163",
+      "factIds": [
+        "f-a76e7d03df1b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/quick/latest/userguide/restrict-access-to-a-data-set-using-row-level-security.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "9c042bf625ecce8d1682c8c208004b2e4805be8fa75e091977fb7637b22febd0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c1a2b5ee6a14",
+      "questionId": "ADEA-0164",
+      "factIds": [
+        "f-57027742d9c9"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "94cb1cc9c003ddd44e70ae040b1f24591f22afc96067ff00318b5afe6d5ae6a5"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c35197451280",
+      "questionId": "ADEA-0165",
+      "factIds": [
+        "f-041cfacae410",
+        "f-49bb5c07ce8b",
+        "f-82cb8af961e5",
+        "f-9a98437d31ad",
+        "f-c917071ca6b5"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a02713bcf438356b180e3496d3026aec44343864bddb3907a8e8b55f7669ee59"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c40080b32380",
+      "questionId": "ADEA-0166",
+      "factIds": [
+        "f-1b86635fc1aa",
+        "f-1c842d500652",
+        "f-210215fe1b75",
+        "f-308dff6eafa5",
+        "f-4fd28a70506e",
+        "f-6a263faf2b35",
+        "f-d4fbf1240d80"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c5bb30189c37df29750d798c32026bad4523c3acd4934fb70a853a5abde22999"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codedeploy/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a110a269b07b352755e4af266ad8ae608a7c8beb9f2d1f9df6b19e58d5e8f341"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a95a2205b006c60d045ef65ef073ced9d5b7f574a076cd06244bf0b2dafc3f7b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c461c6bd2a44",
+      "questionId": "ADEA-0167",
+      "factIds": [
+        "f-40509fd67948",
+        "f-591e41a0cda0",
+        "f-77c5e8e5eace",
+        "f-9bddfebb4357",
+        "f-b3f9523d780c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/flow-triggers.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cccc6f8d6983eef67b61fa001ddd65157282338b883d38954f7450c255913035"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c616d93ee8ae",
+      "factIds": [
+        "f-1a6a84da9921",
+        "f-26638833d6c1",
+        "f-72fbe03a5248",
+        "f-8076b590b1d6",
+        "f-950817f2d969",
+        "f-ceef3c1d9d9b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/efs/latest/ug/whatisefs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cc5fbeb09b645bbdbfdd37ce6de2d753f0445c64d01e672aca0be0a90fb3dd11"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "eba8aa3937deb13e766ce3f0c60de816576dbdccf831f61f0c379edad6a77f7d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "31f63ed3c560889cbfba606d48a60e144205cfd5cd912848decd51dfe3880253"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c6b26f63eebc",
+      "questionId": "ADEA-0168",
+      "factIds": [
+        "f-01aae91258e3",
+        "f-178ae0dc2794",
+        "f-255812536ec2"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab70e92aefdd191341f7fef84f2981ca05d23732f1b70ec93a1fbd7973e7cfcb"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c71f6e03028f",
+      "questionId": "ADEA-0169",
+      "factIds": [
+        "f-1757ce0ccbd7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/msk/latest/developerguide/bestpractices.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b49faababa550aa7a6e52a51b033404c8c2df1bb473db10823513f7d6af9d85"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c77572c5e634",
+      "questionId": "ADEA-0170",
+      "factIds": [
+        "f-381e96053f09"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1a82100e04b8cf852a63c7bc4f660a264e7f5fa312bfd17661de68c1fb6dc26d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c82a04bd6efa",
+      "questionId": "ADEA-0171",
+      "factIds": [
+        "f-2fe50154b785"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8638b0b0b7259f587dc66e86a98765588f108c125457c5d83e9f9472d7e35a6e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c8325a944099",
+      "factIds": [
+        "f-6bb160f454eb",
+        "f-6c4c07b114b3",
+        "f-ab61f70d373b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0ac3cbb95fe5908b702831e2193ed525990f72f73eafe301fe6336f8751ec1a1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/best-practices-tuning.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "50b7d025bf0599651e9aa1c2305961bd3d09e696b1edce160247281207b68b8b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/t-apache-airflow-202.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d5fa4ae4b70eaeb7698404bce1ddba1af9b6ff0b48726e5240ffae8799512763"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c873fd14d04e",
+      "questionId": "ADEA-0172",
+      "factIds": [
+        "f-2bc2facfa448"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6ae7894e079027a7d55b9eee412164307fdd27a3c2c221edcd8e2fe30c5846e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c9b4d9cebd1c",
+      "questionId": "ADEA-0173",
+      "factIds": [
+        "f-43a1744852cf",
+        "f-63dd8a2af182"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e794ca9d2be02f0dd88dce31f8279f897f88e4ebb0b05be16904eb1b69777533"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cadd6209804ec6a28c9eaa1d7fae60aeb456e3c8924907f59995c56046af41a0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c9cd546d14ea",
+      "questionId": "ADEA-0174",
+      "factIds": [
+        "f-09ab9a28c99c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cadd6209804ec6a28c9eaa1d7fae60aeb456e3c8924907f59995c56046af41a0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-c9eae9d7cd60",
+      "factIds": [
+        "f-0a9bb4d3308a",
+        "f-37abaeb94f60",
+        "f-4d72ae07e7de"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg-evolving-table-schema.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "418001c2c4c6ce86aae2041cfd688e2390ca041e0b6b05972bfbc60068cef4ed"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/querying-iceberg.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5b1fbee6bcb4a20073309d3dedd81389f4948a5db6542f42703a6b21d9a8ab9a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "effa1edb7b51ba493a4ee9816f43560151e54369b084c8af27818f90b1998e9d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ca72d8cc428a",
+      "factIds": [
+        "f-7d760d5db139"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6ee4ed273f5929a28e9ba4aad469e0caace88f376988be17fcf64c91fabe04dc"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ca7ca2f3cd7a",
+      "questionId": "ADEA-0175",
+      "factIds": [
+        "f-dfe9108320af"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cfa297e99fc8af54caa307ea2c05e00caa89f5d10eafa046dd3abe11c6b0235f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-cd938876a683",
+      "factIds": [
+        "f-5f02e6541a7d",
+        "f-ac51080afc03",
+        "f-f7730a520672"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "114e08f62584c3278c98b5c4aaf879cceee25d158b713715dd04d69531d74d38"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ce099a01ec89",
+      "questionId": "ADEA-0176",
+      "factIds": [
+        "f-69c5f0601a9e",
+        "f-7962ea3429d5",
+        "f-ac51080afc03",
+        "f-b353d910fcec",
+        "f-d4fbf1240d80"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/batch/latest/userguide/what-is-batch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c7ab3cede0451ae4fcaa64390e539e4d3e29b615b2d451f091ec6f70f1ccea73"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cdk/v2/guide/home.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dd20865827b2d1b671cf85c30d8d4c6bbc10707b999a9f52e5da8c4cda3b6dc7"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a95a2205b006c60d045ef65ef073ced9d5b7f574a076cd06244bf0b2dafc3f7b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Serverless.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "114e08f62584c3278c98b5c4aaf879cceee25d158b713715dd04d69531d74d38"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modern-data-centric-use-cases/data-engineering-principles.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "97f3658047c85c4e4a1563853866d04dc28829d9fafd5242c9887e5fcff44f31"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d0268041fb15",
+      "questionId": "ADEA-0177",
+      "factIds": [
+        "f-408d8fa895b8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/hybrid-access-mode.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "52f3fd4a02393178e3fbed8ea09d5a47d38226f2f6e82c1cac77a30067280227"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d054cc1c5206",
+      "factIds": [
+        "f-0654c47b4eb9",
+        "f-0d83df9a9f77",
+        "f-1aba29ff9de9",
+        "f-213541dbe135",
+        "f-2cc872893936"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/change_streams.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e72641b442a74285212d430b4213ae4f98cb5ae9e292d813a63f73a22481db7"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/how-it-works.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "bf90e24dd6ed7f2d546df198a1586107ae79030176c9e67e194205946106ee2c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d0c4de98eafd",
+      "questionId": "ADEA-0178",
+      "factIds": [
+        "f-1fe957295cd2",
+        "f-21734b4e3901",
+        "f-2241e9b95e6a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "97378fd877f0561c9277db6d203d9a5ac822fbf1d4915987c140a333b27d072d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_ddm.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "683887d442852f57ddc47cefa5458fad7815eb9ca8f4006b2b64339c2ba02375"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_rls.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a614088edbd963e4abadf196e739cca2f0aa5f3a53f3dc99159c434faef3cc3e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d290d87daef0",
+      "factIds": [
+        "f-23443d8ac191",
+        "f-af88d02d1c36"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/materialized-view-overview.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8b9efa2ae846b189f1d28260949ae5f83aa42db174e1157e39f79130dc345f1c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d62caef0e210",
+      "questionId": "ADEA-0179",
+      "factIds": [
+        "f-43bacbdfa3bb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/transfer-workflows.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "38b15934b6cad836a640f1961afd088b640e7dc1a8f0c3ac71a4c41b55bbb447"
+        }
+      ]
+    },
+    {
+      "draftId": "d-d69e8d986d50",
+      "questionId": "ADEA-0180",
+      "factIds": [
+        "f-24ba4a383a41",
+        "f-279d6ff2122a",
+        "f-299edc73469a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-concurrency.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "69a5989ad0d8612ee0b3f5ddb22d3be0a0fc44bab64aa9158529ca2a1cb075f0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-da80018285d5",
+      "questionId": "ADEA-0181",
+      "factIds": [
+        "f-004b97612f2c",
+        "f-01d15ac6e554",
+        "f-073ce83666a2",
+        "f-0ee2fb8bf2ca",
+        "f-2cf929cb2f0e",
+        "f-2f5874ca775a",
+        "f-4499a13e03e0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.VectorDB.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "42735d4dd95d6ddfd25ee437fa5c140bc665ed704380d9f39dff08322a1a641b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cfa297e99fc8af54caa307ea2c05e00caa89f5d10eafa046dd3abe11c6b0235f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "08cd75ef16a189bee334ae0257262495b78f354cb3dccb56658a8ec83c79d4e0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-dbdbd0ab433a",
+      "questionId": "ADEA-0182",
+      "factIds": [
+        "f-0574a58daf73",
+        "f-1abd24465301",
+        "f-1b9e84f0ac0a",
+        "f-388d5d454c38"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "623d8b03b78149883f72ea1cae0963688d2852a208ef8fd1d2e02d550032b9c2"
+        }
+      ]
+    },
+    {
+      "draftId": "d-dd92bfc4a885",
+      "questionId": "ADEA-0183",
+      "factIds": [
+        "f-a5e7737960cb"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/change_streams.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e72641b442a74285212d430b4213ae4f98cb5ae9e292d813a63f73a22481db7"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ddb138ba5930",
+      "questionId": "ADEA-0184",
+      "factIds": [
+        "f-3b06985a8449",
+        "f-9a6289521df7",
+        "f-ae7196d58492"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8638b0b0b7259f587dc66e86a98765588f108c125457c5d83e9f9472d7e35a6e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-dde323e66858",
+      "questionId": "ADEA-0185",
+      "factIds": [
+        "f-0554117ef6c6",
+        "f-54305e95fc9b",
+        "f-829e87e38700",
+        "f-930228443017",
+        "f-9a4a15a3ed65",
+        "f-a5f71daa079d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/ReadWriteCapacityMode.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e670a64a62a7e4704af0b9fb731d48522779278c7ed5b3e21190c13c766752f9"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "96fa6d2064684ee92075a1d4a269b520f284adaadd6653a8a70f6937cf83445f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-dee5239690c5",
+      "questionId": "ADEA-0186",
+      "factIds": [
+        "f-1f15478aed5d",
+        "f-1fea723c4049",
+        "f-221722d411ae",
+        "f-b8f1f7cafc27",
+        "f-c4d3c822607b",
+        "f-d6d73915113f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-df10afc22209",
+      "questionId": "ADEA-0187",
+      "factIds": [
+        "f-0fe79151aa19",
+        "f-158f179256d8",
+        "f-27b2da06b247",
+        "f-59cf56819a56",
+        "f-888936a937e0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/Welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4d830cf91ec6bc94f861b977c6d1812885ed8168baf30418dd29bb898c95508d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e05594cdaabb",
+      "questionId": "ADEA-0188",
+      "factIds": [
+        "f-2d4886229131"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/restoring-objects-retrieval-options.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "1a82100e04b8cf852a63c7bc4f660a264e7f5fa312bfd17661de68c1fb6dc26d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e19757ecd276",
+      "questionId": "ADEA-0189",
+      "factIds": [
+        "f-090e2cb6d4e7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "effa1edb7b51ba493a4ee9816f43560151e54369b084c8af27818f90b1998e9d"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e20f4baf26bf",
+      "questionId": "ADEA-0190",
+      "factIds": [
+        "f-55bdc3a69e60",
+        "f-5888f2b4be57",
+        "f-5eb4ae0a316f",
+        "f-67c778e91e3b",
+        "f-7f99826ac78f",
+        "f-87f05323e73f",
+        "f-9735310dbdcf"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f571b02c756d98891342de45ed62ed9079b39d40c1b0034ef74f1c868d91e410"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e32cf807abfa",
+      "questionId": "ADEA-0191",
+      "factIds": [
+        "f-389dec9c62b5",
+        "f-d0f70e1f8d95"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "476423c7b1d97f237ce49f594eb872ccc974f392bcc3892d22c4712382151666"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e4347aa08dad",
+      "questionId": "ADEA-0192",
+      "factIds": [
+        "f-1051a4186501",
+        "f-148506882e8b",
+        "f-195e0cabb1be"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "323dc2714e18736c9e569604f1ba1030ed3bad9a57aad19bb0a99a94c57eec99"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e5a8bdd02c3d",
+      "factIds": [
+        "f-042173031ef0",
+        "f-0837b3efe04c",
+        "f-0b43102513c7",
+        "f-6d95fc814e6f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/cloudtrail-logs.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ebb8ca434e4f6e91e95f5a9d62dd33b107d61ceb32aa83efbecf2b6ce02bc51e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "237eea8656139287c0b6b429e92ddc20e55820a8af5b7f8753a546e00dca643d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "b011f0cb3c32d78a1c4c3ea6af879778cd565f9935e0e4b9585a65d9a979484b"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/concepts-error-handling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8ff8e838ac7e3d8a1eb9989c8ae72cf2f864759eaf7952deff9059cfc673e6ca"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e60b85681fb9",
+      "factIds": [
+        "f-1f15478aed5d",
+        "f-1fea723c4049",
+        "f-2417dde96f60"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "8638b0b0b7259f587dc66e86a98765588f108c125457c5d83e9f9472d7e35a6e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f4447c528a016a94ed5121473428e163cb5d061722cad5d9d363ce91b9de3ec2"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "ab6cc19a47433632b9e556d908f415cd61f4b5034679fd74e1f0d603032cc348"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e63798a10b2d",
+      "questionId": "ADEA-0193",
+      "factIds": [
+        "f-00da0c890393",
+        "f-0880d4d9fdc9",
+        "f-0e3603592834",
+        "f-21e68d1c5c1d",
+        "f-338a326999a5"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d046aa28bd21ca8ccb7557e9fc15d733c53d4571bbb650871c15f12cf116f377"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5e4c7550f73e85c3c9024897959d1e29c91f0f899ba711c162e97802d85dc37b"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e872f2d3093d",
+      "factIds": [
+        "f-2de265acb68f",
+        "f-3b95a81d6991",
+        "f-45e26bf69561",
+        "f-4fc0f841e64a",
+        "f-6daddc2f83cd",
+        "f-792ae6c02b3c",
+        "f-95fb8d9e0e85",
+        "f-efaf7397146c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/vector-search.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "886e90e3fc0bc07bad5c4608b7595016e1b32e0bced23fe473800ff9491a886d"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4b56b1900ecab75d010546c962a06a7a70bab7f96a6bdf511b8dbdea4c97cf89"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e877fc7af5c7",
+      "questionId": "ADEA-0194",
+      "factIds": [
+        "f-039f8460b289"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-iam-roles.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "307d0ec3648ee119f8bb067387c6c78fb94f37eb48aa2b330cdd2675c46d4507"
+        }
+      ]
+    },
+    {
+      "draftId": "d-e8adf631bdd4",
+      "factIds": [
+        "f-3b2e07b1b07f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/change_streams.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e72641b442a74285212d430b4213ae4f98cb5ae9e292d813a63f73a22481db7"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ea3b175fa46e",
+      "questionId": "ADEA-0195",
+      "factIds": [
+        "f-a55e65257b41"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "3ec6260ad03e21ce101fc207782cf969caeea2697727ed5e4dbcd6b531c7c3c3"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ea631d68e035",
+      "factIds": [
+        "f-151942dd60e8"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/auto-scaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "84f1b6c57d11eb65a2c9be169e0c30543f471ae936608c259b53ea603c78b372"
+        }
+      ]
+    },
+    {
+      "draftId": "d-eb6e8a32e837",
+      "questionId": "ADEA-0196",
+      "factIds": [
+        "f-3b1c2bffeb27"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6b0a9fe0f14242257098a45ecdc4c11aff27aaf52e1fa69075d653e9c565c195"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ebeeb09cd078",
+      "questionId": "ADEA-0197",
+      "factIds": [
+        "f-1348d72c4210",
+        "f-315c5e7b7b8e",
+        "f-3da4492a892d",
+        "f-3f5e7b113d2a",
+        "f-465ab50b13cc",
+        "f-4c394df13a55",
+        "f-648e1e532c02",
+        "f-91e8f2cb1b0d"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/redshift/latest/dg/cm-c-implementing-workload-management.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "5a57c9bdd04266631baadf739a39a85b7048ddeeea2d3578f78cfb902be61715"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ecea1e2f4b07",
+      "questionId": "ADEA-0198",
+      "factIds": [
+        "f-50294717ee90"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-autoscaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "816387ff28d226c2bac6e5bb2e431b744af740fd9f6f63768c78aefd89894606"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ed1b423c91ae",
+      "questionId": "ADEA-0199",
+      "factIds": [
+        "f-301ed3a4c105"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/partition-projection.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "213917420f14582e4ce9e042e59f384220b6c090ec4ff4e7407b790c4ce49969"
+        }
+      ]
+    },
+    {
+      "draftId": "d-eecb0bf8680e",
+      "factIds": [
+        "f-2c7e9d6069d2"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/msk/latest/developerguide/msk-tiered-storage.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "da16a0a4c4aad68e195888d3c0f9b49eab6869454b3a7f049b3ab83b5a9529f9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ef0e01af085c",
+      "questionId": "ADEA-0200",
+      "factIds": [
+        "f-130bf8787289",
+        "f-13919b75e710",
+        "f-1cff965869d2",
+        "f-36531b403e3f",
+        "f-3b1c76ccaa2f"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/how-cloudtrail-works.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "16ed7f255ec8a951cc8c4c48cc616b1e12a037df718f5df6481af7e43d74a0d8"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f016a2769c3d",
+      "questionId": "ADEA-0201",
+      "factIds": [
+        "f-d289c0123c14"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "738a272a179798f9ff50518cc3349cbf38910ed222034100d2a3c7f336d49756"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f05af44c459f",
+      "factIds": [
+        "f-0e4131c93fc0"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "dcd4786c5060d279b37cc89ed932b6c70fe5ac338d800b39d286d067970dea82"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f0e4e38bdbf6",
+      "factIds": [
+        "f-6872a7872ac4",
+        "f-82a8172c0723"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f53860b7c823bcbfcbe4314ea37fd0b9ada1b85f02b1abb539d6f0a369f5258f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f571b02c756d98891342de45ed62ed9079b39d40c1b0034ef74f1c868d91e410"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f3b9c420b2f7",
+      "questionId": "ADEA-0202",
+      "factIds": [
+        "f-2350ab239705",
+        "f-882fbc863956",
+        "f-d37979b8b2ed",
+        "f-f0c01e1fe898"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/processing-job.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "18b89617eb7dd4ffa109cb09d3dcbc53cca2593ce0a6397dbecb077d3b952563"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f3eb7a0450c0",
+      "questionId": "ADEA-0203",
+      "factIds": [
+        "f-1a0ced4e85aa",
+        "f-217cbbe3abc7",
+        "f-268ce7bbc946",
+        "f-479f64a94881",
+        "f-91a2d50a253c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "e60960496baeeff12237ac8419a7ab47f145e9b87fadca7c38eefab83f5303aa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "323dc2714e18736c9e569604f1ba1030ed3bad9a57aad19bb0a99a94c57eec99"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e68f22b84e08828dc02f04636605dfe6c5545d4fc2c90dd1f7be325c13fe321"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f41637041cde",
+      "questionId": "ADEA-0204",
+      "factIds": [
+        "f-077eb1431a49",
+        "f-1f681b493f9e",
+        "f-5651b8e22a2c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cadd6209804ec6a28c9eaa1d7fae60aeb456e3c8924907f59995c56046af41a0"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f5e190c209b5",
+      "questionId": "ADEA-0205",
+      "factIds": [
+        "f-0393e27c04b7"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-autoscaling.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "816387ff28d226c2bac6e5bb2e431b744af740fd9f6f63768c78aefd89894606"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f66f15932dbb",
+      "questionId": "ADEA-0206",
+      "factIds": [
+        "f-4b32db6e8d17",
+        "f-d3087c3fe323"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a6ae7894e079027a7d55b9eee412164307fdd27a3c2c221edcd8e2fe30c5846e"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f7f1e15ff251",
+      "factIds": [
+        "f-03fe80193467"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/t-apache-airflow-202.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d5fa4ae4b70eaeb7698404bce1ddba1af9b6ff0b48726e5240ffae8799512763"
+        }
+      ]
+    },
+    {
+      "draftId": "d-f9299a7c0ca0",
+      "questionId": "ADEA-0207",
+      "factIds": [
+        "f-4d96d99ad8d6"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/t-apache-airflow-202.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "d5fa4ae4b70eaeb7698404bce1ddba1af9b6ff0b48726e5240ffae8799512763"
+        }
+      ]
+    },
+    {
+      "draftId": "d-faa6ddad58d2",
+      "questionId": "ADEA-0208",
+      "factIds": [
+        "f-0b14ed79a9cc",
+        "f-30646d42f0e2",
+        "f-547f0edcc016",
+        "f-7bee67fa50e0",
+        "f-a4eda8968f69"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "6993e1798c3fd37069bbd2438c4c5dac73d9e82de63166bb5ac1c2ab0c865884"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "43a371fcee4a67e4489bd36bc45b89a68f887b01e0a8155b408312eae884f84f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2652022a44735f4874c5d1d130b7744f5c4a37b863ba61528141cbafbd587d2e"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "323dc2714e18736c9e569604f1ba1030ed3bad9a57aad19bb0a99a94c57eec99"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-architected.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "4e68f22b84e08828dc02f04636605dfe6c5545d4fc2c90dd1f7be325c13fe321"
+        }
+      ]
+    },
+    {
+      "draftId": "d-faf8ac4ab597",
+      "questionId": "ADEA-0209",
+      "factIds": [
+        "f-1b744c95ea17"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f53860b7c823bcbfcbe4314ea37fd0b9ada1b85f02b1abb539d6f0a369f5258f"
+        }
+      ]
+    },
+    {
+      "draftId": "d-fb3bfcef008b",
+      "questionId": "ADEA-0210",
+      "factIds": [
+        "f-1024a29b1f0a"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "2379c2e4122970f4920c8abdffe3367d4cc2b68cd6750e43cc26d4724a831f92"
+        }
+      ]
+    },
+    {
+      "draftId": "d-fc1a503e2ca4",
+      "factIds": [
+        "f-0dbc9cb06a76",
+        "f-2a183788ef65",
+        "f-2eef904dd5d7",
+        "f-4d899c706fc2",
+        "f-75e27a365770"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c17e08c1fa2a6ab54d96023f538560dfede23c09431c2ef396f369c10e8b3dd1"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "c2e87ede2475166155c188c626cb5e95285f93b4573a856cc8cfdd23ed3e6948"
+        }
+      ]
+    },
+    {
+      "draftId": "d-fcb19ebc47e0",
+      "questionId": "ADEA-0211",
+      "factIds": [
+        "f-0434807214d0",
+        "f-04ed076b9004",
+        "f-20bb93ab74f5",
+        "f-48c366b4f44d",
+        "f-d8704b29440b"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/shield-chapter.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "a2412f6624a5f3f222f2bac59285cea2600fcded009c298a3fd501e8ebf2a811"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-waf.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "0e4c41bd309cc0a9262bccf922d885ade1a6cdbea12f28bae9c963139fedbe42"
+        }
+      ]
+    },
+    {
+      "draftId": "d-fd102238f420",
+      "questionId": "ADEA-0212",
+      "factIds": [
+        "f-083ce9f94bc2"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cfad692e4f854cf0cee5f00d8b50ee6e6e1649a14e42cde207029bd450d4d218"
+        }
+      ]
+    },
+    {
+      "draftId": "d-fe88cbf3c962",
+      "factIds": [
+        "f-10b08061366f",
+        "f-139ace987a22"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "cce48ed0dc3c1efc9d402ff985711c3b01b15b75d3eaa1b958f397bc4e148d1a"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+          "fetchedAt": "2026-12-28",
+          "contentHash": "f10b6fb18898e851e393858bb76512dd0bbde9aa5370a06426228e550a84aa30"
+        }
+      ]
+    }
+  ]
+}
