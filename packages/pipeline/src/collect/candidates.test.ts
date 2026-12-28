@@ -130,7 +130,7 @@ describe("collect --candidates", () => {
       { domain: "domain2", item: 0, text: "項目 C の言い換え" },
     ]);
     expect(body.planSources).toEqual([GUIDE, IN_PLAN].sort());
-    expect(body.allowedHosts).toEqual(["aws.amazon.com", "docs.aws.amazon.com", "www.nist.gov"]);
+    expect(body.allowedHosts).toEqual(["aws.amazon.com", "docs.aws.amazon.com", "kiro.dev", "www.nist.gov"]);
     expect(body.maxPerItem).toBe(config.candidates.maxPerItem);
     expect(body.agent.role).toBe("source-scout");
     expect(Object.keys(body).sort()).toEqual([

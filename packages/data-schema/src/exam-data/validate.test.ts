@@ -132,6 +132,38 @@ describe("資格マスタのスキーマ", () => {
   });
 });
 
+describe("後継の資格(successorCode)", () => {
+  const messages = (value: unknown) => {
+    const r = ExamsFileSchema.safeParse(value);
+    return r.success ? [] : r.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`);
+  };
+
+  it("後継が資格マスタにある_公開中でも近日公開でも受け付ける。指定がなくてもよい", () => {
+    const next = { examCode: "EX-SMP-S02", idPrefix: "NEXT" };
+    expect(messages(exams([published({ successorCode: "EX-SMP-S02" }), published(next)]))).toEqual([]);
+    expect(messages(exams([published({ successorCode: "EX-SMP-S02" }), comingSoon(next)]))).toEqual([]);
+    expect(messages(exams([published()]))).toEqual([]);
+  });
+
+  it("後継が資格マスタにない_場所を示して落とす", () => {
+    expect(messages(exams([published({ successorCode: "EX-SMP-S02" })]))).toEqual([
+      "exams.0.successorCode: 後継の資格のコードが、資格マスタにありません",
+    ]);
+  });
+
+  it("後継が自分自身を指す_場所を示して落とす", () => {
+    const self = published();
+    expect(messages(exams([{ ...self, successorCode: self.examCode }]))).toEqual([
+      "exams.0.successorCode: 後継の資格が、自分自身を指しています",
+    ]);
+  });
+
+  it("後継のコードの形が違う・近日公開の資格が持つ_落とす", () => {
+    expect(messages(exams([published({ successorCode: "ex-smp-s02" })]))).not.toEqual([]);
+    expect(messages(exams([published(), comingSoon({ successorCode: "EX-SMP-XX" })]))).not.toEqual([]);
+  });
+});
+
 describe("準備中の資格に持てる、パイプライン用の項目", () => {
   const domains = [
     { code: "domain1", name: "分野 1", weight: 0.6 },

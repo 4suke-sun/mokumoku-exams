@@ -1,0 +1,1325 @@
+{
+  "examCode": "AWS-DVA-C03",
+  "decisions": [
+    {
+      "target": "draft",
+      "id": "d-09825c97e1aa",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-09ecbe0e3d45",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0a1949ec38ec",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0b20ab5c5010",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0b9c6ff36419",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0c689f024612",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0c71978274c4",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0d0705187e34",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0d33523063fb",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0d5e84fbcb6c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0e4c36c8e0d0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-0eab2a8b5262",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1120f7756bad",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1149793df136",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-11af0624bec8",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-14b25fbc8fd3",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-15b011a9a5bf",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-15e16f6620cd",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-164c781fcaf9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1949564e6e68",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-19e4326a1cae",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1b72182a2fd0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1bced552ec24",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1bf7cb496c8c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-1f2d5a4e990e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-202e4c120421",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-2256b5073413",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-22ff269ba951",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-240b12c8c9d3",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-26d9f43d6f08",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-274a91309987",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-2b41379fac3a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-2dc54df416ad",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-2df7ef5e60c6",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-2e3ecc836392",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-2f46cfe4c165",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-2f778a0b1599",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3366e6f6aafa",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-344e9d15ed4f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-35bf3f98cd4b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-35bf76b885d3",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3607016f8b86",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-36120d7817db",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-36dd1039b608",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-398d297ae727",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3b0dab77e18f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3b65f6fac0c0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3ca79652bd5d",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3cd6ef3b0f58",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3d06d7b4c8cb",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3d275c911fba",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-3dd67054a839",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-4396cba8a1f5",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-44ea26ad27f7",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-45918a798328",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-485bfa0994b2",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-4a92d3eeef87",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-4cdd5abb3ad7",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-4f119d623e2c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-525a2d0ef792",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-52cf11befaf9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-531d79bc4c06",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-54bc46378feb",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-554e71947314",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-5556ac070c42",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-584e1551a07f",
+      "decision": "reject",
+      "reason": "verify-explanation-conflict"
+    },
+    {
+      "target": "draft",
+      "id": "d-5b9f7f0a7ffe",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-5bbb6dded3f2",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-5e3b0bce1d49",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-5e830ca20f83",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-5f44e867b283",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-5ff81ef99eb6",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-64956cd1eeb7",
+      "decision": "approve",
+      "reason": "checked-held-ok"
+    },
+    {
+      "target": "draft",
+      "id": "d-64cfeefeccb1",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-664aab15d57c",
+      "decision": "reject",
+      "reason": "verify-overclaim"
+    },
+    {
+      "target": "draft",
+      "id": "d-6791ddf2db15",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-6828ba919e90",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-6a85065b0539",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-6cb7d0b46743",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-6d99dfbdbf36",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-6f85187b66f9",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-6f96ec9d771f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-6f96faebb59b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7218fdef168a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7390b4626cc1",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-744e7c153c2b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7655db4e1dda",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-766573cc6adf",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-76f514e5ed6e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-76fe546ac644",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-77476b35d5ce",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-79012f2e54ae",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7c83d0d954d6",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7d20a5b0dd8f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7d433a799d32",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7eabfc001d6c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-7ff09502e686",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-8058a41620d6",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-805ff93ee7ad",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-80e85b8c07ce",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-858a8a6783f1",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-88c3849a00ef",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-897c6a21ae8e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-89da1597be3d",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-8a42945393bf",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-8aca0582ea23",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-8b668cafd622",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-8d36922b7289",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-8e2e6f2941eb",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-91e8fabe8c96",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9251bc733f9b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9331db795b47",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-9359c2c87f09",
+      "decision": "reject",
+      "reason": "verify-overclaim"
+    },
+    {
+      "target": "draft",
+      "id": "d-938a9a32703b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-97c96ff7c5ae",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-97f175390ef3",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-98c95d862226",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-99b0bf5cb5c4",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9a071a1325c6",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-9a57230fe1b7",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9a7e1d70c4ce",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9ac57659baaa",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9b9ee4bb8249",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9c916a65d880",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9d898672c25e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-9ebe772666a7",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a077ed5b8f62",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-a0935d9f39ef",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a0db1096c3b8",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a0e84e012b77",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a10396f95bf0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a15efe447381",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a21af0fac9c0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a2b1259e5326",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a35571b6bd3c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a37a48648666",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a4cf8f595ec4",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a5853f32602a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a5d0dc143bac",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a872b8ae9e35",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-a8c8b2beb1fa",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ab2320220189",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ac9d0f396816",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ae18d9cf28a7",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-aef32d038eb5",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-aef6b4524cd9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-afa30e6867ae",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-b1fdc82399f8",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b461fb64444b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b468c1838fa1",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b46eba49e7e9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b601f838d374",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b603592c1293",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b6b9365efa59",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-b6ca61f6682f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ba3ba7eccfde",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-bb9a2f39a31b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-bc0530a40737",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-bc8cc1fcc0f8",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c0a7e5df84b5",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c0d6abbcf5c2",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c26e1398172c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c33551449904",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c37df6ccf6b5",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c846f7b761b2",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-c9b5fef23ad6",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-cc77a0c9e7c9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ccf5694634c7",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-cd1bd88ae59a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-cd55a832f87a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-cec0f8b2d448",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d0891a2819a2",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d11952f836a7",
+      "decision": "reject",
+      "reason": "verify-overclaim"
+    },
+    {
+      "target": "draft",
+      "id": "d-d1e88467cb7f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d20117426a5c",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d395e6116fb4",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d4fe0848da62",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d57f3846fc59",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d58b4dc02303",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d899a67e8721",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-d95105a5704a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-dbd13f957d65",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-dcabcd107973",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-dd16d8e90e57",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ddf883683c1e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-dea366f21bc0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e00d158b250f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e03e8c9c81ad",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e14ae591ae1f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e1e4698723a9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e25ec53bcd5f",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e2e0b004c3e3",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e32e3e51c857",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e35cb1f3bedb",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e41f4d7658f9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-e8756b5ec1fc",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ea3916e1942a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-eb4b12a9d401",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ebeadcb1931e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ee0bcf49e5d5",
+      "decision": "reject",
+      "reason": "verify-overclaim"
+    },
+    {
+      "target": "draft",
+      "id": "d-ee46ec769668",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-eeebe0e0ed6a",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ef29bf6d3104",
+      "decision": "reject",
+      "reason": "verify-undetermined"
+    },
+    {
+      "target": "draft",
+      "id": "d-f122e27b202e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f1324d8ffabe",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f29eaa87f3e0",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f2eb8e4e6335",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-f3203493fb06",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f3c59a786b6c",
+      "decision": "reject",
+      "reason": "verify-overclaim"
+    },
+    {
+      "target": "draft",
+      "id": "d-f47f3600172e",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f4f45aba63c9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f51323d71ed9",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f7b48d7e3536",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-f7ef21581707",
+      "decision": "reject",
+      "reason": "not-in-exam-format"
+    },
+    {
+      "target": "draft",
+      "id": "d-fa458b7811c5",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-fa7a566eda16",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-fb3c9277d64d",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-fd4955a91e0b",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ff019063e600",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    },
+    {
+      "target": "draft",
+      "id": "d-ffe7d0efe1af",
+      "decision": "approve",
+      "reason": "owner-bulk-approve"
+    }
+  ]
+}

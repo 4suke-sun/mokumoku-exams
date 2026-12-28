@@ -6,6 +6,7 @@ import { useEffect, useId, useState } from "react";
 import { formatCheckedDate } from "@/components/exam-info.tsx";
 import { Notice } from "@/components/notice.tsx";
 import { domainColorClasses } from "@/lib/domain-color.ts";
+import type { Successor } from "@/lib/exam-data.ts";
 import { fetchBookmarks, fetchReview } from "@/lib/history/client.ts";
 import { isExamEnded } from "@/lib/last-exam-date.ts";
 import { changePrefs } from "@/lib/prefs-client.ts";
@@ -63,6 +64,8 @@ const DIFFICULTIES: { id: Difficulty; name: string; tone: string }[] = [
 type Props = {
   exam: PublishedExam;
   pool: PoolItem[];
+  /** 公開中の後継の資格。受験が終わったお知らせに案内を足す。ないときは null */
+  successor?: Successor | null;
   /** カリキュラムの単元の数。カリキュラムがなく、学習モードを使えないときは null */
   studyUnits?: number | null;
   /** 要約カードの枚数。要約カードがない資格では null(入口を出さない) */
@@ -113,6 +116,7 @@ const MODE_NAMES: Record<SettingsMode, string> = { normal: "通常出題", revie
 export function ModeSelect({
   exam,
   pool,
+  successor = null,
   studyUnits = null,
   summaryCount = null,
   notebookCount = null,
@@ -405,6 +409,14 @@ export function ModeSelect({
             {isExamEnded(exam.info.lastExamDate)
               ? `この版(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}で受験が終わりました。問題とこれまでの記録は、引き続き使えます。`
               : `この版(${exam.edition ?? exam.examCode})の試験は、${formatCheckedDate(exam.info.lastExamDate)}まで受験できます。それ以降は新しい版に切り替わります。`}
+            {successor && isExamEnded(exam.info.lastExamDate) ? (
+              <>
+                <Link href={`/exams/${successor.examCode}`} className="text-primary underline">
+                  新しい版({successor.label})の問題
+                </Link>
+                もあります。
+              </>
+            ) : null}
           </Notice>
         ) : null}
         <div className="flex flex-wrap gap-4 pt-1 text-sm">

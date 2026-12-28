@@ -29,6 +29,15 @@ export function findPublishedExam(code: string): PublishedExam | undefined {
   return listPublishedExams().find((exam) => exam.examCode === code);
 }
 
+/** 画面で案内する後継の資格。`label` は、コードからベンダーの略称を除いた名前(例: `DVA-C03`) */
+export type Successor = { examCode: string; label: string };
+
+/** 後継の資格(資格マスタの `successorCode`)。指定がないとき、後継が公開中でないときは、案内しないので null */
+export function findSuccessor(exam: PublishedExam, all: readonly Exam[] = exams): Successor | null {
+  const next = all.find((e) => e.examCode === exam.successorCode && e.status === "published");
+  return next ? { examCode: next.examCode, label: next.examCode.replace(/^[^-]+-/, "") } : null;
+}
+
 /** 公開中の資格の問題を読む。ファイル名は `questions.<資格コードの英小文字>.json`。 */
 export async function loadQuestions(exam: PublishedExam): Promise<Question[]> {
   const file = (await import(`../../../../data/questions.${exam.examCode.toLowerCase()}.json`)) as {

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ModeSelect } from "@/components/mode-select.tsx";
 import { loadCodeDrill, visibleProblems } from "@/lib/code-drill-data.ts";
 import { loadCurriculum } from "@/lib/curriculum-data.ts";
-import { findPublishedExam, listPublishedExams, loadQuestions } from "@/lib/exam-data.ts";
+import { findPublishedExam, findSuccessor, listPublishedExams, loadQuestions } from "@/lib/exam-data.ts";
 import { loadNotebook, visibleEntries } from "@/lib/notebook-data.ts";
 import { loadSummaryCards } from "@/lib/summary-data.ts";
 
@@ -37,6 +37,7 @@ export default async function ExamPage({ params }: Props) {
   return (
     <ModeSelect
       exam={exam}
+      successor={findSuccessor(exam)}
       // 選択に必要な情報だけを渡す(問題の本文や正解は、出題画面で読み込む)
       pool={questions.map((q) => ({
         questionId: q.questionId,

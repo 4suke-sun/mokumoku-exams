@@ -45,6 +45,7 @@
       "officialQuestionCount": 5,     // 本番モードの出題数(選択式のすべての問題から、ランダムにこの数を選ぶ。自由記述は出題しない)
       "officialTimeMinutes": 10,      // 本番モードの制限時間(分)。過ぎると、そこまでの回答で採点する
       "beta": true,                   // 任意(公開中だけ)。ベータ試験の期間中の資格だけが持つ。本番の値はベータ試験のもので、一覧のカードに「(ベータ)」を添える
+      "successorCode": "EX-SM2-XX",   // 任意(公開中だけ)。後継の資格(新しい版の試験)のコード。資格マスタにある、ほかの資格を指す(下の「後継の資格」)
       "domains": [
         { "code": "domain1", "name": "基礎の用語", "weight": 0.6 },
         { "code": "domain2", "name": "考え方", "weight": 0.4 }
@@ -105,6 +106,15 @@
   - 端末(localStorage): ページを開いたときに、旧コードのキーの記録を新しいコードのキーへ、1 回だけ移します。
   - アカウント(DynamoDB): `scripts/migrate-exam-codes.ts` で移します(既定は件数の確認だけ。`--apply` で実行)。
     旧コードの SK の項目を、新しいコードの SK の項目に写し(項目の中の `examCode` も新しくします)、旧い項目を消します。何度実行しても同じ結果になります。
+
+### 後継の資格
+
+試験の新しい版を、別の試験コードの資格として足したときは、以前の版の資格の `successorCode` に、新しい版の試験コードを書きます。
+後継の資格が公開中のときだけ、出題を選ぶ画面の「受験が終わりました」のお知らせに、後継の出題を選ぶ画面へのリンクを出します。
+後継が近日公開のとき、`successorCode` を持たないとき、受験できる期間(`info.lastExamDate` の当日まで)は、出しません。`info.lastExamDate` を持たない資格にも、出しません。
+資格マスタにないコードと、自分自身のコードは、書けません。
+
+### 資格の状態
 
 - **公開中**(`published`)の資格は、上の項目がすべて必要です(`idPrefix` を含みます)。問題データのファイルも必要です。
 - **近日公開**(`coming-soon`)の資格は、`examCode`・`vendor`・`name`・`shortName` と、任意の `level`・`abbr`・`note` を持ちます。
@@ -205,6 +215,7 @@
 | --- | --- | --- |
 | `docs.aws.amazon.com` | AWS の公式ドキュメント | AWS |
 | `aws.amazon.com` | AWS の公式サイト | AWS |
+| `kiro.dev` | Kiro の公式サイト(AWS が提供する開発ツールの公式ドキュメント) | AWS |
 | `www.nist.gov` | NIST の公式サイト | AWS |
 | `docs.databricks.com` | Databricks の公式ドキュメント | Databricks |
 | `www.databricks.com` | Databricks の公式サイト | Databricks |
@@ -258,7 +269,7 @@ U3. 公開の問題の数(規則 16)は、非公開の問題を数えない。
 
 **資格マスタ**
 
-18. `examCode` は重複しない。
+18. `examCode` は重複しない。`successorCode` は、資格マスタにある、ほかの資格の `examCode` を指す。
 19. 合格点は満点以下。分野のコードは重複せず、重みの合計は 1(許容誤差 0.005)。
 
 **本文**
