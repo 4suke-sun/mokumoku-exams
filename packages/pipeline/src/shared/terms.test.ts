@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
@@ -6,9 +6,14 @@ import { requestStyleGuides } from "../draft/guides.ts";
 import { evaluateStyle, STYLE_RULES, STYLE_VERSION } from "../draft/style.ts";
 import { choiceDraft } from "../draft/test-helpers.ts";
 import { withTerms } from "../judge/criteria.ts";
+import { vendorOf } from "../scorecard/profiles.ts";
+import { scopeListsOf } from "./scope.ts";
 import {
+  abbreviationsIn,
   findAvoidTerms,
   findUnexpandedAbbreviations,
+  findUnlistedAbbreviations,
+  isListedAbbreviation,
   parseTerms,
   readTerms,
   TermsError,
@@ -17,6 +22,18 @@ import {
 } from "./terms.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
+
+interface PublishedQuestion {
+  questionId: string;
+  questionText: string;
+  choices?: { key: string; text: string; explanation?: string }[];
+  explanation?: string;
+  supplement?: string;
+}
+interface PublishedFile {
+  examCode: string;
+  questions: PublishedQuestion[];
+}
 
 const DOC = `# 辞書
 
@@ -38,6 +55,12 @@ const DOC = `# 辞書
 | 略語 |
 | --- |
 | EC2 |
+
+## 略語ではない大文字の語
+
+| 語 | 種類 |
+| --- | --- |
+| SELECT、INSERT | 命令 |
 `;
 
 const terms = parseTerms("X", DOC);
@@ -49,11 +72,12 @@ describe("parseTerms", () => {
     expect(terms.entries[1]?.avoid).toEqual(["古い版", "より古い版"]);
     expect(terms.pairs).toEqual([{ abbr: "SQS", full: "Amazon Simple Queue Service" }]);
     expect(terms.noExpand).toEqual(["EC2"]);
+    expect(terms.notAbbreviations).toEqual(["SELECT", "INSERT"]);
   });
 
   it("表のない節_空として扱う", () => {
     const empty = parseTerms("X", "# 辞書\n\n## 使う訳語と使わない訳語\n\n説明だけ。\n");
-    expect(empty).toEqual({ vendor: "X", entries: [], pairs: [], noExpand: [] });
+    expect(empty).toEqual({ vendor: "X", entries: [], pairs: [], noExpand: [], notAbbreviations: [] });
   });
 
   it("形の違う行_場所だけを示す TermsError にする", () => {
@@ -123,6 +147,113 @@ describe("findUnexpandedAbbreviations", () => {
   });
 });
 
+describe("findUnexpandedAbbreviations の括弧の順とコード", () => {
+  const order = (...texts: string[]) => texts.map((text, i) => ({ path: `p${i}`, text }));
+
+  it("正式名称のあとの括弧に略語がある_補ったものとみなす", () => {
+    expect(findUnexpandedAbbreviations(order("Amazon Simple Queue Service(SQS)を使います。"), terms)).toEqual([]);
+    expect(findUnexpandedAbbreviations(order("Amazon Simple Queue Service (SQS) を使います。"), terms)).toEqual([]);
+  });
+
+  it("括弧の中に略語のほかの語もある_補ったものとみなさない", () => {
+    expect(findUnexpandedAbbreviations(order("キュー(SQS など)を使います。"), terms)).toEqual(["p0"]);
+  });
+
+  it("コードの中の略語_数えない", () => {
+    expect(findUnexpandedAbbreviations(order("`SQS` を指定します。"), terms)).toEqual([]);
+  });
+
+  it("接頭辞つきの項目_接頭辞のない同じ綴りの語は止めない", () => {
+    const ram = parseTerms("X", DOC.replace("| SQS | Amazon Simple Queue Service |", "| AWS RAM | 正式名称 |"));
+    expect(findUnexpandedAbbreviations(order("RAM の容量を増やします。"), ram)).toEqual([]);
+    expect(findUnexpandedAbbreviations(order("AWS RAM で共有します。"), ram)).toEqual(["p0"]);
+    expect(findUnexpandedAbbreviations(order("AWS RAM(正式名称)で共有します。"), ram)).toEqual([]);
+  });
+});
+
+describe("findUnlistedAbbreviations", () => {
+  const order = (...texts: string[]) => texts.map((text, i) => ({ path: `p${i}`, text }));
+
+  it("辞書にない略語が説明なしで出る_最初の場所と語を返す", () => {
+    expect(findUnlistedAbbreviations(order("Amazon XYZ を使います。", "XYZ と QRS です。"), terms)).toEqual([
+      { path: "p0", word: "XYZ" },
+      { path: "p1", word: "QRS" },
+    ]);
+  });
+
+  it("辞書にない略語に括弧の説明がある_どちらの順でも止めない", () => {
+    expect(findUnlistedAbbreviations(order("XYZ(正式名称)を使います。", "XYZ です。"), terms)).toEqual([]);
+    expect(findUnlistedAbbreviations(order("正式名称(XYZ)を使います。"), terms)).toEqual([]);
+  });
+
+  it("どれかの表にある語・コードの中の語・略語ではない名前_止めない", () => {
+    expect(findUnlistedAbbreviations(order("EC2 と SELECT と SQS と `XYZ` と DynamoDB です。"), terms)).toEqual([]);
+  });
+
+  it("辞書にない略語を含む下書き_abbr-unlisted で止まる", () => {
+    const bad = choiceDraft({ questionText: "Amazon XYZ を使うとき、正しいものはどれですか。" });
+    expect(evaluateStyle(bad, undefined, { terms }).blockers).toContainEqual({
+      rule: "abbr-unlisted",
+      severity: "block",
+      path: "questionText",
+    });
+  });
+});
+
+describe("試験ガイドのサービス名と辞書", () => {
+  const ledgerDir = resolve(repoRoot, "packages/pipeline/ledger");
+
+  it("対象サービスの名前に出る略語_すべて辞書のどれかの表にある", () => {
+    const missing = readdirSync(ledgerDir)
+      .filter((file) => file.endsWith(".json"))
+      .flatMap((file) => {
+        const { examCode, guide } = JSON.parse(readFileSync(join(ledgerDir, file), "utf8"));
+        const dictionary = readTerms(repoRoot, vendorOf(examCode));
+        return scopeListsOf(guide).inScope.flatMap((service) =>
+          abbreviationsIn(service)
+            .filter((word) => dictionary === null || !isListedAbbreviation(word, dictionary))
+            .map((word) => `${examCode}: ${word}(${service})`),
+        );
+      });
+    expect(missing).toEqual([]);
+  });
+});
+
+describe("公開中の問題の略語", () => {
+  const dataDir = resolve(repoRoot, "data");
+  /** 1 問の中を読む順(作問の取り込みの規則と同じ) */
+  const readingOrder = (q: PublishedQuestion) => [
+    { path: "questionText", text: q.questionText },
+    ...(q.choices ?? []).map((c) => ({ path: `choices.${c.key}.text`, text: c.text })),
+    { path: "explanation", text: q.explanation ?? "" },
+    ...(q.choices ?? []).map((c) => ({ path: `choices.${c.key}.explanation`, text: c.explanation ?? "" })),
+    { path: "supplement", text: q.supplement ?? "" },
+  ];
+  const published = readdirSync(dataDir)
+    .filter((file) => /^questions\..+\.json$/.test(file))
+    .map((file) => JSON.parse(readFileSync(join(dataDir, file), "utf8")) as PublishedFile)
+    .flatMap(({ examCode, questions }) => {
+      const dictionary = readTerms(repoRoot, vendorOf(examCode));
+      return dictionary === null ? [] : [{ examCode, questions, dictionary }];
+    });
+
+  it("辞書のあるベンダーの資格_問題を読めている", () => {
+    expect(published.length).toBeGreaterThan(0);
+    for (const { questions } of published) expect(questions.length).toBeGreaterThan(0);
+  });
+
+  it.each(published)(
+    "$examCode の全問_初出の略語に正式名称があり_辞書にない略語がない",
+    ({ questions, dictionary }) => {
+      const problems = questions.flatMap((q) => [
+        ...findUnexpandedAbbreviations(readingOrder(q), dictionary).map((path) => `${q.questionId}:${path}`),
+        ...findUnlistedAbbreviations(readingOrder(q), dictionary).map((f) => `${q.questionId}:${f.path}:${f.word}`),
+      ]);
+      expect(problems).toEqual([]);
+    },
+  );
+});
+
 describe("判定の基準への足し込み", () => {
   const base = { path: "docs/exam-style/x.md", text: "## 判定の基準\n\n本文。", hash: "h" };
 
@@ -184,9 +315,11 @@ describe("取り込みの検査と規則の表", () => {
     expect(evaluateStyle(d, undefined, { terms }).blockers.map((f) => f.rule)).not.toContain("abbr-first-use");
   });
 
-  it("規則の集合を変えた_STYLE_VERSION を上げた(5)", () => {
-    expect(STYLE_VERSION).toBe(5);
-    expect(STYLE_RULES.map((r) => r.name)).toEqual(expect.arrayContaining(["avoid-term", "abbr-first-use"]));
+  it("規則の集合を変えた_STYLE_VERSION を上げた(6)", () => {
+    expect(STYLE_VERSION).toBe(6);
+    expect(STYLE_RULES.map((r) => r.name)).toEqual(
+      expect.arrayContaining(["avoid-term", "abbr-first-use", "abbr-unlisted"]),
+    );
   });
 });
 

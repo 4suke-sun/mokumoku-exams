@@ -5,7 +5,7 @@ import { PathsError } from "./errors.ts";
 /**
  * 用語の辞書。ベンダーごとの文書(`docs/exam-style/<ベンダー>-terms.md`)の表を読む。
  * 作問役・書き直し役は、この文書を指針(`styleGuides`)として読み、判定の基準には使う語・使わない語の対を足し、
- * 取り込みの検査(`avoid-term`・`abbr-first-use`)が同じ表を使う。表が定義元で、ほかの場所に写さない。
+ * 取り込みの検査(`avoid-term`・`abbr-first-use`・`abbr-unlisted`)が同じ表を使う。表が定義元で、ほかの場所に写さない。
  */
 
 export interface AvoidEntry {
@@ -29,8 +29,10 @@ export interface Terms {
   entries: AvoidEntry[];
   /** 初出で、「略語(正式名称)」の形にする略語 */
   pairs: AbbreviationPair[];
-  /** よく使われるので、補わない略語(検査しない。依頼で作問役に伝える) */
+  /** よく使われるので、補わない略語 */
   noExpand: string[];
+  /** 略語ではない、大文字の語(命令、状態の名前など) */
+  notAbbreviations: string[];
 }
 
 /** 辞書の誤り。場所(見出しと行の番号)だけを持つ */
@@ -47,9 +49,11 @@ const HEADINGS = {
   entries: "使う訳語と使わない訳語",
   pairs: "略語と正式名称",
   noExpand: "補わない略語",
+  notAbbreviations: "略語ではない大文字の語",
 } as const;
 
-const ABBR = /^[A-Za-z][A-Za-z0-9-]*$/;
+/** 略語。同じ綴りの別の語があるものは、「AWS RAM」のように接頭辞を付けて書く */
+const ABBR = /^(?:(?:AWS|Amazon) )?[A-Za-z][A-Za-z0-9-]*$/;
 const SEPARATOR = "、";
 
 const split = (cell: string): string[] =>
@@ -105,19 +109,24 @@ export function parseTerms(vendor: string, text: string): Terms {
     if (!ABBR.test(abbr) || full === "" || /[()（）]/.test(full)) problems.push(`${HEADINGS.pairs}:${row.line}`);
     else pairs.push({ abbr, full });
   }
-  const noExpand: string[] = [];
-  for (const row of tableRows(lines, HEADINGS.noExpand) ?? []) {
-    const abbr = row.cells[0] ?? "";
-    if (!ABBR.test(abbr)) problems.push(`${HEADINGS.noExpand}:${row.line}`);
-    else noExpand.push(abbr);
-  }
+  // 1 行に、読点で区切って複数の語を書ける
+  const words = (heading: string): string[] =>
+    (tableRows(lines, heading) ?? []).flatMap((row) => {
+      const list = split(row.cells[0] ?? "");
+      if (list.length > 0 && list.every((w) => ABBR.test(w))) return list;
+      problems.push(`${heading}:${row.line}`);
+      return [];
+    });
+  const noExpand = words(HEADINGS.noExpand);
+  const notAbbreviations = words(HEADINGS.notAbbreviations);
   const seen = new Set<string>();
-  for (const abbr of [...pairs.map((p) => p.abbr), ...noExpand]) {
-    if (seen.has(abbr)) problems.push(`略語の重複:${HEADINGS.pairs}・${HEADINGS.noExpand}`);
+  for (const abbr of [...pairs.map((p) => p.abbr), ...noExpand, ...notAbbreviations]) {
+    if (seen.has(abbr))
+      problems.push(`略語の重複:${HEADINGS.pairs}・${HEADINGS.noExpand}・${HEADINGS.notAbbreviations}`);
     seen.add(abbr);
   }
   if (problems.length > 0) throw new TermsError([...new Set(problems)]);
-  return { vendor, entries, pairs, noExpand };
+  return { vendor, entries, pairs, noExpand, notAbbreviations };
 }
 
 /** ベンダーの辞書を読む。文書がなければ null(辞書のないベンダーは、検査も受け渡しもしない) */
@@ -147,26 +156,80 @@ export function findAvoidTerms(text: string, terms: Terms): string[] {
 
 const escapeRegex = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
+/** コード(`` ` `` で囲んだ部分と、``` の囲み)を空白に置き換えて除く。長さを変えない */
+const maskCode = (text: string): string => text.replace(/```[\s\S]*?```|`[^`\n]*`/g, (code) => " ".repeat(code.length));
+
+/** 語の最初の出現の位置。前後が英数字・`_`・ハイフンにつながるものは数えない。なければ -1 */
+function firstUse(text: string, word: string): number {
+  return text.search(new RegExp(`(?<![A-Za-z0-9_-])${escapeRegex(word)}(?![A-Za-z0-9_-])`));
+}
+
+/** 位置の語が、「正式名称(略語)」のように、語に続く括弧の中に単独で書かれているか */
+function introducedInParentheses(text: string, at: number, word: string): boolean {
+  return /[^\s(（、。] ?[(（]$/.test(text.slice(0, at)) && /^[)）]/.test(text.slice(at + word.length));
+}
+
 /**
- * 読む順に並べた文章の中で、略語の最初の出現に、正式名称が括弧で続いていないものの場所。
- * 括弧は半角か全角で、略語との間に空白を置かない。略語は、前後が英数字かハイフンにつながらないものだけを数える。
+ * 読む順に並べた文章の中で、辞書の略語の最初の出現に、正式名称が付いていないものの場所。
+ * 「略語(正式名称)」(括弧は半角か全角で、略語との間に空白を置かない)か、語に続く括弧の中の略語を、補ったものとみなす。
  */
 export function findUnexpandedAbbreviations(
   ordered: readonly { path: string; text: string }[],
   terms: Terms,
 ): string[] {
   const paths: string[] = [];
-  for (const pair of terms.pairs) {
-    const token = new RegExp(`(?<![A-Za-z0-9-])${escapeRegex(pair.abbr)}(?![A-Za-z0-9-])`);
-    const expanded = new RegExp(`^[(（]${escapeRegex(pair.full)}[)）]`);
-    for (const { path, text } of ordered) {
-      const match = token.exec(text);
-      if (match === null) continue;
-      if (!expanded.test(text.slice(match.index + pair.abbr.length))) paths.push(path);
+  const masked = ordered.map(({ path, text }) => ({ path, text: maskCode(text) }));
+  for (const { abbr, full } of terms.pairs) {
+    const expanded = new RegExp(`^[(（]${escapeRegex(full)}[)）]`);
+    for (const { path, text } of masked) {
+      const at = firstUse(text, abbr);
+      if (at < 0) continue;
+      if (!expanded.test(text.slice(at + abbr.length)) && !introducedInParentheses(text, at, abbr)) paths.push(path);
       break;
     }
   }
   return paths;
+}
+
+/** 略語らしい語: 大文字を 2 つ以上含み、小文字は 1 つまで(「MWAA」「IaC」「EC2」)。「DynamoDB」のような名前は含まない */
+const ABBR_LIKE = /(?<![A-Za-z0-9_-])[A-Z][A-Za-z0-9]+(?![A-Za-z0-9_-])/g;
+const isAbbreviationLike = (word: string): boolean =>
+  (word.match(/[A-Z]/g) ?? []).length >= 2 && (word.match(/[a-z]/g) ?? []).length <= 1;
+
+/** 文章に出る、略語らしい語(重複なし)。コードの中は見ない */
+export function abbreviationsIn(text: string): string[] {
+  return [...new Set((maskCode(text).match(ABBR_LIKE) ?? []).filter(isAbbreviationLike))];
+}
+
+/** 語が、辞書のどれかの表にあるか。複数形の `s` と、「AWS RAM」のような項目の接頭辞は、除いて比べる */
+export function isListedAbbreviation(word: string, terms: Terms): boolean {
+  const listed = [...terms.pairs.map((p) => p.abbr), ...terms.noExpand, ...terms.notAbbreviations];
+  const names = word.endsWith("s") ? [word, word.slice(0, -1)] : [word];
+  return names.some((name) => listed.some((entry) => entry === name || entry.endsWith(` ${name}`)));
+}
+
+/**
+ * 読む順に並べた文章の中で、辞書のどの表にもなく、最初の出現に括弧の説明もない略語。
+ * 説明があるとみなすのは、「略語(…)」と「…(略語)」のどちらか。
+ */
+export function findUnlistedAbbreviations(
+  ordered: readonly { path: string; text: string }[],
+  terms: Terms,
+): { path: string; word: string }[] {
+  const found: { path: string; word: string }[] = [];
+  const seen = new Set<string>();
+  for (const { path, text } of ordered) {
+    for (const word of abbreviationsIn(text)) {
+      if (seen.has(word)) continue;
+      seen.add(word);
+      if (isListedAbbreviation(word, terms)) continue;
+      const masked = maskCode(text);
+      const at = firstUse(masked, word);
+      if (/^[(（]/.test(masked.slice(at + word.length)) || introducedInParentheses(masked, at, word)) continue;
+      found.push({ path, word });
+    }
+  }
+  return found;
 }
 
 /** 判定の基準に足す、使う語と使わない語の対(略語は、取り込みの検査が決定的に止めるので、基準には載せない) */

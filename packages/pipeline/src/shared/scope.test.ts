@@ -81,3 +81,17 @@ describe("台帳の記録から一覧を取る", () => {
     expect(hasScopeLists(scopeListsOf({ excludedServices: ["Amazon Kinesis"] }))).toBe(true);
   });
 });
+
+describe("略語に補った正式名称", () => {
+  const lists = { inScope: ["Amazon S3"], outOfScope: [] };
+
+  it("一覧にない正式名称が略語の括弧の中にある_一覧にない名前に数えない", () => {
+    const stem = "MWAA(Amazon Managed Workflows for Apache Airflow)の環境";
+    expect(scopeFindings({ stem, choices: [], correct: [] }, lists).unlisted).toBeNull();
+  });
+
+  it("一覧にない名前が括弧の外にある_見つける", () => {
+    const stem = "Amazon Managed Workflows の環境";
+    expect(scopeFindings({ stem, choices: [], correct: [] }, lists).unlisted).toBe("questionText");
+  });
+});

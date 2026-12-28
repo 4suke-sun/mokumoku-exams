@@ -1,6 +1,6 @@
 # Databricks の用語の辞書
 
-Databricks の問題の、訳語と略語の書き方の決まりです。作問役と書き直し役が指針として読み、判定の基準(使う語と使わない語の対)と、取り込みの検査(`avoid-term`・`abbr-first-use`。[作問のスタイルガイド](../question-style.md))が同じ表を使います。表が定義元で、ほかの場所に写しません。
+Databricks の問題の、訳語と略語の書き方の決まりです。作問役と書き直し役が指針として読み、判定の基準(使う語と使わない語の対)と、取り込みの検査(`avoid-term`・`abbr-first-use`・`abbr-unlisted`。[作問のスタイルガイド](../question-style.md))が同じ表を使います。表が定義元で、ほかの場所に写しません。
 表の形が決まっています(`packages/pipeline/src/shared/terms.ts`)。形が違うと、取り込みが「用語の辞書の誤り」で止まります。
 
 使う語は、公式の日本語のドキュメントの訳語です。使わない語は、その別の訳です。対象外の語は、使わない語を含むが、別の意味の語で、検査の前に除きます。「条件」の列は、人が読む注記です。取り込みの規則は、条件を見ずに、使わない語を場所によらず止めます。判定の基準には、注記として載ります。
@@ -32,16 +32,37 @@ Databricks の問題の、訳語と略語の書き方の決まりです。作問
 
 ## 略語と正式名称
 
-次の略語は、1 問の中の最初の出現に、「略語(正式名称)」の形で正式名称を補います(半角の括弧で、略語との間に空白を置きません)。2 回目以降は補いません。
+サービス名などの略語は、1 問の中の最初の出現に、「略語(正式名称)」の形で正式名称を補います(半角の括弧で、略語との間に空白を置きません)。2 回目以降は補いません。
+補う略語は、次の表に置きます。資格の試験ガイドの対象サービスの名前に出る略語は、この表か「補わない略語」の表に必ず載せます(テストが確かめます)。
+どの表にもない略語を、説明なしで使った下書きは、取り込みの規則 `abbr-unlisted` が止めます。
 
 | 略語 | 正式名称 |
 | --- | --- |
+| ABAC | 属性ベースのアクセス制御 |
+| ABFS | Azure Blob File System |
 | AQE | 適応型クエリ実行 |
+| CDC | 変更データキャプチャ |
+| CTAS | CREATE TABLE AS SELECT |
+| ETL | 抽出、変換、ロード |
+| LTS | 長期サポート |
+| RDD | Resilient Distributed Dataset |
+| UC | Unity Catalog |
+| UDF | ユーザー定義関数 |
 
 ## 補わない略語
 
-よく使われるので、正式名称を補わない略語です。
+よく使われるので、正式名称を補わない略語です。1 行に、読点で区切って並べます。
 
-| 略語 |
-| --- |
-| GA |
+| 略語 | 種類 |
+| --- | --- |
+| AI、ML、API、CLI、SDK、ID、SQL、MySQL、ANSI、UI、URL、URI、VPN、CI、CD、CSV、JSON、XML、HTTP、HTTPS、AWS、S3、R2、GCS、GA | 一般の IT 用語 |
+| KB、MB、GB、TB | 単位 |
+
+## 略語ではない大文字の語
+
+略語ではないので、補わない語です。命令と設定の値は、新しく書くときはコードで書きます。
+
+| 語 | 種類 |
+| --- | --- |
+| SELECT、INSERT、UPDATE、DELETE、MERGE、CREATE、ALTER、TABLE、VIEW、COPY、INTO、REFRESH、OPTIMIZE、ZORDER、VACUUM、ANALYZE、FROM、BY、AS、IS、NOT、NULL、AND、WHEN、MATCHED、CHECK、FULL、SOURCE | 命令と構文 |
+| BROWSE、MANAGE、MODIFY、USE、OWNER、CAN | 権限の名前 |
