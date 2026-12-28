@@ -35,6 +35,7 @@ import {
 } from "./lib/deploy-plan.ts";
 import { type DeployTarget, deployEnv, distributionDomain, envFileName, stagingProblems } from "./lib/deploy-target.ts";
 import { git } from "./lib/git-check.ts";
+import { installedDepsProblem } from "./lib/installed-deps.ts";
 import { mainRelationProblem } from "./lib/main-relation.ts";
 import { humanItemsAfterSmoke, parseSmokeTable } from "./lib/smoke-plan.ts";
 
@@ -120,6 +121,14 @@ function latestTag(): string {
   return latestVersionTag(versionTags());
 }
 
+/** 入っている依存が、ロックファイルと違うか。違えば、指定と違う版をビルドしてしまう */
+function dependencyProblem(): string | null {
+  return installedDepsProblem(readFileSync(`${root}package-lock.json`, "utf8"), (path) => {
+    const file = `${root}${path}/package.json`;
+    return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")).version ?? "") : null;
+  });
+}
+
 function prerequisites(): void {
   const errors = checkPrerequisites({
     version,
@@ -131,6 +140,9 @@ function prerequisites(): void {
     envTracked: (tryGit(["ls-files", ".env"]) ?? "") !== "",
     awsAuthorized: after ? true : awsAuthorized(),
   });
+  // デプロイのあとの確認(--after)は、ビルドしないので見ない
+  const dependencies = after ? null : dependencyProblem();
+  if (dependencies !== null) errors.push(dependencies);
   if (errors.length > 0) record("前提の確認", "fail", errors.join(" / "));
   record("前提の確認", "ok", "最新のタグのコミットで、変更がなく、.env がある");
 }
@@ -215,6 +227,8 @@ function branchPrerequisites(): string {
   else if (target === "staging")
     errors.push(...stagingProblems(readFileSync(`${root}.env`, "utf8"), readFileSync(`${root}${file}`, "utf8")));
   if ((tryGit(["ls-files", file]) ?? "") !== "") errors.push(`${file} が git に追跡されている`);
+  const dependencies = dependencyProblem();
+  if (dependencies !== null) errors.push(dependencies);
   if (errors.length === 0 && awsAuthorized() === false) errors.push("AWS の認証が使えない");
   if (errors.length > 0) record("前提の確認", "fail", errors.join(" / "));
   record("前提の確認", "ok", `${file} があり、未コミットの変更がない`);
