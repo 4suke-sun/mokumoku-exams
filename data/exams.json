@@ -231,12 +231,52 @@
     },
     {
       "examCode": "AWS-SAA-C03",
-      "status": "coming-soon",
+      "status": "published",
       "vendor": "AWS",
+      "edition": "C03",
       "name": "AWS Certified Solutions Architect - Associate",
       "shortName": "Solutions Architect - Associate",
       "level": "Associate",
-      "abbr": "SAA"
+      "abbr": "SAA",
+      "category": "Architect",
+      "passingScore": 720,
+      "totalScore": 1000,
+      "officialQuestionCount": 65,
+      "officialTimeMinutes": 130,
+      "domains": [
+        {
+          "code": "domain1",
+          "name": "セキュアなアーキテクチャの設計",
+          "weight": 0.3
+        },
+        {
+          "code": "domain2",
+          "name": "レジリエントなアーキテクチャの設計",
+          "weight": 0.26
+        },
+        {
+          "code": "domain3",
+          "name": "高パフォーマンスなアーキテクチャの設計",
+          "weight": 0.24
+        },
+        {
+          "code": "domain4",
+          "name": "コストを最適化したアーキテクチャの設計",
+          "weight": 0.2
+        }
+      ],
+      "info": {
+        "checkedAt": "2026-12-28",
+        "format": "択一選択式と複数選択式",
+        "languages": ["日本語", "英語"],
+        "fee": {
+          "amount": 150,
+          "currency": "USD"
+        },
+        "validityYears": 3,
+        "guideUrl": "https://docs.aws.amazon.com/aws-certification/latest/solutions-architect-associate-03/solutions-architect-associate-03.html"
+      },
+      "idPrefix": "SAA"
     },
     {
       "examCode": "AWS-SOA-C03",

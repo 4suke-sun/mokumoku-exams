@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "v0.101.0",
+      "date": "2026-12-28",
+      "title": "Solutions Architect - Associate の問題を公開しました",
+      "items": [
+        {
+          "type": "feat",
+          "text": "AWS Certified Solutions Architect - Associate(SAA-C03)を公開しました。問題は 211 問(単一選択 170 問、複数選択 41 問)で、4 つの分野から出題します。本番モードは、65 問・130 分です。"
+        },
+        {
+          "type": "dev",
+          "text": "Solutions Architect - Associate の書き方の指針、点数票の帯、判定の基準、出典の収集の計画を足しました。"
+        }
+      ],
+      "summary": ["SAA-C03 の問題を 211 問公開", "本番モードは 65 問・130 分"]
+    },
+    {
       "version": "v0.100.0",
       "date": "2026-12-28",
       "title": "Developer - Associate の新しい版(DVA-C03)の問題を公開しました",
