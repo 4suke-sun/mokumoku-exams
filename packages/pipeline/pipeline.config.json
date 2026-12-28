@@ -245,6 +245,217 @@
           }
         ]
       },
+      "AWS-DEA-C01": {
+        "targetTotal": 200,
+        "typeMix": { "single": 0.8, "multiple": 0.2, "free-text": 0 },
+        "services": { "minPerService": 2, "maxShare": 0.15, "minMultiServiceShare": 0.3 },
+        "focus": [
+          {
+            "id": "container-batch-processing",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/batch/", "https://docs.aws.amazon.com/AmazonECS/"],
+            "instruction": "コンテナで動かす大量のデータ処理の、実行の仕方や計算資源の選び方を問う。AWS Batch か Amazon ECS の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "container-image-management",
+            "domain": "domain1",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/AmazonECR/"],
+            "instruction": "データ処理のコンテナイメージの保管と整理を問う。Amazon ECR の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "spark-on-kubernetes",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/",
+              "https://docs.aws.amazon.com/eks/"
+            ],
+            "instruction": "既存の Kubernetes の環境で Spark の処理を動かす方法を問う。Amazon EKS か Amazon EMR の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "saas-data-ingestion",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/appflow/"],
+            "instruction": "SaaS のアプリケーションのデータを取り込む方法を問う。Amazon AppFlow の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "pipeline-cicd",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/codepipeline/",
+              "https://docs.aws.amazon.com/codebuild/",
+              "https://docs.aws.amazon.com/codedeploy/"
+            ],
+            "instruction": "データパイプラインのコードを継続して組み立て、展開する方法を問う。AWS CodePipeline、AWS CodeBuild、AWS CodeDeploy のうち 1 つ以上の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "serverless-pipeline-iac",
+            "domain": "domain1",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/serverless-application-model/",
+              "https://docs.aws.amazon.com/cdk/",
+              "https://docs.aws.amazon.com/AWSCloudFormation/"
+            ],
+            "instruction": "サーバーレスのデータパイプラインを、テンプレートかコードで定義して展開する方法を問う。AWS SAM か AWS CDK の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "lambda-shared-storage",
+            "domain": "domain1",
+            "difficulty": "hard",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/lambda/latest/dg/configuration-filesystem.html",
+              "https://docs.aws.amazon.com/lambda/latest/dg/configuration-ephemeral-storage.html",
+              "https://docs.aws.amazon.com/efs/"
+            ],
+            "instruction": "関数から使う保存領域の選び方と接続を問う。Amazon EFS の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "wide-column-store",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/keyspaces/"],
+            "instruction": "Cassandra 互換のデータストアの使いどころか容量の設定を問う。Amazon Keyspaces の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "document-store",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/documentdb/"],
+            "instruction": "ドキュメントのデータストアの使いどころか変更の取り出し方を問う。Amazon DocumentDB の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "graph-store",
+            "domain": "domain2",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/neptune/",
+              "https://docs.aws.amazon.com/amazondynamodb/",
+              "https://docs.aws.amazon.com/AmazonRDS/"
+            ],
+            "instruction": "関係をたどる問い合わせに向くデータストアの使いどころを問う。Amazon Neptune の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "in-memory-store",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/memorydb/"],
+            "instruction": "低い遅延のキーと値の読み書きか、メモリ上のベクトルの検索を問う。Amazon MemoryDB の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "file-transfer-tools",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/transfer/", "https://docs.aws.amazon.com/datasync/"],
+            "instruction": "外部かオンプレミスのファイルを、データレイクへ移す方法を問う。AWS Transfer Family か AWS DataSync の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "backup-regions",
+            "domain": "domain2",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/aws-backup/"],
+            "instruction": "データの保護とコピー先の管理を問う。AWS Backup の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "metrics-dashboard",
+            "domain": "domain3",
+            "difficulty": "easy",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/grafana/",
+              "https://docs.aws.amazon.com/AmazonCloudWatch/",
+              "https://docs.aws.amazon.com/quick/"
+            ],
+            "instruction": "パイプラインの監視のデータを可視化する方法を問う。Amazon Managed Grafana の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "analytics-cost-control",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "multiple",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/cost-management/",
+              "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html"
+            ],
+            "instruction": "分析の費用の把握と通知を問う。AWS Budgets か AWS Cost Explorer の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "notebook-data-preparation",
+            "domain": "domain3",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/sagemaker/", "https://docs.aws.amazon.com/databrew/"],
+            "instruction": "分析の前のデータの準備と確認の方法を問う。Amazon SageMaker の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "configuration-history",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": ["https://docs.aws.amazon.com/config/", "https://docs.aws.amazon.com/awscloudtrail/"],
+            "instruction": "アカウントの構成の変更を確かめる方法を問う。AWS Config の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "private-connectivity",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/vpc/",
+              "https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points.html"
+            ],
+            "instruction": "データの通信をインターネットに出さない接続の方法を問う。AWS PrivateLink の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          },
+          {
+            "id": "edge-protection",
+            "domain": "domain4",
+            "difficulty": "medium",
+            "kind": "single",
+            "count": 1,
+            "sourcePrefixes": [
+              "https://docs.aws.amazon.com/waf/",
+              "https://docs.aws.amazon.com/AmazonCloudFront/",
+              "https://docs.aws.amazon.com/Route53/"
+            ],
+            "instruction": "データを配る API や配信の入口を守る方法を問う。AWS WAF か Amazon CloudFront の名前を、設問文か選択肢にこの表記で書き、正答か誤答の決め手にする。状況に合うやり方を選ばせ、名前だけを問う形にしない。"
+          }
+        ]
+      },
       "AWS-SAA-C03": {
         "targetTotal": 200,
         "typeMix": { "single": 0.8, "multiple": 0.2, "free-text": 0 },
