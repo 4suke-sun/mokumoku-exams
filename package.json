@@ -23,6 +23,7 @@
     "mask": "node scripts/mask-output.ts",
     "metrics": "node scripts/metrics.ts",
     "agent-cost": "node scripts/agent-cost.ts",
+    "scan:public": "node scripts/scan-public.ts",
     "check:branch": "node scripts/check-branch.ts",
     "check:commit": "node scripts/check-commit-secrets.ts",
     "check:release-notes": "node scripts/check-release-notes.ts",
@@ -41,7 +42,7 @@
     "synth": "npm run synth -w @mokumoku-exams/infra"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
+    "@biomejs/biome": "2.6.12",
     "@mokumoku-exams/data-schema": "*",
     "@types/node": "22.20.8",
     "@vitest/coverage-v8": "5.1.2",

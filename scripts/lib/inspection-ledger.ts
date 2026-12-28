@@ -80,11 +80,13 @@ export function addEntries(ledger: Ledger, added: LedgerEntry[]): Ledger {
 
 /**
  * 差分の検査が済んでいて、読み直さなくてよいか。必要な種類の全部に、同じ基準での OK の記録があること。
- * 判定が WARN だった差分は、読み直す。
+ * 判定が WARN だった差分は、読み直す。`rules` が null なら、検査したときの基準を問わない。
  */
-export function isCovered(ledger: Ledger, patchId: string, kinds: Kind[], rules: string): boolean {
+export function isCovered(ledger: Ledger, patchId: string, kinds: Kind[], rules: string | null): boolean {
   return kinds.every((kind) =>
-    ledger.entries.some((e) => e.patchId === patchId && e.kind === kind && e.rules === rules && e.verdict === "OK"),
+    ledger.entries.some(
+      (e) => e.patchId === patchId && e.kind === kind && (rules === null || e.rules === rules) && e.verdict === "OK",
+    ),
   );
 }
 
