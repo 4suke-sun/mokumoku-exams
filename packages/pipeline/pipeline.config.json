@@ -107,6 +107,7 @@
           "maxShare": 0.15,
           "minMultiServiceShare": 0.3
         },
+        "typeMix": { "single": 0.8, "multiple": 0.2, "free-text": 0 },
         "focus": [
           {
             "id": "aurora-data-api",

@@ -2,6 +2,19 @@
   "examCode": "AWS-DVA-C03",
   "entries": [
     {
+      "draftId": "d-09825c97e1aa",
+      "factIds": [
+        "f-0d1873e6571c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "6b73d9c027a64316081928da8b8fafb506d7de0e8cdea9a3b597ba0b544c8dc1"
+        }
+      ]
+    },
+    {
       "draftId": "d-09ecbe0e3d45",
       "factIds": [
         "f-16b2ab0b626d"
@@ -11,6 +24,27 @@
           "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Embedded_Metric_Format.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "ce68bb106d856ca2c44781e60355f540ef0871f437f025716127cbd62fab36dc"
+        }
+      ]
+    },
+    {
+      "draftId": "d-09ffb16cb320",
+      "factIds": [
+        "f-0419edc9152f",
+        "f-40a612fab1c8",
+        "f-5672d96f1319",
+        "f-6167d1cfd88c"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "5087f33fb3360d28c948df412d03c5d9d7461b80a4fd88410dc31ceef5ec97fa"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-use-converse-api.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "3e99ad73f3d3338c07169ce02d1a8e6f2a66b1bb3166bd839b2f8b1dd1034a36"
         }
       ]
     },
@@ -70,6 +104,19 @@
           "url": "https://kiro.dev/docs/specs/",
           "fetchedAt": "2026-12-27",
           "contentHash": "80d71e7fff4992051b642a840275fea31279bdf8825955e108f45d3242cdb99c"
+        }
+      ]
+    },
+    {
+      "draftId": "d-0c71978274c4",
+      "factIds": [
+        "f-0a3909798081"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/privateca/latest/userguide/PcaWelcome.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "cde0715bfd9fe5d2986c0fce3f815c7a9ea7c9389936a5b154cd1d6324161e70"
         }
       ]
     },
@@ -466,6 +513,19 @@
           "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "f9cdfdef8a3d3a00ca5bed4e8638828a55293fa1af352d52cce9175bbfdff2d9"
+        }
+      ]
+    },
+    {
+      "draftId": "d-274a91309987",
+      "factIds": [
+        "f-09821f3258ba"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "73c9c1087167a223485671563c45af17d501176bb62f585ccf540184a610f2ac"
         }
       ]
     },
@@ -923,6 +983,31 @@
       ]
     },
     {
+      "draftId": "d-4f119d623e2c",
+      "factIds": [
+        "f-119cc62298ab",
+        "f-26cc62609d52",
+        "f-283b39a31100"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-rollback-triggers.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "5ca243969a74f45b15fbba6e092a0be39333c79460c1f36945cc8400f1721e3f"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/stage-rollback.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "05cdfc23ab7880067ef9c9a2fa730404bd464683710ea61c25b576b48e2ba0d8"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/using-sam-cli-local-invoke.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "aec4c8f30d6b46e84079fdf538f798cd062c5396c188d29b472862a5dcb70b7b"
+        }
+      ]
+    },
+    {
       "draftId": "d-525a2d0ef792",
       "factIds": [
         "f-19f89dbcb4d4",
@@ -1194,6 +1279,32 @@
       ]
     },
     {
+      "draftId": "d-6828ba919e90",
+      "factIds": [
+        "f-093d6f31a9bc",
+        "f-0a56f3cfd82d",
+        "f-161294d23352",
+        "f-2abfb36e8dcf"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/FIFO-queues-exactly-once-processing.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "45a7bb97d53affe7e44d91e685d49c7d3d3527c7f653dff0944df7bd13e2387c"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-working-with-lambda-triggers.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "e0205de1f3b7927f3853c7f0928e1b8fd40207e394d7b326f9b39e04516f7844"
+        },
+        {
+          "url": "https://docs.aws.amazon.com/step-functions/latest/dg/choosing-workflow-type.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "d0fb46bd2a385cdfc4a2fe7b131fa626a318045a0176678d6047882f6b1d80af"
+        }
+      ]
+    },
+    {
       "draftId": "d-6a85065b0539",
       "factIds": [
         "f-c4a4dc2f38ef"
@@ -1406,6 +1517,19 @@
           "url": "https://docs.aws.amazon.com/kms/latest/developerguide/encrypt_context.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "f0f3d5478ec1080757d3ea9f1c8e4ef79e0e8940460932637ea45b48850b6df2"
+        }
+      ]
+    },
+    {
+      "draftId": "d-76f514e5ed6e",
+      "factIds": [
+        "f-07faf4062bcd"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Scan.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "d2228b342bf49cdeb1e8c0436301cb61cfdac7b23d068c1ce37bd5b1d6bc1c55"
         }
       ]
     },
@@ -2859,6 +2983,19 @@
       ]
     },
     {
+      "draftId": "d-d1e88467cb7f",
+      "factIds": [
+        "f-3cb294615921"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "826c2d0bbaf18dddf045fcfddaff41f5489c6819834d6612aa22f7e965635cba"
+        }
+      ]
+    },
+    {
       "draftId": "d-d20117426a5c",
       "factIds": [
         "f-2006e756d4ea",
@@ -3037,6 +3174,19 @@
           "url": "https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-filter.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "7d39ab0cfa7280231d98d7395165615e97f75bf35f9beb5bd0ed96534c6df223"
+        }
+      ]
+    },
+    {
+      "draftId": "d-dbd13f957d65",
+      "factIds": [
+        "f-6ea53acf6093"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/alarm-evaluation.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "826c2d0bbaf18dddf045fcfddaff41f5489c6819834d6612aa22f7e965635cba"
         }
       ]
     },
@@ -3734,6 +3884,19 @@
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/chapter-layers.html",
           "fetchedAt": "2026-12-27",
           "contentHash": "5e05b56270de6e818c2be536c3cbe26eddea23a3ad946d79edea677313b73352"
+        }
+      ]
+    },
+    {
+      "draftId": "d-ffe7d0efe1af",
+      "factIds": [
+        "f-559af3b276d4"
+      ],
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/appconfig/latest/userguide/appconfig-integration-lambda-extensions.html",
+          "fetchedAt": "2026-12-27",
+          "contentHash": "08632539057271175ae7a47f21285fc1b8ef49af45cb7417aa1b287d7ba9d169"
         }
       ]
     }
