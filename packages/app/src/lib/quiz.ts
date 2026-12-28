@@ -92,6 +92,19 @@ export function passLinePercent(exam: Pick<PublishedExam, "passingScore" | "tota
   return Math.round((exam.passingScore / exam.totalScore) * 1000) / 10;
 }
 
+/** 合格ラインに「あと少し」と言える差(ポイント)の上限。この差も含む。 */
+export const NEAR_PASS_POINTS = 10;
+
+/** 結果の画面で、得点と合格ラインの関係を伝える文。 */
+export function passLineMessage(percent: number, passLine: number): string {
+  if (percent >= passLine) return `合格ライン(${passLine}%)に達しています。この調子です。`;
+  // どちらも小数第 1 位までの値。引き算の誤差で境目がずれないよう、同じ桁に丸めてから比べる
+  const gap = Math.round((passLine - percent) * 10) / 10;
+  return gap <= NEAR_PASS_POINTS
+    ? `合格ライン(${passLine}%)まであと少しです。間違えた問題を見直しましょう。`
+    : `合格ライン(${passLine}%)に届きませんでした。間違えた問題を見直しましょう。`;
+}
+
 /** 選択肢のキーを、表示用の並び(A, B, …)にそろえる。 */
 export function sortKeys(keys: readonly string[]): string[] {
   return [...keys].sort();

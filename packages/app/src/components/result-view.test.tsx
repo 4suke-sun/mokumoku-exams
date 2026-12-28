@@ -522,6 +522,19 @@ describe("ResultView の分野ごとの正答数と得点のカード", () => {
     expect(label.closest("div")?.className).toContain("bg-warn-bg");
   });
 
+  it("合格ラインから遠い点数と近い点数_遠いときだけ「あと少し」と出さない", async () => {
+    saveResult(browserStore(), withTimes({ "TEST-0001": ["A"] }));
+    const far = renderView(questions);
+    expect(await screen.findByText(/合格ライン\(72%\)に届きませんでした/)).toBeTruthy();
+    expect(screen.queryByText(/あと少し/)).toBeNull();
+    far.unmount();
+
+    localStorage.clear();
+    saveResult(browserStore(), withTimes({ "TEST-0001": ["A"], "TEST-0002": ["A"] }));
+    renderView(questions);
+    expect(await screen.findByText(/合格ライン\(72%\)まであと少しです/)).toBeTruthy();
+  });
+
   it("問題ごとの結果_正誤の色の左の線を付ける", async () => {
     saveResult(browserStore(), withTimes({ "TEST-0001": ["A"], "TEST-0002": ["B"] }));
     renderView(questions);
