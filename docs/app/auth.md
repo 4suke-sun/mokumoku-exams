@@ -134,8 +134,10 @@ Cognito UserPool による認証です。利用者は、メールアドレスと
 | `POST /api/auth/resend-code` | 本文は `{ email }`。確認コードを送り直す。登録のないメールアドレスでも、送ったと同じ応答にする | 不要 |
 | `POST /api/auth/delete-account` | 本文は `{ password }`。パスワードを確かめてから、データとアカウントを消す | 要 |
 
-- **失敗の種類**(`{ "error": "<種類>" }`): 認証の API に共通の種類に加えて、`not-confirmed` 403(確認がまだのアカウントでログインした)、`already-exists` 409(登録できないメールアドレス)、`send-limit` 429(メールの送信の上限)があります。
+- **失敗の種類**(`{ "error": "<種類>" }`): 認証の API に共通の種類に加えて、`not-confirmed` 403(確認がまだのアカウントでログインした)、`already-exists` 409(登録できないメールアドレス)、`sign-up-disabled` 403(自己登録を止めている環境での登録)、`send-limit` 429(メールの送信の上限)があります。
   ログインの API も、確認がまだのときは `not-confirmed` を返し、画面は確認コードの入力へ移します。
+- **自己登録を止めている環境**: 検証環境の UserPool は、自己登録を許しません(`SELF_SIGN_UP`。[インフラの構築とデプロイ](./infra.md) の「検証環境」)。
+  `SignUp` の `NotAuthorizedException` を `sign-up-disabled` にして、登録の画面に「いまは新規登録を受け付けていません。」と出します。登録の画面とリンクは、どの環境でも同じです。
 - **送信の上限**: Cognito の既定のメールの送信は、AWS アカウントごとに 1 日 50 通までで、毎日 UTC の 9 時(日本時間の 18 時)に戻ります。
   メールを送る 3 つの API(登録、確認コードの送り直し、パスワードの再設定)は、`CodeDeliveryFailureException` と `LimitExceededException` を `send-limit` にまとめます
   (`LimitExceededException` は同じメールアドレスへの試行の回数の上限でも返り、見分けられないため、文言は両方を含めます)。ほかの API の `limit-exceeded` は変わりません。

@@ -141,6 +141,8 @@ export const PublishedExamSchema = z
     officialTimeMinutes: z.int().positive(),
     /** ベータ試験の期間中の資格だけが持つ。本番の値(出題数・制限時間など)は、ベータ試験のもの */
     beta: z.literal(true).optional(),
+    /** 後継の資格(新しい版の試験)のコード。資格マスタにある、ほかの資格を指す。後継が公開中のときだけ、画面が案内を出す */
+    successorCode: z.string().regex(EXAM_CODE).optional(),
     domains: z.array(DomainSchema).min(1),
     info: ExamInfoSchema.optional(),
   })
@@ -208,6 +210,16 @@ export const ExamsFileSchema = z.strictObject({ exams: z.array(ExamSchema).min(1
       seen.add(old);
     }
   });
+  const codes = new Set(file.exams.map((exam) => exam.examCode));
+  file.exams.forEach((exam, i) => {
+    if (exam.status !== "published" || exam.successorCode === undefined) return;
+    const path = ["exams", i, "successorCode"];
+    if (exam.successorCode === exam.examCode) {
+      ctx.addIssue({ code: "custom", path, message: "後継の資格が、自分自身を指しています" });
+    } else if (!codes.has(exam.successorCode)) {
+      ctx.addIssue({ code: "custom", path, message: "後継の資格のコードが、資格マスタにありません" });
+    }
+  });
   const prefixes = new Set<string>();
   file.exams.forEach((exam, i) => {
     // 公開中と準備中をまたいで、接頭辞の重複を検査する
@@ -234,6 +246,7 @@ const ChoiceSchema = z.strictObject({
 export const ALLOWED_REFERENCE_HOSTS: readonly string[] = [
   "docs.aws.amazon.com",
   "aws.amazon.com",
+  "kiro.dev",
   "www.nist.gov",
   "docs.databricks.com",
   "www.databricks.com",
@@ -253,6 +266,7 @@ export const REFERENCES_MAX = 10;
 export const REFERENCE_HOST_VENDORS: Readonly<Record<string, readonly string[]>> = {
   "docs.aws.amazon.com": ["AWS"],
   "aws.amazon.com": ["AWS"],
+  "kiro.dev": ["AWS"],
   "www.nist.gov": ["AWS"],
   "docs.databricks.com": ["Databricks"],
   "www.databricks.com": ["Databricks"],

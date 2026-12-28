@@ -170,6 +170,26 @@ export const EXAM_OVERRIDES: Readonly<Record<string, ExamOverride>> = {
       openerPrefixChars: 8,
     },
   },
+  // Developer - Associate(C03): 出題形式と出題数は C02 と同じなので、C02 の帯を出発点にする。範囲の違い(AI の項目など)は、指針の文書に書く
+  "AWS-DVA-C03": {
+    stemLength: { full: [150, 360], partial: [110, 450] },
+    contextSentences: [2, 6],
+    optionMaxLength: [150, 220],
+    lengthRatio: [3, 4.5],
+    similarityMax: 0.97,
+    separateQuestionParagraph: true,
+    points: { contextRequirement: 6, optionLength: 3, opener: 3, questionEnding: 3, questionParagraph: 5 },
+    batch: {
+      situationShare: [0.9, 1],
+      stemMedian: [180, 290],
+      stemP90Max: 370,
+      nameShare: null,
+      phraseShare: null,
+      sentenceShare: [0.8, 1],
+      openerTopMax: 0.45,
+      openerPrefixChars: 8,
+    },
+  },
   // AI Business Strategist: 設問は中くらいの長さで、状況の段落と問いの段落を分ける。単一選択だけで、選択肢は短い文が並行する
   "AWS-AIB-C01": {
     stemLength: { full: [120, 300], partial: [90, 360] },

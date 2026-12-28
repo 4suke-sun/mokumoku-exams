@@ -25,7 +25,7 @@ export const USER_ADMIN_ACTIONS = [
   "cognito-idp:AdminDeleteUser",
 ];
 
-type Props = StackProps & { stackPrefix: string };
+type Props = StackProps & { stackPrefix: string; selfSignUp: boolean };
 
 /** 認証。メールアドレスで登録して使う Cognito UserPool と、管理者のグループ(Identity Pool は作らない)。 */
 export class AuthStack extends Stack {
@@ -37,8 +37,8 @@ export class AuthStack extends Stack {
 
     this.userPool = new cognito.UserPool(this, "UserPool", {
       userPoolName: `${props.stackPrefix}-users`,
-      // 利用者が自分で登録する(登録の確認は、メールの確認コードで行う)
-      selfSignUpEnabled: true,
+      // 利用者が自分で登録する(登録の確認は、メールの確認コードで行う)。検証環境では許さない(SELF_SIGN_UP)
+      selfSignUpEnabled: props.selfSignUp,
       signInAliases: { email: true },
       signInCaseSensitive: false,
       autoVerify: { email: true },

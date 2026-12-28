@@ -160,6 +160,7 @@ Cognito に許す操作は、管理者の画面が使う `ListUsers`・`AdminDis
    | `WEB_ADAPTER_LAYER_ARN` | Lambda Web Adapter のレイヤーの ARN(バージョン付き)。デプロイ先のリージョンのものを、Lambda Web Adapter の公式の案内から調べます |
    | `ORIGIN_VERIFY_VALUE` | CloudFront とアプリの間の合言葉。32 文字以上のランダムな文字列を、自分で作ります |
    | `STACK_PREFIX` | (省略可)リソース名の先頭に付ける文字列。既定は `mokumoku-exams` |
+   | `SELF_SIGN_UP` | (省略可)利用者の自己登録。`enabled`(既定)か `disabled`。検証環境では `disabled` にします(「検証環境」) |
    | `ALARM_EMAIL` | (省略可)アラームの通知先のメールアドレス |
    | `APP_RESERVED_CONCURRENCY` | (省略可)アプリの Lambda の同時実行の上限(1〜1000 の整数)。渡したときだけ付けます(「同時実行の上限」) |
    | `SITE_URL` | (省略可)公開の URL の起点(`https://example.com` の形。末尾のスラッシュなし)。sitemap と robots、共有のカード(X・Qiita などのリンクの表示)の画像の絶対 URL に使います。渡さないときは、sitemap は空で、カードに画像は出ません |
@@ -263,12 +264,14 @@ npm run deploy -w @mokumoku-exams/infra -- --all   # すべてのスタックを
 | 変数 | 書く値 |
 | --- | --- |
 | `STACK_PREFIX` | 本番と違う名前(必須)。例: `mokumoku-exams-stg` |
+| `SELF_SIGN_UP` | `disabled`(必須)。利用者の自己登録を止める |
 | `ORIGIN_VERIFY_VALUE` | 本番と違う合言葉(必須) |
 | `WEB_ADAPTER_LAYER_ARN`、`AWS_PROFILE`、`AWS_REGION` | 本番と同じでよい |
 | `SITE_URL` | 書かなくてよい。初めてのデプロイのあとに、配信のドメインから `scripts/deploy.ts` が足す |
 
 独自ドメイン、通知、予算の変数は、要るときだけ書きます。送信フォームの変数(`FEEDBACK_GITHUB_*`)は、実際のリポジトリに Issue を作るので書きません。
-名前や合言葉が本番と同じだと、`node scripts/deploy.ts --staging` が、デプロイの前に止まります。
+名前や合言葉が本番と同じか、`SELF_SIGN_UP` が `disabled` でないと、`node scripts/deploy.ts --staging` が、デプロイの前に止まります。
+検証環境のユーザーは、管理者の権限(AWS の認証情報)で作ります。自動のスモークの使い捨てのユーザーも、同じ作り方です。登録の画面は本番と同じに出し、登録すると「いまは新規登録を受け付けていません。」と出ます。
 
 - `npm run synth` / `deploy` / `diff` / `destroy`(`-w @mokumoku-exams/infra`)は、`.env` を読み込んでから `cdkd` を実行します。
 - 合成と差分の出力は、`npm run -s mask` に通して値を伏せます。デプロイは `scripts/deploy.ts` が、入力を閉じて実行し、出力を伏せて保存します。削除(`destroy`)は、人が自分の端末で実行します。

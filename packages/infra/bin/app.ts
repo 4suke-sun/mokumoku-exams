@@ -18,7 +18,11 @@ const env = {
 const app = new App();
 // すべてのスタックとリソースに、共通のタグ(Service)を付ける
 addCommonTags(app);
-const auth = new AuthStack(app, `${config.stackPrefix}-auth`, { env, stackPrefix: config.stackPrefix });
+const auth = new AuthStack(app, `${config.stackPrefix}-auth`, {
+  env,
+  stackPrefix: config.stackPrefix,
+  selfSignUp: config.selfSignUp,
+});
 const data = new DataStack(app, `${config.stackPrefix}-data`, { env });
 const web = new WebStack(app, `${config.stackPrefix}-web`, {
   env,

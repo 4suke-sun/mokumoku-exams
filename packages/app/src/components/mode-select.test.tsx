@@ -441,6 +441,37 @@ describe("ModeSelect の見出しの導線", () => {
     vi.unstubAllGlobals();
   });
 
+  it("公開中の後継がある資格_受験が終わったあとのお知らせにだけ_後継の出題を選ぶ画面へのリンクを出す", async () => {
+    const now = vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-12-01T00:00:00+09:00"));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => ({ ok: false, status: 503, json: async () => ({}) })),
+    );
+    const dated = {
+      ...exam,
+      edition: "C02",
+      info: { checkedAt: "2026-10-20", lastExamDate: "2026-11-30" },
+    } as PublishedExam;
+    const successor = { examCode: "AWS-DVA-C03", label: "DVA-C03" };
+    const { unmount } = render(<ModeSelect exam={dated} pool={pool} successor={successor} />);
+    const link = await screen.findByRole("link", { name: "新しい版(DVA-C03)の問題" });
+    expect(link.getAttribute("href")).toBe("/exams/AWS-DVA-C03");
+    expect(link.closest("[data-kind]")?.textContent).toContain("引き続き使えます。新しい版(DVA-C03)の問題もあります。");
+    unmount();
+
+    const ended = render(<ModeSelect exam={dated} pool={pool} successor={null} />);
+    await screen.findByText(/受験が終わりました/);
+    expect(screen.queryByText(/もあります/)).toBeNull();
+    ended.unmount();
+
+    now.mockReturnValue(Date.parse("2026-11-30T23:59:59+09:00"));
+    render(<ModeSelect exam={dated} pool={pool} successor={successor} />);
+    await screen.findByText(/まで受験できます/);
+    expect(screen.queryByRole("link", { name: /新しい版/ })).toBeNull();
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+  });
+
   it("受験できる最終日がある資格_版と最終日のお知らせを出し_ない資格には出さない", async () => {
     vi.spyOn(Date, "now").mockReturnValue(Date.parse("2026-11-30T23:59:59+09:00"));
     vi.stubGlobal(

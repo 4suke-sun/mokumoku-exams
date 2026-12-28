@@ -102,6 +102,15 @@ describe("SignupForm", () => {
     expect((await screen.findByRole("alert")).textContent).toContain("このメールアドレスでは登録できません");
   });
 
+  it("自己登録を止めている環境_受け付けていない文言を出し_登録の入力に留まる", async () => {
+    stubFetch([{ status: 403, body: { error: "sign-up-disabled" } }]);
+    const user = userEvent.setup();
+    render(<SignupForm />);
+    await register(user);
+    expect((await screen.findByRole("alert")).textContent).toContain("いまは新規登録を受け付けていません。");
+    expect(screen.getByRole("button", { name: "登録する" })).toBeTruthy();
+  });
+
   it("コードを送り直す_送り直したと出し_送信の上限に当たると上限の文言を読み上げの対象で出す", async () => {
     const sent = stubFetch([
       { status: 200, body: { status: "code-sent" } },
