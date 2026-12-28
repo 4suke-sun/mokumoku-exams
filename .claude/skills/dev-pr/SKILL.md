@@ -29,7 +29,7 @@ PR を出すときは、push も含めて、検査を 1 回にまとめる(範�
 2. PR の場合: ブランチが `main` でないこと(`git branch --show-current`)。
    `git remote get-url origin` が、意図したリポジトリであること
 3. PR の場合: 対応する Issue があるか(ブランチ名が `<prefix>/#<番号>-…` か)
-4. 版を切る PR の場合: `data/release-notes.json` に、その版のエントリがあるか。版の番号の理由(`CLAUDE.md` の「進め方」の版の決まりに照らしたもの)と、項目の種類の理由が、検査役への依頼にあるか(`writer-rules.md` の「書き方」)
+4. リリースする PR の場合: `data/release-notes.json` に、そのバージョンのエントリがあるか。バージョン番号の理由(`CLAUDE.md` の「進め方」のバージョンの決まりに照らしたもの)と、項目の種類の理由が、検査役への依頼にあるか(`writer-rules.md` の「書き方」)
 5. タイトルが Conventional Commits か(`feat:` / `fix:` / `chore:` など)
 
 Issue の場合は、さらに次を確かめる(決まりは `CONTRIBUTING.md` の「Issue」):
@@ -41,9 +41,9 @@ Issue の場合は、さらに次を確かめる(決まりは `CONTRIBUTING.md` 
    gh issue list --state all --search "<題の語>" --limit 20 --json number,title,state,milestone
    ```
 
-7. **版とマイルストーン**: 版の番号は、本文に書かず、マイルストーン(`vX.Y.Z`)だけで持つ。「対象バージョン」の行を書かない。
-   版が決まっている Issue にはその版のマイルストーンを、未定の Issue にはマイルストーンなしでラベル `later` を付ける。
-   新しいマイルストーンが要るときは、説明に、その版の主題と、前の版から何を前提にするかを書く。
+7. **バージョンとマイルストーン**: バージョン番号は、本文に書かず、マイルストーン(`vX.Y.Z`)だけで持つ。「対象バージョン」の行を書かない。
+   バージョンが決まっている Issue にはそのバージョンのマイルストーンを、未定の Issue にはマイルストーンなしでラベル `later` を付ける。
+   新しいマイルストーンが要るときは、説明に、そのバージョンの主題と、前のバージョンから何を前提にするかを書く。
 
 PR と Issue のどちらも、次を確かめる:
 
@@ -78,7 +78,7 @@ PR と Issue のどちらも、次を確かめる:
   マイルストーンは、ここで決めて足す(`docs/lessons-workflow.md` の「繰り返しと Issue の候補」)。
 
 メインのセッションが、対象(PR のブランチ範囲 `origin/main..HEAD`、または Issue の趣旨)をもとに、上の形式で下書きを書く。`Closes #<番号>` は番号ごとに 1 行ずつ書く。
-書き方は、`/dev-commit` の Step 2 と `writer-rules.md` のとおり(現在の問題と決まりの形で書く。回数・版・過去の作業の経緯は入れない。設定の値は、値だけを書き、値を選んだ理由のうち差分にない計算や根拠は書かない)。
+書き方は、`/dev-commit` の Step 2 と `writer-rules.md` のとおり(現在の問題と決まりの形で書く。回数・バージョン・過去の作業の経緯は入れない。設定の値は、値だけを書き、値を選んだ理由のうち差分にない計算や根拠は書かない)。
 
 ## Step 2. 機械的な検査
 
@@ -98,13 +98,13 @@ printf 'refs/heads/%s %s refs/heads/%s %s\n' "$(git branch --show-current)" "$(g
 
 範囲の作者とコミッターが、GitHub の noreply アドレスか、Claude の署名の行(`Co-Authored-By:`)で使う noreply アドレスであることも確かめる(`git log --format='%h %ae %ce' origin/main..HEAD`。コミッターだけは、GitHub 上のマージが付ける noreply も認める。機械検査と同じ)。
 
-PR の下書きに `Closes` がある場合は、`Closes` の Issue と、マイルストーン・リリースノートの最新の版の対応も確かめる(`gh` で読むだけ。CI の PR でも同じ検査が動く):
+PR の下書きに `Closes` がある場合は、`Closes` の Issue と、マイルストーン・リリースノートの最新のバージョンの対応も確かめる(`gh` で読むだけ。CI の PR でも同じ検査が動く):
 
 ```sh
 node scripts/check-pr-closes.ts --body-file <下書きファイル>
 ```
 
-`Closes` の Issue がどれもマイルストーンを持たない PR(Issue 単位の PR・hotfix)は、検査されない。止められたら、`Closes` の Issue、マイルストーン、`data/release-notes.json` の最新の版をそろえる。
+`Closes` の Issue がどれもマイルストーンを持たない PR(Issue 単位の PR・hotfix)は、検査されない。止められたら、`Closes` の Issue、マイルストーン、`data/release-notes.json` の最新のバージョンをそろえる。
 
 ## Step 3. 検査役: 確認する
 
@@ -131,7 +131,7 @@ node scripts/prepare-inspection.ts --cached
 - 「`.drafts/inspect/denylist.txt` に挙がった拒否リストの置き場は、作業ツリーの外のものも含めて、すべて読む。1 つでも読めないときは、判定を `OK` にしない」(`inspector-rules.md` の「拒否リスト」)
 - Step 0 の 8 で検索した語と、食い違いを直さないと決めた箇所(場所と理由)。検査役は、渡された語でリポジトリを検索して確かめてよい
 - 下書きに手順を書いたときは、Step 0 の 9 の確かめの記録(確かめた段と、通して実行したかどうか。記録がなければ、依頼を出さない)
-- Step 0 の 10 の照合の記録(読んだ `Closes` の Issue の番号と、完了の条件の項目数)。版を切る PR は、版の番号と項目の種類の理由
+- Step 0 の 10 の照合の記録(読んだ `Closes` の Issue の番号と、完了の条件の項目数)。リリースする PR は、バージョン番号と項目の種類の理由
 - 書いた側の「置いた前提」にある照合の記録(開いた関数・定数、文書と節の名前、確かめた境界の場合。`.claude/skills/dev-commit/writer-rules.md` の「照合の記録」)。検査役は、記録を読んで、照合の抜けを探す
 - 検査の程度(`/dev-commit` の Step 3 の「検査の程度」のとおり。程度ごとの判定の範囲は `inspector-rules.md` の「判定の範囲」。参照先として渡すファイルは、既存で差分の対象ではないと書く。再検査では、前回の指摘の一覧と、直した箇所を添える。`.claude/skills/dev-commit/reconfirm.md` の「再検査の範囲と回数」)
 - 「報告は、チェックリストの『報告のしかた(必ず守る)』に従う(値を引用しない。`.drafts/inspect/stamp.txt` のスタンプを書き写す。最後に `判定: OK/WARN/BLOCK`)」
@@ -199,7 +199,7 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
    git push -u origin "$(git branch --show-current)"
    ```
 
-3. 下書きのファイルから投稿する(本文を手で打ち直さない。コマンドを組み替えるときは、zsh と BSD 版の道具で動く形にする。`docs/app/lessons/0015-zsh-and-bsd-command-pitfalls.md`):
+3. 下書きのファイルから投稿する(本文を手で打ち直さない。コマンドを組み替えるときは、zsh と BSD の道具で動く形にする。`docs/app/lessons/0015-zsh-and-bsd-command-pitfalls.md`):
 
    ```sh
    # PR(1 行目をタイトル、3 行目以降を本文として扱う)
@@ -218,7 +218,7 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
    ```
 
    Issue を一覧(マニフェスト)から投稿するときは、スクリプトを使う。投稿(フラグなし)では、封印(承認の時点のハッシュ)と一致しない下書き、
-   題が Conventional Commits の形でない下書き、本文に版の番号の行がある下書き、マイルストーンもラベル `later` もない新規の Issue は、
+   題が Conventional Commits の形でない下書き、本文にバージョン番号の行がある下書き、マイルストーンもラベル `later` もない新規の Issue は、
    投稿せずに止まる:
 
    ```sh
@@ -229,7 +229,7 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
    投稿の結果の一覧(番号・題・URL)は、人に報告する。一覧は `.drafts/`(gitignore 済み)に残る。
 
    - 投稿の前に、ラベル(`later` を含む)とマイルストーンが GitHub にあることを確かめる(なければ、`gh label create <名前>`、
-     マイルストーンは `gh api repos/{owner}/{repo}/milestones -f title=vX.Y.Z -f description=<主題と前提>` で作る。版を決めた Issue のためのものは、聞かずに作ってよい)
+     マイルストーンは `gh api repos/{owner}/{repo}/milestones -f title=vX.Y.Z -f description=<主題と前提>` で作る。バージョンを決めた Issue のためのものは、聞かずに作ってよい)
    - 途中で失敗したときは、投稿済みの行に結果が書き戻されている。原因を直して、同じコマンドを再実行する(投稿済みの行は飛ばす)。
      下書きや一覧の項目を直したときは、検査と承認をやり直し、`--reseal` で封印し直す
    - 既存の Issue の編集では、ラベルは追加だけ。マイルストーンを付けるときは、ラベル `later` を外す
@@ -245,4 +245,4 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
 ## 引っかかりの記録
 
 `BLOCK`・`WARN`・差し戻しなど、手戻りが出たときは、その場で受け箱へ足す(`node scripts/lessons.ts add …`。書式と種類のキーは `docs/lessons-workflow.md`)。
-同じ種類が繰り返されたものは、版の締めで Issue の候補として提案される。
+同じ種類が繰り返されたものは、リリースの締めで Issue の候補として提案される。

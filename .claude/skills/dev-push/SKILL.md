@@ -110,4 +110,4 @@ git push -u origin "$(git branch --show-current)"
 ## 引っかかりの記録
 
 `BLOCK`・`WARN`・差し戻しなど、手戻りが出たときは、その場で受け箱へ足す(`node scripts/lessons.ts add …`。書式と種類のキーは `docs/lessons-workflow.md`)。
-同じ種類が繰り返されたものは、版の締めで Issue の候補として提案される。
+同じ種類が繰り返されたものは、リリースの締めで Issue の候補として提案される。

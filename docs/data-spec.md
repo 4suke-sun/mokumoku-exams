@@ -3,7 +3,7 @@
 資格マスタ(`exams.json`)と問題データ(`questions.<コード>.json`)の形を定めます。アプリの実装には依存せず、
 **この仕様に従っていれば、表示・採点・分野別の分析ができる**ことを目標にします。
 
-スキーマの正本は `packages/data-schema/src/exam-data/schema.ts`(Zod)で、この文書は、その意味を説明します。
+スキーマは `packages/data-schema/src/exam-data/schema.ts`(Zod)にあり、この文書は、その意味を説明します。食い違うときは、スキーマが正しいものとします。
 検査は `npm run validate:data` で行います(CI でも実行します)。
 資格を追加する順番とファイルの置き場所は、[資格を追加する手順](./adding-an-exam.md) にまとめています。
 
@@ -402,7 +402,7 @@ U3. 公開の問題の数(規則 16)は、非公開の問題を数えない。
 
 ## 10. 使い方ページのデータ `help.json`
 
-使い方ページの内容です。スキーマの正本は `packages/data-schema/src/help-data/schema.ts` で、`npm run validate:data` が検査します。
+使い方ページの内容です。スキーマは `packages/data-schema/src/help-data/schema.ts` にあり、`npm run validate:data` が検査します。
 
 ```json
 {
@@ -444,7 +444,7 @@ U3. 公開の問題の数(規則 16)は、非公開の問題を数えない。
 ## 11. カリキュラムのデータ `curriculum.<コード>.json`
 
 学習モードで読む単元と、単元ごとに解く問題です。`<コード>` は資格コードの英小文字です。
-スキーマの正本は `packages/data-schema/src/curriculum-data/schema.ts` で、`npm run validate:data` が検査します。
+スキーマは `packages/data-schema/src/curriculum-data/schema.ts` にあり、`npm run validate:data` が検査します。
 
 ```json
 {
@@ -835,7 +835,7 @@ U3. 公開の問題の数(規則 16)は、非公開の問題を数えない。
 
 直前チェックで、1 枚ずつ見返すためのデータです。`<コード>` は資格コードの英小文字です。
 問題 1 問につき、カードを 1 枚持ちます。分野・難易度・選択肢の本文は、問題から引くので、ここでは持ちません(重複して持たない)。
-スキーマの正本は `packages/data-schema/src/summary-data/schema.ts` で、`npm run validate:data` が検査します。
+スキーマは `packages/data-schema/src/summary-data/schema.ts` にあり、`npm run validate:data` が検査します。
 
 ```json
 {
@@ -903,7 +903,7 @@ U3. 公開の問題の数(規則 16)は、非公開の問題を数えない。
 ## 14. 体系ノートのデータ `notebook.<コード>.json`
 
 体系ノート(画面の仕様は [体系ノートの仕様](./app/specs/notebook.md))の、中分類と見出し(用語)です。`<コード>` は資格コードの英小文字です。
-スキーマの正本は `packages/data-schema/src/notebook-data/schema.ts` で、`npm run validate:data` が検査します。
+スキーマは `packages/data-schema/src/notebook-data/schema.ts` にあり、`npm run validate:data` が検査します。
 
 ```jsonc
 {

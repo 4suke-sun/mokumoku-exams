@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Claude Code のセッション記録(jsonl)から、エージェント定義ごと・モデルごとのトークンと費用を集計する。手順は docs/lessons-workflow.md の「計測」。
- *   node scripts/agent-cost.ts [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--dir <記録の置き場>]...
+ *   node scripts/agent-cost.ts [--since <日付か時刻>] [--until <日付か時刻>] [--dir <記録の置き場>]...
+ * 日付は YYYY-MM-DD(どちらもその日を含む)、時刻は YYYY-MM-DDTHH:MM(始まりは含み、終わりは含まない)。端末の時刻で読む。
  * 既定の記録の置き場は、このリポジトリ(主の作業ツリー)と、各作業ツリーのパスから Claude Code が作る名前の置き場
  * (`$CLAUDE_CONFIG_DIR/projects/` か `~/.claude/projects/` の下)。`--dir` を指定したら、既定は使わない(複数可)。
  * 費用は API の単価からの見積もりで、請求額ではない。出力に、記録の本文・パス・セッションの識別子は出さない。
@@ -31,7 +32,7 @@ import {
 } from "./lib/agent-cost.ts";
 
 const USAGE =
-  "使い方: node scripts/agent-cost.ts [--since YYYY-MM-DD] [--until YYYY-MM-DD] [--dir <記録の置き場>]...\n";
+  "使い方: node scripts/agent-cost.ts [--since <日付か時刻>] [--until <日付か時刻>] [--dir <記録の置き場>]...\n";
 const MAX_DEPTH = 4;
 
 /** 読み込みの失敗(記録の置き場が見つからない、読めないなど)。メッセージにパスや記録の内容を含めない。 */
@@ -127,7 +128,7 @@ function main(): number {
   const period = parsePeriod(values.since, values.until);
   if (period === null) {
     process.stderr.write(
-      `--since と --until は、実在する日付を YYYY-MM-DD で、始まりが終わりより後にならないように指定してください。\n${USAGE}`,
+      `--since と --until は、実在する日付(YYYY-MM-DD)か時刻(YYYY-MM-DDTHH:MM)で、始まりが終わりより前になるように指定してください。\n${USAGE}`,
     );
     return 2;
   }

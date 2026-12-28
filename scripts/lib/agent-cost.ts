@@ -242,27 +242,37 @@ export function responseCost(
 // --- 期間 ---
 
 export interface Period {
-  /** 指定した日付(表示用)。指定がなければ null */
+  /** 指定した日付か時刻(表示用)。指定がなければ null */
   since: string | null;
   until: string | null;
-  /** 期間の始まり(含む)と終わり(含まない)のミリ秒。端末の時刻で、`until` の日の終わりまで含む */
+  /** 期間の始まり(含む)と終わり(含まない)のミリ秒。端末の時刻。`until` が日付だけなら、その日の終わりまで含む */
   sinceMs: number | null;
   untilMs: number | null;
 }
 
-function dayStart(text: string, plusDays: number): number | null {
-  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+/**
+ * 日付(`YYYY-MM-DD`)か、分までの時刻(`YYYY-MM-DDTHH:MM`)を、端末の時刻のミリ秒にする。形が違う、実在しないなら null。
+ * `plusDays` は、日付だけのときに足す日数(終わりの日を含めるため)。時刻まで書いたときは、足さない。
+ */
+function pointInTime(text: string, plusDays: number): number | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?$/.exec(text);
   if (!m) return null;
   const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const date = new Date(year, month - 1, day);
   if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) return null;
-  return new Date(year, month - 1, day + plusDays).getTime();
+  if (m[4] === undefined) return new Date(year, month - 1, day + plusDays).getTime();
+  const [hour, minute] = [Number(m[4]), Number(m[5])];
+  if (hour > 23 || minute > 59) return null;
+  return new Date(year, month - 1, day, hour, minute).getTime();
 }
 
-/** `--since`・`--until`(`YYYY-MM-DD`。どちらもその日を含む)を読む。日付でない、実在しない、始まりが終わりより後なら null。 */
+/**
+ * `--since`・`--until` を読む。日付だけなら、どちらもその日を含む。時刻まで書いたら、始まりの時刻は含み、終わりの時刻は含まない
+ * (区切りの時刻を両方の期間に使っても、同じ応答を 2 回数えないため)。形が違う、実在しない、始まりが終わり以後なら null。
+ */
 export function parsePeriod(since: string | undefined, until: string | undefined): Period | null {
-  const sinceMs = since === undefined ? null : dayStart(since, 0);
-  const untilMs = until === undefined ? null : dayStart(until, 1);
+  const sinceMs = since === undefined ? null : pointInTime(since, 0);
+  const untilMs = until === undefined ? null : pointInTime(until, 1);
   if ((since !== undefined && sinceMs === null) || (until !== undefined && untilMs === null)) return null;
   if (sinceMs !== null && untilMs !== null && untilMs <= sinceMs) return null;
   return { since: since ?? null, until: until ?? null, sinceMs, untilMs };
@@ -540,7 +550,7 @@ const NO_PRICE = "単価なし";
 
 function periodText(p: Period): string {
   if (p.since === null && p.until === null) return "指定なし(記録のすべて)";
-  return `${p.since ?? "最初"} から ${p.until ?? "最後"} まで(日付は端末の時刻。どちらもその日を含む)`;
+  return `${p.since ?? "最初"} から ${p.until ?? "最後"} まで(端末の時刻。日付だけなら、その日を含む。時刻なら、始まりは含み、終わりは含まない)`;
 }
 
 /** 標準エラーに書く、飛ばした行の件数。なければ空。件数だけで、行の中身は書かない。 */

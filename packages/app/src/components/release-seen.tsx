@@ -14,7 +14,7 @@ import { browserStore } from "@/lib/storage.ts";
 
 const LATEST = latestNotableVersion(listReleases());
 
-/** 利用者向けの新しい版を、まだ見ていないか。サーバーでの描画と最初の描画では、目印を出さない。 */
+/** 利用者向けの新しいバージョンを、まだ見ていないか。サーバーでの描画と最初の描画では、目印を出さない。 */
 export function useUnreadRelease(): boolean {
   const [unread, setUnread] = useState(false);
 
@@ -35,7 +35,7 @@ export function useUnreadRelease(): boolean {
   return unread;
 }
 
-/** リリースノートを開いたら、いちばん新しい利用者向けの版を、見たことにする。 */
+/** リリースノートを開いたら、いちばん新しい利用者向けのバージョンを、見たことにする。 */
 export function MarkReleasesSeen() {
   useEffect(() => {
     if (LATEST === null) return;
