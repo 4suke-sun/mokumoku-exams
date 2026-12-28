@@ -1,6 +1,26 @@
 {
   "releases": [
     {
+      "version": "v0.100.0",
+      "date": "2026-12-28",
+      "title": "Developer - Associate の新しい版(DVA-C03)の問題を公開しました",
+      "items": [
+        {
+          "type": "feat",
+          "text": "AWS Certified Developer - Associate(DVA-C03)を公開しました。問題は 202 問(単一選択 160 問、複数選択 42 問)で、4 つの分野から出題します。本番モードは、65 問・130 分です。"
+        },
+        {
+          "type": "dev",
+          "text": "Developer - Associate の書き方の指針を DVA-C03 に対応させ、点数票の帯、出題計画、出典の収集の計画を足しました。"
+        },
+        {
+          "type": "dev",
+          "text": "出典に使える公式のドメインに kiro.dev を足しました。"
+        }
+      ],
+      "summary": ["DVA-C03 の問題を 202 問公開", "本番モードは 65 問・130 分"]
+    },
+    {
       "version": "v0.99.1",
       "date": "2026-12-28",
       "title": "検証用の環境と、開発の検査の手順を整えました(画面の変更はありません)",
