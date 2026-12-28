@@ -3,6 +3,8 @@
 !.env.example
 .drafts/
 .pr-secrets-denylist
+# 公開済みの内容の検査の記録(scripts/scan-public.ts)
+.security-checks/
 node_modules/
 .next/
 next-env.d.ts

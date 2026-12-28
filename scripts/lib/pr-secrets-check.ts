@@ -45,6 +45,7 @@ export const UNEXPECTED_PATH_PATTERNS: Pattern[] = [
   { name: "下書き置き場", re: /(^|\/)\.drafts\// },
   { name: "pipeline の作業用の置き場(取得した本文など)", re: /(^|\/)pipeline-work\// },
   { name: "手元専用の設定", re: /(^|\/)\.claude\/settings\.local\.json$/ },
+  { name: "公開済みの内容の検査の記録", re: /(^|\/)\.security-checks\// },
   { name: "拒否リスト", re: /(^|\/)\.pr-secrets-denylist$/ },
   { name: "OS の一時ファイル", re: /(^|\/)\.DS_Store$/ },
   { name: "ログファイル", re: /\.log$/ },
