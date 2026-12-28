@@ -13,6 +13,8 @@ const AUTH_ERROR_CODE_LIST = [
   "not-confirmed",
   // 登録に使うメールアドレスが、すでにある(登録し直しの条件に当たらないとき)
   "already-exists",
+  // 自己登録を止めている環境(検証環境)での登録
+  "sign-up-disabled",
   "password-policy",
   "code-invalid",
   "code-expired",
@@ -64,7 +66,7 @@ export interface AuthProvider {
   changePassword(input: { accessToken: string; previousPassword: string; proposedPassword: string }): Promise<void>;
   /** リフレッシュトークンを無効にする */
   signOut(refreshToken: string): Promise<void>;
-  /** 新しく登録し、確認コードをメールで送る。登録済みのメールアドレスは `already-exists` */
+  /** 新しく登録し、確認コードをメールで送る。登録済みのメールアドレスは `already-exists`、自己登録を止めている環境では `sign-up-disabled` */
   signUp(email: string, password: string): Promise<void>;
   /** 確認コードで、登録を確かめる */
   confirmSignUp(input: { email: string; code: string }): Promise<void>;

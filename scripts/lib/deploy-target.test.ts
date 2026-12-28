@@ -35,19 +35,32 @@ describe("stagingProblems", () => {
   const PRODUCTION = "ORIGIN_VERIFY_VALUE=example-a\nSITE_URL=https://app.example.com";
 
   it("名前の先頭と合言葉が本番と違う_問題がない", () => {
-    expect(stagingProblems(PRODUCTION, "STACK_PREFIX=example-stg\nORIGIN_VERIFY_VALUE=example-b")).toEqual([]);
+    expect(
+      stagingProblems(PRODUCTION, "STACK_PREFIX=example-stg\nSELF_SIGN_UP=disabled\nORIGIN_VERIFY_VALUE=example-b"),
+    ).toEqual([]);
   });
 
   it("STACK_PREFIX がない_止める", () => {
-    expect(stagingProblems(PRODUCTION, "ORIGIN_VERIFY_VALUE=example-b")[0]).toContain("STACK_PREFIX");
+    expect(stagingProblems(PRODUCTION, "SELF_SIGN_UP=disabled\nORIGIN_VERIFY_VALUE=example-b")[0]).toContain(
+      "STACK_PREFIX",
+    );
   });
 
   it("STACK_PREFIX が本番の既定と同じ_止める", () => {
-    expect(stagingProblems(PRODUCTION, "STACK_PREFIX=mokumoku-exams")).toEqual(["STACK_PREFIX が本番と同じ"]);
+    expect(stagingProblems(PRODUCTION, "STACK_PREFIX=mokumoku-exams\nSELF_SIGN_UP=disabled")).toEqual([
+      "STACK_PREFIX が本番と同じ",
+    ]);
+  });
+
+  it.each(["", "\nSELF_SIGN_UP=enabled"])("自己登録を止める指定がない(%j)_止める", (line) => {
+    const problems = stagingProblems(PRODUCTION, `STACK_PREFIX=example-stg\nORIGIN_VERIFY_VALUE=example-b${line}`);
+    expect(problems).toHaveLength(1);
+    expect(problems[0]).toContain("SELF_SIGN_UP");
   });
 
   it("合言葉が本番と同じで起票の設定もある_名前だけを報告し値は書かない", () => {
-    const text = "STACK_PREFIX=example-stg\nORIGIN_VERIFY_VALUE=example-a\nFEEDBACK_GITHUB_APP_ID=1";
+    const text =
+      "STACK_PREFIX=example-stg\nSELF_SIGN_UP=disabled\nORIGIN_VERIFY_VALUE=example-a\nFEEDBACK_GITHUB_APP_ID=1";
     const problems = stagingProblems(PRODUCTION, text);
     expect(problems).toHaveLength(2);
     expect(problems.join()).not.toContain("example-a");

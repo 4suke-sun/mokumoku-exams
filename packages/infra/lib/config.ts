@@ -5,6 +5,7 @@ export const REQUIRED_VARIABLES = ["WEB_ADAPTER_LAYER_ARN", "ORIGIN_VERIFY_VALUE
 /** 省略できる変数 */
 export const OPTIONAL_VARIABLES = [
   "STACK_PREFIX",
+  "SELF_SIGN_UP",
   "ALARM_EMAIL",
   "APP_RESERVED_CONCURRENCY",
   "SITE_URL",
@@ -46,6 +47,8 @@ export const ENV_VARIABLES = [...TOOL_VARIABLES, ...REQUIRED_VARIABLES, ...OPTIO
 export type InfraConfig = {
   /** リソース名の先頭に付ける文字列 */
   stackPrefix: string;
+  /** 利用者の自己登録(メールアドレスとパスワードでの登録)を許すか。検証環境では許さない */
+  selfSignUp: boolean;
   /** Lambda Web Adapter のレイヤーの ARN(リージョンごとに異なる) */
   webAdapterLayerArn: string;
   /** CloudFront がオリジンへ付ける合言葉。アプリが、この値のないリクエストを断る */
@@ -138,6 +141,11 @@ export function loadConfig(env: Env): InfraConfig {
     problems.push("STACK_PREFIX は、英字で始まる 31 文字以内の英数字とハイフンにしてください");
   }
 
+  const selfSignUp = env.SELF_SIGN_UP || "enabled";
+  if (selfSignUp !== "enabled" && selfSignUp !== "disabled") {
+    problems.push("SELF_SIGN_UP は、enabled か disabled にしてください");
+  }
+
   const webAdapterLayerArn = env.WEB_ADAPTER_LAYER_ARN ?? "";
   if (webAdapterLayerArn && !LAYER_ARN.test(webAdapterLayerArn)) {
     problems.push("WEB_ADAPTER_LAYER_ARN は、Lambda レイヤーの ARN(バージョン付き)にしてください");
@@ -195,6 +203,7 @@ export function loadConfig(env: Env): InfraConfig {
   }
   return {
     stackPrefix,
+    selfSignUp: selfSignUp === "enabled",
     webAdapterLayerArn,
     originVerifyValue,
     alarmEmail,

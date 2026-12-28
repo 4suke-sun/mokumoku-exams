@@ -145,6 +145,14 @@ Closes #12
 
 フックが止めたら、指摘された場所を直してください。`--no-verify` は使いません。
 
+### 走っている検査役の印(Claude Code のフック)
+
+検査役が走っている間に検査の入力を書き出し直すと、検査役が別の入力を読みます。サブエージェントの開始と終了のフック(`scripts/inspection-running-hook.ts`。`.claude/settings.json`)が、検査役(`inspector`・`inspector-deep`)ごとに、`.drafts/inspect-running/` に印を付け外しします。
+
+- 印がある間は、`scripts/prepare-inspection.ts` の書き出し(`--cached`・`--range`・`--pr`)と `--clean` が、何も変えずに終了コード 3 で止まります。`--verify` は止めません。
+- 検査役が報告を返さずに終わり、印だけが残ったときは、走っていないことを確かめて、`node scripts/prepare-inspection.ts --release` で外します。外さなくても、30 分(`RUNNING_TTL_MS`)で無効になります。
+- 止めるのは、このスクリプトだけです。ステージや `.drafts/` をほかのコマンドで変えることは止めません。30 分を超えて走る検査役と、フックが動かなかったときも、止まりません(手順の確かめが担います)。
+
 ### 承認の印(Claude Code のフック)
 
 Claude Code からの push と、`gh` での PR・Issue の作成、題・本文の編集と、デプロイ(`cdkd deploy`と、インフラのパッケージの `deploy` スクリプト)は、承認の印がないと、PreToolUse のフック(`scripts/approval-hook.ts`。`.claude/settings.json`)が止めます。
@@ -422,7 +430,7 @@ npm run release -- <PR の番号>           # マージから確認の一覧ま�
 デプロイは、検証環境と本番の 2 つに、`scripts/deploy.ts` で行います。1 サイクルの進め方は、スキル(`.claude/skills/dev-cycle`)にあります。
 
 ```sh
-node scripts/deploy.ts --staging      # 検証環境: 静的な確認 → 差分 → 判定 → デプロイ → スモーク
+node scripts/deploy.ts --staging      # 検証環境: main の取り込みの確認 → 静的な確認 → 差分 → 判定 → デプロイ → スモーク
 node scripts/deploy.ts --preview      # マージの前に、本番に出る差分を調べる(何も変えない)
 node scripts/deploy.ts <版> --run     # 本番: マージの印との一致を確かめて、デプロイ → スモーク
 node scripts/deploy.ts <版>           # 本番の前提 → 要否 → 静的な確認 → 差分まで(何も変えない)
@@ -431,7 +439,8 @@ node scripts/deploy.ts <版> --after   # 本番のスモークと、人が確か
 
 - 検証環境: `.env.staging`(gitignore 済み)で `STACK_PREFIX` を変えた、別のスタックの組です。認証、データ、配信を本番と分けます。作り方は [インフラの構築とデプロイ](docs/app/infra.md)の「検証環境」にあります。
 - 検証環境の判定: 差分に、リソースの削除、データを持つリソースの置き換え、IAM の変更(タグと説明を除く。使うロールの差し替えを含む)、公開か認証の設定の変更、解釈できない形があると、終了コード 3 で止まります。人が認めたら、表示されたハッシュを `--accept` に渡して続けます。
-- 下調べ(`--preview`): `origin/main` をすべて含むブランチで行います。結果は `.drafts/deploy/` に置き、マージの印が覆います。
+- main の取り込み: 検証環境へのデプロイ(`--staging`)と下調べ(`--preview`)は、`origin/main` をすべて含むブランチで行います。含まないときは、何も変えずに止まります。取り込んで、検査をやり直してから、検証環境へ出すところからやり直します。
+- 下調べ(`--preview`): 結果は `.drafts/deploy/` に置き、マージの印が覆います。
 - 本番(`--run`): マージの印が期限内で、タグの内容(ツリー)が許可した PR の先頭と同じで、本番に出る差分が下調べのときと同じときだけ進みます。差分の比較では、ビルドのたびに変わるアセットのハッシュを除きます。
 - デプロイの実行は、入力を閉じ、45 分の上限を付けます。出力は `mask` を通して `.drafts/deploy/` に置きます。
 - 前提の確認: 版のタグがあり、それが最新のタグで、作業ツリーの先頭がそのタグのコミットで、変更がなく、`.env` があり、追跡されていない。AWS の認証が使える(`aws sts get-caller-identity`。`.env` の `AWS_PROFILE` と `AWS_REGION` を、この確認の子プロセスにだけ渡します。すでに環境変数にある値は上書きしません。`aws` コマンドがなければ、確かめずに進み、差分の段階で分かります)。静的な確認の段階の子プロセスには、`.env` の値を渡しません(差分の段階は `scripts/with-env.ts` 経由で、デプロイのあとのスモークは `scripts/smoke.ts` 自身が、`.env` を読みます)。

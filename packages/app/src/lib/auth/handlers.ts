@@ -23,6 +23,7 @@ const STATUS: Record<AuthErrorCode, number> = {
   "invalid-credentials": 401,
   "not-confirmed": 403,
   "already-exists": 409,
+  "sign-up-disabled": 403,
   "password-policy": 400,
   "code-invalid": 400,
   "code-expired": 400,
