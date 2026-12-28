@@ -1,6 +1,22 @@
 {
   "releases": [
     {
+      "version": "v0.102.0",
+      "date": "2026-12-28",
+      "title": "Data Engineer - Associate の問題を公開しました",
+      "items": [
+        {
+          "type": "feat",
+          "text": "AWS Certified Data Engineer - Associate(DEA-C01)を公開しました。問題は 212 問(単一選択 172 問、複数選択 40 問)で、4 つの分野から出題します。本番モードは、65 問・130 分です。"
+        },
+        {
+          "type": "dev",
+          "text": "Data Engineer - Associate の書き方の指針、点数票の帯、判定の基準、出典の収集の計画を足しました。"
+        }
+      ],
+      "summary": ["DEA-C01 の問題を 212 問公開", "本番モードは 65 問・130 分"]
+    },
+    {
       "version": "v0.101.5",
       "date": "2026-12-28",
       "title": "使っている部品を新しくしました(画面の変更はありません)",
