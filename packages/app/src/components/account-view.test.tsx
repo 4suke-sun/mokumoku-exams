@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+
 import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { browserStore, loadSettings, saveSettings, setStorageOwner } from "@/lib/storage.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { AccountView } from "./account-view.tsx";
+
+runInLegacyStyle();
 
 const navigate = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/navigate.ts", () => ({ navigateWithReload: (path: string) => navigate(path) }));

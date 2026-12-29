@@ -211,6 +211,7 @@ function resultOf(item: Record<string, unknown>): Result | null {
     timesMs: item.timesMs,
     unsure: item.unsure,
     flagged: item.flagged,
+    official: item.official,
   });
   return parsed.success ? parsed.data : null;
 }

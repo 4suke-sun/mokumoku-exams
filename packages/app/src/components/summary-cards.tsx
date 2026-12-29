@@ -1,13 +1,14 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useState } from "react";
 import { ChoiceChip } from "@/components/choice-review.tsx";
 import { QuestionChips } from "@/components/question-chips.tsx";
 import { InlineText } from "@/components/rich-text.tsx";
+import { ActionBar, BackLink, PRIMARY_BUTTON, SECONDARY_BUTTON } from "@/components/standard-ui.tsx";
 import type { SummaryCardView } from "@/lib/summary-data.ts";
 import { stepIndex, summaryKeyAction } from "@/lib/summary-keys.ts";
 import type { PublishedExam } from "@/lib/types.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type Props = {
   exam: Pick<PublishedExam, "examCode" | "name" | "domains">;
@@ -21,6 +22,7 @@ type Props = {
  * カードを切り替える動きは、動きを減らす設定では止まる(.motion-slide-*)。
  */
 export function SummaryCards({ exam, cards }: Props) {
+  const legacy = useVisualStyle() === "legacy";
   const [index, setIndex] = useState(0);
   const [open, setOpen] = useState(false);
   const [direction, setDirection] = useState<"next" | "prev" | null>(null);
@@ -58,11 +60,11 @@ export function SummaryCards({ exam, cards }: Props) {
 
   const header = (
     <div className="space-y-1">
-      <Link href={`/exams/${exam.examCode}`} className="text-sm text-primary hover:underline">
-        モード選択へ戻る
-      </Link>
+      <BackLink href={`/exams/${exam.examCode}`}>モード選択へ戻る</BackLink>
       <h1 className="h1">直前チェック(要約カード)</h1>
-      <p className="text-sm text-muted">{exam.name}。問いを見て、答えを思い浮かべてから「答えを見る」を押します。</p>
+      <p className="text-sm text-muted">
+        {exam.name}。問いを見て、答えを思い浮かべてから{legacy ? "「答えを見る」" : "「答え」"}を押します。
+      </p>
     </div>
   );
 
@@ -113,7 +115,7 @@ export function SummaryCards({ exam, cards }: Props) {
             <h2 id={`${answerId}-q`} className="text-sm font-bold text-primary">
               問い
             </h2>
-            <p className="text-lg font-bold leading-relaxed">
+            <p className={`text-lg leading-relaxed ${legacy ? "font-bold" : ""}`}>
               <InlineText text={card.question} />
             </p>
             {card.questionType === "multiple" ? (
@@ -128,15 +130,17 @@ export function SummaryCards({ exam, cards }: Props) {
             <h2 id={`${answerId}-a`} className={`text-sm font-bold ${open ? "text-correct" : "text-muted"}`}>
               答えと決め手
             </h2>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={`${answerId}-panel`}
-              onClick={() => setOpen(!open)}
-              className="w-full rounded-md border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-primary"
-            >
-              {open ? "答えを隠す" : "答えを見る"}
-            </button>
+            {legacy ? (
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={`${answerId}-panel`}
+                onClick={() => setOpen(!open)}
+                className="w-full rounded-md border border-line bg-surface px-4 py-2 text-sm font-bold hover:border-primary"
+              >
+                {open ? "答えを隠す" : "答えを見る"}
+              </button>
+            ) : null}
             <div id={`${answerId}-panel`} aria-live="polite" className="space-y-3">
               {open ? (
                 <>
@@ -170,25 +174,53 @@ export function SummaryCards({ exam, cards }: Props) {
           </section>
         </article>
 
-        <div className="flex gap-3">
-          <button
-            type="button"
-            onClick={() => go(-1)}
-            className="flex-1 rounded-md border border-line bg-surface px-5 py-3 font-bold hover:border-primary"
-          >
-            前へ
-          </button>
-          <button
-            type="button"
-            onClick={() => go(1)}
-            className="flex-1 rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
-          >
-            {isLast ? "最初のカードへ戻る" : "次へ"}
-          </button>
-        </div>
-        <p className="text-sm text-muted">
-          キー操作: N か → で次へ / P か ← で前へ / A か Enter で答えの開閉(最後の次は、最初へ戻ります)
-        </p>
+        {legacy ? (
+          <>
+            {" "}
+            <div className="flex gap-3">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                className="flex-1 rounded-md border border-line bg-surface px-5 py-3 font-bold hover:border-primary"
+              >
+                前へ
+              </button>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                className="flex-1 rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
+              >
+                {isLast ? "最初のカードへ戻る" : "次へ"}
+              </button>
+            </div>
+            <p className="text-sm text-muted">
+              キー操作: N か → で次へ / P か ← で前へ / A か Enter で答えの開閉(最後の次は、最初へ戻ります)
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="hidden text-sm text-muted lg:block">
+              キー操作: N か → で次へ / P か ← で前へ / A か Enter で答えの開閉(最後の次は、最初へ戻ります)
+            </p>
+            <ActionBar>
+              <button type="button" onClick={() => go(-1)} className={SECONDARY_BUTTON}>
+                前へ
+              </button>
+              <button
+                type="button"
+                aria-expanded={open}
+                aria-controls={`${answerId}-panel`}
+                onClick={() => setOpen(!open)}
+                className={SECONDARY_BUTTON}
+              >
+                {open ? "答えを隠す" : "答え"}
+              </button>
+              <button type="button" onClick={() => go(1)} className={PRIMARY_BUTTON}>
+                {isLast ? "最初へ" : "次へ"}
+              </button>
+            </ActionBar>
+          </>
+        )}
       </div>
     </section>
   );

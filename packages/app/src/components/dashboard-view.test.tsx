@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
+
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PublishedExam, Question } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { DashboardView } from "./dashboard-view.tsx";
+
+runInLegacyStyle();
 
 const exam = {
   examCode: "A",

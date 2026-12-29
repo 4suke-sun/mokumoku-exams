@@ -2,11 +2,22 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { type ReactNode, type RefObject, useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  createContext,
+  type ReactNode,
+  type RefObject,
+  useCallback,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { NavIcon } from "@/components/nav-icon.tsx";
 import { NotebookProgressProvider, useNotebookProgress } from "@/components/notebook-progress.tsx";
 import type { TocDomain } from "@/lib/notebook-data.ts";
 import { currentOf, isEntryDone, unitProgress } from "@/lib/notebook-review.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type Props = {
   examCode: string;
@@ -48,7 +59,7 @@ function TocBody({
       active ? "bg-soft font-bold text-primary" : "text-fg hover:bg-bg"
     }`;
   return (
-    <nav aria-label="体系ノートの目次" className="space-y-3 text-sm">
+    <nav aria-label="体系ノートの目次" className="notebook-toc space-y-3 text-sm">
       <Link
         href={basePath}
         aria-current={pathname === basePath ? "page" : undefined}
@@ -254,6 +265,30 @@ export function revealCurrent(container: HTMLElement) {
   container.scrollTop += rect.top - box.top - (box.height - rect.height) / 2;
 }
 
+type TocControl = { open: boolean; drawerId: string; show: () => void; button: RefObject<HTMLButtonElement | null> };
+
+/** 狭い画面の目次を開く操作。標準の表示では、節の画面の下の列に「目次」のボタンを置く */
+const TocControlContext = createContext<TocControl | null>(null);
+
+/** 下の列に置く「目次」のボタン(狭い画面だけ。広い画面では、目次は左にある) */
+export function TocButton({ className }: { className: string }) {
+  const control = useContext(TocControlContext);
+  if (!control) return null;
+  return (
+    <button
+      ref={control.button}
+      type="button"
+      aria-haspopup="dialog"
+      aria-expanded={control.open}
+      aria-controls={control.open ? control.drawerId : undefined}
+      onClick={control.show}
+      className={`${className} md:hidden`}
+    >
+      目次
+    </button>
+  );
+}
+
 /**
  * 体系ノートの枠。広い画面(`md` 以上)は、目次を左に固定し、狭い画面は ☰ の「目次」で、左から出す。
  * 目次は、ページのどこまで読み進めても開ける(追従する)。広い画面の目次は、スクロールしても画面に残り、
@@ -261,6 +296,7 @@ export function revealCurrent(container: HTMLElement) {
  */
 export function NotebookShell({ examCode, preview, basePath, toc, children }: Props) {
   const pathname = usePathname();
+  const legacy = useVisualStyle() === "legacy";
   const [open, setOpen] = useState(false);
   // 広い画面の目次の列の開閉。この部品(体系ノートのレイアウト)に置くので、体系ノートの中の移動では保ち、外から入ると開いた状態に戻る
   const [tocShown, setTocShown] = useState(true);
@@ -272,6 +308,9 @@ export function NotebookShell({ examCode, preview, basePath, toc, children }: Pr
   const tocColumnId = useId();
   const close = useCallback(() => setOpen(false), []);
   const side = useRef<HTMLDivElement>(null);
+  const show = useCallback(() => setOpen(true), []);
+  // 標準の表示の節の画面は、下の列の「目次」で開く(表紙には、下の列がない)
+  const floating = legacy || pathname === basePath;
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: 遷移したら目次を閉じる
   useEffect(() => {
@@ -339,20 +378,22 @@ export function NotebookShell({ examCode, preview, basePath, toc, children }: Pr
             </div>
           )}
           {/* 上のバー(高さ約 3rem)の下に、少し間を空けて固定する(`top-14`)。ボタンの外側は、下の本文を押せるよう、押す対象にしない */}
-          <div data-testid="notebook-toc-bar" className="pointer-events-none sticky top-14 z-20 mb-4 md:hidden">
-            <button
-              ref={button}
-              type="button"
-              aria-haspopup="dialog"
-              aria-expanded={open}
-              aria-controls={open ? drawerId : undefined}
-              onClick={() => setOpen(true)}
-              className="pointer-events-auto inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm font-bold shadow-sm"
-            >
-              <span aria-hidden="true">☰</span>目次
-            </button>
-          </div>
-          {children}
+          {floating ? (
+            <div data-testid="notebook-toc-bar" className="pointer-events-none sticky top-14 z-20 mb-4 md:hidden">
+              <button
+                ref={button}
+                type="button"
+                aria-haspopup="dialog"
+                aria-expanded={open}
+                aria-controls={open ? drawerId : undefined}
+                onClick={() => setOpen(true)}
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-md border border-line bg-surface px-3 py-2 text-sm font-bold shadow-sm"
+              >
+                <span aria-hidden="true">☰</span>目次
+              </button>
+            </div>
+          ) : null}
+          <TocControlContext value={{ open, drawerId, show, button }}>{children}</TocControlContext>
         </div>
         {open ? <TocDrawer id={drawerId} basePath={basePath} toc={toc} onClose={close} returnFocus={button} /> : null}
       </div>

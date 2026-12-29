@@ -546,7 +546,7 @@ export const ALLOWED: Allow[] = [
   {
     rule: "border-l-thick",
     file: `${APP}/components/result-view.tsx`,
-    count: 1,
+    count: 2,
     reason: "問題ごとの正誤の色。「正解」「不正解」の文字と記号でも伝える(色だけに頼らない)",
   },
   {
@@ -587,6 +587,7 @@ export const ALLOWED: Allow[] = [
   { rule: "rounded-full", file: `${APP}/components/summary-cards.tsx`, count: 2, reason: BAR },
   { rule: "rounded-full", file: `${APP}/components/unit-practice.tsx`, count: 2, reason: BAR },
   { rule: "rounded-full", file: `${APP}/components/domain-bars.tsx`, count: 2, reason: BAR },
+  { rule: "rounded-full", file: `${APP}/components/dashboard-view.tsx`, count: 2, reason: BAR },
   { rule: "rounded-full", file: `${APP}/components/notebook-view.tsx`, count: 1, reason: BAR },
   { rule: "rounded-full", file: `${APP}/components/player.tsx`, count: 2, match: "rounded-full bg-", reason: BAR },
   {

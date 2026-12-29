@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { DomainBars } from "@/components/domain-bars.tsx";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { domainColorClasses } from "@/lib/domain-color.ts";
 import { isExamEnded } from "@/lib/last-exam-date.ts";
 import { passLinePercent } from "@/lib/quiz.ts";
@@ -71,9 +71,7 @@ export function ExamInfo({ exam, questionCount, choiceCount, unitCount }: Props)
   return (
     <article className="space-y-8">
       <div className="space-y-1">
-        <Link href={`/exams/${exam.examCode}`} className="text-sm text-primary hover:underline">
-          モード選択へ戻る
-        </Link>
+        <BackLink href={`/exams/${exam.examCode}`}>モード選択へ戻る</BackLink>
         <h1 className="h1">{exam.shortName}の試験の情報</h1>
         <p className="text-sm text-muted">
           {exam.name} / {exam.vendor} / {exam.examCode}({exam.edition})

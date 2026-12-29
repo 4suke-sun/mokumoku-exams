@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
+
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { browserStore, loadSession, loadSettings, saveConditions } from "@/lib/storage.ts";
 import type { PublishedExam } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { ModeSelect } from "./mode-select.tsx";
+
+runInLegacyStyle();
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));

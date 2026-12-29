@@ -13,6 +13,8 @@ type Props = {
   /** 見出しの横の要約。省くと、回答した問題の数を出す */
   summary?: string;
   onSelect: (index: number) => void;
+  /** 開閉のボタンを出さず、いつも一覧を出す(開閉は、使う側が決める) */
+  alwaysOpen?: boolean;
 };
 
 /** マスの状態の言葉。読み上げのラベルに使う */
@@ -37,7 +39,16 @@ function legendOf(verdicts: Props["verdicts"], hasCurrent: boolean): string {
  * 問題一覧。番号から、好きな問題へ移れる。回答済みは塗り、正誤は色と ○・×、見直しの印は点、今の問題は枠で示す
  * (読み上げでは、状態を文字で添える)。幅が広い画面では、いつも開いておき、狭い画面では、ボタンで開く。
  */
-export function QuestionGrid({ total, current, answered, flagged, verdicts, summary, onSelect }: Props) {
+export function QuestionGrid({
+  total,
+  current,
+  answered,
+  flagged,
+  verdicts,
+  summary,
+  onSelect,
+  alwaysOpen = false,
+}: Props) {
   const [open, setOpen] = useState(false);
   const listId = useId();
   const answeredCount = answered.filter(Boolean).length;
@@ -47,16 +58,18 @@ export function QuestionGrid({ total, current, answered, flagged, verdicts, summ
         <h2 className="h3">問題一覧</h2>
         <span className="text-sm text-muted">{summary ?? `${answeredCount} / ${total} 問回答`}</span>
       </div>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={listId}
-        onClick={() => setOpen((v) => !v)}
-        className="w-full rounded-md border border-line px-3 py-1 text-sm font-bold lg:hidden"
-      >
-        {open ? "一覧を閉じる" : "一覧を開く"}
-      </button>
-      <ol id={listId} className={`${open ? "grid" : "hidden"} grid-cols-5 gap-2 lg:grid`}>
+      {alwaysOpen ? null : (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={listId}
+          onClick={() => setOpen((v) => !v)}
+          className="w-full rounded-md border border-line px-3 py-1 text-sm font-bold lg:hidden"
+        >
+          {open ? "一覧を閉じる" : "一覧を開く"}
+        </button>
+      )}
+      <ol id={listId} className={`${open || alwaysOpen ? "grid" : "hidden"} grid-cols-5 gap-2 lg:grid`}>
         {Array.from({ length: total }, (_, i) => {
           const verdict = verdicts?.[i];
           const states = [stateOf(answered[i] === true, verdict), ...(flagged[i] ? ["見直し"] : [])];

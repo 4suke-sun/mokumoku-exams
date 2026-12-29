@@ -20,8 +20,9 @@ import { ReportLink } from "@/components/report-link.tsx";
 import { RichText } from "@/components/rich-text.tsx";
 import { FreeTextScore } from "@/components/rubric-view.tsx";
 import { ScoreRing } from "@/components/score-ring.tsx";
+import { ActionBar, PRIMARY_BUTTON, RowList, RowMark, SECONDARY_BUTTON, Segmented } from "@/components/standard-ui.tsx";
 import type { QuestionOutline } from "@/lib/dashboard.ts";
-import { attemptDomains, averageTimeMs } from "@/lib/dashboard.ts";
+import { attemptDomains, attemptScoreText, averageTimeMs } from "@/lib/dashboard.ts";
 import { domainColorClasses } from "@/lib/domain-color.ts";
 import { formatAnswerTime, formatDate } from "@/lib/format.ts";
 import { fetchServerResult, fetchServerResultsPage, postServerResult } from "@/lib/history/client.ts";
@@ -58,6 +59,7 @@ import {
 import { STAGE_PASS_PERCENT } from "@/lib/study-stages.ts";
 import type { ChoiceQuestion, FreeTextQuestion, PublishedExam, Question } from "@/lib/types.ts";
 import { useStorageOwner } from "@/lib/use-storage-owner.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 /**
  * `outline` は、資格の全問の要約(採点・分野・選択肢の記号)。詳しく出す回の問題(本文・解説)は、開いたあとに、
@@ -111,6 +113,9 @@ function sectionTone(section: SectionRecord): string {
 }
 export function ResultView({ exam, outline }: Props) {
   const router = useRouter();
+  const legacy = useVisualStyle() === "legacy";
+  // 標準の表示の、問題の絞り込み。未選択のときは、間違いがあれば間違いだけを出す
+  const [filter, setFilter] = useState<"wrong" | "all" | null>(null);
   const [state, setState] = useState<State>({ status: "loading" });
   const [retryError, setRetryError] = useState<string | null>(null);
   const [wrongOnly, setWrongOnly] = useState(false);
@@ -318,9 +323,8 @@ export function ResultView({ exam, outline }: Props) {
     router.push(href);
   }
 
-  return (
-    <section className="space-y-8">
-      <GuestNotice>この結果は、この端末にだけ保存されています。登録すると、ほかの端末でも見られます。</GuestNotice>
+  const statusPanels = (
+    <>
       {state.source === "local" ? (
         <Notice kind="info">サーバーに接続できないため、この端末に保存した記録を表示しています。</Notice>
       ) : null}
@@ -395,6 +399,191 @@ export function ResultView({ exam, outline }: Props) {
           </div>
         </div>
       ) : null}
+    </>
+  );
+  const questionDetail = (question: Question) => (
+    <>
+      <RecentOutcomeMarks outcomes={outcomes.get(question.questionId) ?? []} />
+      <RichText text={question.questionText} />
+      {question.questionType === "free-text" ? (
+        <FreeTextDetail question={question} answer={textAnswerFor(latest.textAnswers, question.questionId)} />
+      ) : (
+        <ChoiceDetail
+          question={question}
+          selected={answerFor(latest.answers, question.questionId)}
+          choiceOrder={latest.choiceOrder}
+        />
+      )}
+      <div className="space-y-2 border-t border-line pt-3">
+        <h3 className="font-bold">解説</h3>
+        <ExplanationView question={question} choiceOrder={latest.choiceOrder} headingLevel={4} />
+      </div>
+      <ReferenceList references={question.references} />
+      <ReportLink examCode={exam.examCode} questionId={question.questionId} />
+    </>
+  );
+  const moreResults = (
+    <MoreResults
+      examCode={exam.examCode}
+      next={state.next}
+      onMore={(more) =>
+        setState((current) =>
+          current.status === "ready"
+            ? { ...current, results: appendResults(current.results, more.results), next: more.next }
+            : current,
+        )
+      }
+    />
+  );
+
+  if (!legacy) {
+    const shownFilter = filter ?? (wrongCount > 0 ? "wrong" : "all");
+    const shownRows = shownFilter === "wrong" ? allRows.filter((row) => !row.correct) : allRows;
+    return (
+      <section className="space-y-6">
+        <GuestNotice>この結果は、この端末にだけ保存されています。登録すると、ほかの端末でも見られます。</GuestNotice>
+        {statusPanels}
+        <div className="space-y-1">
+          <h1 className="h1">結果</h1>
+          <p className="text-sm text-muted">
+            {exam.name} / {formatDate(latest.finishedAt)}
+            {latest.official ? " / 本番モード" : ""}
+            {isNewest ? null : "(過去の結果)"}
+          </p>
+          {isNewest ? null : (
+            <a href={`/exams/${exam.examCode}/result`} className="text-sm text-primary hover:underline">
+              最新の結果へ
+            </a>
+          )}
+          {isNewest ? <Confetti reached={reached} perfect={perfect} /> : null}
+        </div>
+
+        <div className="card flex flex-wrap items-center gap-5 p-5">
+          <ScoreRing percent={result.percent} reached={reached} />
+          <div className="min-w-0 flex-1 basis-56 space-y-1">
+            <p className={`font-bold ${reached ? "text-correct" : "text-warn"}`}>
+              <span aria-hidden="true">{reached ? "✓ " : "△ "}</span>
+              {reached ? "合格ライン到達" : "合格ライン未達"}
+            </p>
+            <p>
+              {result.total} 問中 {result.correct} 問が正解です。
+            </p>
+            <p className="text-sm">{passLineMessage(result.percent, passLine)}</p>
+            {average !== null ? (
+              <p className="text-sm text-muted">平均回答時間 {formatAnswerTime(average)}/問</p>
+            ) : null}
+          </div>
+        </div>
+
+        {domainRows.length > 0 ? (
+          <details className="card p-4">
+            <summary className="cursor-pointer font-bold">分野ごとの正答数</summary>
+            <div className="mt-3">
+              <DomainBars caption="分野ごとの正答数" rows={domainRows} />
+            </div>
+          </details>
+        ) : null}
+
+        <div className="space-y-3">
+          <h2 className="h2">問題ごとの結果</h2>
+          {wrongCount > 0 ? (
+            <Segmented
+              legend="表示する問題"
+              showLegend={false}
+              value={shownFilter}
+              onChange={setFilter}
+              options={[
+                { id: "wrong", label: `間違い ${wrongCount}` },
+                { id: "all", label: `すべて ${allRows.length}` },
+              ]}
+            />
+          ) : (
+            <p className="text-correct">すべて正解でした。見直す問題はありません。</p>
+          )}
+          {retryRows.length > 0 ? (
+            <p className="text-sm text-muted">
+              「解き直す」では、間違えた問題{retryRows.some((row) => row.unsure) ? "と、自信なしの問題" : ""}
+              だけを出題します。
+            </p>
+          ) : null}
+          <BookmarkError bookmarks={bookmarks} />
+          <ol className="space-y-2">
+            {shownRows.map(({ question, number, correct, unsure, flagged, timeMs }) => (
+              <li key={question.questionId}>
+                <details className={`card border-l-4 ${correct ? "border-l-correct" : "border-l-incorrect"}`}>
+                  <summary className="flex cursor-pointer items-center gap-3 p-4">
+                    <span className={`shrink-0 font-bold ${correct ? "text-correct" : "text-incorrect"}`}>
+                      <span aria-hidden="true">{correct ? "○" : "×"}</span>
+                      <span className="sr-only">{correct ? "正解" : "不正解"}</span> 問 {number}
+                    </span>
+                    <span className="min-w-0 flex-1 truncate text-sm">{question.questionText}</span>
+                    {unsure ? <span className="chip tone-warn">自信なし</span> : null}
+                    {flagged ? <span className="chip tone-orange">見直し</span> : null}
+                  </summary>
+                  <div className="space-y-3 border-t border-line p-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <QuestionChips domains={exam.domains} question={question} />
+                      <BookmarkToggle questionId={question.questionId} bookmarks={bookmarks} />
+                    </div>
+                    {timeMs !== undefined ? (
+                      <p className="text-sm text-muted">回答時間 {formatAnswerTime(timeMs)}</p>
+                    ) : null}
+                    {questionDetail(question)}
+                  </div>
+                </details>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {previous.length > 0 ? (
+          <details className="card p-4">
+            <summary className="cursor-pointer font-bold">これまでの結果</summary>
+            <div className="mt-3 space-y-3">
+              <RowList>
+                {previous.map((past) => {
+                  const pastScore = score(
+                    past.questionIds.map((id) => byId.get(id)).filter((q) => q !== undefined),
+                    past.answers,
+                    past.textAnswers,
+                  );
+                  return (
+                    // 同じ画面の中で開き直すので、ページごと読み込む
+                    <li key={past.finishedAt}>
+                      <a href={resultDetailHref(exam.examCode, past.finishedAt)} className="row-item">
+                        <span className="flex-1 font-bold">{formatDate(past.finishedAt)}</span>
+                        <span className="text-sm">{attemptScoreText({ ...pastScore, official: past.official })}</span>
+                        <RowMark />
+                      </a>
+                    </li>
+                  );
+                })}
+              </RowList>
+              {moreResults}
+            </div>
+          </details>
+        ) : null}
+
+        {retryError ? <Notice kind="error">{retryError}</Notice> : null}
+        <ActionBar>
+          <Link href={`/exams/${exam.examCode}`} className={retryRows.length > 0 ? SECONDARY_BUTTON : PRIMARY_BUTTON}>
+            資格の画面へ
+          </Link>
+          {retryRows.length > 0 ? (
+            <button type="button" onClick={retry} className={PRIMARY_BUTTON}>
+              {retryRows.length} 問を解き直す
+            </button>
+          ) : null}
+        </ActionBar>
+      </section>
+    );
+  }
+
+  return (
+    <section className="space-y-8">
+      <GuestNotice>この結果は、この端末にだけ保存されています。登録すると、ほかの端末でも見られます。</GuestNotice>
+      {statusPanels}
+
       <div className="space-y-3">
         <h1 className="h1">結果</h1>
         <p className="text-sm text-muted">
@@ -527,26 +716,7 @@ export function ResultView({ exam, outline }: Props) {
                       <span className="text-sm text-muted">回答時間 {formatAnswerTime(timeMs)}</span>
                     ) : null}
                   </div>
-                  <RecentOutcomeMarks outcomes={outcomes.get(question.questionId) ?? []} />
-                  <RichText text={question.questionText} />
-                  {question.questionType === "free-text" ? (
-                    <FreeTextDetail
-                      question={question}
-                      answer={textAnswerFor(latest.textAnswers, question.questionId)}
-                    />
-                  ) : (
-                    <ChoiceDetail
-                      question={question}
-                      selected={answerFor(latest.answers, question.questionId)}
-                      choiceOrder={latest.choiceOrder}
-                    />
-                  )}
-                  <div className="space-y-2 border-t border-line pt-3">
-                    <h3 className="font-bold">解説</h3>
-                    <ExplanationView question={question} choiceOrder={latest.choiceOrder} headingLevel={4} />
-                  </div>
-                  <ReferenceList references={question.references} />
-                  <ReportLink examCode={exam.examCode} questionId={question.questionId} />
+                  {questionDetail(question)}
                 </li>
               ))}
             </ol>
@@ -581,17 +751,7 @@ export function ResultView({ exam, outline }: Props) {
                   );
                 })}
               </ul>
-              <MoreResults
-                examCode={exam.examCode}
-                next={state.next}
-                onMore={(more) =>
-                  setState((current) =>
-                    current.status === "ready"
-                      ? { ...current, results: appendResults(current.results, more.results), next: more.next }
-                      : current,
-                  )
-                }
-              />
+              {moreResults}
             </div>
           ) : null}
         </div>

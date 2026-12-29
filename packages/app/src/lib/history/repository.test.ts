@@ -46,6 +46,15 @@ describe("DynamoDB の履歴", () => {
     expect(resultKey(saved)).toBe(`RESULT#EX-SMP-XX#${saved.finishedAt}`);
   });
 
+  it("本番モードの印のある結果_保存して読むと印が残り_印のない結果には付かない", async () => {
+    const { client } = fakeTable();
+    const repository = createDynamoRepository({ tableName: "table-example", client });
+    await repository.putResult("user-a", result("EX-SMP-XX", 1));
+    await repository.putResult("user-a", result("EX-SMP-XX", 2, { official: true }));
+    const { results: found } = await repository.listResults("user-a", "EX-SMP-XX");
+    expect(found.map((r) => r.official)).toEqual([true, undefined]);
+  });
+
   it("結果を取得する_自分の分だけを新しい順に返す", async () => {
     const { client } = fakeTable();
     const repository = createDynamoRepository({ tableName: "table-example", client });

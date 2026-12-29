@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,7 +17,10 @@ import {
   setStorageOwner,
 } from "@/lib/storage.ts";
 import type { PublishedExam, Question } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { ResultView } from "./result-view.tsx";
+
+runInLegacyStyle();
 
 // 詳しく出す回の問題は、画面を開いたあとに取る。テストでは、描画に渡した問題から返す
 const served = vi.hoisted(() => ({ pool: [] as Question[] }));

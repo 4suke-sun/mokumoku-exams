@@ -35,7 +35,7 @@ export function StudyCard({
     <section aria-labelledby={`${id}-title`} className={`card space-y-3 border-l-4 p-4 ${BORDER[tone]}`}>
       <h2 id={`${id}-title`} className={titleClassName}>
         {icon ? (
-          <span aria-hidden="true" className="mr-2">
+          <span aria-hidden="true" className="deco-emoji mr-2">
             {icon}
           </span>
         ) : null}

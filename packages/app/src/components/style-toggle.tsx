@@ -21,7 +21,7 @@ export function StyleToggle() {
           type="button"
           aria-pressed={style === c.id}
           onClick={() => select(c.id)}
-          className={`px-2 py-1 first:rounded-l-md last:rounded-r-md ${
+          className={`flex-auto px-2 py-1 first:rounded-l-md last:rounded-r-md ${
             style === c.id ? "bg-primary font-bold text-on-primary" : "text-fg hover:bg-bg"
           }`}
         >

@@ -10,6 +10,7 @@ import { ReferenceList } from "@/components/reference-list.tsx";
 import { ReportLink } from "@/components/report-link.tsx";
 import { InlineText, RichText } from "@/components/rich-text.tsx";
 import { ScoreRing } from "@/components/score-ring.tsx";
+import { ActionBar, PRIMARY_BUTTON, SECONDARY_BUTTON } from "@/components/standard-ui.tsx";
 import { type AnswerTimer, createTimer, elapsedTimes, setVisible, showQuestion } from "@/lib/answer-timer.ts";
 import { saveFinishedResult } from "@/lib/finish-session.ts";
 import { postServerResult } from "@/lib/history/client.ts";
@@ -18,6 +19,7 @@ import { displayLabels, isCorrect, labelKeys, orderChoices, resultDetailHref, sc
 import { browserStore, type Result } from "@/lib/storage.ts";
 import type { NextStep } from "@/lib/study-nav.ts";
 import type { ChoiceQuestion, PublishedExam } from "@/lib/types.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type Props = {
   exam: Pick<PublishedExam, "examCode" | "domains">;
@@ -40,6 +42,7 @@ type Phase =
  * 解き終えたら、通常の出題と同じ結果として保存し(復習プールや学習の状況に反映される)、次の単元・次の分野・分野の一覧へ進める。
  */
 export function UnitPractice({ exam, questions, next }: Props) {
+  const legacy = useVisualStyle() === "legacy";
   const [phase, setPhase] = useState<Phase>({ name: "intro" });
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string[]>>({});
@@ -100,6 +103,19 @@ export function UnitPractice({ exam, questions, next }: Props) {
     setBestStreak(0);
     setPhase({ name: "playing" });
     setFocusTarget("question");
+  }
+
+  if (phase.name === "intro" && !legacy) {
+    return (
+      <ActionBar>
+        <Link href={next.listHref} className={SECONDARY_BUTTON}>
+          一覧へ
+        </Link>
+        <button type="button" onClick={begin} className={PRIMARY_BUTTON}>
+          {questions.length} 問を解く
+        </button>
+      </ActionBar>
+    );
   }
 
   if (phase.name === "intro") {
@@ -225,7 +241,25 @@ export function UnitPractice({ exam, questions, next }: Props) {
     setPhase({ name: "done", result, saved });
   }
 
-  return (
+  const controls = checked ? (
+    <button
+      type="button"
+      onClick={() => void advance()}
+      className="w-full rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
+    >
+      {isLast ? "結果を見る" : "次の問題へ"}
+    </button>
+  ) : (
+    <button
+      type="button"
+      onClick={submit}
+      disabled={selected.length === 0}
+      className="w-full rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90 disabled:opacity-50"
+    >
+      回答する
+    </button>
+  );
+  const practice = (
     <section aria-label="単元の問題" className="card space-y-4 p-4">
       <div className="space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -262,7 +296,11 @@ export function UnitPractice({ exam, questions, next }: Props) {
         aria-labelledby="practice-question"
         className="space-y-3"
       >
-        <RichText id="practice-question" text={question.questionText} className="text-lg font-bold" />
+        <RichText
+          id="practice-question"
+          text={question.questionText}
+          className={`text-lg ${legacy ? "font-bold" : "leading-relaxed"}`}
+        />
         {checked ? (
           <ChoiceReview question={question} selected={selected} />
         ) : (
@@ -327,24 +365,16 @@ export function UnitPractice({ exam, questions, next }: Props) {
         </div>
       ) : null}
 
-      {checked ? (
-        <button
-          type="button"
-          onClick={() => void advance()}
-          className="w-full rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
-        >
-          {isLast ? "結果を見る" : "次の問題へ"}
-        </button>
-      ) : (
-        <button
-          type="button"
-          onClick={submit}
-          disabled={selected.length === 0}
-          className="w-full rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90 disabled:opacity-50"
-        >
-          回答する
-        </button>
-      )}
+      {legacy ? controls : null}
     </section>
+  );
+
+  return legacy ? (
+    practice
+  ) : (
+    <>
+      {practice}
+      <ActionBar>{controls}</ActionBar>
+    </>
   );
 }

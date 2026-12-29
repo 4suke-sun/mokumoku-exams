@@ -34,7 +34,26 @@ export function toOutline(question: Question): QuestionOutline {
 }
 
 /** 1 回分の結果の正答 */
-export type AttemptSummary = { finishedAt: string; total: number; correct: number; percent: number };
+export type AttemptSummary = {
+  finishedAt: string;
+  total: number;
+  correct: number;
+  percent: number;
+  /** 本番モードの結果か(印を持たない古い結果は undefined) */
+  official?: true;
+};
+
+/** 本番モードの結果の最高の正答率(%)。本番モードの結果がなければ null */
+export function officialBest(recent: readonly AttemptSummary[]): number | null {
+  const percents = recent.flatMap((attempt) => (attempt.official ? [attempt.percent] : []));
+  return percents.length === 0 ? null : Math.max(...percents);
+}
+
+/** 結果の一覧に出す点の文字。% は、本番モードの結果だけに添える(問題数の少ない練習の % を、本番の点と見比べないように) */
+export function attemptScoreText(attempt: Pick<AttemptSummary, "total" | "correct" | "percent" | "official">): string {
+  const base = `${attempt.correct} / ${attempt.total} 問`;
+  return attempt.official ? `本番モード ${base}(${attempt.percent}%)` : base;
+}
 
 /** 優先して復習したい分野の件数 */
 export const PRIORITY_LIMIT = 3;
@@ -116,7 +135,13 @@ export function summarize(
     if (asked.length === 0) continue;
     for (const q of asked) seen.add(q.questionId);
     const { total, correct, percent } = score(asked, result.answers, result.textAnswers);
-    recent.push({ finishedAt: result.finishedAt, total, correct, percent });
+    recent.push({
+      finishedAt: result.finishedAt,
+      total,
+      correct,
+      percent,
+      ...(result.official ? { official: true } : {}),
+    });
     counted.push({ result, asked });
   }
   const answered = recent.reduce((sum, r) => sum + r.total, 0);

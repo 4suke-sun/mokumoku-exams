@@ -54,6 +54,18 @@ describe("結果の組み立て", () => {
   });
 });
 
+describe("本番モードの印", () => {
+  const values = { finishedAt: NOW, timesMs: [1, 2], unsure: [], flagged: [] };
+
+  it("締め切りのある出題_本番モードの印を付ける", () => {
+    expect(resultOf(answered({ deadline: "2026-10-15T01:00:00.000Z" }), values).official).toBe(true);
+  });
+
+  it("締め切りのない出題_印を付けない", () => {
+    expect(resultOf(answered(), values).official).toBeUndefined();
+  });
+});
+
 describe("結果の保存", () => {
   const result = resultOf(answered(), { finishedAt: NOW, timesMs: [1, 2], unsure: [], flagged: [] });
 

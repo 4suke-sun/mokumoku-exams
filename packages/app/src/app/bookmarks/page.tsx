@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { BookmarkCheck } from "@/components/bookmark-check.tsx";
+import { BookmarkCheck, BookmarkDecks } from "@/components/bookmark-check.tsx";
+import { ByStyle } from "@/components/style-provider.tsx";
 import { listPublishedExams, loadQuestions } from "@/lib/exam-data.ts";
 
 export const metadata: Metadata = { title: "直前チェック(ブックマーク)" };
@@ -15,9 +16,10 @@ export default async function BookmarksPage() {
         <h1 className="h1">直前チェック(ブックマーク)</h1>
         <p className="text-sm text-muted">ブックマークした問題を、正解と解説つきで見直します。</p>
       </div>
-      {exams.map(({ exam, order }) => (
-        <BookmarkCheck key={exam.examCode} exam={exam} order={order} />
-      ))}
+      <ByStyle
+        standard={<BookmarkDecks exams={exams} />}
+        legacy={exams.map(({ exam, order }) => <BookmarkCheck key={exam.examCode} exam={exam} order={order} />)}
+      />
     </section>
   );
 }

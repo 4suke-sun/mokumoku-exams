@@ -4,6 +4,7 @@ import type { CodeDrillProblem } from "@mokumoku-exams/data-schema/code-drill-da
 import Link from "next/link";
 import { useState } from "react";
 import { LANGUAGE_LABELS } from "@/components/code-drill-player.tsx";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { domainColorClasses } from "@/lib/domain-color.ts";
 
 type Filter = "all" | CodeDrillProblem["language"];
@@ -35,9 +36,9 @@ export function CodeDrillList({
   return (
     <section className="space-y-6">
       <div className="space-y-1">
-        <Link href={preview ? "/admin/preview" : `/exams/${examCode}`} className="text-sm text-primary hover:underline">
+        <BackLink href={preview ? "/admin/preview" : `/exams/${examCode}`}>
           {preview ? "全問のプレビューへ戻る" : "モード選択へ戻る"}
-        </Link>
+        </BackLink>
         <h1 className="h1">コードドリル</h1>
         <p className="text-sm text-muted">
           {examName}。コードの穴を埋めるか、コード全体を書いて解きます。コードは実行しません。

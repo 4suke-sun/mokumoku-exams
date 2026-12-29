@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
+import { RowLink, RowList } from "@/components/standard-ui.tsx";
+import { ByStyle } from "@/components/style-provider.tsx";
 import { postJson } from "@/lib/auth/client.ts";
 import { navigateWithReload } from "@/lib/auth/navigate.ts";
 import { PASSWORD_RULE_TEXT, passwordProblem } from "@/lib/auth/password.ts";
@@ -125,14 +127,24 @@ export function LoginForm({ next = "/", deleted = false }: { next?: string; dele
       />
       <FormError message={error} />
       <SubmitButton busy={busy}>ログインする</SubmitButton>
-      <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <Link href={signupHref(next)} className="text-primary underline">
-          新規登録
-        </Link>
-        <Link href="/forgot-password" className="text-primary underline">
-          パスワードを忘れたとき
-        </Link>
-      </p>
+      <ByStyle
+        standard={
+          <RowList>
+            <RowLink href={signupHref(next)} title="新規登録" />
+            <RowLink href="/forgot-password" title="パスワードを忘れたとき" />
+          </RowList>
+        }
+        legacy={
+          <p className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link href={signupHref(next)} className="text-primary underline">
+              新規登録
+            </Link>
+            <Link href="/forgot-password" className="text-primary underline">
+              パスワードを忘れたとき
+            </Link>
+          </p>
+        }
+      />
     </form>
   );
 }

@@ -36,9 +36,11 @@ describe("parseStyle", () => {
     expect(parseStyle("legacy")).toBe("legacy");
   });
 
-  it("rich・未保存・知らない値_既定の標準にする", () => {
+  it("以前の値(rich・simple)・未保存・知らない値_既定の標準にする", () => {
     expect(DEFAULT_STYLE).toBe("standard");
     expect(parseStyle("standard")).toBe("standard");
+    expect(parseStyle("rich")).toBe("standard");
+    expect(parseStyle("simple")).toBe("standard");
     expect(parseStyle(null)).toBe("standard");
     expect(parseStyle("fancy")).toBe("standard");
   });

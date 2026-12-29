@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+
 import type { CodeDrillProblem } from "@mokumoku-exams/data-schema/code-drill-data/schema";
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { CodeDrillList } from "./code-drill-list.tsx";
 import { CodeDrillPlayer } from "./code-drill-player.tsx";
+
+runInLegacyStyle();
 
 const problem = {
   id: "SAMPLE-CD-0001",
