@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { countServices, mentionedServices, serviceAliases } from "./services.ts";
+import { countServices, maskExpansions, mentionedServices, serviceAliases } from "./services.ts";
 
 const SERVICES = [
   "Amazon Simple Queue Service (Amazon SQS)",
@@ -57,6 +57,26 @@ describe("本文に出るサービス", () => {
     expect(mentionedServices("SAM で作り、AWS SAM で配る。", SERVICES)).toEqual(
       new Set(["AWS Serverless Application Model (AWS SAM)"]),
     );
+  });
+});
+
+describe("略語に補った正式名称", () => {
+  it("括弧の中の一部が別のサービスの名前_別のサービスとして数えない", () => {
+    expect(mentionedServices("XYZ(Amazon CloudWatch Something)を使う。", SERVICES)).toEqual(new Set());
+  });
+
+  it("括弧の中の全体がサービスの名前_そのサービスを数える", () => {
+    expect(mentionedServices("XYZ(Amazon CloudWatch)を使う。", SERVICES)).toEqual(new Set(["Amazon CloudWatch"]));
+  });
+
+  it("略語ではない語に続く括弧_中のサービスを数える", () => {
+    expect(mentionedServices("関数(AWS Lambda)を使う。", SERVICES)).toEqual(new Set(["AWS Lambda"]));
+  });
+
+  it("名前を残す指定がない_括弧を同じ長さの空白にする", () => {
+    const text = "SQS(Amazon Simple Queue Service)のキュー";
+    expect(maskExpansions(text)).toHaveLength(text.length);
+    expect(maskExpansions(text)).not.toContain("Simple");
   });
 });
 

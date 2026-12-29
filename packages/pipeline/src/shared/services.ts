@@ -26,15 +26,25 @@ export function serviceAliases(name: string): string[] {
 /** 英数字の境目の判定。前後が英数字なら、別の語の一部とみなす */
 const WORD = /[A-Za-z0-9]/;
 
+/** 略語に補った正式名称の括弧(「SQS(Amazon Simple Queue Service)」の括弧の部分)。略語は、大文字を 2 つ以上含む語 */
+const EXPANSION = /(?<=(?<![A-Za-z0-9])[A-Za-z0-9]*[A-Z][A-Za-z0-9]*[A-Z][A-Za-z0-9]*)[(（]([^()（）]*)[)）]/g;
+
+/** 略語に補った正式名称の括弧を、空白に置き換えて除く。長さを変えない。keep に挙げた名前と一致する括弧は残す */
+export function maskExpansions(text: string, keep: ReadonlySet<string> = new Set()): string {
+  return text.replace(EXPANSION, (whole, name: string) => (keep.has(name.trim()) ? whole : " ".repeat(whole.length)));
+}
+
 /**
  * 本文に出るサービスの正式名を返す(1 つの本文で、同じサービスは 1 回だけ)。長い呼び方から先に当て、
  * 当てた範囲は短い呼び方に使わない(「CloudWatch Logs」を当てた所で、「CloudWatch」を重ねて数えない)。
- * 大文字小文字は区別する。
+ * 大文字小文字は区別する。略語に補った正式名称は、括弧の中の全体がサービスの名前のときだけ数える
+ * (「DAX(Amazon DynamoDB Accelerator)」を、DynamoDB と数えない)。
  */
-export function mentionedServices(text: string, services: readonly string[]): Set<string> {
+export function mentionedServices(source: string, services: readonly string[]): Set<string> {
   const candidates = services
     .flatMap((service) => serviceAliases(service).map((alias) => ({ service, alias })))
     .sort((a, b) => b.alias.length - a.alias.length || (a.alias < b.alias ? -1 : a.alias > b.alias ? 1 : 0));
+  const text = maskExpansions(source, new Set(candidates.map((c) => c.alias)));
   const used = new Array<boolean>(text.length).fill(false);
   const found = new Set<string>();
   for (const { service, alias } of candidates) {

@@ -2,7 +2,7 @@
  * 問題の範囲の検査(ADR 0024)。試験ガイドの対象サービス・対象外サービスの一覧と、問題の本文のサービス名を照らす。
  * 名前の照合は shared/services.ts(文字列の一致による目安)。取り込みと点数票が呼ぶ。
  */
-import { mentionedServices } from "./services.ts";
+import { maskExpansions, mentionedServices } from "./services.ts";
 
 /** 範囲の検査に使う一覧(台帳の試験ガイドの対象サービスと対象外サービス) */
 export interface ScopeLists {
@@ -71,9 +71,12 @@ export function scopeFindings(input: ScopeInput, lists: ScopeLists): ScopeFindin
   const distractorTexts = input.choices.filter((_, i) => !correct.has(i));
   const outOfScopeSubject = subjectTexts.some(outOf);
   const outOfScopeDistractor = !outOfScopeSubject && distractorTexts.some(outOf);
+  // 略語に補った正式名称は、略語のほうで見るので、一覧にない名前には数えない。
   // 一覧にない名前は、対象の一覧があるときだけ見る(対象外だけの一覧では、対象にあるかを言えない)
   const hasUnlisted = (text: string) =>
-    (text.match(SERVICE_LIKE) ?? []).some((name) => !NOT_SERVICES.has(name) && mentionedServices(name, all).size === 0);
+    (maskExpansions(text).match(SERVICE_LIKE) ?? []).some(
+      (name) => !NOT_SERVICES.has(name) && mentionedServices(name, all).size === 0,
+    );
   const unlisted =
     lists.inScope.length === 0
       ? null

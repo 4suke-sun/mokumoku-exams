@@ -1,5 +1,5 @@
 import { containsUrl, HEADING_KINDS, normalizeHeading, unpairedWrongParagraphs } from "../contract.ts";
-import { findAvoidTerms, findUnexpandedAbbreviations, type Terms } from "../shared/terms.ts";
+import { findAvoidTerms, findUnexpandedAbbreviations, findUnlistedAbbreviations, type Terms } from "../shared/terms.ts";
 import { compact } from "../text.ts";
 import { type ChoiceDraft, type Draft, isChoiceDraft } from "./schema.ts";
 import { similarity } from "./similarity.ts";
@@ -10,7 +10,7 @@ import { similarity } from "./similarity.ts";
  */
 
 /** 規則の集合を変えたら上げる。下書きの依頼の鍵に入るので、上げると依頼のキャッシュが切れる */
-export const STYLE_VERSION = 5;
+export const STYLE_VERSION = 6;
 
 export type Severity = "block" | "warn";
 
@@ -376,11 +376,22 @@ export const STYLE_RULES: readonly StyleRule[] = [
     name: "abbr-first-use",
     severity: "block",
     summary:
-      "用語の辞書の「略語と正式名称」にある略語は、1 問の中の最初の出現(設問文、選択肢、総合解説、選択肢ごとの解説、補足の順)に、「略語(正式名称)」の形で正式名称を補う。補わない略語は対象外",
+      "サービス名などの略語は、1 問の中の最初の出現(設問文、選択肢、総合解説、選択肢ごとの解説、補足の順)に、「略語(正式名称)」の形で正式名称を補う。正式名称は、用語の辞書の「略語と正式名称」の表のとおりに書く。補わないのは、辞書の「補わない略語」だけ",
     appliesTo: "both",
     check: (d, ctx) => {
       const terms = ctx?.terms;
       return terms == null ? [] : findUnexpandedAbbreviations(readingOrder(d), terms);
+    },
+  },
+  {
+    name: "abbr-unlisted",
+    severity: "block",
+    summary:
+      "用語の辞書のどの表にもない略語を、説明なしで使わない。使うときは、1 問の中の最初の出現に、「略語(正式名称)」の形で公式の正式名称を補う。命令や設定の値は、コード(`` ` ``)で書く",
+    appliesTo: "both",
+    check: (d, ctx) => {
+      const terms = ctx?.terms;
+      return terms == null ? [] : [...new Set(findUnlistedAbbreviations(readingOrder(d), terms).map((f) => f.path))];
     },
   },
 ];
