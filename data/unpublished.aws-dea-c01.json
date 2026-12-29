@@ -44,6 +44,88 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0002",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、既存のデータベースを別のデータベースエンジンへ移行する計画で、DMS(AWS Database Migration Service) Schema Conversion を使ってスキーマを変換します。データエンジニアは、移行元とターゲットのデータプロバイダー、インスタンスプロファイル、データベースの認証情報を保存する Secrets Manager のシークレットを、1 つの単位で管理する必要があります。スキーマの変換は、その単位の中で行うことが求められています。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nある企業は、DMS Schema Conversion でスキーマを変換するにあたり、データプロバイダー、インスタンスプロファイル、認証情報のシークレットを 1 つの単位で管理し、その単位の中で変換する必要があります。\n\n## 正解の決め手\n\nスキーマを変換する場所は、移行プロジェクトです。移行プロジェクトには、移行元とターゲットのデータプロバイダー、インスタンスプロファイル、データベースの認証情報を保存したシークレットが集まります。1 つの単位で管理して変換する要件に合うのは、選択肢 B です。\n\n## 他の選択肢が誤りである理由\n\nレプリケーションインスタンスを作成し、そのインスタンスの上で、移行元のスキーマを変換する。\n\nスキーマを変換する場所は、移行元とターゲットのデータプロバイダーなどをまとめた移行プロジェクトです。レプリケーションインスタンスの上で変換するという構成にはなりません。\n\n移行元とターゲットのデータプロバイダーを、別々の移行プロジェクトに登録し、それぞれのプロジェクトの中でスキーマを変換する。\n\n移行プロジェクトは、移行元とターゲットの両方のデータプロバイダーを 1 つにまとめる単位です。両者を別々のプロジェクトに分けると、1 つの単位で管理する要件に合いません。\n\n移行元とターゲットを 1 つのデータプロバイダーとして登録し、そのデータプロバイダーの上で、スキーマを変換する。\n\nデータプロバイダーは、移行元とターゲットのそれぞれに用意するもので、変換の場所ではありません。変換の場所になるのは、データプロバイダーなどをまとめた移行プロジェクトです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_SchemaConversion.html",
+            "title": "Converting database schemas using DMS Schema Conversion - AWS Database Migration Service"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "レプリケーションインスタンスを作成し、そのインスタンスの上で、移行元のスキーマを変換する。",
+            "explanation": "スキーマを変換する場所は、移行元とターゲットのデータプロバイダーなどをまとめた移行プロジェクトです。レプリケーションインスタンスの上で変換するという構成にはなりません。"
+          },
+          {
+            "key": "B",
+            "text": "移行プロジェクトを作成し、データプロバイダー、インスタンスプロファイル、シークレットを設定して、スキーマを変換する。"
+          },
+          {
+            "key": "C",
+            "text": "移行元とターゲットのデータプロバイダーを、別々の移行プロジェクトに登録し、それぞれのプロジェクトの中でスキーマを変換する。",
+            "explanation": "移行プロジェクトは、移行元とターゲットの両方のデータプロバイダーを 1 つにまとめる単位です。両者を別々のプロジェクトに分けると、1 つの単位で管理する要件に合いません。"
+          },
+          {
+            "key": "D",
+            "text": "移行元とターゲットを 1 つのデータプロバイダーとして登録し、そのデータプロバイダーの上で、スキーマを変換する。",
+            "explanation": "データプロバイダーは、移行元とターゲットのそれぞれに用意するもので、変換の場所ではありません。変換の場所になるのは、データプロバイダーなどをまとめた移行プロジェクトです。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0003",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon Kinesis Data Streams のストリームを、KCL(Kinesis Client Library)を使ったコンシューマーアプリケーションで読み取っています。Amazon CloudWatch の指標を見ると、あるシャードの MillisBehindLatest が大きく、コンシューマーの遅れが続いています。イテレーターの年齢は、保持期間の 50% を超えています。データエンジニアが processRecords.Time を調べたところ、ストリームへの流入量の増減とは無関係に、高い値が続いていました。\n\nこの観察結果をもとに、遅れの原因の切り分けとして取る対応はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問は、Amazon Kinesis Data Streams のコンシューマーが遅れているときに、processRecords.Time の傾向から、原因の切り分けとして何を確かめるかを問いています。processRecords.Time が流入量の増減と無関係に高いことと、イテレーターの年齢が保持期間の 50% を超えていることが、答えを分ける状況です。\n\n## 正解の決め手\n\n選択肢 B が正解です。processRecords.Time が流入量と連動して増えるなら、データエンジニアは処理ロジックを見直します。連動しないなら、データエンジニアはクリティカルパスにある同期的な呼び出しを確かめます。この設問では、processRecords.Time が流入量の増減と無関係に高いので、同期的な呼び出しを確かめる対応が当てはまります。\n\n## 前提知識\n\nMillisBehindLatest は、KCL が出すカスタムの CloudWatch 指標で、シャードごとにコンシューマーの遅れを示します。processRecords の処理が、CPU 負荷、入出力の待ち、同期の詰まりで遅いと、コンシューマーの読み取りも遅くなります。処理を空にして読み取りの速さを比べると、処理が原因かどうかを確かめられます。イテレーターの年齢が保持期間の 50% を超えると、レコードが失効してデータを失うおそれがあります。\n\n## 他の選択肢が誤りである理由\n\nレコードを処理するロジックを見直して、処理にかかる時間を減らす。\n\n処理ロジックの見直しは、processRecords.Time が流入量と連動して増えるときの対応です。この設問では、processRecords.Time が流入量の増減と無関係に高いので、条件が逆になっています。\n\nイテレーターの年齢が保持期間の 90% を超えるまではデータを失うおそれがないので、超えてから原因を調べる。\n\nイテレーターの年齢が保持期間の 50% を超えると、レコードの失効でデータを失うおそれがあります。この設問では、すでに 50% を超えているので、90% を超えるまで原因の調査を遅らせる対応は誤りです。\n\n処理時間は読み取りの速さに影響しないので、処理ではなく、読み取りの設定を見直す。\n\nprocessRecords の処理が遅いと、コンシューマーの読み取りも遅くなります。処理時間が読み取りの速さに影響しないという前提が誤りで、処理が原因かどうかは、処理を空にして読み取りの速さを比べると確かめられます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/streams/latest/dev/troubleshooting-consumers.html",
+            "title": "Troubleshoot Kinesis Data Streams consumers - Amazon Kinesis Data Streams"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "レコードを処理するロジックを見直して、処理にかかる時間を減らす。",
+            "explanation": "処理ロジックの見直しは、processRecords.Time が流入量と連動して増えるときの対応です。この設問では、processRecords.Time が流入量の増減と無関係に高いので、条件が逆になっています。"
+          },
+          {
+            "key": "B",
+            "text": "クリティカルパスにある同期的な呼び出しを確かめて、処理が詰まる箇所を調べる。"
+          },
+          {
+            "key": "C",
+            "text": "イテレーターの年齢が保持期間の 90% を超えるまではデータを失うおそれがないので、超えてから原因を調べる。",
+            "explanation": "イテレーターの年齢が保持期間の 50% を超えると、レコードの失効でデータを失うおそれがあります。この設問では、すでに 50% を超えているので、90% を超えるまで原因の調査を遅らせる対応は誤りです。"
+          },
+          {
+            "key": "D",
+            "text": "処理時間は読み取りの速さに影響しないので、処理ではなく、読み取りの設定を見直す。",
+            "explanation": "processRecords の処理が遅いと、コンシューマーの読み取りも遅くなります。処理時間が読み取りの速さに影響しないという前提が誤りで、処理が原因かどうかは、処理を空にして読み取りの速さを比べると確かめられます。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only"],
       "question": {
         "questionId": "ADEA-0005",
@@ -216,6 +298,47 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0014",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業では、Amazon Kinesis Data Streams の 1 つのストリームを、複数のアプリケーションが拡張ファンアウトで読み取っています。一部のアプリケーションは、現在は読み取りを停止しています。今後は、拡張ファンアウトで読み取るアプリケーションを追加していく計画です。データエンジニアは、追加できる数を決めるために、登録数の上限の考え方を整理する必要があります。\n\nこの計画での、登録数の上限の考え方として正しいものはどれでしょうか。",
+        "explanation": "## 問われている要件\n\n拡張ファンアウトで読み取るアプリケーションを増やすときに、ストリームの登録数の上限をどう扱うかを選ぶ問題です。\n\n## 正解の決め手\n\n拡張ファンアウトで読み取るアプリケーションは、ストリームに登録して使います。登録するたびに、ストリームの登録数の上限に数えられます。したがって、アプリケーションを追加するときは、登録済みの分を含めた数が上限に収まるかを確かめて、追加する数を決めます。\n\n## 他の選択肢が誤りである理由\n\nアプリケーションが読み取りを行っている間だけ、登録数の上限に数えられるので、停止中のものは考慮から外す。\n\n上限への数え方は、登録のたびです。読み取りを行っている間だけという条件は付きません。\n\nアプリケーションはストリームに登録せずに読み取りを開始できるので、登録数の上限は考慮の対象にしない。\n\n拡張ファンアウトで読み取るアプリケーションは、ストリームに登録して使います。登録のたびに登録数の上限に数えられるため、上限は考慮の対象になります。\n\n登録数の上限はストリームではなくアカウント全体に 1 つだけ適用されるので、ストリームごとの追加数は考慮の対象にしない。\n\n登録のたびに数えられるのは、ストリームの登録数の上限です。アカウント全体の 1 つの上限だけで見るのではなく、ストリームごとに考えます。\n\n## まとめ\n\n拡張ファンアウトで読み取るアプリケーションは、登録のたびにストリームの登録数の上限に数えられます。アプリケーションを増やす計画では、登録済みの分を含めて上限に収まるかを見積もります。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/streams/latest/dev/enhanced-consumers.html",
+            "title": "Develop enhanced fan-out consumers with dedicated throughput - Amazon Kinesis Data Streams"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "アプリケーションをストリームに登録するたびに、登録数の上限に数えられるので、追加する数は上限の残りに収める。"
+          },
+          {
+            "key": "B",
+            "text": "アプリケーションが読み取りを行っている間だけ、登録数の上限に数えられるので、停止中のものは考慮から外す。",
+            "explanation": "上限への数え方は、登録のたびです。読み取りを行っている間だけという条件は付きません。"
+          },
+          {
+            "key": "C",
+            "text": "アプリケーションはストリームに登録せずに読み取りを開始できるので、登録数の上限は考慮の対象にしない。",
+            "explanation": "拡張ファンアウトで読み取るアプリケーションは、ストリームに登録して使います。登録のたびに登録数の上限に数えられるため、上限は考慮の対象になります。"
+          },
+          {
+            "key": "D",
+            "text": "登録数の上限はストリームではなくアカウント全体に 1 つだけ適用されるので、ストリームごとの追加数は考慮の対象にしない。",
+            "explanation": "登録のたびに数えられるのは、ストリームの登録数の上限です。アカウント全体の 1 つの上限だけで見るのではなく、ストリームごとに考えます。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:off-focus"],
       "question": {
         "questionId": "ADEA-0015",
@@ -253,6 +376,47 @@
           }
         ],
         "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0017",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、データレイク用アカウントで、AWS KMS(AWS Key Management Service)のカスタマー管理キーを使ってデータを暗号化しています。ETL(抽出、変換、ロード)用アカウントでは、データエンジニアが新しい IAM ロールを作成しました。このロールにも、データレイク用アカウントのキーを使わせる必要があります。現在、キーポリシーが許可の対象にしているのはデータレイク用アカウントだけで、ロールの IAM ポリシーは空です。\n\nこのロールがキーを実際に使えるようにするには、どの変更を行えばよいでしょうか。",
+        "explanation": "## 問われている要件\nある企業の ETL 用アカウントにあるロールが、データレイク用アカウントのキーを実際に使えるようにするために、どのポリシーを変更するかが問われています。キーポリシーはデータレイク用アカウントだけを許可しており、ロールの IAM ポリシーは空です。\n\n## 正解の決め手\nキーポリシーは、そのキーを使える可能性のある範囲を決めます。IAM ポリシーは、実際に誰が使えるかを決めます。ETL 用アカウントのロールにキーを使わせるには、データレイク用アカウントのキーポリシーで、ETL 用アカウントに許可を与えます。さらに、ETL 用アカウントの IAM ポリシーが、キーポリシーで許された範囲の中で、ロールに権限を委任します。したがって、キーポリシーと IAM ポリシーの両方を変更する必要があります。\n\n## 他の選択肢が誤りである理由\nデータレイク用アカウントのキーポリシーだけを変更して、ETL 用アカウントに許可を与える。\n\nキーポリシーは、キーを使える可能性のある範囲を決めるだけです。ロールが実際に使えるかどうかは、ETL 用アカウント側の IAM ポリシーが決めます。ロールの IAM ポリシーは空のままなので、キーポリシーだけの変更では足りません。\n\nETL 用アカウントのロールの IAM ポリシーだけを変更して、データレイク用アカウントのキーの利用を許可する。\n\nIAM ポリシーに、キーポリシーで許可されていない操作を入れても、その操作の権限は効きません。キーポリシーはデータレイク用アカウントだけを許可しているので、ロールの IAM ポリシーだけの変更では、キーを使えません。\n\nデータレイク用アカウントの IAM ポリシーだけを変更して、ETL 用アカウントのロールに許可を与える。\n\nIAM ポリシーには Principal を書かず、ポリシーを付けたアイデンティティ自身が主体になります。データレイク用アカウントの IAM ポリシーは、ETL 用アカウントのロールに許可を与える手段になりません。キーポリシーも変更していないので、この変更だけでは足りません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+            "title": "Allowing users in other accounts to use a KMS key - AWS Key Management Service"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "データレイク用アカウントのキーポリシーだけを変更して、ETL 用アカウントに許可を与える。",
+            "explanation": "キーポリシーは、キーを使える可能性のある範囲を決めるだけです。ロールが実際に使えるかどうかは、ETL 用アカウント側の IAM ポリシーが決めます。ロールの IAM ポリシーは空のままなので、キーポリシーだけの変更では足りません。"
+          },
+          {
+            "key": "B",
+            "text": "ETL 用アカウントのロールの IAM ポリシーだけを変更して、データレイク用アカウントのキーの利用を許可する。",
+            "explanation": "IAM ポリシーに、キーポリシーで許可されていない操作を入れても、その操作の権限は効きません。キーポリシーはデータレイク用アカウントだけを許可しているので、ロールの IAM ポリシーだけの変更では、キーを使えません。"
+          },
+          {
+            "key": "C",
+            "text": "データレイク用アカウントの IAM ポリシーだけを変更して、ETL 用アカウントのロールに許可を与える。",
+            "explanation": "IAM ポリシーには Principal を書かず、ポリシーを付けたアイデンティティ自身が主体になります。データレイク用アカウントの IAM ポリシーは、ETL 用アカウントのロールに許可を与える手段になりません。キーポリシーも変更していないので、この変更だけでは足りません。"
+          },
+          {
+            "key": "D",
+            "text": "データレイク用アカウントのキーポリシーと、ETL 用アカウントのロールの IAM ポリシーの、両方を変更する。"
+          }
+        ],
+        "correctAnswers": ["D"]
       }
     },
     {
@@ -470,6 +634,149 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0033",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "medium",
+        "questionType": "multiple",
+        "questionText": "ある企業は、複数の国と地域の顧客から受け取ったファイルを、データレイクにオブジェクトとして蓄積しています。データエンジニアは、個人を特定できる情報を含むオブジェクトを見つける仕組みを整える必要があります。対象の個人情報は、顧客が所在するすべての国と地域のものです。分析に使う識別子の一式は、推奨されている範囲から始める必要があります。\n\nこの要件を満たす方法はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの問題で企業が満たす要件は 2 つです。1 つは、分析に使う識別子の一式を、推奨されている範囲から始めることです。もう 1 つは、顧客が所在するすべての国と地域の個人情報を対象にすることです。\n\n## 正解の決め手\n\nAmazon Macie は、自動化された機密データ検出を既定の設定で使うと、推奨とされるマネージドデータ識別子の一式を適用して S3 のオブジェクトを分析します。そのため A は、推奨されている範囲から始めるという要件を満たします。\n\nまた、Macie のマネージドデータ識別子は、国や地域をまたいで、個人情報をはじめとする機密データを検出できます。そのため C は、すべての国と地域を対象にするという要件を満たします。\n\n## 他の選択肢が誤りである理由\n\nAWS Config を有効にし、リソースごとに作られる構成項目の内容を調べて、個人情報を含むオブジェクトを特定する。\n\nAWS Config は、有効にすると、利用中の対応リソースごとに構成項目を作る仕組みです。記録されるのはリソースの構成の情報であり、オブジェクトの中身に含まれる個人情報は調べられません。個人情報の検出には、Macie のマネージドデータ識別子を使います。\n\n自動化された機密データ検出を有効にし、既定で適用される、利用可能なすべてのマネージドデータ識別子で分析させる。\n\nMacie の自動化された機密データ検出が既定で使うのは、推奨されるマネージドデータ識別子の一式です。利用可能なすべてが既定で適用されるわけではないので、推奨されている範囲から始めるという要件に合いません。\n\nマネージドデータ識別子は、アカウントの所在国の個人情報しか検出できないため、ほかの国と地域のオブジェクトは検出の対象から外す。\n\nMacie のマネージドデータ識別子は、国や地域をまたいで個人情報を検出できます。所在国のものだけに限られるわけではないため、ほかの国と地域のオブジェクトを検出の対象から外すと、すべての国と地域を対象にする要件を満たせません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/config/latest/developerguide/how-does-config-work.html",
+            "title": "How AWS Config Works - AWS Config"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/macie/latest/user/discovery-asdd.html",
+            "title": "Performing automated sensitive data discovery - Amazon Macie"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html",
+            "title": "What is Amazon Macie? - Amazon Macie"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Amazon Macie の自動化された機密データ検出を有効にし、既定の設定のまま、データレイクのオブジェクトを分析させる。"
+          },
+          {
+            "key": "B",
+            "text": "AWS Config を有効にし、リソースごとに作られる構成項目の内容を調べて、個人情報を含むオブジェクトを特定する。",
+            "explanation": "**AWS Config** は、有効にすると、利用中の対応リソースごとに構成項目を作る仕組みです。記録されるのはリソースの構成の情報であり、オブジェクトの中身に含まれる個人情報は調べられません。個人情報の検出には、Macie のマネージドデータ識別子を使います。"
+          },
+          {
+            "key": "C",
+            "text": "各国と地域の個人情報の検出には、Macie が提供するマネージドデータ識別子を使って、オブジェクトの内容を調べる。"
+          },
+          {
+            "key": "D",
+            "text": "自動化された機密データ検出を有効にし、既定で適用される、利用可能なすべてのマネージドデータ識別子で分析させる。",
+            "explanation": "Macie の自動化された機密データ検出が既定で使うのは、推奨されるマネージドデータ識別子の一式です。利用可能なすべてが既定で適用されるわけではないので、推奨されている範囲から始めるという要件に合いません。"
+          },
+          {
+            "key": "E",
+            "text": "マネージドデータ識別子は、アカウントの所在国の個人情報しか検出できないため、ほかの国と地域のオブジェクトは検出の対象から外す。",
+            "explanation": "Macie のマネージドデータ識別子は、国や地域をまたいで個人情報を検出できます。所在国のものだけに限られるわけではないため、ほかの国と地域のオブジェクトを検出の対象から外すと、すべての国と地域を対象にする要件を満たせません。"
+          }
+        ],
+        "correctAnswers": ["A", "C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0035",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業のデータエンジニアは、Teradata に保存されているデータを、Amazon Athena のクエリから参照できるようにする必要があります。この企業は、Athena のデータソースを、Lambda を使わない Glue Data Catalog 連携型で管理しています。Athena のデータソースの型には、ほかに、Lambda を使う Glue Data Catalog 連携型と Athena data catalog 型があります。\n\nTeradata のデータソースを追加するときの進め方として、正しいものはどれでしょうか。",
+        "explanation": "## 問われている要件\n\nデータエンジニアが、すでに使っている Lambda を使わない Glue Data Catalog 連携型のまま Teradata を参照できるのか、別の型へ移る必要があるのかを、見極めることです。\n\n## 正解の決め手\n\nTeradata は、Athena data catalog 型でも、Glue Data Catalog 連携型でも利用できます。Glue Data Catalog 連携型については、Lambda を使う場合と使わない場合のどちらも対象です。そのため、企業が管理している型に Teradata のデータソースをそのまま追加でき、型の移行もデータの複製も要りません。\n\n## 他の選択肢が誤りである理由\n\nTeradata は Lambda を使う Glue Data Catalog 連携型でしか利用できないので、その型へ移ってからデータソースを追加する。\n\nTeradata は、Lambda を使う型に限らず、Lambda を使わない Glue Data Catalog 連携型と Athena data catalog 型でも利用できます。Lambda を使う型へ移る理由はありません。\n\nTeradata は Athena data catalog 型でしか利用できないので、その型へ移ってからデータソースを追加する。\n\nTeradata は Athena data catalog 型でも利用できますが、この型に限られません。Glue Data Catalog 連携型でも利用できるので、型を移す理由はありません。\n\nTeradata は Glue Data Catalog 連携型では利用できないので、データを別のデータストアへ複製してから、データソースを追加する。\n\nTeradata は、Glue Data Catalog 連携型でも、Lambda を使う場合と使わない場合のどちらでも利用できます。データを別のデータストアへ複製する必要はありません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/federated-queries.html",
+            "title": "Use Amazon Athena Federated Query - Amazon Athena"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "いま使っている Lambda を使わない Glue Data Catalog 連携型に、Teradata のデータソースをそのまま追加する。"
+          },
+          {
+            "key": "B",
+            "text": "Teradata は Lambda を使う Glue Data Catalog 連携型でしか利用できないので、その型へ移ってからデータソースを追加する。",
+            "explanation": "Teradata は、Lambda を使う型に限らず、Lambda を使わない Glue Data Catalog 連携型と Athena data catalog 型でも利用できます。Lambda を使う型へ移る理由はありません。"
+          },
+          {
+            "key": "C",
+            "text": "Teradata は Athena data catalog 型でしか利用できないので、その型へ移ってからデータソースを追加する。",
+            "explanation": "Teradata は Athena data catalog 型でも利用できますが、この型に限られません。Glue Data Catalog 連携型でも利用できるので、型を移す理由はありません。"
+          },
+          {
+            "key": "D",
+            "text": "Teradata は Glue Data Catalog 連携型では利用できないので、データを別のデータストアへ複製してから、データソースを追加する。",
+            "explanation": "Teradata は、Glue Data Catalog 連携型でも、Lambda を使う場合と使わない場合のどちらでも利用できます。データを別のデータストアへ複製する必要はありません。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0037",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、SaaS アプリケーションに蓄積される顧客データを、AWS 上の分析基盤に取り込んでいます。SaaS 側のデータは日々更新されます。データエンジニアは、取り込み先を最新に保つために、決まった間隔でデータを自動的に同期する方法を求めています。運用チームは、毎回の手作業での実行を避けたいと考えています。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nデータエンジニアは、SaaS のデータを、決まった間隔で自動的に AWS 側へ同期し続ける方法を選ぶ必要があります。手作業での実行を避けることも、要件に含まれます。\n\n## 正解の決め手\n\nAppFlow のフローは、オンデマンドでも、スケジュールに従っても実行でき、SaaS と AWS サービスのデータを同期し続けられます。決まった間隔で自動的に同期する要件には、スケジュールに従って実行する設定が合うため、これが正解です。\n\n## 他の選択肢が誤りである理由\n\nAWS Transfer Family のサーバーを作成し、SaaS のデータを SFTP で受け取るよう設定する。\n\nAWS Transfer Family は、SFTP、FTPS、FTP、AS2 などのプロトコルや、ブラウザーでファイルを転送するサービスです。SaaS と AWS サービスのデータを同期し続ける用途に挙げられているのは、AppFlow です。\n\nAWS DataSync のタスクを作成し、SaaS のデータを AWS のストレージへ転送するよう設定する。\n\nAWS DataSync は、AWS 側では S3 や EFS(Amazon Elastic File System)といったストレージを対象に、データを転送するサービスです。SaaS と AWS サービスのデータを同期し続ける用途に挙げられているのは、DataSync ではなく AppFlow です。\n\nAmazon AppFlow のフローを作成し、SaaS を接続元にして、必要なときにオンデマンドで実行するよう設定する。\n\nAppFlow のフローは、オンデマンドでも実行できます。ただし、決まった間隔で自動的に同期し、手作業での実行を避ける要件には、スケジュールに従って実行する設定が合います。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+            "title": "What is Amazon AppFlow? - Amazon AppFlow"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/datasync/latest/userguide/what-is-datasync.html",
+            "title": "What is AWS DataSync? - AWS DataSync"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+            "title": "What is AWS Transfer Family? - AWS Transfer Family"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS Transfer Family のサーバーを作成し、SaaS のデータを SFTP で受け取るよう設定する。",
+            "explanation": "AWS Transfer Family は、SFTP、FTPS、FTP、AS2 などのプロトコルや、ブラウザーでファイルを転送するサービスです。SaaS と AWS サービスのデータを同期し続ける用途に挙げられているのは、AppFlow です。"
+          },
+          {
+            "key": "B",
+            "text": "Amazon AppFlow のフローを作成し、SaaS を接続元にして、スケジュールに従って実行するよう設定する。"
+          },
+          {
+            "key": "C",
+            "text": "AWS DataSync のタスクを作成し、SaaS のデータを AWS のストレージへ転送するよう設定する。",
+            "explanation": "AWS DataSync は、AWS 側では S3 や EFS といったストレージを対象に、データを転送するサービスです。SaaS と AWS サービスのデータを同期し続ける用途に挙げられているのは、DataSync ではなく AppFlow です。"
+          },
+          {
+            "key": "D",
+            "text": "Amazon AppFlow のフローを作成し、SaaS を接続元にして、必要なときにオンデマンドで実行するよう設定する。",
+            "explanation": "AppFlow のフローは、オンデマンドでも実行できます。ただし、決まった間隔で自動的に同期し、手作業での実行を避ける要件には、スケジュールに従って実行する設定が合います。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0039",
@@ -507,6 +814,145 @@
           }
         ],
         "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0041",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業では、取引先から届くファイルを S3 のバケットに集めています。新しいファイルが置かれるたびに、SQS(Amazon Simple Queue Service)の FIFO キューへメッセージを送り、後続の取り込み処理を呼び出す必要があります。データエンジニアは、S3 のイベントを起点にして、この通知の仕組みを作ろうとしています。\n\nこの要件を満たす構成はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nデータエンジニアは、S3 に新しいファイルが置かれたときの通知を、SQS の FIFO キューへ送る構成を選ぶ必要があります。論点は、通知の送り先を FIFO キューにするための経路です。\n\n## 正解の決め手\n\nSQS の FIFO キューは、S3 のイベント通知の送信先として使えません。FIFO キューへ送るときは、EventBridge を使います。したがって、EventBridge のルールで S3 のイベントを受け取り、送信先に FIFO キューを指定する構成が正解です。\n\n## 他の選択肢が誤りである理由\n\nS3 のイベント通知の送信先に、FIFO キューを直接指定する。\n\nSQS の FIFO キューは、S3 のイベント通知の送信先として使えません。S3 のイベントから FIFO キューへ送るには、EventBridge を使います。\n\nS3 のイベント通知の送信先に、標準キューを直接指定する。\n\n標準キューは FIFO キューではないため、FIFO キューへメッセージを送るという要件を満たしません。S3 のイベント通知から FIFO キューへ直接送れない制約は、キューの種類を替えて避けるものではなく、EventBridge で解決します。\n\nEventBridge のルールで S3 のイベントを受け取り、送信先に標準キューを指定して通知を送る。\n\nEventBridge を経由する経路は、FIFO キューへ送る方法として合っています。ただし、送信先を標準キューにすると、FIFO キューへ送るという要件を満たしません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+            "title": "Amazon S3 Event Notifications - Amazon Simple Storage Service"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "S3 のイベント通知の送信先に、FIFO キューを直接指定する。",
+            "explanation": "SQS の FIFO キューは、S3 のイベント通知の送信先として使えません。S3 のイベントから FIFO キューへ送るには、EventBridge を使います。"
+          },
+          {
+            "key": "B",
+            "text": "S3 のイベント通知の送信先に、標準キューを直接指定する。",
+            "explanation": "標準キューは FIFO キューではないため、FIFO キューへメッセージを送るという要件を満たしません。S3 のイベント通知から FIFO キューへ直接送れない制約は、キューの種類を替えて避けるものではなく、EventBridge で解決します。"
+          },
+          {
+            "key": "C",
+            "text": "EventBridge のルールで S3 のイベントを受け取り、送信先に FIFO キューを指定する。"
+          },
+          {
+            "key": "D",
+            "text": "EventBridge のルールで S3 のイベントを受け取り、送信先に標準キューを指定して通知を送る。",
+            "explanation": "EventBridge を経由する経路は、FIFO キューへ送る方法として合っています。ただし、送信先を標準キューにすると、FIFO キューへ送るという要件を満たしません。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0043",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon S3 に Hive 形式で置いた分析用のテーブルを、Amazon S3 Tables へ移す計画を立てています。チームは Spark の運用に慣れており、全量を読み出して書き込む移行ジョブの開発に、すぐ着手したいと考えています。データエンジニアは、その開発に入る前に、移行の進め方として最初に行う手順を決める必要があります。\n\n最初に行う手順はどれでしょうか。",
+        "explanation": "## 問われている要件\nHive 形式のデータを Amazon S3 Tables へ移すにあたり、Spark の全量移行ジョブの開発に入る前に、何を確かめるかが問われています。\n\n## 正解の決め手\nSpark で全量を移すジョブを組む前に、マネージドの移行が対象のデータを扱えるかを確認する順序が、決め手です。ジョブの開発が必要かどうかは、この確認のあとで判断します。チームが Spark に慣れていることは、この順序を変える理由になりません。\n\n## 解くための考え方\n各案が、マネージドの移行の確認より先に、Spark ジョブの開発や試作を置いていないかを見ます。確認より前に自前のジョブを置く案は、手順の順序が合いません。\n\n## 他の選択肢が誤りである理由\n全量を移す Spark ジョブを先に開発して移行を実行し、完了してから、マネージドの移行との結果の違いを比べる。\n\n全量移行の Spark ジョブを作る前に、マネージドの移行で対象のデータを扱えるかを確かめる必要があります。ジョブを先に作ると、この順序が逆になります。\n\n最も大きいテーブルを対象に Spark ジョブを試作し、処理にかかった時間をもとに、移行の方式を決める。\n\nSpark ジョブの試作は、マネージドの移行で扱えるかを確かめる前に行う手順になります。最初に確かめるのは、マネージドの移行で対象のデータを扱えるかどうかです。\n\nHive 形式のデータをいったん別のファイル形式へ書き出し、その複製を対象に Spark ジョブで全量を移す。\n\nこの案は、マネージドの移行を確かめる前から、自前の Spark ジョブによる全量の移行を前提にしています。確認の範囲が、複製の作成とジョブの実行に置き換わっています。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/best-practices-general.html",
+            "title": "General best practices - AWS Prescriptive Guidance"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "マネージドの移行が対象の Hive 形式のデータを扱えるかを確かめ、その結果を見てから、Spark ジョブの開発の要否を判断する。"
+          },
+          {
+            "key": "B",
+            "text": "全量を移す Spark ジョブを先に開発して移行を実行し、完了してから、マネージドの移行との結果の違いを比べる。",
+            "explanation": "全量移行の Spark ジョブを作る前に、マネージドの移行で対象のデータを扱えるかを確かめる必要があります。ジョブを先に作ると、この順序が逆になります。"
+          },
+          {
+            "key": "C",
+            "text": "最も大きいテーブルを対象に Spark ジョブを試作し、処理にかかった時間をもとに、移行の方式を決める。",
+            "explanation": "Spark ジョブの試作は、マネージドの移行で扱えるかを確かめる前に行う手順になります。最初に確かめるのは、マネージドの移行で対象のデータを扱えるかどうかです。"
+          },
+          {
+            "key": "D",
+            "text": "Hive 形式のデータをいったん別のファイル形式へ書き出し、その複製を対象に Spark ジョブで全量を移す。",
+            "explanation": "この案は、マネージドの移行を確かめる前から、自前の Spark ジョブによる全量の移行を前提にしています。確認の範囲が、複製の作成とジョブの実行に置き換わっています。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0044",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "hard",
+        "questionType": "multiple",
+        "questionText": "ある企業のデータエンジニアは、Amazon EMR(Amazon Elastic MapReduce)のクラスターで、売上データと顧客データを結合する Apache Spark のジョブを毎晩実行しています。最近、結合を含む処理で一部のタスクだけが極端に長引き、ジョブの完了が遅れています。クラスターは managed scaling でノードが十分に追加されており、台数の不足は起きていません。データエンジニアは、ノードの資源が逼迫していないかを調べたうえで、結合のキーの値がタスクに偏って集まっている状況にも対処する必要があります。\n\nこの要件を満たす方法の組み合わせはどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nデータエンジニアが求めているのは、役割の違う 2 つの手段です。1 つは、遅れの原因になりうるノードの資源の逼迫を切り分ける手段です。もう 1 つは、結合のキーの値がタスクに偏る状況に対処する手段です。このクラスターでは managed scaling によってノードが十分に追加されているので、台数を増やす方向の案は要件に合いません。\n\n## 正解の決め手\n\n/emr/instance-state には、ノードの CPU、メモリの状態、ガベージコレクタのスレッドに関する情報があります。データエンジニアは、この情報を確認して、ノードの資源の逼迫を切り分けられます。\n\nSpark の Adaptive Query Execution の関連パラメーターは、偏りへの対策として使う設定で、結合で生じた偏りにも対応できます。データエンジニアがこの設定を行うと、結合のキーの値が一部のタスクに集中する状況に対処できます。\n\n## 他の選択肢が誤りである理由\n\nAmazon EMR の managed scaling に欠かせない Amazon CloudWatch のメトリクスの欠損を監視し、ノードを追加して Spark のタスクの遅れを解消する。\n\nmanaged scaling は、Amazon CloudWatch のメトリクスがそろっていることを前提に動くので、欠損の監視は推奨されています。ただし、これは台数の自動調整を保つための対策です。このクラスターはノードが十分に追加されており、遅れているのは一部のタスクなので、ノードを追加しても、資源の逼迫の切り分けにも結合で生じた偏りの解消にもなりません。\n\nEMR Serverless のアプリケーションに利用の上限を設定し、Spark のジョブの費用を制御して追跡する。\n\nEMR Serverless のアプリケーションには利用の上限を設定でき、その利用費用を制御して追跡できます。ただし、これは費用の管理のための機能です。この企業が使っているのは Amazon EMR のクラスターで、求められているのは、遅れの原因の切り分けと偏りへの対処です。利用の上限は、そのどちらにも役立ちません。\n\nノードの CPU、メモリの状態、ガベージコレクタのスレッドの情報を、Spark の Adaptive Query Execution の関連パラメーターから確認する。\n\nAdaptive Query Execution の関連パラメーターは、偏りへの対策として設定するもので、ノードの状態を調べる情報源ではありません。ノードの CPU、メモリの状態、ガベージコレクタのスレッドの情報は、/emr/instance-state にあります。\n\n## まとめ\n\nノードの資源の切り分けには /emr/instance-state の情報を使い、結合で生じた偏りへの対処には Adaptive Query Execution の関連パラメーターを使います。このように、役割ごとに使うものが決まります。managed scaling の Amazon CloudWatch のメトリクスの監視や、EMR Serverless の利用の上限は、別の目的のための設定です。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/emr/latest/EMR-Serverless-UserGuide/emr-serverless.html",
+            "title": "What is Amazon EMR Serverless? - Amazon EMR"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-manage-view-web-log-files.html",
+            "title": "View Amazon EMR log files - Amazon EMR"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-managed-scaling.html",
+            "title": "Using managed scaling in Amazon EMR - Amazon EMR"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/tuning-aws-glue-for-apache-spark/optimize-shuffles.html",
+            "title": "Optimize shuffles - AWS Prescriptive Guidance"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "/emr/instance-state にある、ノードの CPU、メモリの状態、ガベージコレクタのスレッドの情報を確認する。"
+          },
+          {
+            "key": "B",
+            "text": "Amazon EMR の managed scaling に欠かせない Amazon CloudWatch のメトリクスの欠損を監視し、ノードを追加して Spark のタスクの遅れを解消する。",
+            "explanation": "managed scaling は、Amazon CloudWatch のメトリクスがそろっていることを前提に動くので、欠損の監視は推奨されています。ただし、これは台数の自動調整を保つための対策です。このクラスターはノードが十分に追加されており、遅れているのは一部のタスクなので、ノードを追加しても、資源の逼迫の切り分けにも結合で生じた偏りの解消にもなりません。"
+          },
+          {
+            "key": "C",
+            "text": "EMR Serverless のアプリケーションに利用の上限を設定し、Spark のジョブの費用を制御して追跡する。",
+            "explanation": "EMR Serverless のアプリケーションには利用の上限を設定でき、その利用費用を制御して追跡できます。ただし、これは費用の管理のための機能です。この企業が使っているのは Amazon EMR のクラスターで、求められているのは、遅れの原因の切り分けと偏りへの対処です。利用の上限は、そのどちらにも役立ちません。"
+          },
+          {
+            "key": "D",
+            "text": "ノードの CPU、メモリの状態、ガベージコレクタのスレッドの情報を、Spark の Adaptive Query Execution の関連パラメーターから確認する。",
+            "explanation": "Adaptive Query Execution の関連パラメーターは、偏りへの対策として設定するもので、ノードの状態を調べる情報源ではありません。ノードの CPU、メモリの状態、ガベージコレクタのスレッドの情報は、/emr/instance-state にあります。"
+          },
+          {
+            "key": "E",
+            "text": "Spark の Adaptive Query Execution の関連パラメーターを設定して、結合で生じたデータの偏りに対処する。"
+          }
+        ],
+        "correctAnswers": ["A", "E"]
       }
     },
     {
@@ -638,6 +1084,47 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0053",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業のデータエンジニアは、データレイクに保存された JSON 形式の小さなファイルを、AWS Glue の ETL(抽出、変換、ロード)ジョブで大量に読み込んでいます。ファイルは、日付ごとのデータパーティションに分かれています。いまのジョブでは、ETL タスクとメモリ内パーティションの総数が多く、クラスターの CPU コアも余っています。エンジニアは、データパーティション内のファイルをまとめて読み、この両方を改善する必要があります。ただし、グループの目標サイズを自分で計算して決める作業は避ける必要があります。\n\nこの要件を満たす設定はどれでしょうか。",
+        "explanation": "## 問われている要件\nデータエンジニアは、JSON 形式の小さなファイルを大量に読む AWS Glue の ETL ジョブで、データパーティション内のファイルをまとめて読む必要があります。そのうえで、ETL タスクとメモリ内パーティションの総数を減らし、余っている CPU コアを使い切る必要があります。グループの目標サイズを自分で計算して決める作業は、避けたい条件です。\n\n## 正解の決め手\nAWS Glue の ETL ジョブでは、groupFiles を inPartition に設定すると、データパーティション内のファイルをまとめて読めます。groupFiles は JSON 形式の入力に使えるので、この状況で選べます。groupSize は、グループの目標サイズをバイト単位で指定する任意のプロパティです。AWS Glue は、groupSize が省略されると、クラスター内の CPU コアを使い切りながら、ETL タスクとメモリ内パーティションの総数を減らす大きさを自動で計算します。したがって、groupFiles を inPartition に設定して groupSize の指定を省略する選択肢が、要件のすべてに合います。\n\n## 他の選択肢が誤りである理由\ngroupFiles を inPartition に設定し、groupSize に固定のバイト数を指定する。\n\nAWS Glue が CPU コアを使い切りながら総数を減らす大きさを自動で計算するのは、groupSize を省略したときです。固定のバイト数は、利用者が計算した結果を値として設定する方法なので、目標サイズを自分で計算して決める作業が残り、避けたい条件に合いません。\n\ngroupFiles を inPartition に設定し、groupSize にクラスターの CPU コア数を指定する。\n\ngroupSize は、グループの目標サイズをバイト単位で指定するプロパティです。コアの数はサイズではないので、この項目の値になりません。また、値を指定する方法では、省略したときの自動計算が使われず、目標サイズを自分で決める作業が残ります。\n\nrecurse を True に設定し、groupSize の指定を省略する。\n\nrecurse を True にすると、paths を配列で指定したときに、サブディレクトリ内のファイルも再帰的に読み込みます。これはファイルをまとめる設定ではないので、データパーティション内のファイルをまとめて読む条件を満たせません。その条件を満たす設定は、groupFiles の inPartition です。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/glue/latest/dg/grouping-input-files.html",
+            "title": "Reading input files in larger groups - AWS Glue"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "groupFiles を inPartition に設定し、groupSize に固定のバイト数を指定する。",
+            "explanation": "AWS Glue が CPU コアを使い切りながら総数を減らす大きさを自動で計算するのは、groupSize を省略したときです。固定のバイト数は、利用者が計算した結果を値として設定する方法なので、目標サイズを自分で計算して決める作業が残り、避けたい条件に合いません。"
+          },
+          {
+            "key": "B",
+            "text": "groupFiles を inPartition に設定し、groupSize にクラスターの CPU コア数を指定する。",
+            "explanation": "groupSize は、グループの目標サイズをバイト単位で指定するプロパティです。コアの数はサイズではないので、この項目の値になりません。また、値を指定する方法では、省略したときの自動計算が使われず、目標サイズを自分で決める作業が残ります。"
+          },
+          {
+            "key": "C",
+            "text": "groupFiles を inPartition に設定し、groupSize の指定を省略する。"
+          },
+          {
+            "key": "D",
+            "text": "recurse を True に設定し、groupSize の指定を省略する。",
+            "explanation": "recurse を True にすると、paths を配列で指定したときに、サブディレクトリ内のファイルも再帰的に読み込みます。これはファイルをまとめる設定ではないので、データパーティション内のファイルをまとめて読む条件を満たせません。その条件を満たす設定は、groupFiles の inPartition です。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0058",
@@ -672,6 +1159,88 @@
             "key": "D",
             "text": "2 つの AZ にまたがってサーバーを置き、接続と転送の要求は、自動でスケーリングする冗長な機群が処理する。",
             "explanation": "2 つの AZ でも構成できますが、Transfer Family は 3 つまで対応します。できるだけ多くの AZ にまたがるという要件に対しては、3 つを使う構成のほうが条件を満たします。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0059",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "ある企業では、Kinesis Data Streams のストリームに、複数のアプリケーションからセンサーのデータを書き込んでいます。ストリーム全体のメトリクスは、特別な設定をしなくても、CloudWatch に毎分届いています。データエンジニアは、書き込みが特定のシャードに偏っていないかを、シャードごとに CloudWatch で確認する必要があります。運用の手間は最小にしたいと考えています。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問では、ストリーム全体の値がすでに見えている状況で、シャードごとの値を CloudWatch で確認する方法が問われています。運用の手間を最小にする点が、方法を絞る軸です。\n\n## 正解の決め手\n\nストリーム単位のメトリクスと、設定したシャード単位のメトリクスは、毎分 CloudWatch へ自動で送られます。ストリームにシャード単位のメトリクスを設定すれば、追加の実装なしに、シャードごとの値を毎分確認できます。\n\n## 他の選択肢が誤りである理由\n\nKinesis Data Streams のシャード単位のメトリクスも自動で送られるため、設定を変えずに、CloudWatch でシャードごとの値を確認する。\n\n自動で送られるのは、ストリーム単位のメトリクスと、設定したシャード単位のメトリクスです。シャード単位のメトリクスは、設定しなければ送られないため、設定を変えない方法ではシャードごとの値は得られません。\n\nKinesis Data Streams のストリーム単位のメトリクスの設定を追加し、CloudWatch に送られる値からシャードごとの偏りを読み取る。\n\nストリーム単位のメトリクスは、設定しなくても毎分送られており、すでに確認できています。設定を足しても得られるのはストリーム全体の値で、シャードごとの偏りを読み取る材料にはなりません。\n\nLambda 関数で Kinesis Data Streams のシャードごとの状況を定期的に取得し、CloudWatch のカスタムメトリクスとして送る処理を実装する。\n\nLambda 関数による自前の集計と送信は、実装と運用の手間が増えます。シャード単位のメトリクスは、設定すれば毎分 CloudWatch へ自動で送られるため、運用の手間を最小にする要件では、設定する方法が適しています。\n\n## まとめ\n\nシャードごとの値を手間をかけずに CloudWatch で見るには、ストリームにシャード単位のメトリクスを設定します。ストリーム単位のメトリクスは設定なしで届きますが、シャード単位の値は設定が前提です。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html",
+            "title": "Monitor the Amazon Kinesis Data Streams service with Amazon CloudWatch - Amazon Kinesis Data Streams"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Kinesis Data Streams のストリームにシャード単位のメトリクスを設定し、CloudWatch に毎分送られる値をシャードごとに確認する。"
+          },
+          {
+            "key": "B",
+            "text": "Kinesis Data Streams のシャード単位のメトリクスも自動で送られるため、設定を変えずに、CloudWatch でシャードごとの値を確認する。",
+            "explanation": "自動で送られるのは、ストリーム単位のメトリクスと、設定したシャード単位のメトリクスです。シャード単位のメトリクスは、設定しなければ送られないため、設定を変えない方法ではシャードごとの値は得られません。"
+          },
+          {
+            "key": "C",
+            "text": "Kinesis Data Streams のストリーム単位のメトリクスの設定を追加し、CloudWatch に送られる値からシャードごとの偏りを読み取る。",
+            "explanation": "ストリーム単位のメトリクスは、設定しなくても毎分送られており、すでに確認できています。設定を足しても得られるのはストリーム全体の値で、シャードごとの偏りを読み取る材料にはなりません。"
+          },
+          {
+            "key": "D",
+            "text": "Lambda 関数で Kinesis Data Streams のシャードごとの状況を定期的に取得し、CloudWatch のカスタムメトリクスとして送る処理を実装する。",
+            "explanation": "Lambda 関数による自前の集計と送信は、実装と運用の手間が増えます。シャード単位のメトリクスは、設定すれば毎分 CloudWatch へ自動で送られるため、運用の手間を最小にする要件では、設定する方法が適しています。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0060",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、AWS DMS(AWS Database Migration Service)のタスクで、ソースのデータベースのテーブルをターゲットのデータベースへ複製しています。タスクには TargetTablePrepMode の設定を指定しています。ある日、一部のテーブルのデータを読み直す必要が生じました。データエンジニアは、読み直しの手順を決めるために、この設定がどのタイミングで効くのかを確認します。\n\nこの設定が適用されるタイミングとして正しいものはどれでしょうか。",
+        "explanation": "## 問われている要件\nAWS DMS でテーブルを読み直すとき、TargetTablePrepMode の設定が、読み直しのどの時点で適用されるかが問われています。\n\n## 正解の決め手\nDMS は、テーブルを読み直す前に TargetTablePrepMode の設定を適用します。設問の操作はテーブルの読み直しなので、設定は読み直しを始める前に適用されます。\n\n## 解くための考え方\n設定が効くのは、読み直しの前か、途中か、後かを整理します。そのうえで、読み直しがその設定の適用の対象に入るかどうかを確認します。DMS は読み直しの前に設定を適用するので、読み直しも対象に入ります。\n\n## 他の選択肢が誤りである理由\nテーブルの読み直しが終わったあとに、設定が適用される。\n\n適用の順序が逆です。DMS は、テーブルを読み直す前に TargetTablePrepMode の設定を適用します。読み直しが終わったあとに適用される案は誤りです。\n\n読み直しの途中で、変更を取り込むたびに設定が適用される。\n\n適用のタイミングは、テーブルを読み直す前です。読み直しの途中の変更の取り込みごとに適用する案は、このタイミングと合わず誤りです。\n\n最初のロードのときだけ設定が適用され、読み直しでは適用されない。\n\nDMS は、テーブルを読み直す前に TargetTablePrepMode の設定を適用します。読み直しもこの適用の対象なので、最初のロードのときだけ適用されるという案は誤りです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Task.CDC.html",
+            "title": "Creating tasks for ongoing replication using AWS DMS - AWS Database Migration Service"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "テーブルの読み直しが終わったあとに、設定が適用される。",
+            "explanation": "適用の順序が逆です。DMS は、テーブルを読み直す前に TargetTablePrepMode の設定を適用します。読み直しが終わったあとに適用される案は誤りです。"
+          },
+          {
+            "key": "B",
+            "text": "テーブルの読み直しを始める前に、設定が適用される。"
+          },
+          {
+            "key": "C",
+            "text": "読み直しの途中で、変更を取り込むたびに設定が適用される。",
+            "explanation": "適用のタイミングは、テーブルを読み直す前です。読み直しの途中の変更の取り込みごとに適用する案は、このタイミングと合わず誤りです。"
+          },
+          {
+            "key": "D",
+            "text": "最初のロードのときだけ設定が適用され、読み直しでは適用されない。",
+            "explanation": "DMS は、テーブルを読み直す前に TargetTablePrepMode の設定を適用します。読み直しもこの適用の対象なので、最初のロードのときだけ適用されるという案は誤りです。"
           }
         ],
         "correctAnswers": ["B"]
@@ -855,6 +1424,92 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0071",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon RDS(Amazon Relational Database Service)の本番データベースを Multi-AZ 配置で運用しています。月末に集計クエリが集中して主系の負荷が高くなるため、データエンジニアは、すでにある待機レプリカに集計クエリを振り分けることを検討しています。設計を始める前に、待機レプリカが主系のデータをどのように複製しているかと、読み取りのクエリを受け付けられるかを、確認する必要があります。\n\n待機レプリカの性質として、正しいものはどれでしょうか。",
+        "explanation": "## 問われている要件\n\n待機レプリカの複製の方式と、読み取りを受け付けられるかどうかを押さえ、集計クエリを待機レプリカへ振り分ける案が成り立つかを判断することです。\n\n## 正解の決め手\n\nMulti-AZ 配置の待機レプリカは、主系のデータを同期して保持しますが、読み取りの振り分け先としては使えません。したがって、待機レプリカに集計クエリを任せて主系の負荷を下げる案は、成り立ちません。\n\n## 他の選択肢が誤りである理由\n\n主系と非同期に複製され、読み取りの振り分け先に使えるので、集計クエリを任せて主系の負荷を下げられる。\n\n待機レプリカは、非同期ではなく、主系と同期して複製されます。さらに、読み取りの振り分け先に使えないので、集計クエリを任せても主系の負荷は下がりません。\n\n主系と同期して複製され、読み取りの振り分け先にも使えるので、集計クエリを任せても主系と同じ内容が返る。\n\n待機レプリカが同期して複製される点は合っていますが、読み取りの振り分け先には使えません。同じ内容が返るかどうかを考える前に、集計クエリを任せる案が成り立ちません。\n\n主系と非同期に複製され、読み取りの振り分け先にも使えないので、集計クエリを任せる案は成り立たない。\n\n読み取りの振り分け先に使えない点は合っていますが、待機レプリカは主系と同期して複製されます。非同期という説明は誤りです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html",
+            "title": "Working with DB instance read replicas - Amazon Relational Database Service"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "主系と非同期に複製され、読み取りの振り分け先に使えるので、集計クエリを任せて主系の負荷を下げられる。",
+            "explanation": "待機レプリカは、非同期ではなく、主系と同期して複製されます。さらに、読み取りの振り分け先に使えないので、集計クエリを任せても主系の負荷は下がりません。"
+          },
+          {
+            "key": "B",
+            "text": "主系と同期して複製されるが、読み取りの振り分け先には使えないので、集計クエリを任せる案は成り立たない。"
+          },
+          {
+            "key": "C",
+            "text": "主系と同期して複製され、読み取りの振り分け先にも使えるので、集計クエリを任せても主系と同じ内容が返る。",
+            "explanation": "待機レプリカが同期して複製される点は合っていますが、読み取りの振り分け先には使えません。同じ内容が返るかどうかを考える前に、集計クエリを任せる案が成り立ちません。"
+          },
+          {
+            "key": "D",
+            "text": "主系と非同期に複製され、読み取りの振り分け先にも使えないので、集計クエリを任せる案は成り立たない。",
+            "explanation": "読み取りの振り分け先に使えない点は合っていますが、待機レプリカは主系と同期して複製されます。非同期という説明は誤りです。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0072",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "あなたは、AWS Glue の Data Catalog に登録したテーブルと、AWS Glue の ETL(抽出、変換、ロード)ジョブが処理するデータの、両方でデータの品質を評価しています。どちらの評価も、前回以降に追加された分だけを対象にする増分の評価に切り替える計画です。評価を行う場所ごとに使う仕組みが異なるため、場所ごとの組み合わせを決める必要があります。\n\nこの要件を満たす組み合わせはどれでしょうか。",
+        "explanation": "## 問われている要件\n\n設問の状況では、あなたは、Data Catalog のテーブルと ETL ジョブの両方で、増分の品質評価を行いたいと考えています。問われているのは、評価を行う場所ごとに使う仕組みの組み合わせです。\n\n## 正解の決め手\n\n増分の品質評価は、Data Catalog ではプッシュダウン述語で行い、ETL ジョブでは AWS Glue のジョブブックマークで行います。したがって、Data Catalog にプッシュダウン述語を、ETL ジョブにジョブブックマークを割り当てた組み合わせが正解です。\n\n## 前提知識\n\nAWS Glue のジョブブックマークは、ETL ジョブの前回までの実行で処理済みのデータを、実行の状態情報として保持する仕組みです。ETL ジョブは、この状態情報を使うことで、前回までに処理した分と、新しく追加された分を区別できます。\n\n## 解くための考え方\n\n場所と仕組みの対応を、1 組ずつ確かめます。場所と仕組みを入れ替えた組み合わせと、どちらの場所にも同じ仕組みを使う組み合わせが、誤答の候補になります。\n\n## 他の選択肢が誤りである理由\n\nData Catalog ではジョブブックマークを、ETL ジョブではプッシュダウン述語を使う。\n\nこの組み合わせは、場所と仕組みの対応が逆になっています。Data Catalog ではプッシュダウン述語、ETL ジョブではジョブブックマークを使うため、入れ替えた説明は誤りです。\n\nData Catalog でも ETL ジョブでも、同じジョブブックマークを使う。\n\nジョブブックマークは、ETL ジョブでの増分の評価に使う仕組みです。Data Catalog では、プッシュダウン述語を使うため、両方の場所に同じ仕組みを使う説明は誤りです。\n\nData Catalog でも ETL ジョブでも、同じプッシュダウン述語を使う。\n\nプッシュダウン述語は、Data Catalog での増分の評価に使う仕組みです。ETL ジョブでは、ジョブブックマークを使うため、両方の場所で同じ仕組みを使う説明は誤りです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html",
+            "title": "AWS Glue Data Quality - AWS Glue"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+            "title": "Tracking processed data using job bookmarks - AWS Glue"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Data Catalog ではジョブブックマークを、ETL ジョブではプッシュダウン述語を使う。",
+            "explanation": "この組み合わせは、場所と仕組みの対応が逆になっています。Data Catalog ではプッシュダウン述語、ETL ジョブではジョブブックマークを使うため、入れ替えた説明は誤りです。"
+          },
+          {
+            "key": "B",
+            "text": "Data Catalog でも ETL ジョブでも、同じジョブブックマークを使う。",
+            "explanation": "ジョブブックマークは、ETL ジョブでの増分の評価に使う仕組みです。Data Catalog では、プッシュダウン述語を使うため、両方の場所に同じ仕組みを使う説明は誤りです。"
+          },
+          {
+            "key": "C",
+            "text": "Data Catalog でも ETL ジョブでも、同じプッシュダウン述語を使う。",
+            "explanation": "プッシュダウン述語は、Data Catalog での増分の評価に使う仕組みです。ETL ジョブでは、ジョブブックマークを使うため、両方の場所で同じ仕組みを使う説明は誤りです。"
+          },
+          {
+            "key": "D",
+            "text": "Data Catalog ではプッシュダウン述語を、ETL ジョブではジョブブックマークを使う。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0073",
@@ -937,6 +1592,59 @@
           }
         ],
         "correctAnswers": ["B", "D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0080",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "medium",
+        "questionType": "multiple",
+        "questionText": "ある企業のデータエンジニアが、オンプレミスのデータ収集サーバーから、AWS 上のデータレイクへファイルを書き込む仕組みを作っています。このサーバーのワークロードは、ロールの一時的な認証情報を取得できません。サーバーが持つ権限は、データレイクへの書き込みだけに限定する必要があります。サーバーは、データベースのパスワードをシークレットから読み取って接続しています。このパスワードは、定期的に更新しながら、サーバーの接続を維持する必要があります。\n\nこの要件を満たす方法はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこのデータ収集サーバーには、解決すべき課題が 2 つあります。1 つ目は、ロールの一時的な認証情報を取得できないサーバーが、権限を書き込みだけに絞ったうえで AWS に認証する方法です。2 つ目は、データベースのパスワードを定期的に更新しても、サーバーの接続が切れない方法です。この 2 つを、役割の分担として別々に選びます。\n\n## 正解の決め手\n\nA が正解です。ロールで一時的な認証情報を使えないワークロードは、IAM ユーザーを作り、そのユーザーの長期のアクセスキーで AWS に認証します。この設問のサーバーは、その条件に当てはまります。IAM ユーザーに持たせる権限は、書き込みに必要な範囲に絞ります。\n\nD が正解です。シークレットのローテーションは、保管している秘密の値を定期的に新しくする仕組みです。更新のとき、シークレットの値に加えて、接続先のデータベース側の認証情報も一緒に書き換わります。そのため、サーバーがシークレットから読み取るパスワードと、データベースが受け付けるパスワードが食い違わず、接続を保てます。\n\n## まとめ\n\nロールの一時的な認証情報を使えないサーバーは、IAM ユーザーの長期のアクセスキーで認証します。定期的なパスワードの更新には、シークレットとデータベース側の認証情報の両方を書き換えるローテーションを使います。AWS マネージドポリシーは中身を変更できないので、権限を絞るための編集の対象にはなりません。\n\n## 他の選択肢が誤りである理由\n\nサーバー専用の IAM ユーザーを作成し、AWS マネージドポリシーの権限を書き込みに絞る形に編集して付け、その長期のアクセスキーをサーバーに設定し、AWS に認証させる。\n\nこの選択肢は誤りです。AWS マネージドポリシーは AWS が用意して管理するポリシーで、利用者は中身の権限を書き換えられません。そのため、権限を書き込みだけに絞る形へ編集して付ける手順は成り立ちません。\n\nシークレットのローテーションを設定し、更新のたびに、シークレットに保管した値だけを新しい値へ書き換え、データベース側の認証情報は元のままにする。\n\nこの選択肢は誤りです。シークレットのローテーションでは、シークレットの値だけでなく、接続先のデータベース側の認証情報も一緒に書き換えます。シークレットの値だけを新しくすると、サーバーが読み取るパスワードがデータベース側と食い違い、接続を維持できません。\n\nシークレットのローテーションを設定し、更新のたびに、データベース側の認証情報だけを新しい値へ書き換え、シークレットに保管した値は元のままにする。\n\nこの選択肢は誤りです。データベース側の認証情報だけを更新して、シークレットを元の値のままにすると、サーバーがシークレットから読み取るパスワードが古くなり、接続に失敗します。ローテーションは両方を書き換えることで、この食い違いを防ぎます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html",
+            "title": "Managed policies and inline policies - AWS Identity and Access Management"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+            "title": "IAM roles - AWS Identity and Access Management"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets.html",
+            "title": "Rotate AWS Secrets Manager secrets - AWS Secrets Manager"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "サーバー専用の IAM ユーザーを作成し、データレイクへの書き込みに絞った権限を持たせて、その長期のアクセスキーをサーバーに設定し、AWS に認証させる。"
+          },
+          {
+            "key": "B",
+            "text": "サーバー専用の IAM ユーザーを作成し、AWS マネージドポリシーの権限を書き込みに絞る形に編集して付け、その長期のアクセスキーをサーバーに設定し、AWS に認証させる。",
+            "explanation": "AWS マネージドポリシーは AWS が用意して管理するポリシーで、利用者は中身の権限を書き換えられません。そのため、権限を書き込みだけに絞る形へ編集して付ける手順は成り立ちません。"
+          },
+          {
+            "key": "C",
+            "text": "シークレットのローテーションを設定し、更新のたびに、シークレットに保管した値だけを新しい値へ書き換え、データベース側の認証情報は元のままにする。",
+            "explanation": "シークレットのローテーションでは、シークレットの値だけでなく、接続先のデータベース側の認証情報も一緒に書き換えます。シークレットの値だけを新しくすると、サーバーが読み取るパスワードがデータベース側と食い違い、接続を維持できません。"
+          },
+          {
+            "key": "D",
+            "text": "シークレットのローテーションを設定し、更新のたびに、シークレットに保管した値と、接続先のデータベース側の認証情報の両方を、新しい値へ書き換える。"
+          },
+          {
+            "key": "E",
+            "text": "シークレットのローテーションを設定し、更新のたびに、データベース側の認証情報だけを新しい値へ書き換え、シークレットに保管した値は元のままにする。",
+            "explanation": "データベース側の認証情報だけを更新して、シークレットを元の値のままにすると、サーバーがシークレットから読み取るパスワードが古くなり、接続に失敗します。ローテーションは両方を書き換えることで、この食い違いを防ぎます。"
+          }
+        ],
+        "correctAnswers": ["A", "D"]
       }
     },
     {
@@ -1154,6 +1862,88 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0093",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、パーティションキーでデータを分散して保存するテーブルを使っています。このテーブルには、テーブル本体とは別のパーティションキーを持つセカンダリインデックスが複数あります。アプリケーションの読み書きの活動が、特定のパーティションキーに集中する状況を解消する必要があります。データエンジニアは、キーを設計する際の方針を決めようとしています。\n\nこの要件を満たす設計方針はどれでしょうか。",
+        "explanation": "## 問われている要件\n読み書きの活動が特定のパーティションキーに集中する状況を解消する、キーの設計方針を選ぶ問題です。テーブル本体のほかに、複数のセカンダリインデックスがあることが、方針を選ぶ条件になります。\n\n## 正解の決め手\nアプリケーションの設計では、均等にする範囲をテーブルだけに限りません。すべてのセカンダリインデックスも含め、それぞれのパーティションキーにわたって、活動が均等に分かれるようにします。したがって、テーブルとすべてのセカンダリインデックスのパーティションキーを対象にする方針が正解です。\n\n## 他の選択肢が誤りである理由\nテーブルのパーティションキーだけで活動が均等に分かれるように設計し、セカンダリインデックスは設計の対象にしない。\n\n活動を均等にする設計の対象は、テーブルのパーティションキーだけではありません。**すべてのセカンダリインデックス**のパーティションキーも含めて設計するため、インデックスを対象にしない方針は範囲が狭すぎます。\n\nテーブルと、すべてのセカンダリインデックスのソートキーで、活動が均等に分かれるように設計する。\n\n活動を均等にする対象として示されているのは、**パーティションキー**です。ソートキーを基準にする方針は、キーの種類を取り違えています。\n\nテーブルと、読み書きが最も多い 1 つのセカンダリインデックスのパーティションキーで、活動が均等に分かれるように設計する。\n\n対象にするのは、活動が最も多い 1 つのインデックスだけではありません。**テーブルとすべてのセカンダリインデックス**のパーティションキー全体で均等にする必要があり、一部のインデックスに絞る方針は範囲が狭すぎます。\n\n## まとめ\nキーの設計では、テーブル本体だけで判断せず、すべてのセカンダリインデックスのパーティションキーまで含めて、活動の均等さを確かめます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-design.html",
+            "title": "Best practices for designing and using partition keys effectively in DynamoDB - Amazon DynamoDB"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "テーブルのパーティションキーだけで活動が均等に分かれるように設計し、セカンダリインデックスは設計の対象にしない。",
+            "explanation": "活動を均等にする設計の対象は、テーブルのパーティションキーだけではありません。**すべてのセカンダリインデックス**のパーティションキーも含めて設計するため、インデックスを対象にしない方針は範囲が狭すぎます。"
+          },
+          {
+            "key": "B",
+            "text": "テーブルと、すべてのセカンダリインデックスのパーティションキーで、活動が均等に分かれるように設計する。"
+          },
+          {
+            "key": "C",
+            "text": "テーブルと、すべてのセカンダリインデックスのソートキーで、活動が均等に分かれるように設計する。",
+            "explanation": "活動を均等にする対象として示されているのは、**パーティションキー**です。ソートキーを基準にする方針は、キーの種類を取り違えています。"
+          },
+          {
+            "key": "D",
+            "text": "テーブルと、読み書きが最も多い 1 つのセカンダリインデックスのパーティションキーで、活動が均等に分かれるように設計する。",
+            "explanation": "対象にするのは、活動が最も多い 1 つのインデックスだけではありません。**テーブルとすべてのセカンダリインデックス**のパーティションキー全体で均等にする必要があり、一部のインデックスに絞る方針は範囲が狭すぎます。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0094",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "あなたは、ゼロ ETL(抽出、変換、ロード)統合を使って、複数のデータベースのデータを分析用に複製する計画を担当しています。複製の元になるデータベースは、すでに決まっています。複製先には、分析専用のデータウェアハウスを使います。ゼロ ETL 統合を作成する前に、ターゲットとして指定する対象を決める必要があります。\n\nターゲットとして指定できるものはどれでしょうか。",
+        "explanation": "## 問われている要件\nあなたは、ゼロ ETL 統合で複製するデータの、複製先のデータウェアハウスを決めます。ターゲットとして指定できる対象が問われています。\n\n## 正解の決め手\nゼロ ETL 統合でターゲットになれるデータウェアハウスは、Amazon Redshift の 2 種類の構成です。プロビジョニング済みのクラスターと、Redshift Serverless のワークグループです。したがって、Redshift Serverless のワークグループをターゲットに指定できます。\n\n## 他の選択肢が誤りである理由\nAmazon Athena のワークグループを、複製先のターゲットとして指定する。\n\nターゲットのデータウェアハウスに当たるのは、Redshift のクラスターか Redshift Serverless のワークグループです。Athena のワークグループは、これに当たりません。\n\nAmazon EMR(Amazon Elastic MapReduce)のクラスターを、複製先のターゲットとして指定する。\n\nターゲットのデータウェアハウスに当たるのは、Redshift のクラスターか Redshift Serverless のワークグループです。EMR のクラスターは、これに当たりません。\n\nAmazon RDS(Amazon Relational Database Service)の DB インスタンスを、複製先のターゲットとして指定する。\n\nRDS の DB インスタンスは、ターゲットのデータウェアハウスとして示された対象に含まれません。ターゲットになるのは、Redshift のクラスターか Redshift Serverless のワークグループです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/mgmt/zero-etl-using.html",
+            "title": "Zero-ETL integrations - Amazon Redshift"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Amazon Redshift Serverless のワークグループを、複製先のターゲットとして指定する。"
+          },
+          {
+            "key": "B",
+            "text": "Amazon Athena のワークグループを、複製先のターゲットとして指定する。",
+            "explanation": "ターゲットのデータウェアハウスに当たるのは、Redshift のクラスターか Redshift Serverless のワークグループです。Athena のワークグループは、これに当たりません。"
+          },
+          {
+            "key": "C",
+            "text": "Amazon EMR(Amazon Elastic MapReduce)のクラスターを、複製先のターゲットとして指定する。",
+            "explanation": "ターゲットのデータウェアハウスに当たるのは、Redshift のクラスターか Redshift Serverless のワークグループです。EMR のクラスターは、これに当たりません。"
+          },
+          {
+            "key": "D",
+            "text": "Amazon RDS(Amazon Relational Database Service)の DB インスタンスを、複製先のターゲットとして指定する。",
+            "explanation": "RDS の DB インスタンスは、ターゲットのデータウェアハウスとして示された対象に含まれません。ターゲットになるのは、Redshift のクラスターか Redshift Serverless のワークグループです。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0099",
@@ -1232,6 +2022,47 @@
           }
         ],
         "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0104",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon S3 のデータを、年と月でパーティションに分けた AWS Glue Data Catalog のテーブルとして管理しています。パーティションの数が多く、クエリのたびに対象のパーティションを探す時間が長くなっています。多くのクエリは、開始の月以降かつ終了の月以前という、期間を指定する条件で絞り込んでいます。データエンジニアは、パーティションインデックスをこのクエリに使えるかを確認しようとしています。\n\nパーティションインデックスについて、この状況に当てはまる説明はどれでしょうか。",
+        "explanation": "## 問われている要件\n\n期間を指定する条件のクエリで、パーティションインデックスを使えるかどうかを問う設問です。\n\n## 正解の決め手\n\nAWS Glue Data Catalog のパーティションインデックスは、等号の条件だけでなく、比較演算子を AND で組み合わせた条件にも対応します。開始以降かつ終了以前という期間の条件は、比較演算子を AND で組み合わせた形にあたるので、インデックスを使えます。したがって、正解は C です。\n\n## 他の選択肢が誤りである理由\n\nパーティションインデックスは等号の条件だけを支える仕組みなので、期間を指定する条件のクエリには役立たない。\n\n等号の条件だけを支えるという理解は誤りです。インデックスは、比較演算子を AND で組み合わせた条件も支えるので、期間の条件のクエリでも使えます。\n\nパーティションインデックスは比較演算子の条件だけを支える仕組みなので、等号の条件を使うクエリには適用できない。\n\nインデックスが支えるのは、比較演算子の条件に限りません。等号の条件も支えるので、等号の条件を使うクエリにも適用できます。\n\nパーティションインデックスは OR で結んだ条件だけを支える仕組みなので、期間を指定する条件のクエリには適用できない。\n\n支える条件は、OR で結んだ条件に限られません。等号の条件と、比較演算子を AND で組み合わせた条件を支えると整理されていて、期間の条件は後者にあたるので使えます。\n\n## まとめ\n\nパーティションインデックスは、等号の条件に加えて、比較演算子を AND で組み合わせた条件も支えます。期間を指定する条件のクエリにも使えます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+            "title": "Optimize data - Amazon Athena"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "パーティションインデックスは等号の条件だけを支える仕組みなので、期間を指定する条件のクエリには役立たない。",
+            "explanation": "等号の条件だけを支えるという理解は誤りです。インデックスは、比較演算子を AND で組み合わせた条件も支えるので、期間の条件のクエリでも使えます。"
+          },
+          {
+            "key": "B",
+            "text": "パーティションインデックスは比較演算子の条件だけを支える仕組みなので、等号の条件を使うクエリには適用できない。",
+            "explanation": "インデックスが支えるのは、比較演算子の条件に限りません。等号の条件も支えるので、等号の条件を使うクエリにも適用できます。"
+          },
+          {
+            "key": "C",
+            "text": "パーティションインデックスは等号の条件に加えて、比較演算子を AND で組み合わせた条件も支えるので、期間の条件にも使える。"
+          },
+          {
+            "key": "D",
+            "text": "パーティションインデックスは OR で結んだ条件だけを支える仕組みなので、期間を指定する条件のクエリには適用できない。",
+            "explanation": "支える条件は、OR で結んだ条件に限られません。等号の条件と、比較演算子を AND で組み合わせた条件を支えると整理されていて、期間の条件は後者にあたるので使えます。"
+          }
+        ],
+        "correctAnswers": ["C"]
       }
     },
     {
@@ -1359,6 +2190,104 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0112",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon Redshift のデータウェアハウスで、販売の分析を行っています。最新の注文のデータは、新しく用意する運用データベースで管理する予定です。分析チームは、その最新のデータを、Redshift 上のデータと合わせて問い合わせたいと考えています。運用データベースへの接続には、Redshift の連携クエリを使う必要があります。\n\nこの要件を満たす運用データベースの構成はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nRedshift の連携クエリで接続できる運用データベースを選ぶ設問です。分析チームは、運用データベースにある最新のデータを、Redshift 上のデータと合わせて問い合わせたいと考えています。接続の方法が連携クエリに決まっているので、運用データベースの種類が連携クエリの接続先になるかどうかが、選ぶ決め手になります。\n\n## 正解の決め手\n\nAmazon Redshift の連携クエリは、外部データベースにある最新のデータを、Redshift や S3 のデータと合わせて問い合わせる機能です。連携クエリで接続できる外部データベースは、Aurora の MySQL 互換版と PostgreSQL 互換版、および RDS(Amazon Relational Database Service) for MySQL と RDS for PostgreSQL です。Aurora の MySQL 互換版はこの中に含まれるので、運用データベースとして用意すれば、連携クエリで接続できます。したがって、正解は A です。\n\n## 他の選択肢が誤りである理由\n\n注文のデータを Keyspaces のテーブルに格納し、連携クエリで接続する。\n\nKeyspaces は、Apache Cassandra と互換性のあるマネージド型のデータベースサービスです。ただし、連携クエリで接続できる外部データベースの一覧に含まれないので、Redshift の連携クエリでは接続できません。\n\n注文のデータを Neptune のデータベースに格納し、連携クエリで接続する。\n\nNeptune は、高度に連結されたデータセットを、多段のたどり方で低い遅延で問い合わせたいときに検討するデータベースです。ただし、連携クエリで接続できる外部データベースの一覧に含まれないので、Redshift の連携クエリでは接続できません。\n\n注文のデータを DynamoDB のテーブルに格納し、連携クエリで接続する。\n\nDynamoDB は、連携クエリで接続できる外部データベースの一覧に含まれません。接続できるのは、RDS や Aurora の MySQL 互換版と PostgreSQL 互換版のデータベースなので、DynamoDB のテーブルには連携クエリで接続できません。\n\n## まとめ\n\nRedshift の連携クエリは、処理の一部を運用データベースに分担させ、ネットワーク上のデータの移動を減らしながら、最新のデータを Redshift のデータと合わせて問い合わせる機能です。運用データベースを選ぶときは、Aurora か RDS の MySQL 互換または PostgreSQL のデータベースかどうかを確かめます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-adjacency-graphs.html",
+            "title": "Best practices for managing many-to-many relationships in DynamoDB tables - Amazon DynamoDB"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html",
+            "title": "What is Amazon Keyspaces (for Apache Cassandra)? - Amazon Keyspaces (for Apache Cassandra)"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/federated-overview.html",
+            "title": "Querying data with federated queries in Amazon Redshift - Amazon Redshift"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "注文のデータを Aurora の MySQL 互換版に格納し、連携クエリで接続する。"
+          },
+          {
+            "key": "B",
+            "text": "注文のデータを Keyspaces のテーブルに格納し、連携クエリで接続する。",
+            "explanation": "Keyspaces は、Apache Cassandra と互換性のあるマネージド型のデータベースサービスです。ただし、連携クエリで接続できる外部データベースの一覧に含まれないので、Redshift の連携クエリでは接続できません。"
+          },
+          {
+            "key": "C",
+            "text": "注文のデータを Neptune のデータベースに格納し、連携クエリで接続する。",
+            "explanation": "Neptune は、高度に連結されたデータセットを、多段のたどり方で低い遅延で問い合わせたいときに検討するデータベースです。ただし、連携クエリで接続できる外部データベースの一覧に含まれないので、Redshift の連携クエリでは接続できません。"
+          },
+          {
+            "key": "D",
+            "text": "注文のデータを DynamoDB のテーブルに格納し、連携クエリで接続する。",
+            "explanation": "DynamoDB は、連携クエリで接続できる外部データベースの一覧に含まれません。接続できるのは、RDS や Aurora の MySQL 互換版と PostgreSQL 互換版のデータベースなので、DynamoDB のテーブルには連携クエリで接続できません。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0113",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionType": "multiple",
+        "questionText": "ある企業では、複数の部門が共用するデータ分析基盤で、部門ごとに専用のワークグループを作り、Amazon Athena でクエリを実行しています。データエンジニアは、Athena の支出があらかじめ決めた上限に迫ったときに、通知を受け取る必要があります。支出の通知は、請求の発生より遅れて届くため、通知を受けたあとにも費用が増えることがあります。そこで、データエンジニアは、通知を確認した時点で、対象の部門のクエリを止められるようにしたいと考えています。ほかの部門は、そのままクエリを実行できる必要があります。\n\nこれらの要件を満たす方法はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの設問の要件は 2 つです。1 つ目は、データエンジニアが Athena の支出の上限への接近を、通知で知ることです。2 つ目は、通知のあとにも費用が増えることがあるため、通知を確認した時点で、対象の部門のクエリだけを止められることです。ほかの部門のクエリは、実行できる状態のままにします。\n\n## 正解の決め手\n\nAWS Budgets のコスト予算は、サービスの支出に上限を決めておき、しきい値に近づいたときや超えたときに警告を受け取れる仕組みです。通知先には、Amazon SNS トピック、メールアドレス、またはその両方を指定できます。したがって、選択肢 A が 1 つ目の要件を満たします。\n\nワークグループを無効にすると、再び有効にするまで、そのワークグループでクエリを実行できなくなります。部門ごとにワークグループを分けているため、データエンジニアが対象の部門のワークグループだけを無効にすれば、ほかの部門のクエリには影響しません。したがって、選択肢 E が 2 つ目の要件を満たします。\n\n## 前提知識\n\nAWS Budgets では、請求の発生と通知の間に遅れがあります。このため、データエンジニアが通知を受けたあとにも、費用や利用量が増えることがあります。通知だけでは支出の増加を止められないので、クエリを実行する側で止める手段を、別に用意する必要があります。\n\n## 他の選択肢が誤りである理由\n\nAWS Budgets で RI(リザーブドインスタンス)の使用率予算を作成し、使用率がしきい値を下回ったときに Amazon SNS トピックへ通知する。\n\nRI の使用率予算は、RI の使用率がしきい値を下回ったときに通知を受け、使われていない RI を見つけるための予算です。Athena の支出が上限に近づいたことを知る手段ではなく、通知の条件も、上限への接近とは逆の使用率の低下です。\n\nAmazon EventBridge でクエリの状態の通知をリアルタイムに受け取り、その通知で支出がしきい値に近づいたことを把握する。\n\nAmazon EventBridge で受け取れるのは、クエリの状態に関するリアルタイムの通知です。支出のしきい値を設けて、上限に近づいたことを知らせる機能ではないため、1 つ目の要件を満たしません。支出の通知には、AWS Budgets のコスト予算を使います。\n\n通知を受けたら、該当する部門のワークグループをキャパシティ予約に割り当て、確保したデータ処理ユニットの範囲でクエリを実行させる。\n\nキャパシティ予約は、指定した数のデータ処理ユニットを確保し、そこにワークグループを割り当てる機能です。クエリの実行を止める機能ではないため、通知を確認した時点で対象の部門のクエリを止める要件を満たしません。止めるには、ワークグループを無効にします。\n\n## まとめ\n\n通知の役割は AWS Budgets のコスト予算が、通知のあとに止める役割はワークグループの無効化が担います。通知には遅れがあるため、通知を受けるだけで支出の増加が止まるとは考えないようにします。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/workgroups-manage-queries-control-costs.html",
+            "title": "Use workgroups to control query access and costs - Amazon Athena"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html",
+            "title": "Managing your costs with AWS Budgets - AWS Cost Management"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS Budgets でコスト予算を作成し、支出がしきい値に近づいたときに Amazon SNS(Amazon Simple Notification Service)トピックかメールアドレスへ通知する。"
+          },
+          {
+            "key": "B",
+            "text": "AWS Budgets で RI(リザーブドインスタンス)の使用率予算を作成し、使用率がしきい値を下回ったときに Amazon SNS トピックへ通知する。",
+            "explanation": "RI の使用率予算は、RI の使用率がしきい値を下回ったときに通知を受け、使われていない RI を見つけるための予算です。Athena の支出が上限に近づいたことを知る手段ではなく、通知の条件も、上限への接近とは逆の使用率の低下です。"
+          },
+          {
+            "key": "C",
+            "text": "Amazon EventBridge でクエリの状態の通知をリアルタイムに受け取り、その通知で支出がしきい値に近づいたことを把握する。",
+            "explanation": "Amazon EventBridge で受け取れるのは、クエリの状態に関するリアルタイムの通知です。支出のしきい値を設けて、上限に近づいたことを知らせる機能ではないため、1 つ目の要件を満たしません。支出の通知には、AWS Budgets のコスト予算を使います。"
+          },
+          {
+            "key": "D",
+            "text": "通知を受けたら、該当する部門のワークグループをキャパシティ予約に割り当て、確保したデータ処理ユニットの範囲でクエリを実行させる。",
+            "explanation": "キャパシティ予約は、指定した数のデータ処理ユニットを確保し、そこにワークグループを割り当てる機能です。クエリの実行を止める機能ではないため、通知を確認した時点で対象の部門のクエリを止める要件を満たしません。止めるには、ワークグループを無効にします。"
+          },
+          {
+            "key": "E",
+            "text": "通知を受けたら、該当する部門のワークグループを無効にし、再び有効にするまで、そのワークグループでクエリを実行できない状態にする。"
+          }
+        ],
+        "correctAnswers": ["A", "E"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0114",
@@ -1453,6 +2382,47 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0117",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業のデータエンジニアは、AWS Step Functions のステートマシンで、取り込んだファイルを 1 件ずつ変換する処理を作っています。ファイルの数は実行のたびに変わるため、変換は Inline モードの Map ステートで反復しています。負荷の試験の結果、同時に 40 を超える反復を動かす必要があると分かりました。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\nこの問題では、AWS Step Functions の Map ステートで、同時に 40 を超える反復を動かす方法が問われています。現在の Map ステートは Inline モードで動いており、ファイルの数が実行のたびに変わることは、Map ステートを使う背景です。\n\n## 正解の決め手\nMap ステートで、同時に動かす反復が 40 を超える必要があるとき、Distributed モードを使う条件に当たります。データエンジニアは、処理モードを Inline から Distributed に切り替えます。したがって、D が正解です。\n\n## 解くための考え方\n解く人は、要件の数値(40)が、処理モードを切り替える条件に当たるかを確かめます。上限の値の変更、ワークフローの種類の変更、実行の分割は、どれも処理モードの切り替えの代わりになるかを見て判断します。\n\n## 他の選択肢が誤りである理由\nInline モードのまま、Map ステートの MaxConcurrency を必要な同時実行数まで引き上げる。\n\n同時に 40 を超える反復が必要なときは、Distributed モードを使う条件に当たります。Inline モードのまま MaxConcurrency の値を引き上げても、処理モードは変わらないため、この条件に応えられません。\n\nステートマシンの種類を Express ワークフローに切り替え、Map ステートは Inline モードのまま使う。\n\nExpress ワークフローに切り替えても、Map ステートの処理モードは Inline のままです。40 を超える同時の反復が必要なときに当たる条件は Distributed モードなので、ワークフローの種類の切り替えは代わりになりません。\n\n入力のファイルを小さなまとまりに分け、まとまりごとにステートマシンの実行を順に開始する。\n\n入力を分けて、ステートマシンの実行を順に開始すると、同時に動く反復の数は増えません。必要なのは、40 を超える反復を同時に動かせる Distributed モードです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/step-functions/latest/dg/state-map-distributed.html",
+            "title": "Using Map state in Distributed mode for large-scale parallel workloads in Step Functions - AWS Step Functions"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Inline モードのまま、Map ステートの MaxConcurrency を必要な同時実行数まで引き上げる。",
+            "explanation": "同時に 40 を超える反復が必要なときは、Distributed モードを使う条件に当たります。Inline モードのまま MaxConcurrency の値を引き上げても、処理モードは変わらないため、この条件に応えられません。"
+          },
+          {
+            "key": "B",
+            "text": "ステートマシンの種類を Express ワークフローに切り替え、Map ステートは Inline モードのまま使う。",
+            "explanation": "Express ワークフローに切り替えても、Map ステートの処理モードは Inline のままです。40 を超える同時の反復が必要なときに当たる条件は Distributed モードなので、ワークフローの種類の切り替えは代わりになりません。"
+          },
+          {
+            "key": "C",
+            "text": "入力のファイルを小さなまとまりに分け、まとまりごとにステートマシンの実行を順に開始する。",
+            "explanation": "入力を分けて、ステートマシンの実行を順に開始すると、同時に動く反復の数は増えません。必要なのは、40 を超える反復を同時に動かせる Distributed モードです。"
+          },
+          {
+            "key": "D",
+            "text": "Map ステートの処理モードを Inline から Distributed に切り替え、ステートマシンを更新する。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0118",
@@ -1494,6 +2464,198 @@
           }
         ],
         "correctAnswers": ["A", "C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0120",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "hard",
+        "questionType": "multiple",
+        "questionText": "ある企業では、Lambda 関数がレコードをバッチ単位で読み取って変換する処理を運用しています。あるバッチには、シーケンス番号が 101 から 110 のレコードが含まれていました。このうち 103 と 107 のレコードだけが失敗し、ほかのレコードは成功したため、関数は 107、103 の順に並べた 2 つの項目を batchItemFailures に返しました。チームは、この返し方でどこから再試行されるかを確かめる必要があります。あわせて、関数、イベントソースのマッピング、権限を、短い記述でまとめて管理したいと考えています。\n\nこの状況で、再試行の起点とテンプレートによる管理について、正しい説明はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの設問では、2 つ以上のレコードが失敗したときに Lambda がどこから再試行するかと、関数、イベントソースのマッピング、権限を短い記述でまとめて管理する方法の、2 点が問われています。\n\n## 正解の決め手\n\nLambda は、batchItemFailures に複数の項目が返されると、並べた順ではなく、その中で最小のシーケンス番号のレコードを起点にします。この設問では 103 が最小なので、103 から後のレコードは、成功したものも含めてすべて再試行されます。\n\nAWS SAM のテンプレートは、関数などのリソースに加えて、イベントソースのマッピングや権限も、簡潔な構文で宣言できます。このため、関数、マッピング、権限を 1 つのテンプレートにまとめて管理できます。\n\n## 他の選択肢が誤りである理由\n\nLambda は、batchItemFailures の先頭に並べられた 107 のレコードを起点にして、107 以降のレコードを再試行する。\n\n起点になるのは、並べた順の先頭の項目ではなく、返された項目のうち最小のシーケンス番号のレコードです。107 を起点にすると、失敗した 103 のレコードが再試行の対象から外れるため、誤りです。\n\nAWS SAM(AWS Serverless Application Model)のテンプレートで簡潔に定義できるのは関数などのリソースだけで、イベントソースのマッピングと IAM の権限は、別の CloudFormation テンプレートに記述する。\n\nAWS SAM のテンプレートは、リソースだけでなく、イベントソースのマッピングや権限も簡潔な構文で定義できます。別のテンプレートに分ける必要はなく、まとめて管理したいという要件にも合いません。\n\nLambda は、失敗した 103 と 107 の 2 つのレコードだけを再試行し、その間にある 104 から 106 のレコードは再試行の対象にしない。\n\nLambda は、最小のシーケンス番号である 103 のレコードを起点に、そこから後のレコードをすべて再試行します。成功した 104 から 106 のレコードや、108 以降のレコードも再試行の対象になるため、失敗した 2 つだけが再試行されるという説明は誤りです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/services-kinesis-batchfailurereporting.html",
+            "title": "Configuring partial batch response with Kinesis Data Streams and Lambda - AWS Lambda"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-specification.html",
+            "title": "AWS SAM template - AWS Serverless Application Model"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Lambda は、batchItemFailures の先頭に並べられた 107 のレコードを起点にして、107 以降のレコードを再試行する。",
+            "explanation": "起点になるのは、並べた順の先頭の項目ではなく、返された項目のうち最小のシーケンス番号のレコードです。107 を起点にすると、失敗した 103 のレコードが再試行の対象から外れるため、誤りです。"
+          },
+          {
+            "key": "B",
+            "text": "AWS SAM(AWS Serverless Application Model)のテンプレートで簡潔に定義できるのは関数などのリソースだけで、イベントソースのマッピングと IAM の権限は、別の CloudFormation テンプレートに記述する。",
+            "explanation": "AWS SAM のテンプレートは、リソースだけでなく、イベントソースのマッピングや権限も簡潔な構文で定義できます。別のテンプレートに分ける必要はなく、まとめて管理したいという要件にも合いません。"
+          },
+          {
+            "key": "C",
+            "text": "Lambda は、返された項目のうち最小のシーケンス番号である 103 のレコードをチェックポイントにして、103 から後のレコードを、成功したものも含めてすべて再試行する。"
+          },
+          {
+            "key": "D",
+            "text": "AWS SAM のテンプレートで、関数のリソースと、そのイベントソースのマッピング、実行の権限を、簡潔な構文でまとめて宣言する。"
+          },
+          {
+            "key": "E",
+            "text": "Lambda は、失敗した 103 と 107 の 2 つのレコードだけを再試行し、その間にある 104 から 106 のレコードは再試行の対象にしない。",
+            "explanation": "Lambda は、最小のシーケンス番号である 103 のレコードを起点に、そこから後のレコードをすべて再試行します。成功した 104 から 106 のレコードや、108 以降のレコードも再試行の対象になるため、失敗した 2 つだけが再試行されるという説明は誤りです。"
+          }
+        ],
+        "correctAnswers": ["C", "D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0121",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon Data Firehose で、入力された JSON のレコードを別の形式に変換して配信しています。変換の設定には、AWS Glue のスキーマを指定しています。アプリケーションの更新により、入力される JSON のレコードに新しい属性が加わりました。スキーマは、更新の前に作ったままです。その結果、変換後のデータでは、新しい属性だけが欠けています。\n\n新しい属性が変換後のデータに含まれるようにする方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nAmazon Data Firehose の形式変換で、入力に加わった新しい属性が変換後のデータから欠ける原因を見つけ、直す方法を選ぶ設問です。\n\n## 正解の決め手\n\n変換の設定で指定する AWS Glue のスキーマは、入力データの構造と食い違わないようにしておく必要があります。スキーマに定義のない属性は、変換後のデータに含まれません。今回は、スキーマを更新の前に作ったままにしているため、新しい属性だけが出力から欠けています。更新後の入力データの構造に合わせてスキーマの定義を更新すれば、新しい属性も変換後のデータに含まれるので、正解は B です。\n\n## 他の選択肢が誤りである理由\n\nAWS Glue Schema registry で、スキーマの互換性の設定を FULL にする。\n\nFULL は、スキーマのバージョンが前後で変わっても、コンシューマーが前後のバージョンのプロデューサーのデータを読めることを要件とする互換性の設定です。変換後のデータに入る属性は、スキーマの定義と入力データの構造の一致で決まるため、互換性の設定を変えても、スキーマにない新しい属性は出力に含まれません。\n\nAWS Glue Data Catalog のテーブルに、パーティションインデックスを作成する。\n\nパーティションインデックスは、パーティションを絞り込むクエリの条件(等号や、比較演算子を AND で組み合わせたもの)を支える機能です。変換後のデータにどの属性が含まれるかは、スキーマの定義と入力データの構造の一致で決まるので、インデックスを作成しても、欠けた属性は解消しません。\n\n変換の設定で指定したスキーマの定義を、いま出力されている変換後のデータの構造に合わせて更新する。\n\nスキーマを合わせる相手は、変換後のデータではなく、入力データの構造です。いま出力されている変換後のデータには新しい属性がないので、その構造に合わせても、スキーマに新しい属性は加わらず、出力から欠けたままになります。\n\n## まとめ\n\n入力データの構造が変わったら、変換に使うスキーマの定義も、入力データの構造に合わせて更新します。スキーマに定義のない属性は、変換後のデータに含まれません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/performance-tuning-data-optimization-techniques.html",
+            "title": "Optimize data - Amazon Athena"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/firehose/latest/dev/record-format-conversion.html",
+            "title": "Convert input data format in Amazon Data Firehose - Amazon Data Firehose"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/glue/latest/dg/schema-registry.html",
+            "title": "AWS Glue Schema registry - AWS Glue"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS Glue Schema registry で、スキーマの互換性の設定を FULL にする。",
+            "explanation": "FULL は、スキーマのバージョンが前後で変わっても、コンシューマーが前後のバージョンのプロデューサーのデータを読めることを要件とする互換性の設定です。変換後のデータに入る属性は、スキーマの定義と入力データの構造の一致で決まるため、互換性の設定を変えても、スキーマにない新しい属性は出力に含まれません。"
+          },
+          {
+            "key": "B",
+            "text": "変換の設定で指定したスキーマの定義を、更新後の入力データの構造に合わせて更新する。"
+          },
+          {
+            "key": "C",
+            "text": "AWS Glue Data Catalog のテーブルに、パーティションインデックスを作成する。",
+            "explanation": "パーティションインデックスは、パーティションを絞り込むクエリの条件(等号や、比較演算子を AND で組み合わせたもの)を支える機能です。変換後のデータにどの属性が含まれるかは、スキーマの定義と入力データの構造の一致で決まるので、インデックスを作成しても、欠けた属性は解消しません。"
+          },
+          {
+            "key": "D",
+            "text": "変換の設定で指定したスキーマの定義を、いま出力されている変換後のデータの構造に合わせて更新する。",
+            "explanation": "スキーマを合わせる相手は、変換後のデータではなく、入力データの構造です。いま出力されている変換後のデータには新しい属性がないので、その構造に合わせても、スキーマに新しい属性は加わらず、出力から欠けたままになります。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0123",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "あなたの会社は、毎週複数の部署から届く CSV のデータセットを、分析に使う前に点検したいと考えています。データエンジニアは、コードを書かずに、データセットの内容を調べる処理を実行する必要があります。調べた結果は、ファイルとして Amazon S3 に保管しておく必要があります。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問では、コードを書かずにデータセットの内容を調べ、その結果をファイルとして S3 に保管する方法が問われています。調べる処理を実行する点と、結果を S3 に残す点の両方を満たす必要があります。\n\n## 正解の決め手\n\nDataBrew のプロファイルジョブは、データセットに対して一連の評価を行い、結果を Amazon S3 に出力します。コードを書かずに実行でき、評価の結果が S3 にファイルとして残るため、設問の要件にあてはまります。\n\n## 他の選択肢が誤りである理由\n\nAmazon QuickSight でデータ源に接続し、データセットの内容を表示するダッシュボードを作成して、画面で列ごとの値を確認する。\n\nAmazon QuickSight は、データ源に接続してダッシュボードを作り、分析をアプリケーションに組み込めるサービスです。画面で確認する用途で、評価の結果を S3 にファイルとして出力する役割ではありません。\n\nSageMaker Data Wrangler で準備の流れを作成し、その流れを S3 バケットに書き出して、書き出されたファイルを結果として保管する。\n\nSageMaker Data Wrangler の準備の流れは、S3 バケットなどへ書き出せますが、書き出されるのは準備の流れの成果です。データセットに対する一連の評価の結果を出力するのは、DataBrew のプロファイルジョブです。\n\nDataBrew のルールセットを作成し、検証が失敗したイベントを EventBridge のルールで照合して、担当者に通知する。\n\nDataBrew のルールセット検証のイベントは、EventBridge で照合して通知に使えます。ただし、通知の仕組みであり、データセットに対する一連の評価の結果を S3 に出力する処理ではありません。\n\n## まとめ\n\nデータセットの内容を調べて結果を S3 に残すときは、DataBrew のプロファイルジョブを使います。ダッシュボード、準備の流れの書き出し、検証イベントの通知は、それぞれ別の目的の機能です。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/databrew/latest/dg/jobs.profile.html",
+            "title": "Creating and working with AWS Glue DataBrew profile jobs - AWS Glue DataBrew Developer Guide"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+            "title": "Validating data quality in AWS Glue DataBrew - AWS Glue DataBrew Developer Guide"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+            "title": "What is AWS Quick? - AWS Quick"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/sagemaker/latest/dg/data-wrangler.html",
+            "title": "Prepare ML Data with Amazon SageMaker Data Wrangler - Amazon SageMaker AI"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Amazon QuickSight でデータ源に接続し、データセットの内容を表示するダッシュボードを作成して、画面で列ごとの値を確認する。",
+            "explanation": "Amazon QuickSight は、データ源に接続してダッシュボードを作り、分析をアプリケーションに組み込めるサービスです。画面で確認する用途で、評価の結果を S3 にファイルとして出力する役割ではありません。"
+          },
+          {
+            "key": "B",
+            "text": "SageMaker Data Wrangler で準備の流れを作成し、その流れを S3 バケットに書き出して、書き出されたファイルを結果として保管する。",
+            "explanation": "SageMaker Data Wrangler の準備の流れは、S3 バケットなどへ書き出せますが、書き出されるのは準備の流れの成果です。データセットに対する一連の評価の結果を出力するのは、DataBrew のプロファイルジョブです。"
+          },
+          {
+            "key": "C",
+            "text": "AWS Glue DataBrew のプロファイルジョブをデータセットに対して実行し、一連の評価の結果を S3 のバケットにファイルとして出力する。"
+          },
+          {
+            "key": "D",
+            "text": "DataBrew のルールセットを作成し、検証が失敗したイベントを EventBridge のルールで照合して、担当者に通知する。",
+            "explanation": "DataBrew のルールセット検証のイベントは、EventBridge で照合して通知に使えます。ただし、通知の仕組みであり、データセットに対する一連の評価の結果を S3 に出力する処理ではありません。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0124",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、事業部ごとのコスト配分のために、Amazon Athena のワークグループを事業部ごとに分けて、全部で 45 個運用しています。月末の集計の時間帯にクエリが待たされるため、データエンジニアは、Athena の容量予約を使って、すべてのワークグループが専用の処理容量でクエリを実行できるようにする必要があります。ワークグループの構成は、現在のまま維持します。容量予約の数は、管理の手間を減らすために、最小にしたいと考えています。\n\nこの要件を満たす容量予約の構成はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nデータエンジニアは、45 個のワークグループのすべてに専用の処理容量を与えながら、容量予約の数を最小にする構成を選ぶ必要があります。\n\n## 正解の決め手\n\n1 つの容量予約に割り当てられるワークグループは、最大 20 個です。45 個を 20 個で割ると 2 を超えるため、予約は少なくとも 3 つ必要です。3 つの予約に 15 個ずつ割り当てれば、どの予約も上限の範囲に収まり、予約の数も最小になります。\n\n## 解くための考え方\n\n上限のある資源を割り振る問いでは、上限から必要な最小の数を割り算で求めます。そのうえで、選択肢ごとに、どの予約の割り当ても上限を超えないかを確かめます。\n\n## 他の選択肢が誤りである理由\n\n単一の容量予約を作り、45 個のワークグループをすべて割り当てる。\n\n1 つの容量予約に割り当てられるワークグループは、最大 20 個です。45 個すべてを単一の予約に入れることはできないため、この構成は成り立ちません。\n\n容量予約を 4 つ作り、ワークグループを 12 個、11 個、11 個、11 個に分けて割り当てる。\n\n4 つに分ければ、どの予約も上限の 20 個に収まります。ただし、45 個は 3 つの予約で割り当てられるため、予約の数を最小にしたい要件を満たしません。\n\n容量予約を 3 つ作り、ワークグループを 25 個、10 個、10 個に分けて割り当てる。\n\n予約の数は 3 つで最小ですが、25 個を割り当てた予約が、最大 20 個という上限を超えます。上限の範囲で割り当てられないため、この構成は成り立ちません。\n\n## まとめ\n\n容量予約 1 つあたりのワークグループの上限から、必要な予約の数を求め、どの予約も上限に収まる割り当てを選びます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/athena/latest/ug/capacity-management.html",
+            "title": "Manage query processing capacity - Amazon Athena"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "単一の容量予約を作り、45 個のワークグループをすべて割り当てる。",
+            "explanation": "1 つの容量予約に割り当てられるワークグループは、最大 20 個です。45 個すべてを単一の予約に入れることはできないため、この構成は成り立ちません。"
+          },
+          {
+            "key": "B",
+            "text": "容量予約を 4 つ作り、ワークグループを 12 個、11 個、11 個、11 個に分けて割り当てる。",
+            "explanation": "4 つに分ければ、どの予約も上限の 20 個に収まります。ただし、45 個は 3 つの予約で割り当てられるため、予約の数を最小にしたい要件を満たしません。"
+          },
+          {
+            "key": "C",
+            "text": "容量予約を 3 つ作り、ワークグループを 25 個、10 個、10 個に分けて割り当てる。",
+            "explanation": "予約の数は 3 つで最小ですが、25 個を割り当てた予約が、最大 20 個という上限を超えます。上限の範囲で割り当てられないため、この構成は成り立ちません。"
+          },
+          {
+            "key": "D",
+            "text": "容量予約を 3 つ作り、ワークグループを 15 個ずつに分けて割り当てる。"
+          }
+        ],
+        "correctAnswers": ["D"]
       }
     },
     {
@@ -1576,6 +2738,108 @@
           }
         ],
         "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0130",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "medium",
+        "questionType": "multiple",
+        "questionText": "ある企業は、Amazon Redshift のデータウェアハウスで、売上のテーブルを運用しています。データエンジニアは、このテーブルの定義を変更することになりました。この変更は ALTER TABLE では変えられない内容のため、既存のデータを新しい形へ引き継ぐ必要があります。データは、データウェアハウスの中にとどめたまま扱うことが求められています。作業の途中で問題が起きたときは、それまでの変更をまとめて取り消せることも必要です。\n\nこの要件を満たす手順の組み合わせはどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの設問は、Amazon Redshift で、ALTER TABLE では変えられない定義の変更を、データウェアハウスの中で行い、途中で問題が起きても変更をまとめて取り消せる手順を問うています。手順は、データの移し方と、トランザクションの終え方という 2 つの役割に分かれます。\n\n## 正解の決め手\n\nD が正解です。ALTER TABLE で変えられない変更では、テーブルを作り直し、ディープコピーで新しいテーブルにデータを入れます。データはデータウェアハウスの中で移るので、外に出さない制約にも合います。\n\nE が正解です。TRUNCATE と VACUUM は、実行した時点で、そのトランザクションの未 commit の変更をすべて自動で commit する例外です。この 2 つを挟まず、SELECT で結果を確かめてから commit すれば、最後の commit まで変更は確定しません。そのため、途中で問題が起きても、変更をまとめて取り消せる状態が保たれます。\n\n## 前提知識\n\nトランザクションの中の変更は、commit するまで確定しません。TRUNCATE と VACUUM は、その例外で、実行した時点の未 commit の変更をすべて自動で commit します。ディープコピーは、ALTER TABLE で変えられないときに、作り直したテーブルへデータを入れる方法です。UNLOAD は、データをファイルに書き出す機能です。\n\n## 解くための考え方\n\nまず、ALTER TABLE で変えられないという条件から、作り直しとディープコピーを選びます。次に、データウェアハウスの外へデータを出す案を外します。最後に、各案が TRUNCATE や VACUUM を含んでいないかを確かめ、作業の途中で変更を確定させる案を外します。\n\n## まとめ\n\n定義の変更が ALTER TABLE の範囲を超えるときは、ディープコピーで新しいテーブルへ移します。取り消せる状態を保ちたいときは、トランザクションの中に TRUNCATE と VACUUM を入れません。\n\n## 他の選択肢が誤りである理由\n\nデータの投入が終わったら、同じトランザクションの中で VACUUM を実行して、新しいテーブルの領域と並び順を整えてから commit する。\n\nVACUUM は、実行した時点で、そのトランザクションの未 commit の変更をすべて自動で commit します。新しいテーブルへの投入が途中で確定するので、そのあとに問題が起きても、変更をまとめて取り消せません。領域や並び順を整える操作は自然に見えますが、取り消せる状態を保つ要件に合いません。\n\nデータの投入が終わったら、同じトランザクションの中で TRUNCATE を実行して、元のテーブルを空にしてから commit する。\n\nTRUNCATE も、実行した時点で、そのトランザクションの未 commit の変更をすべて自動で commit します。投入の結果が途中で確定するだけでなく、元のテーブルを空にした操作も取り消せなくなるため、要件に合いません。\n\n元のテーブルのデータを UNLOAD でデータレイクのファイルに書き出し、変更後の定義の新しいテーブルへ COPY で読み込む。\n\nUNLOAD は、テーブルのデータをファイルに書き出す機能で、書き出されたファイルのパスは STL_UNLOAD_LOG で確かめられます。この案では、データがデータウェアハウスの外のファイルを経由します。中にとどめたまま扱う制約に合いません。ディープコピーなら、データウェアハウスの中の新しいテーブルへ直接入れられます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_Concurrent_writes.html",
+            "title": "Managing concurrent write operations - Amazon Redshift"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_choosing_dist_sort.html",
+            "title": "Distribution styles - Amazon Redshift"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_Unloading_tables.html",
+            "title": "Unloading data to Amazon S3 - Amazon Redshift"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "データの投入が終わったら、同じトランザクションの中で VACUUM を実行して、新しいテーブルの領域と並び順を整えてから commit する。",
+            "explanation": "**VACUUM** は、実行した時点で、そのトランザクションの未 commit の変更をすべて自動で commit します。新しいテーブルへの投入が途中で確定するため、そのあとに問題が起きても、変更をまとめて取り消せません。領域や並び順を整える操作は自然に見えますが、取り消せる状態を保つ要件に合いません。"
+          },
+          {
+            "key": "B",
+            "text": "データの投入が終わったら、同じトランザクションの中で TRUNCATE を実行して、元のテーブルを空にしてから commit する。",
+            "explanation": "**TRUNCATE** も、実行した時点で、そのトランザクションの未 commit の変更をすべて自動で commit します。投入の結果が途中で確定するだけでなく、元のテーブルを空にした操作も取り消せなくなるため、変更をまとめて取り消せる要件に合いません。"
+          },
+          {
+            "key": "C",
+            "text": "元のテーブルのデータを UNLOAD でデータレイクのファイルに書き出し、変更後の定義の新しいテーブルへ COPY で読み込む。",
+            "explanation": "**UNLOAD** は、テーブルのデータをファイルに書き出す機能です。この案では、データがデータウェアハウスの外のファイルを経由するため、中にとどめたまま扱う制約に合いません。ALTER TABLE で変えられないときは、ディープコピーで新しいテーブルへ直接入れます。"
+          },
+          {
+            "key": "D",
+            "text": "変更後の定義で新しいテーブルを作り、ディープコピーで元のテーブルのデータを新しいテーブルに入れる。"
+          },
+          {
+            "key": "E",
+            "text": "データの投入が終わったら、同じトランザクションの中で SELECT を実行して、件数と内容を確かめてから commit する。"
+          }
+        ],
+        "correctAnswers": ["D", "E"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0135",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "あるデータエンジニアのチームは、AWS Glue DataBrew でデータセットにルールセットを設定し、毎日、検証を実行してデータの品質を確認しています。担当者は少人数で、成功した検証のイベントまで受け取ると、確認の負担が増えます。チームは、検証の結果が失敗になったときにだけ、通知が担当者へ自動で届くようにする必要があります。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問では、DataBrew のルールセット検証が失敗になったときにだけ、担当者へ通知が自動で届く仕組みが問われています。成功のイベントを通知の対象から外す点と、担当者が結果を見に行かなくても届く点が、要件です。\n\n## 正解の決め手\n\nEventBridge のイベントパターンでは、DataBrew のルールセット検証のイベントのうち、validationState が FAILED のものだけを照合できます。絞り込みをルールの側で行うと、成功のイベントは通知の対象になりません。通知は、イベントの発生をきっかけに自動で届きます。\n\n## 他の選択肢が誤りである理由\n\nDataBrew のプロファイルジョブを毎日実行し、データセットに対する評価の結果を S3 に出力して、担当者がそのファイルを開いて確認する。\n\nプロファイルジョブは、データセットに対して一連の評価を行い、結果を S3 に出力するジョブです。結果を担当者が開いて確認する運用になり、検証の失敗を自動で通知する要件を満たしません。\n\nEventBridge のルールで、DataBrew のルールセット検証のイベントを状態で絞らずに全件受け取り、その内容をそのまま通知先へ送る。\n\n状態で絞らずに送ると、成功した検証のイベントまで通知の対象になります。EventBridge のイベントパターンでは、validationState が FAILED のものだけを照合できるため、絞り込みはルールの側で行えます。\n\nAmazon QuickSight でデータ源に接続し、検証の結果を表示するダッシュボードを作成して、担当者が定期的に画面を開いて確認する。\n\nAmazon QuickSight は、データ源に接続してダッシュボードを作り、分析をアプリケーションに組み込むためのサービスです。担当者が画面を開いて確認する形になり、検証の失敗を自動で通知する要件を満たしません。\n\n## まとめ\n\n失敗の検証だけを自動で通知したいときは、ルールセット検証のイベントを EventBridge で受け取り、イベントパターンで validationState が FAILED のものに絞ります。結果の出力や画面での確認は、通知の代わりにはなりません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/databrew/latest/dg/jobs.profile.html",
+            "title": "Creating and working with AWS Glue DataBrew profile jobs - AWS Glue DataBrew Developer Guide"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/databrew/latest/dg/profile.data-quality-rules.html",
+            "title": "Validating data quality in AWS Glue DataBrew - AWS Glue DataBrew Developer Guide"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/quick/latest/userguide/what-is.html",
+            "title": "What is AWS Quick? - AWS Quick"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "DataBrew のプロファイルジョブを毎日実行し、データセットに対する評価の結果を S3 に出力して、担当者がそのファイルを開いて確認する。",
+            "explanation": "プロファイルジョブは、データセットに対して一連の評価を行い、結果を S3 に出力するジョブです。結果を担当者が開いて確認する運用になり、検証の失敗を自動で通知する要件を満たしません。"
+          },
+          {
+            "key": "B",
+            "text": "EventBridge のルールで、DataBrew のルールセット検証のイベントを状態で絞らずに全件受け取り、その内容をそのまま通知先へ送る。",
+            "explanation": "状態で絞らずに送ると、成功した検証のイベントまで通知の対象になります。EventBridge のイベントパターンでは、validationState が FAILED のものだけを照合できるため、絞り込みはルールの側で行えます。"
+          },
+          {
+            "key": "C",
+            "text": "EventBridge のルールのイベントパターンで、DataBrew のルールセット検証のイベントから validationState が FAILED のものを照合し、通知先へ送る。"
+          },
+          {
+            "key": "D",
+            "text": "Amazon QuickSight でデータ源に接続し、検証の結果を表示するダッシュボードを作成して、担当者が定期的に画面を開いて確認する。",
+            "explanation": "Amazon QuickSight は、データ源に接続してダッシュボードを作り、分析をアプリケーションに組み込むためのサービスです。担当者が画面を開いて確認する形になり、検証の失敗を自動で通知する要件を満たしません。"
+          }
+        ],
+        "correctAnswers": ["C"]
       }
     },
     {
@@ -1764,6 +3028,88 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0142",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "ある企業は、ストリームのデータを Amazon S3 へ配信するマネージドの仕組みを使い、顧客のカテゴリごとにデータを分けて分析しています。現在は、データが S3 に届いたあとに、バケット間でデータを分割するアプリケーションを別に動かしており、構成が複雑になって費用もかさんでいます。データエンジニアは、この分割の処理を配信の仕組みの側へ移したいと考えています。\n\nこの要件を満たす設定はどれでしょうか。",
+        "explanation": "## 問われている要件\nストリームの配信の仕組みの側で、S3 に届いたあとのデータの分割を済ませ、別の分割用アプリケーションを動かす構成を見直す設定が問われています。\n\n## 正解の決め手\n動的パーティショニングを使わないと、データを分析する前に、S3 のバケットをまたいで分割するためのアプリケーションを用意して動かすことになります。構成の複雑さと費用の増加につながります。配信の設定で動的パーティショニングを有効にすれば、分割が配信の側で行われ、別のアプリケーションが要らなくなります。\n\n## 解くための考え方\n各案が、分割の処理を配信の側へ移しているかを確かめます。アプリケーションの実装や、ファイルの大きさ、レコードの情報を変えるだけの案は、分割そのものを移しません。\n\n## 他の選択肢が誤りである理由\n分割用のアプリケーションを AWS Lambda 関数に作り替え、S3 のイベント通知で起動して、カテゴリごとのバケットへ書き出す。\n\n分割用のアプリケーションを Lambda 関数に作り替えても、データが S3 に届いたあとに分割の処理を動かす構成は変わりません。動的パーティショニングを使わない限り、この種のアプリケーションが必要で、複雑さと費用の課題が残ります。\n\n配信のバッファーの間隔を長くして、大きなファイルにまとめて S3 へ書き出し、分割の処理を動かす回数を減らす。\n\nバッファーの間隔を長くしても、データの分割が配信の仕組みの側で行われるようにはなりません。分割用のアプリケーションは、動的パーティショニングを使わない限り必要なままです。\n\n配信の途中に変換用の AWS Lambda 関数を挟み、各レコードにカテゴリの情報を付けて、分析のときの条件に使えるようにする。\n\n変換用の Lambda 関数でカテゴリの情報を付けても、データの分割そのものは配信の側で行われません。動的パーティショニングを使わないので、分割用のアプリケーションが引き続き必要です。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/firehose/latest/dev/dynamic-partitioning.html",
+            "title": "Partition streaming data in Amazon Data Firehose - Amazon Data Firehose"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "分割用のアプリケーションを AWS Lambda 関数に作り替え、S3 のイベント通知で起動して、カテゴリごとのバケットへ書き出す。",
+            "explanation": "分割用のアプリケーションを Lambda 関数に作り替えても、データが S3 に届いたあとに分割の処理を動かす構成は変わりません。動的パーティショニングを使わない限り、この種のアプリケーションが必要で、複雑さと費用の課題が残ります。"
+          },
+          {
+            "key": "B",
+            "text": "配信のバッファーの間隔を長くして、大きなファイルにまとめて S3 へ書き出し、分割の処理を動かす回数を減らす。",
+            "explanation": "バッファーの間隔を長くしても、データの分割が配信の仕組みの側で行われるようにはなりません。分割用のアプリケーションは、動的パーティショニングを使わない限り必要なままです。"
+          },
+          {
+            "key": "C",
+            "text": "配信の設定で動的パーティショニングを有効にし、データの分割を、S3 へ書き込む時点で配信の仕組みに行わせる。"
+          },
+          {
+            "key": "D",
+            "text": "配信の途中に変換用の AWS Lambda 関数を挟み、各レコードにカテゴリの情報を付けて、分析のときの条件に使えるようにする。",
+            "explanation": "変換用の Lambda 関数でカテゴリの情報を付けても、データの分割そのものは配信の側で行われません。動的パーティショニングを使わないので、分割用のアプリケーションが引き続き必要です。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0143",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業のデータエンジニアは、SaaS アプリケーションのデータを、Amazon AppFlow のフローでデータレイクへ取り込む構成を設計しています。このデータには、顧客の取引に関する情報が含まれています。セキュリティ部門は、データの転送が AWS の基盤の内側だけを通る経路になるよう求めています。データエンジニアは、この要件を満たす方法を選ぶ必要があります。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの問題では、Amazon AppFlow で SaaS アプリケーションのデータを取り込むときに、データの転送経路を AWS の基盤の内側だけに収める方法を問っています。AppFlow には、アクセスの制御、操作の記録、暗号化といった機能もありますが、論点はデータが通る経路です。\n\n## 正解の決め手\n\nAppFlow は、AWS PrivateLink と統合できます。この統合を使うと、AppFlow はインターネットを経由せず、AWS の基盤の中でデータを転送できます。したがって、AWS PrivateLink と統合した AppFlow でデータを転送する方法が、経路の要件に合います。\n\n## 他の選択肢が誤りである理由\n\nAWS CloudTrail と統合した AppFlow で、フローの API 呼び出しをイベントとして記録する。\n\nAWS CloudTrail との統合は、AppFlow の API 呼び出しをイベントとして記録する働きです。転送の経路を、AWS の基盤の中に収める働きではありません。その働きを持つのは、AWS PrivateLink との統合です。\n\nIAM と統合した AppFlow で、フローにアクセスできる利用者を組織内の担当者に限る。\n\nIAM との統合は、組織のどの利用者が AppFlow にアクセスできるかを制御する働きです。制御の対象は利用者のアクセスで、データの転送経路ではありません。インターネットを経由せず AWS の基盤の中でデータを転送できるのは、AWS PrivateLink と統合した場合です。\n\n保存中と転送中のデータを暗号化する AppFlow の機能で、取り込むデータの内容を保護する。\n\nAppFlow は、保存中のデータも転送中のデータも暗号化します。ただし、暗号化はデータの内容を保護する働きです。インターネットを経由せず AWS の基盤の中でデータを転送できるのは、AWS PrivateLink と統合した場合です。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+            "title": "What is Amazon AppFlow? - Amazon AppFlow"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS CloudTrail と統合した AppFlow で、フローの API 呼び出しをイベントとして記録する。",
+            "explanation": "AWS CloudTrail との統合は、AppFlow の API 呼び出しをイベントとして記録する働きです。転送の経路を、AWS の基盤の中に収める働きではありません。その働きを持つのは、AWS PrivateLink との統合です。"
+          },
+          {
+            "key": "B",
+            "text": "IAM と統合した AppFlow で、フローにアクセスできる利用者を組織内の担当者に限る。",
+            "explanation": "IAM との統合は、組織のどの利用者が AppFlow にアクセスできるかを制御する働きです。制御の対象は利用者のアクセスで、データの転送経路ではありません。インターネットを経由せず AWS の基盤の中でデータを転送できるのは、AWS PrivateLink と統合した場合です。"
+          },
+          {
+            "key": "C",
+            "text": "保存中と転送中のデータを暗号化する AppFlow の機能で、取り込むデータの内容を保護する。",
+            "explanation": "AppFlow は、保存中のデータも転送中のデータも暗号化します。ただし、暗号化はデータの内容を保護する働きです。インターネットを経由せず AWS の基盤の中でデータを転送できるのは、AWS PrivateLink と統合した場合です。"
+          },
+          {
+            "key": "D",
+            "text": "AWS PrivateLink と統合した AppFlow で、SaaS アプリケーションのデータを転送する。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0145",
@@ -1801,6 +3147,104 @@
           }
         ],
         "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0148",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業では、Amazon EKS(Amazon Elastic Kubernetes Service)で Kubernetes のクラスターを運用し、アプリケーションを動かしています。データエンジニアは、データ処理のジョブも Kubernetes 上で実行する方法を検討しています。チームは、Kubernetes のクラスターの管理と OS のパッチ適用に割ける人手が限られており、この運用の負荷を減らす必要があります。また、ジョブによって性能を優先する場合と費用を優先する場合があり、実行に使う基盤の種類を、その要件に合わせて選べることが求められています。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの企業は、Amazon EKS で Kubernetes のクラスターを運用していて、データ処理のジョブも Kubernetes 上で実行しようとしています。求められているのは、Kubernetes のクラスターの管理と OS のパッチ適用という運用の負荷を減らすことと、性能や費用の要件に合わせて、実行に使う基盤の種類を選べることの 2 点です。\n\n## 正解の決め手\n\nAmazon EMR on EKS では、Kubernetes のクラスターの管理と OS のパッチ適用が自動化されるので、運用の負荷を減らせます。さらに、EC2 と AWS Fargate を使い分けて、性能や運用、費用の要件に合う計算資源を選べます。この 2 点を同時に満たすのは、Amazon EMR on EKS で計算資源を選びながらジョブを実行する方法です。\n\n## 前提知識\n\nAmazon EKS を標準の構成で使うとき、AWS が管理するのは Kubernetes のコントロールプレーンです。EKS Auto Mode を有効にすると、EKS がノードの管理まで担い、インフラの割り当て、拡張、OS のパッチ適用を自動で行います。\n\n## 他の選択肢が誤りである理由\n\nAmazon EKS を標準の構成で使い、ノードの管理と OS のパッチ適用も EKS に任せて、ジョブを実行する。\n\nAmazon EKS を標準の構成で使うとき、AWS が管理するのは Kubernetes のコントロールプレーンです。ノードの管理や OS のパッチ適用まで EKS が自動で担うのは Auto Mode を有効にした場合であり、標準の構成のままでは、この選択肢の前提が成り立ちません。\n\nAmazon EMR on EKS を使い、計算資源を EC2 だけに統一して、ジョブを実行する。\n\nAmazon EMR on EKS は、運用の負荷を減らせるうえに、EC2 と AWS Fargate を使い分けて計算資源を選べる点が特徴です。EC2 だけに統一すると、AWS Fargate を選ぶ道が閉じ、ジョブによって変わる性能と費用の要件に合わせて基盤の種類を選ぶ求めを満たせません。\n\nAmazon EMR on EKS を使い、計算資源を AWS Fargate だけに統一して、ジョブを実行する。\n\nAmazon EMR on EKS は、運用の負荷を減らせるうえに、EC2 と AWS Fargate を使い分けて計算資源を選べる点が特徴です。AWS Fargate だけに統一すると、EC2 を選ぶ道が閉じ、ジョブによって変わる性能と費用の要件に合わせて基盤の種類を選ぶ求めを満たせません。\n\n## まとめ\n\nKubernetes 上でデータ処理のジョブを動かすとき、運用の自動化と計算資源の使い分けが要件なら、Amazon EMR on EKS を選びます。標準の EKS で AWS が管理するのはコントロールプレーンまでで、ノードの管理まで EKS が担うのは Auto Mode を有効にしたとき、という違いも押さえておきます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/eks/latest/userguide/what-is-eks.html",
+            "title": "What is Amazon EKS? - Amazon EKS"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/emr-eks.html",
+            "title": "What is Amazon EMR on EKS? - Amazon EMR"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Amazon EKS を標準の構成で使い、ノードの管理と OS のパッチ適用も EKS に任せて、ジョブを実行する。",
+            "explanation": "Amazon EKS を標準の構成で使うとき、AWS が管理するのは Kubernetes のコントロールプレーンです。ノードの管理や OS のパッチ適用まで EKS が自動で担うのは Auto Mode を有効にした場合であり、標準の構成のままでは、この選択肢の前提が成り立ちません。"
+          },
+          {
+            "key": "B",
+            "text": "Amazon EMR(Amazon Elastic MapReduce) on EKS を使い、EC2 と AWS Fargate から計算資源を選んで、ジョブを実行する。"
+          },
+          {
+            "key": "C",
+            "text": "Amazon EMR on EKS を使い、計算資源を EC2 だけに統一して、ジョブを実行する。",
+            "explanation": "Amazon EMR on EKS は、運用の負荷を減らせるうえに、EC2 と AWS Fargate を使い分けて計算資源を選べる点が特徴です。EC2 だけに統一すると、AWS Fargate を選ぶ道が閉じ、ジョブによって変わる性能と費用の要件に合わせて基盤の種類を選ぶ求めを満たせません。"
+          },
+          {
+            "key": "D",
+            "text": "Amazon EMR on EKS を使い、計算資源を AWS Fargate だけに統一して、ジョブを実行する。",
+            "explanation": "Amazon EMR on EKS は、運用の負荷を減らせるうえに、EC2 と AWS Fargate を使い分けて計算資源を選べる点が特徴です。AWS Fargate だけに統一すると、EC2 を選ぶ道が閉じ、ジョブによって変わる性能と費用の要件に合わせて基盤の種類を選ぶ求めを満たせません。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0149",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "ある保険企業では、取引先が申込みのファイルを AWS 上へアップロードしてきます。データエンジニアは、アップロードされたファイルに対する後処理を自動で実行し、その実行の状況も追跡できるようにしたいと考えています。サーバーレスの構成で、処理の設定から実行、監視までを 1 つのサービスの機能で行う必要があります。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n取引先がアップロードしたファイルへの後処理を自動で実行し、状況を追跡する必要があります。構成はサーバーレスで、処理の設定から監視までを 1 つのサービスの機能で行います。\n\n## 正解の決め手\nTransfer Family の管理ワークフローを使うと、アップロードされたファイルの処理を、サーバーレスで構成して自動的に実行し、その状況を監視できます。設定、実行、監視を 1 つの機能で担うので、要件に合います。\n\n## 他の選択肢が誤りである理由\nDataSync のタスクを作成し、アップロードされたファイルを別のロケーションへ転送したうえで、転送後の処理を別に用意する。\n\nDataSync は、インクルードフィルターに一致するファイルとフォルダーをスキャンして転送するサービスです。転送後の処理を別に用意することになり、アップロードされたファイルの処理の設定から監視までを 1 つの機能で担うのは、Transfer Family の管理ワークフローです。\n\nAppFlow のフローを作成し、アップロードされたファイルを AWS サービスと連携するデータとして取り込み、後処理を行う。\n\nAppFlow は、SaaS アプリケーションと AWS サービスの間でデータをやり取りするためのサービスです。取引先がアップロードしたファイルへの後処理を、設定から監視まで担う機能として示されているのは、AppFlow ではなく Transfer Family の管理ワークフローです。\n\nアップロードの発生を SNS(Amazon Simple Notification Service)のトピックで通知し、SQS(Amazon Simple Queue Service)のキューに残したメッセージを、別のアプリが処理する。\n\nSNS と SQS の併用は、イベントを即時に知らせ、キューに残したメッセージを別のアプリに処理させる構成です。処理を担うアプリを別に用意することになり、処理の設定から監視までを 1 つのサービスの機能で行うという要件を満たしません。\n\n## まとめ\nアップロードされたファイルの処理を、サーバーレスで設定から監視まで行うときは、Transfer Family の管理ワークフローを使います。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/appflow/latest/userguide/what-is-appflow.html",
+            "title": "What is Amazon AppFlow? - Amazon AppFlow"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/datasync/latest/userguide/filtering.html",
+            "title": "Transferring specific files, objects, and folders by using filters - AWS DataSync"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+            "title": "Fanout Amazon SNS notifications to Amazon SQS queues for asynchronous processing - Amazon Simple Notification Service"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html",
+            "title": "What is AWS Transfer Family? - AWS Transfer Family"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "DataSync のタスクを作成し、アップロードされたファイルを別のロケーションへ転送したうえで、転送後の処理を別に用意する。",
+            "explanation": "DataSync は、インクルードフィルターに一致するファイルとフォルダーをスキャンして転送するサービスです。転送後の処理を別に用意することになり、アップロードされたファイルの処理の設定から監視までを 1 つの機能で担うのは、Transfer Family の管理ワークフローです。"
+          },
+          {
+            "key": "B",
+            "text": "AppFlow のフローを作成し、アップロードされたファイルを AWS サービスと連携するデータとして取り込み、後処理を行う。",
+            "explanation": "AppFlow は、SaaS アプリケーションと AWS サービスの間でデータをやり取りするためのサービスです。取引先がアップロードしたファイルへの後処理を、設定から監視まで担う機能として示されているのは、AppFlow ではなく Transfer Family の管理ワークフローです。"
+          },
+          {
+            "key": "C",
+            "text": "Transfer Family の管理ワークフローを構成し、アップロードされたファイルに対する後処理の手順を、そのワークフローとして定義する。"
+          },
+          {
+            "key": "D",
+            "text": "アップロードの発生を SNS(Amazon Simple Notification Service)のトピックで通知し、SQS(Amazon Simple Queue Service)のキューに残したメッセージを、別のアプリが処理する。",
+            "explanation": "SNS と SQS の併用は、イベントを即時に知らせ、キューに残したメッセージを別のアプリに処理させる構成です。処理を担うアプリを別に用意することになり、処理の設定から監視までを 1 つのサービスの機能で行うという要件を満たしません。"
+          }
+        ],
+        "correctAnswers": ["C"]
       }
     },
     {
@@ -1883,6 +3327,47 @@
           }
         ],
         "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0160",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、自前で管理する Iceberg テーブルに、更新をコミットし続けています。コミットのたびにスナップショットが作られ、ストレージ費用が膨らんでいます。データエンジニアは、このストレージ費用を抑える必要があります。月末に確定させたスナップショットは、すでに古いものの中に含まれていますが、ロールバックとタイムトラベルのクエリのために、残す必要があります。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの企業は、自前で管理する Iceberg テーブルで、スナップショットの増加で膨らんだストレージ費用を抑える必要があります。同時に、すでに古いものの中にある月末のスナップショットを、ロールバックとタイムトラベルのクエリのために残す必要があります。\n\n## 前提知識\n\nスナップショットは、分離、ロールバック、タイムトラベルのクエリのために、保持が必要になります。一方で、Iceberg テーブルはコミットのたびに新しいスナップショットを作り、保持するバージョンが増えるほど、ストレージ費用も増えます。古いスナップショットの削除は、Spark の手順、AWS Glue の Iceberg テーブルオプティマイザー、S3 Tables の組み込みの期限切れ機能のいずれかで行えます。\n\n## 正解の決め手\n\n期限切れにしたスナップショットは完全に消えるので、そこへのロールバックもタイムトラベルもできなくなります。自前で管理する Iceberg テーブルでは、タグで特定のスナップショットに印を付け、タグごとに保持方針を定義できます。そのため、データエンジニアが月末のスナップショットにタグを付けて保持方針を定義してから、古いスナップショットを期限切れにすると、費用を抑える要件と、月末のスナップショットを残す要件の両方を満たせます。\n\n## 他の選択肢が誤りである理由\n\n古いスナップショットを期限切れにする処理を先に実行し、そのあとで、月末のスナップショットにタグを付ける。\n\n期限切れにしたスナップショットは完全に消えるので、そのあとでタグを付けても、月末のスナップショットは残りません。月末のスナップショットは、すでに古いものの中にあるため、先に期限切れにすると、ロールバックもタイムトラベルもできなくなります。\n\n古いスナップショットを一律に期限切れにする。削除後もロールバックは実行できるので、月末のスナップショットへは、ロールバックで戻す。\n\n期限切れにしたスナップショットは完全に消えるため、削除後にそこへロールバックすることはできません。ロールバックもタイムトラベルも、期限切れにすると使えなくなります。\n\nスナップショットの期限切れの処理は行わず、古いものも含めて、スナップショットを保持し続ける。\n\nスナップショットを期限切れにしないと、保持するバージョンが増え続け、ストレージ費用も増えます。残す範囲を、必要な月末のスナップショットだけでなく、古いものを含めた全体に広げてしまうので、費用を抑える要件を満たしません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/apache-iceberg-on-aws/best-practices-storage.html",
+            "title": "Optimizing storage - AWS Prescriptive Guidance"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "古いスナップショットを期限切れにする処理を先に実行し、そのあとで、月末のスナップショットにタグを付ける。",
+            "explanation": "期限切れにしたスナップショットは完全に消えるので、そのあとでタグを付けても、月末のスナップショットは残りません。月末のスナップショットは、すでに古いものの中にあるため、先に期限切れにすると、ロールバックもタイムトラベルもできなくなります。"
+          },
+          {
+            "key": "B",
+            "text": "月末のスナップショットにタグを付け、タグごとの保持方針を定義したうえで、古いスナップショットを期限切れにする。"
+          },
+          {
+            "key": "C",
+            "text": "古いスナップショットを一律に期限切れにする。削除後もロールバックは実行できるので、月末のスナップショットへは、ロールバックで戻す。",
+            "explanation": "期限切れにしたスナップショットは完全に消えるため、削除後にそこへロールバックすることはできません。ロールバックもタイムトラベルも、期限切れにすると使えなくなります。"
+          },
+          {
+            "key": "D",
+            "text": "スナップショットの期限切れの処理は行わず、古いものも含めて、スナップショットを保持し続ける。",
+            "explanation": "スナップショットを期限切れにしないと、保持するバージョンが増え続け、ストレージ費用も増えます。残す範囲を、必要な月末のスナップショットだけでなく、古いものを含めた全体に広げてしまうので、費用を抑える要件を満たしません。"
+          }
+        ],
+        "correctAnswers": ["B"]
       }
     },
     {
@@ -2010,6 +3495,88 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0165",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、AWS Backup を使って、複数の AWS サービスのデータ保護を一か所で管理しています。規制への対応のため、取得したバックアップを、定めた期間にわたって保管する必要があります。管理者を含む誰であっても、バックアップの削除や保持期間の変更を防ぐことが求められています。さらに、バックアップを WORM(Write Once Read Many)モデルで保護することも求められています。\n\nこの要件を満たす設定はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問は、AWS Backup のバックアップについて、管理者を含む誰であっても削除や保持期間の変更を防ぎ、WORM モデルで保護する設定を選ぶ問いです。\n\n## 正解の決め手\n\nAWS Backup Vault Lock は、誰であってもバックアップの削除や保持期間の変更を防ぐ仕組みで、WORM モデルを実現します。設問の 2 つの要件は、この機能の役割と一致します。したがって、正解は A です。\n\n## 他の選択肢が誤りである理由\n\nAWS Backup のライフサイクル管理のポリシーで、バックアップを warm storage から cold storage へ、定めたスケジュールで移行する。\n\nライフサイクル管理のポリシーは、バックアップを warm storage から低コストの cold storage へ、定めたスケジュールで移す設定です。保管の階層を切り替える役割で、誰であってもバックアップの削除や保持期間の変更を防ぎ WORM モデルを実現する役割は、Vault Lock が担います。\n\nAWS Organizations の組織構造の中で、バックアップのコピーを 1 つのリポジトリ用アカウントへ集約する。\n\nAWS Organizations の組織構造の中では、バックアップのコピーを複数のアカウントに作成し、1 つのリポジトリ用アカウントへ集約できます。これはコピーの置き場をまとめる設定で、バックアップの削除や保持期間の変更を誰であっても防ぎ WORM モデルを実現する役割は、Vault Lock が担います。\n\nAWS タグを使って、タグ付けしたリソースのグループに、バックアッププランをまとめて適用する。\n\nAWS タグを使うと、バックアッププランを、タグ付けしたリソースのグループにまとめて適用できます。これはプランを適用する対象を決める設定で、バックアップの削除や保持期間の変更を誰であっても防ぎ WORM モデルを実現する役割は、Vault Lock が担います。\n\n## まとめ\n\nAWS Backup のバックアップを、誰であっても削除や保持期間の変更から守り、WORM モデルで保護したいときは、AWS Backup Vault Lock を使います。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html",
+            "title": "What is AWS Backup? - AWS Backup"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "バックアップを保存している保管庫に、AWS Backup Vault Lock を設定する。"
+          },
+          {
+            "key": "B",
+            "text": "AWS Backup のライフサイクル管理のポリシーで、バックアップを warm storage から cold storage へ、定めたスケジュールで移行する。",
+            "explanation": "ライフサイクル管理のポリシーは、バックアップを warm storage から低コストの cold storage へ、定めたスケジュールで移す設定です。保管の階層を切り替える役割で、誰であってもバックアップの削除や保持期間の変更を防ぎ WORM モデルを実現する役割は、Vault Lock が担います。"
+          },
+          {
+            "key": "C",
+            "text": "AWS Organizations の組織構造の中で、バックアップのコピーを 1 つのリポジトリ用アカウントへ集約する。",
+            "explanation": "AWS Organizations の組織構造の中では、バックアップのコピーを複数のアカウントに作成し、1 つのリポジトリ用アカウントへ集約できます。これはコピーの置き場をまとめる設定で、バックアップの削除や保持期間の変更を誰であっても防ぎ WORM モデルを実現する役割は、Vault Lock が担います。"
+          },
+          {
+            "key": "D",
+            "text": "AWS タグを使って、タグ付けしたリソースのグループに、バックアッププランをまとめて適用する。",
+            "explanation": "AWS タグを使うと、バックアッププランを、タグ付けしたリソースのグループにまとめて適用できます。これはプランを適用する対象を決める設定で、バックアップの削除や保持期間の変更を誰であっても防ぎ WORM モデルを実現する役割は、Vault Lock が担います。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0169",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionType": "single",
+        "questionText": "ある企業は、工場の機器から届くセンサーデータを、Amazon MSK(Amazon Managed Streaming for Apache Kafka)の Provisioned クラスターで受け付けています。受け付けたデータは、後続の処理が読み取って、データレイクに書き込みます。クラスターには、高可用性を重視した構成が求められています。データエンジニアは、ブローカーの配置を決める必要があります。\n\nこの要件に合うブローカーの配置はどれでしょうか。",
+        "explanation": "## 問われている要件\nMSK Provisioned クラスターを、高可用性を重視した構成にするために、ブローカーをどう配置するかが問われています。\n\n## 正解の決め手\nMSK Provisioned クラスターの高可用性のためには、ブローカーを 3 つのアベイラビリティーゾーンにまたがる構成にします。設問のクラスターは高可用性を重視するので、3 つのアベイラビリティーゾーンにまたがる配置が正解です。\n\n## 解くための考え方\n配置の単位と数の 2 点を確認します。単位はアベイラビリティーゾーンで、数は 3 つです。ゾーンの数が違う案、ゾーンの中だけで分ける案、クラスター自体を分ける案は、どちらかの点で外れます。\n\n## 他の選択肢が誤りである理由\nブローカーを、1 つのアベイラビリティーゾーンの中で、複数のホストに分けて置く構成にする。\n\nこの案は、ブローカーを 1 つのアベイラビリティーゾーンの中で分けるだけです。高可用性のためには、ブローカーを 3 つのアベイラビリティーゾーンにまたがる構成にします。1 つのゾーンに集める案は、この構成に当たらず誤りです。\n\nブローカーを、2 つのアベイラビリティーゾーンにまたがる構成にする。\n\n高可用性のための構成として示されているのは、3 つのアベイラビリティーゾーンにまたがる配置です。2 つにとどまる案は、数が違うため誤りです。\n\nクラスターを 3 つ作り、それぞれのブローカーを別々のアベイラビリティーゾーンに置く構成にする。\n\nこの案は、クラスターを 3 つに分け、それぞれを別々のゾーンに置きます。高可用性のためには、1 つのクラスターのブローカーが 3 つのアベイラビリティーゾーンにまたがる構成にします。クラスターを分ける案は、この構成に当たらず誤りです。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/msk/latest/developerguide/bestpractices.html",
+            "title": "Best practices for Standard brokers - Amazon Managed Streaming for Apache Kafka"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "ブローカーを、3 つのアベイラビリティーゾーンにまたがる構成にする。"
+          },
+          {
+            "key": "B",
+            "text": "ブローカーを、1 つのアベイラビリティーゾーンの中で、複数のホストに分けて置く構成にする。",
+            "explanation": "この案は、ブローカーを 1 つのアベイラビリティーゾーンの中で分けるだけです。高可用性のためには、ブローカーを 3 つのアベイラビリティーゾーンにまたがる構成にします。1 つのゾーンに集める案は、この構成に当たらず誤りです。"
+          },
+          {
+            "key": "C",
+            "text": "ブローカーを、2 つのアベイラビリティーゾーンにまたがる構成にする。",
+            "explanation": "高可用性のための構成として示されているのは、3 つのアベイラビリティーゾーンにまたがる配置です。2 つにとどまる案は、数が違うため誤りです。"
+          },
+          {
+            "key": "D",
+            "text": "クラスターを 3 つ作り、それぞれのブローカーを別々のアベイラビリティーゾーンに置く構成にする。",
+            "explanation": "この案は、クラスターを 3 つに分け、それぞれを別々のゾーンに置きます。高可用性のためには、1 つのクラスターのブローカーが 3 つのアベイラビリティーゾーンにまたがる構成にします。クラスターを分ける案は、この構成に当たらず誤りです。"
+          }
+        ],
+        "correctAnswers": ["A"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0170",
@@ -2092,6 +3659,145 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0173",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "ある企業は、Amazon MWAA(Amazon Managed Workflows for Apache Airflow)の Airflow で、データの取り込みと変換のワークフローを運用しています。ワークフローのタスクは、データストアのホスト名を指定して接続します。このホスト名は、Amazon MWAA 環境の VPC の中でだけ解決できるプライベートな名前です。データエンジニアは、タスクがホスト名を解決できる構成を決める必要があります。\n\nこの要件を満たす構成はどれでしょうか。",
+        "explanation": "## 問われている要件\n\nこの設問では、Amazon MWAA の Airflow のタスクが、VPC の中でだけ解決できるホスト名を解決するための構成が問われています。\n\n## 前提知識\n\nRoute 53 Resolver は、VPC の中の名前を解決しますが、VPC の外からは使えません。また、Airflow のスケジューラーとワーカーは、Amazon MWAA の VPC の中で動きます。\n\n## 正解の決め手\n\nタスクを実行するワーカーは、Amazon MWAA の VPC の中で動きます。そのため、VPC の中の名前を解決する Route 53 Resolver を、ワーカーからそのまま使えます。VPC の外へ向けた別の名前解決の仕組みを用意する必要はありません。\n\n## 他の選択肢が誤りである理由\n\nAirflow のワーカーは VPC の外で動くので、VPC の外からも使える別の DNS の仕組みを用意して、タスクのホスト名を解決させる。\n\nAirflow のスケジューラーとワーカーは、Amazon MWAA の VPC の中で動きます。ワーカーが VPC の外で動くという前提が誤りなので、VPC の外向けの別の DNS の仕組みを用意する理由はありません。\n\nAirflow のワーカーは VPC の外で動くが、Route 53 Resolver は VPC の外からも使えるので、そのままホスト名を解決させる。\n\nRoute 53 Resolver は VPC の中の名前を解決しますが、VPC の外からは使えません。ワーカーが VPC の外にいても Resolver を使えるという前提は成り立ちません。\n\nAirflow のスケジューラーだけが VPC の中で動くので、ホスト名の DNS の問い合わせはスケジューラーに任せ、ワーカーは結果を受け取る。\n\nAirflow のスケジューラーだけでなく、ワーカーも Amazon MWAA の VPC の中で動きます。解決をスケジューラーに任せ、ワーカーは結果を受け取るという分担は、前提が誤っています。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/mwaa/latest/userguide/what-is-mwaa.html",
+            "title": "What Is Amazon Managed Workflows for Apache Airflow? - Amazon Managed Workflows for Apache Airflow"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-s3.html",
+            "title": "Gateway endpoints for Amazon S3 - Amazon Virtual Private Cloud"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "Airflow のワーカーは VPC の外で動くので、VPC の外からも使える別の DNS の仕組みを用意して、タスクのホスト名を解決させる。",
+            "explanation": "Airflow のスケジューラーとワーカーは、Amazon MWAA の VPC の中で動きます。ワーカーが VPC の外で動くという前提が誤りなので、VPC の外向けの別の DNS の仕組みを用意する理由はありません。"
+          },
+          {
+            "key": "B",
+            "text": "Airflow のワーカーは Amazon MWAA の VPC の中で動くので、VPC 内の名前を解決する Route 53 Resolver で、ホスト名を解決させる。"
+          },
+          {
+            "key": "C",
+            "text": "Airflow のワーカーは VPC の外で動くが、Route 53 Resolver は VPC の外からも使えるので、そのままホスト名を解決させる。",
+            "explanation": "Route 53 Resolver は VPC の中の名前を解決しますが、VPC の外からは使えません。ワーカーが VPC の外にいても Resolver を使えるという前提は成り立ちません。"
+          },
+          {
+            "key": "D",
+            "text": "Airflow のスケジューラーだけが VPC の中で動くので、ホスト名の DNS の問い合わせはスケジューラーに任せ、ワーカーは結果を受け取る。",
+            "explanation": "Airflow のスケジューラーだけでなく、ワーカーも Amazon MWAA の VPC の中で動きます。解決をスケジューラーに任せ、ワーカーは結果を受け取るという分担は、前提が誤っています。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0178",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "easy",
+        "questionType": "multiple",
+        "questionText": "ある企業は、Amazon Redshift のテーブルに顧客の購買履歴を保存しています。営業部門と分析部門が同じテーブルを SQL で参照しており、部署のロールごとに閲覧できるレコードを分ける必要があります。個人を特定できる列の値は、SQL の実行時にだけ見え方を変え、データベース内の値は元のまま保つ必要があります。データエンジニアは、この 2 つの要件を別々の機能で満たす方針です。\n\nこの要件を満たす方法はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\nAmazon Redshift の 1 つのテーブルについて、部署のロールごとに閲覧できるレコードを分けることと、個人を特定できる列の見え方を SQL の実行時にだけ変えることを、それぞれ別の機能で満たす組み合わせを選ぶ問題です。データベース内の値を元のまま保つことも条件になっています。\n\n## 正解の決め手\nB は行レベルセキュリティです。Amazon Redshift の行レベルセキュリティは、データベースのオブジェクト単位で定義したセキュリティポリシーに基づき、ユーザーやロールごとにアクセスできる行を制御します。部署のロールごとに見える行を分ける要件に合います。\n\nC は動的データマスキングです。Amazon Redshift の動的データマスキングは、SQL の実行時に機密データの見せ方を変える機能で、データベース内の値は書き換えません。実行時だけ見え方を変えて元の値を保つ要件に合います。\n\n## 他の選択肢が誤りである理由\n動的データマスキングのポリシーをテーブルに定義し、部署のロールごとに参照できる行を絞り込む。\n\n動的データマスキングは、SQL の実行時に機密データの見せ方を変える機能であり、アクセスできる行を絞る機能ではありません。ロールごとに行を制御するのは行レベルセキュリティなので、この案では行を分ける要件を満たせません。\n\n行レベルセキュリティのポリシーをテーブルに定義し、問い合わせの実行時に個人情報の列の表示を変える。\n\n行レベルセキュリティは、ユーザーやロールごとにアクセスできる行を制御する仕組みであり、値の見せ方を変える機能ではありません。実行時に見せ方を変えるのは動的データマスキングなので、この案では列の見え方を変える要件を満たせません。\n\nAWS Lake Formation の列・行・セルのセキュリティを有効にし、利用者に SELECT 以外のデータアクセス権限も付与する。\n\nAWS Lake Formation の列・行・セルのセキュリティは、利用者がそのテーブルに SELECT 以外のデータアクセス権限を持たないときにだけ有効になります。SELECT 以外の権限も付与すると、この保護が働かなくなるため、設問の要件を満たせません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html",
+            "title": "Data filtering and cell-level security in Lake Formation - AWS Lake Formation"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_ddm.html",
+            "title": "Dynamic data masking - Amazon Redshift"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/t_rls.html",
+            "title": "Row-level security - Amazon Redshift"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "動的データマスキングのポリシーをテーブルに定義し、部署のロールごとに参照できる行を絞り込む。",
+            "explanation": "動的データマスキングは、SQL の実行時に機密データの見せ方を変える機能であり、アクセスできる行を絞る機能ではありません。ロールごとに行を制御するのは行レベルセキュリティなので、この案では行を分ける要件を満たせません。"
+          },
+          {
+            "key": "B",
+            "text": "行レベルセキュリティのポリシーをテーブルに定義し、部署のロールにアタッチして参照できる行を絞り込む。"
+          },
+          {
+            "key": "C",
+            "text": "動的データマスキングのポリシーを個人情報の列に定義し、問い合わせの実行時に表示される値を変える。"
+          },
+          {
+            "key": "D",
+            "text": "行レベルセキュリティのポリシーをテーブルに定義し、問い合わせの実行時に個人情報の列の表示を変える。",
+            "explanation": "行レベルセキュリティは、ユーザーやロールごとにアクセスできる行を制御する仕組みであり、値の見せ方を変える機能ではありません。実行時に見せ方を変えるのは動的データマスキングなので、この案では列の見え方を変える要件を満たせません。"
+          },
+          {
+            "key": "E",
+            "text": "AWS Lake Formation の列・行・セルのセキュリティを有効にし、利用者に SELECT 以外のデータアクセス権限も付与する。",
+            "explanation": "AWS Lake Formation の列・行・セルのセキュリティは、利用者がそのテーブルに SELECT 以外のデータアクセス権限を持たないときにだけ有効になります。SELECT 以外の権限も付与すると、この保護が働かなくなるため、設問の要件を満たせません。"
+          }
+        ],
+        "correctAnswers": ["B", "C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0183",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "hard",
+        "questionType": "single",
+        "questionText": "ある EC 企業では、Amazon DocumentDB に格納された商品、在庫、顧客の 3 つのコレクションの変更を、変更ストリームで下流の分析基盤へ連携しようとしています。3 つのコレクションのすべてで、変更を読み取れる状態にする必要があります。データエンジニアは、DocumentDB 側で変更ストリームを使えるようにする設定を決めようとしています。\n\nこの要件を満たす設定はどれでしょうか。",
+        "explanation": "## 問われている要件\n商品、在庫、顧客の 3 つのコレクションのすべてで、変更ストリームを通じて変更を読み取れるようにする必要があります。\n\n## 正解の決め手\nAmazon DocumentDB では、変更ストリームをコレクションごとに明示的に有効にする必要があります。3 つのコレクションのそれぞれで有効にして初めて、すべての変更を読み取れます。\n\n## 他の選択肢が誤りである理由\nクラスターの作成時に変更ストリームが全コレクションで自動的に有効になる前提で、データベース側の設定を追加せず、読み取り側の接続だけを設定する。\n\n変更ストリームは、クラスターの作成時に全コレクションで自動的に有効になるものではありません。コレクションごとに明示的に有効にする必要があるため、追加の設定を行わない構成では、変更を読み取れません。\n\n商品コレクションで変更ストリームを有効にし、同じデータベースの在庫と顧客のコレクションにも、その設定が及ぶものとして読み取る。\n\n有効にする単位はコレクションです。商品コレクションで有効にしても、同じデータベースの在庫と顧客のコレクションには設定が及ばないため、この 2 つの変更は読み取れません。\n\n読み取り側のアプリケーションから変更ストリームを開き、コレクションごとの有効化は、その時点で自動的に行われるものとして扱う。\n\n読み取り側のアプリケーションが変更ストリームを開くだけでは、コレクションの変更ストリームは有効になりません。DocumentDB 側で、コレクションごとに明示的に有効にしておく必要があります。\n\n## まとめ\n変更ストリームの有効化は、コレクションごとの明示的な設定です。連携したいコレクションの数だけ、有効にします。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/change_streams.html",
+            "title": "Using change streams with Amazon DocumentDB - Amazon DocumentDB"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "クラスターの作成時に変更ストリームが全コレクションで自動的に有効になる前提で、データベース側の設定を追加せず、読み取り側の接続だけを設定する。",
+            "explanation": "変更ストリームは、クラスターの作成時に全コレクションで自動的に有効になるものではありません。コレクションごとに明示的に有効にする必要があるため、追加の設定を行わない構成では、変更を読み取れません。"
+          },
+          {
+            "key": "B",
+            "text": "商品コレクションで変更ストリームを有効にし、同じデータベースの在庫と顧客のコレクションにも、その設定が及ぶものとして読み取る。",
+            "explanation": "有効にする単位はコレクションです。商品コレクションで有効にしても、同じデータベースの在庫と顧客のコレクションには設定が及ばないため、この 2 つの変更は読み取れません。"
+          },
+          {
+            "key": "C",
+            "text": "読み取り側のアプリケーションから変更ストリームを開き、コレクションごとの有効化は、その時点で自動的に行われるものとして扱う。",
+            "explanation": "読み取り側のアプリケーションが変更ストリームを開くだけでは、コレクションの変更ストリームは有効になりません。DocumentDB 側で、コレクションごとに明示的に有効にしておく必要があります。"
+          },
+          {
+            "key": "D",
+            "text": "商品、在庫、顧客のそれぞれのコレクションに対して、変更ストリームを明示的に有効にし、そのうえで読み取り側から変更を取得する。"
+          }
+        ],
+        "correctAnswers": ["D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:off-focus"],
       "question": {
         "questionId": "ADEA-0185",
@@ -2137,6 +3843,141 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0189",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、AWS Glue の ETL(抽出、変換、ロード)ジョブで顧客データを変換し、出力を AWS KMS(AWS Key Management Service)のキーで暗号化しています。このジョブは、VPC 内のプライベートサブネットにある接続を使って実行されます。ジョブを実行すると、サブネットから AWS KMS に到達できず、接続がタイムアウトして失敗します。データエンジニアは、ジョブを実行できる状態にする必要があります。\n\nこの失敗を解消する方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n\n設問文の AWS Glue のジョブは、プライベートサブネットで動いていて、AWS KMS に到達できないために失敗しています。到達できないのは、サブネットから AWS KMS へ向かう経路がないという問題です。そのため、この設問は、その経路をどの手段で用意するかを問っています。\n\n## 正解の決め手\n\nAWS Glue から AWS KMS への経路は、NAT ゲートウェイを置く方法か、AWS KMS 用の VPC エンドポイントを作る方法のどちらかで用意できます。選択肢の中で、この 2 つのどちらかに当たるのは、AWS KMS 用の VPC エンドポイントを作成する案だけです。\n\n## 他の選択肢が誤りである理由\n\nジョブのセキュリティグループに、AWS KMS 向けのアウトバウンドの許可ルールを追加し、ジョブから AWS KMS を利用できるようにする。\n\nセキュリティグループは、通信を通すかどうかを決めるものです。AWS KMS への経路は、NAT ゲートウェイか AWS KMS 用の VPC エンドポイントで用意するため、許可ルールを足しても、経路がないという状態は変わりません。\n\nAWS Glue 用の VPC エンドポイントを作成し、ジョブが使うサブネットから AWS KMS を利用できるようにする。\n\nAWS Glue 用の VPC エンドポイントは、AWS Glue のサービスへ向かう経路になります。AWS KMS への経路は、NAT ゲートウェイか AWS KMS 用の VPC エンドポイントで用意するため、AWS Glue 用のものでは、AWS KMS に到達できないままです。\n\nジョブの IAM ロールに、AWS KMS のキーを使う許可を追加し、ジョブから AWS KMS を利用できるようにする。\n\nIAM ロールの許可は、AWS KMS に到達できたあとに、キーを使う操作を認めるかどうかを決めるものです。設問の失敗は、AWS KMS に到達できないことなので、許可を足しても経路は用意されず、失敗は解消しません。\n\n## まとめ\n\nAWS Glue のジョブが AWS KMS を使うには、サブネットから AWS KMS へ届く経路が要ります。その経路は、NAT ゲートウェイか AWS KMS 用の VPC エンドポイントで用意します。許可の設定や、別のサービス用のエンドポイントでは、経路は作られません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/glue/latest/dg/encryption-security-configuration.html",
+            "title": "Encrypting data written by AWS Glue - AWS Glue"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "ジョブのセキュリティグループに、AWS KMS 向けのアウトバウンドの許可ルールを追加し、ジョブから AWS KMS を利用できるようにする。",
+            "explanation": "セキュリティグループは、通信を通すかどうかを決めるものです。AWS KMS への経路は、NAT ゲートウェイか AWS KMS 用の VPC エンドポイントで用意するため、許可ルールを足しても、経路がないという状態は変わりません。"
+          },
+          {
+            "key": "B",
+            "text": "AWS KMS 用の VPC エンドポイントを作成し、ジョブが使うサブネットから AWS KMS を利用できるようにする。"
+          },
+          {
+            "key": "C",
+            "text": "AWS Glue 用の VPC エンドポイントを作成し、ジョブが使うサブネットから AWS KMS を利用できるようにする。",
+            "explanation": "AWS Glue 用の VPC エンドポイントは、AWS Glue のサービスへ向かう経路になります。AWS KMS への経路は、NAT ゲートウェイか AWS KMS 用の VPC エンドポイントで用意するため、AWS Glue 用のものでは、AWS KMS に到達できないままです。"
+          },
+          {
+            "key": "D",
+            "text": "ジョブの IAM ロールに、AWS KMS のキーを使う許可を追加し、ジョブから AWS KMS を利用できるようにする。",
+            "explanation": "IAM ロールの許可は、AWS KMS に到達できたあとに、キーを使う操作を認めるかどうかを決めるものです。設問の失敗は、AWS KMS に到達できないことなので、許可を足しても経路は用意されず、失敗は解消しません。"
+          }
+        ],
+        "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0191",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain1",
+        "difficulty": "medium",
+        "questionType": "multiple",
+        "questionText": "ある企業は、データレイクに届いたファイルの通知を、S3 のイベント通知から SNS(Amazon Simple Notification Service)トピックへ送る取り込みの流れを作っています。このトピックを購読する SQS(Amazon Simple Queue Service)のキューから、取り込みのジョブがメッセージを読み出します。S3 のイベント通知の内容は、トピックにメッセージとして発行されます。ジョブは、キューから受け取ったメッセージ本文から、届いたファイルの情報を取り出す必要があります。\n\nジョブの処理として適切な組み合わせはどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nこの設問は、SNS トピックから SQS のキューへ届いたメッセージを、ジョブがどう読むかを問うものです。S3 のイベント通知は、トピックにメッセージとして発行されます。ただし、キューに届く本文は、その内容だけが入った形ではありません。\n\n## 正解の決め手\n\nSNS から SQS に届くメッセージの本文は、発行された件名とメッセージに、メッセージの付随情報を加えた JSON 文書の形になります。そのため、ジョブは、まず本文を JSON 文書として解析します(選択肢 A)。次に、解析した文書のメッセージの項目から、S3 が発行した通知の内容を取り出します(選択肢 B)。\n\n## 前提知識\n\nS3 のイベント通知の送信先には、SNS トピック、SQS のキュー、Lambda 関数、EventBridge があります。この設問では、送信先に SNS トピックを使い、そのトピックを SQS のキューが購読します。通知の送信先を決める段階と、受け取る側が本文を読む段階は、分けて考えます。\n\n## 他の選択肢が誤りである理由\n\nキューから受け取った本文を S3 が発行した通知の内容そのものとして扱い、解析せずにバケット名とキーを読む。\n\nSNS から SQS に届く本文は、S3 が発行した通知の内容そのものではなく、件名・メッセージ・付随情報を持つ JSON 文書です。解析せずにバケット名とキーを読もうとしても、通知の内容はメッセージの項目の中に収まっています。\n\n付随情報は SQS 側のメッセージ属性にだけ付くので、S3 の通知の内容だけが本文に入る前提で読み取る。\n\n付随情報は、本文の JSON 文書の中に、件名とメッセージとともに含まれます。SQS 側の属性にだけ付くわけではないので、本文には通知の内容だけが入るという前提は誤りです。\n\n件名の項目だけを読んで S3 の通知の内容を判断し、メッセージの項目は後続の処理に渡さない。\n\n本文の JSON 文書には、件名とメッセージの両方が入っています。S3 の通知の内容はメッセージとして発行されるので、件名の項目だけを読んでも内容は判断できません。メッセージの項目を後続の処理に渡さないと、必要な情報が失われます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/EventNotifications.html",
+            "title": "Amazon S3 Event Notifications - Amazon Simple Storage Service"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/sns/latest/dg/sns-sqs-as-subscriber.html",
+            "title": "Fanout Amazon SNS notifications to Amazon SQS queues for asynchronous processing - Amazon Simple Notification Service"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "キューから受け取った本文を JSON 文書として解析し、件名・メッセージ・付随情報の各項目を読めるようにする。"
+          },
+          {
+            "key": "B",
+            "text": "解析した文書のメッセージの項目から、S3 が発行した通知の内容を取り出して、後続の処理に渡す。"
+          },
+          {
+            "key": "C",
+            "text": "キューから受け取った本文を S3 が発行した通知の内容そのものとして扱い、解析せずにバケット名とキーを読む。",
+            "explanation": "SNS から SQS に届く本文は、S3 が発行した通知の内容そのものではなく、件名・メッセージ・付随情報を持つ JSON 文書です。解析せずにバケット名とキーを読もうとしても、通知の内容はメッセージの項目の中に収まっています。"
+          },
+          {
+            "key": "D",
+            "text": "付随情報は SQS 側のメッセージ属性にだけ付くので、S3 の通知の内容だけが本文に入る前提で読み取る。",
+            "explanation": "付随情報は、本文の JSON 文書の中に、件名とメッセージとともに含まれます。SQS 側の属性にだけ付くわけではないので、本文には通知の内容だけが入るという前提は誤りです。"
+          },
+          {
+            "key": "E",
+            "text": "件名の項目だけを読んで S3 の通知の内容を判断し、メッセージの項目は後続の処理に渡さない。",
+            "explanation": "本文の JSON 文書には、件名とメッセージの両方が入っています。S3 の通知の内容はメッセージとして発行されるので、件名の項目だけを読んでも内容は判断できません。メッセージの項目を後続の処理に渡さないと、必要な情報が失われます。"
+          }
+        ],
+        "correctAnswers": ["A", "B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0193",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain4",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業は、ETL(抽出、変換、ロード)ジョブが使うデータベースの接続設定を、AWS Systems Manager の Parameter Store にパラメーターとして保管している。データエンジニアのチームと分析チームは、同じアカウントで、それぞれのロールを使ってこのパラメーターを扱っている。企業は、チームごとに、パラメーターに対して実行できる処理に差をつけたいと考えている。\n\nこの要件を満たす方法はどれでしょうか。",
+        "explanation": "## 問われている要件\n企業は、同じアカウントで Parameter Store のパラメーターを扱う 2 つのチームについて、パラメーターに対して実行できる処理をチームごとに変えたいと考えています。\n\n## 正解の決め手\nParameter Store では、パラメーターの読み取り、書き込み、一覧表示、削除の許可を、IAM ポリシーで制御できます。そのため、チームのロールに付ける IAM ポリシーで操作ごとに許可を設定すれば、チームごとに実行できる処理を変えられます。IAM ポリシーには Principal を書かず、ポリシーを付けたアイデンティティ自身がその主体になるので、ロールごとにポリシーを付ける形とも合います。\n\n## 他の選択肢が誤りである理由\nAWS KMS(AWS Key Management Service)のキーポリシーで、チームのロールを指定して、パラメーターの読み取りや書き込みを許可する。\n\nキーポリシーは、KMS キーを使える可能性のある範囲を決める設定です。パラメーターの読み取りや書き込みなどの許可を制御するのは、キーポリシーではなく IAM ポリシーです。\n\nパラメーターのバージョン管理を使い、チームごとに、操作できるバージョンを分けて保持する。\n\nParameter Store のバージョン管理は、各パラメーターの直近 100 個のバージョンを保持し、過去の値を確かめるための機能です。チームごとの操作の許可を決める機能ではなく、その許可は IAM ポリシーで制御します。\n\nパラメーターにデータ型を指定し、値の検証を使って、チームごとに書き込みの可否を決める。\n\nデータ型による検証は、パラメーターに入れる値が指定した型に合うかを確かめる機能です。どのチームが書き込めるかは決めず、読み取りや書き込みなどの許可は IAM ポリシーで制御します。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html",
+            "title": "Allowing users in other accounts to use a KMS key - AWS Key Management Service"
+          },
+          {
+            "url": "https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-parameter-store.html",
+            "title": "AWS Systems Manager Parameter Store - AWS Systems Manager"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "AWS KMS(AWS Key Management Service)のキーポリシーで、チームのロールを指定して、パラメーターの読み取りや書き込みを許可する。",
+            "explanation": "キーポリシーは、KMS キーを使える可能性のある範囲を決める設定です。パラメーターの読み取りや書き込みなどの許可を制御するのは、キーポリシーではなく IAM ポリシーです。"
+          },
+          {
+            "key": "B",
+            "text": "パラメーターのバージョン管理を使い、チームごとに、操作できるバージョンを分けて保持する。",
+            "explanation": "Parameter Store のバージョン管理は、各パラメーターの直近 100 個のバージョンを保持し、過去の値を確かめるための機能です。チームごとの操作の許可を決める機能ではなく、その許可は IAM ポリシーで制御します。"
+          },
+          {
+            "key": "C",
+            "text": "チームのロールに付ける IAM ポリシーで、パラメーターの読み取りや書き込みなどの許可を、操作ごとに設定する。"
+          },
+          {
+            "key": "D",
+            "text": "パラメーターにデータ型を指定し、値の検証を使って、チームごとに書き込みの可否を決める。",
+            "explanation": "データ型による検証は、パラメーターに入れる値が指定した型に合うかを確かめる機能です。どのチームが書き込めるかは決めず、読み取りや書き込みなどの許可は IAM ポリシーで制御します。"
+          }
+        ],
+        "correctAnswers": ["C"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only"],
       "question": {
         "questionId": "ADEA-0194",
@@ -2178,6 +4019,51 @@
     },
     {
       "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0195",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain2",
+        "difficulty": "easy",
+        "questionType": "multiple",
+        "questionText": "ある企業は、複数の店舗から送られる販売のデータを、Amazon Data Firehose の配信ストリームで受け取っています。このデータを、データウェアハウスである Amazon Redshift のプロビジョンド クラスターに配信して、分析する計画です。データエンジニアは、配信ストリームの配信先に、このクラスターを指定します。クラスターにデータが載るまでにどのような処理が行われるのかを、事前に整理する必要があります。\n\nFirehose がクラスターにデータを届ける流れを構成する 2 つの処理はどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nAmazon Data Firehose の配信ストリームが Amazon Redshift のクラスターへデータを届けるときの、2 つの処理を選ぶ問題です。最初にデータが置かれる場所と、クラスターへ読み込む方法を 1 つずつ選びます。\n\n## 正解の決め手\n\nRedshift への配信では、Firehose がまず S3 のバケットにデータを配信します。そのあとに COPY コマンドが実行され、プロビジョンド クラスターへデータが読み込まれます(サーバーレスのワークグループでも同じ流れです)。したがって、最初の置き場を述べた A と、読み込みの方法を述べた E が正解です。\n\n## 前提知識\n\nRedshift への配信は、Firehose がクラスターへ直接書き込む形ではなく、中継を経由する 2 段の流れです。中継先に置かれたオブジェクトは、Redshift にコピーできる形である必要があります。\n\n## 他の選択肢が誤りである理由\n\n配信するデータを、まずクラスターのテーブルへ直接書き込む。\n\nRedshift への配信では、Firehose はクラスターのテーブルへ直接書き込まず、まず S3 のバケットにデータを配信します。クラスターが最初の置き場になる点が誤りです。\n\n配信済みのデータを、INSERT 文を実行してクラスターに書き込む。\n\nクラスターへの読み込みに使われるのは COPY コマンドです。INSERT 文を実行して書き込む方法は、この配信の流れの処理ではありません。\n\n配信済みのデータを、外部テーブルとして定義し、クラスターから直接参照する。\n\nこの配信では、中継先のデータが COPY コマンドでクラスターに読み込まれます。外部テーブルとして参照する方法は、データをクラスターに載せる流れとは別の仕組みです。\n\n## まとめ\n\nRedshift への配信は、まず S3 のバケットへの配信、次に COPY コマンドでの読み込み、という 2 段で進みます。直接書き込み、INSERT 文、外部テーブルの参照は、この流れの処理ではありません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/firehose/latest/dev/basic-deliver.html",
+            "title": "Understand data delivery in Amazon Data Firehose - Amazon Data Firehose"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "配信するデータを、まず S3 のバケットに置く。"
+          },
+          {
+            "key": "B",
+            "text": "配信するデータを、まずクラスターのテーブルへ直接書き込む。",
+            "explanation": "Redshift への配信では、Firehose はクラスターのテーブルへ直接書き込まず、まず S3 のバケットにデータを配信します。クラスターが最初の置き場になる点が誤りです。"
+          },
+          {
+            "key": "C",
+            "text": "配信済みのデータを、INSERT 文を実行してクラスターに書き込む。",
+            "explanation": "クラスターへの読み込みに使われるのは COPY コマンドです。INSERT 文を実行して書き込む方法は、この配信の流れの処理ではありません。"
+          },
+          {
+            "key": "D",
+            "text": "配信済みのデータを、外部テーブルとして定義し、クラスターから直接参照する。",
+            "explanation": "この配信では、中継先のデータが COPY コマンドでクラスターに読み込まれます。外部テーブルとして参照する方法は、データをクラスターに載せる流れとは別の仕組みです。"
+          },
+          {
+            "key": "E",
+            "text": "配信済みのデータを、COPY コマンドでクラスターに読み込む。"
+          }
+        ],
+        "correctAnswers": ["A", "E"]
+      }
+    },
+    {
+      "verdict": "unpublish",
       "reasons": ["audit:recall-only", "audit:off-focus"],
       "question": {
         "questionId": "ADEA-0196",
@@ -2215,6 +4101,51 @@
           }
         ],
         "correctAnswers": ["B"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0197",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "easy",
+        "questionType": "multiple",
+        "questionText": "ある企業は、Amazon Redshift のクラスターを、手動のワークロード管理(WLM)で運用しています。BI ツールのダッシュボードが発行する集計クエリは、夜間のデータのロード処理のクエリと、実行の時間帯が重なることがあります。重なる時間帯は、ダッシュボードのクエリを、ロード処理のクエリより先に処理させる必要があります。そのために、業務ごとの重要度を Amazon Redshift に伝える形で、処理の順番を決めたいと考えています。\n\nこの要件を満たす方法の組み合わせはどれでしょうか。(2 つ選択)",
+        "explanation": "## 問われている要件\n\nAmazon Redshift で、ダッシュボードのクエリを、ロード処理のクエリより先に処理させる方法を問っています。条件は、業務ごとの重要度を Amazon Redshift に伝える形で、処理の順番を決めることです。手動のワークロード管理を使っている状況から、重要度を伝えられる仕組みへ移る手順の組み合わせを選びます。\n\n## 正解の決め手\n\n選択肢 B: 手動のワークロード管理から自動へ移り、クエリの優先度を使うときは、新しいパラメーターグループを作ってクラスターに付けることが推奨されています。この移行が、優先度を使うための土台になります。\n\n選択肢 D: 自動のワークロード管理では、業務ごとに High、Normal、Low のいずれかの優先度を付けて、重要度を伝えられます。既定の優先度は Normal なので、ダッシュボードだけに High を付ければ、ロード処理より高い優先度になります。優先度が高いクエリは、実行の受け付けでも、受け付け後の資源配分でも優先されます。\n\n## 他の選択肢が誤りである理由\n\n手動のワークロード管理のまま、ダッシュボードのクエリを入れるキューに、設定できる最大の 50 スロットを割り当てる。\n\n手動のワークロード管理では、1 つのキューに割り当てられるスロットは最大 50 ですが、スロットの合計は 15 以下にすることが推奨されています。50 スロットを割り当てると、この推奨を超えます。また、スロットの割り当ては資源の配分であり、業務ごとの重要度を伝えて処理の順番を決める優先度の指定とは別のものです。\n\n同時実行スケーリングを有効にして、ダッシュボードのクエリを同時に処理できる数を増やす。\n\n同時実行スケーリングは、自動のワークロード管理と組み合わせて、同時利用者数と同時クエリ数を増やす仕組みです。扱える数を増やす機能であり、業務ごとに優先度を付けて重要度を伝える方法の代わりにはなりません。\n\n自動のワークロード管理を使い、ダッシュボードのクエリを入れるキューに、メモリの割合を手動で多めに割り当てる。\n\n自動のワークロード管理を選ぶと、メモリとメイン側の同時実行数は自動になります。メモリの配分は Amazon Redshift が決めるため、キューに手動でメモリを多く割り当てる方法は取りません。重要度を伝えるのは、業務ごとの優先度の指定です。\n\n## まとめ\n\n処理の順番を重要度で決めるには、スロットやメモリの割り当て、同時に処理できる数の拡張ではなく、自動のワークロード管理へ移り、業務ごとの優先度で重要度を伝えます。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/redshift/latest/dg/cm-c-implementing-workload-management.html",
+            "title": "Workload management - Amazon Redshift"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "手動のワークロード管理のまま、ダッシュボードのクエリを入れるキューに、設定できる最大の 50 スロットを割り当てる。",
+            "explanation": "手動のワークロード管理では、1 つのキューに割り当てられるスロットは最大 50 ですが、スロットの合計は 15 以下にすることが推奨されています。50 スロットを割り当てると、この推奨を超えます。また、スロットの割り当ては資源の配分であり、業務ごとの重要度を伝えて処理の順番を決める優先度の指定とは別のものです。"
+          },
+          {
+            "key": "B",
+            "text": "新しいパラメーターグループでワークロード管理を自動に設定し、クラスターに付ける。"
+          },
+          {
+            "key": "C",
+            "text": "同時実行スケーリングを有効にして、ダッシュボードのクエリを同時に処理できる数を増やす。",
+            "explanation": "同時実行スケーリングは、自動のワークロード管理と組み合わせて、同時利用者数と同時クエリ数を増やす仕組みです。扱える数を増やす機能であり、業務ごとに優先度を付けて重要度を伝える方法の代わりにはなりません。"
+          },
+          {
+            "key": "D",
+            "text": "ダッシュボードのクエリに High の優先度を付け、ロード処理のクエリは既定の Normal のままにする。"
+          },
+          {
+            "key": "E",
+            "text": "自動のワークロード管理を使い、ダッシュボードのクエリを入れるキューに、メモリの割合を手動で多めに割り当てる。",
+            "explanation": "自動のワークロード管理を選ぶと、メモリとメイン側の同時実行数は自動になります。メモリの配分は Amazon Redshift が決めるため、キューに手動でメモリを多く割り当てる方法は取りません。重要度を伝えるのは、業務ごとの優先度の指定です。"
+          }
+        ],
+        "correctAnswers": ["B", "D"]
       }
     },
     {
@@ -2395,6 +4326,47 @@
           }
         ],
         "correctAnswers": ["B", "D"]
+      }
+    },
+    {
+      "verdict": "unpublish",
+      "reasons": ["audit:thin-scenario"],
+      "question": {
+        "questionId": "ADEA-0209",
+        "examCode": "AWS-DEA-C01",
+        "domain": "domain3",
+        "difficulty": "easy",
+        "questionType": "single",
+        "questionText": "ある企業のデータエンジニアは、AWS Glue の ETL(抽出、変換、ロード)ジョブで、Amazon S3 に日々追加されるファイルを変換しています。ジョブを実行するたびに、新しく追加されたファイルだけを変換の対象にする目的で、ジョブブックマークを有効にする予定です。この機能が、ジョブの実行の間でどのような情報を引き継ぐのかを確認する必要があります。\n\nジョブブックマークが保持する情報として正しいものはどれでしょうか。",
+        "explanation": "## 問われている要件\n\nデータエンジニアは、AWS Glue の ETL ジョブでジョブブックマークを有効にする予定で、この機能がジョブの実行の間で引き継ぐ情報を確認しています。\n\n## 正解の決め手\n\nAWS Glue のジョブブックマークは、ETL ジョブの前回までの実行で処理済みのデータを、実行の状態情報として保持する仕組みです。ジョブは、この情報を引き継ぐことで、すでに処理を終えた分と、新しく追加された分を区別できます。\n\n## 解くための考え方\n\n保持する情報を問う設問では、何についての情報か(処理を終えた分か、これから処理する分か、失敗した分か)と、どの機能の情報かを確かめます。選択肢は、この対象を入れ替えたり、別の機能の情報に置き換えたりして作られています。\n\n## 他の選択肢が誤りである理由\n\n次回の実行で処理する予定の、データの一覧を状態として保持する。\n\nジョブブックマークが保持するのは、これから処理する予定のデータではなく、前回までの実行で処理済みのデータの情報です。処理の対象と処理済みの分が逆になっています。\n\n前回の実行で処理に失敗した、データだけの情報を状態として保持する。\n\nジョブブックマークが保持するのは、失敗した分だけの情報ではありません。前回までの実行で処理済みのデータを、実行の状態情報として保持します。\n\nData Catalog のテーブルの、スキーマの変更履歴を状態として保持する。\n\nジョブブックマークが保持するのは、ETL ジョブの前回までの実行で処理済みのデータの状態情報です。Data Catalog のテーブルのスキーマの変更履歴は、その対象に含まれません。",
+        "references": [
+          {
+            "url": "https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html",
+            "title": "Tracking processed data using job bookmarks - AWS Glue"
+          }
+        ],
+        "choices": [
+          {
+            "key": "A",
+            "text": "次回の実行で処理する予定の、データの一覧を状態として保持する。",
+            "explanation": "ジョブブックマークが保持するのは、これから処理する予定のデータではなく、前回までの実行で処理済みのデータの情報です。処理の対象と処理済みの分が逆になっています。"
+          },
+          {
+            "key": "B",
+            "text": "前回の実行で処理に失敗した、データだけの情報を状態として保持する。",
+            "explanation": "ジョブブックマークが保持するのは、失敗した分だけの情報ではありません。前回までの実行で処理済みのデータを、実行の状態情報として保持します。"
+          },
+          {
+            "key": "C",
+            "text": "前回までの実行で処理を終えた、データの情報を状態として保持する。"
+          },
+          {
+            "key": "D",
+            "text": "Data Catalog のテーブルの、スキーマの変更履歴を状態として保持する。",
+            "explanation": "ジョブブックマークが保持するのは、ETL ジョブの前回までの実行で処理済みのデータの状態情報です。Data Catalog のテーブルのスキーマの変更履歴は、その対象に含まれません。"
+          }
+        ],
+        "correctAnswers": ["C"]
       }
     },
     {
