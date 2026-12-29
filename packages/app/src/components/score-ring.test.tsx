@@ -7,7 +7,7 @@ function mockMotionPreference(reduce: boolean) {
   vi.stubGlobal("matchMedia", (query: string) => ({ matches: reduce && query.includes("reduce"), media: query }));
 }
 
-/** 円のゲージの中の数値(リッチで見える側) */
+/** 円のゲージの中の数値 */
 function ringText(container: HTMLElement): string {
   return container.querySelector("[data-ring]")?.textContent ?? "";
 }
@@ -51,16 +51,5 @@ describe("ScoreRing", () => {
       vi.advanceTimersByTime(2000);
     });
     expect(ringText(container)).toBe("80%");
-  });
-
-  it("シンプル_円はリッチ専用にし_最初から最終の値を表示する", () => {
-    mockMotionPreference(false);
-    document.documentElement.setAttribute("data-style", "simple");
-    const { container } = render(<ScoreRing percent={80} reached />);
-    // 円を出さないことは CSS(.rich-only)が受け持つ。数値はカウントアップしない
-    expect(container.querySelector(".simple-only")?.textContent).toBe("80%");
-    expect(container.querySelector("svg")?.closest(".rich-only")).not.toBeNull();
-    expect(ringText(container)).toBe("80%");
-    expect(screen.getByRole("img", { name: "正答率 80%" })).toBeTruthy();
   });
 });

@@ -2,7 +2,7 @@
 
 import { type CSSProperties, useEffect, useState } from "react";
 import { CONFETTI_COUNT, CONFETTI_PERFECT_COUNT, CONFETTI_TOTAL_MS, confettiPieces } from "@/lib/confetti.ts";
-import { usePrefersReducedMotion, useVisualStyle } from "@/lib/use-visual-style.ts";
+import { usePrefersReducedMotion } from "@/lib/use-visual-style.ts";
 import { shouldShowConfetti } from "@/lib/visual-style.ts";
 
 // 色は役割の色と分野の色から選ぶ(テーマに合わせて変わる)
@@ -24,11 +24,11 @@ type Props = {
 
 /**
  * 合格ラインに届いた結果で、1 度だけ降らせる紙吹雪。飾りなので、読み上げの対象にせず、操作も妨げない。
- * リッチのときだけ出す。端末の「動きを減らす」設定が有効なときは、スタイルにかかわらず出さない。
+ * 端末の「動きを減らす」設定が有効なときは出さない。
  * 落ちる動きは CSS(globals.css の .confetti-piece)が持ち、ここでは出すかどうかと、片の配置だけを決める。
  */
 export function Confetti({ reached, perfect = false }: Props) {
-  const show = shouldShowConfetti(useVisualStyle(), usePrefersReducedMotion(), reached);
+  const show = shouldShowConfetti(usePrefersReducedMotion(), reached);
   const [pieces] = useState(() =>
     confettiPieces(perfect ? CONFETTI_PERFECT_COUNT : CONFETTI_COUNT, COLORS.length, Math.random),
   );

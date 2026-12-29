@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ContactLink } from "@/components/contact-link.tsx";
@@ -8,12 +8,13 @@ import { NavigationProgress } from "@/components/navigation-progress.tsx";
 import { PageFooter, PageMain } from "@/components/page-main.tsx";
 import { SessionProvider } from "@/components/session-provider.tsx";
 import { SiteNav } from "@/components/site-nav.tsx";
+import { StyleProvider } from "@/components/style-provider.tsx";
 import { guardDeps } from "@/lib/auth/deps.ts";
 import { prefsForRequest } from "@/lib/prefs-server.ts";
-import { THEME_COLORS } from "@/lib/pwa.ts";
+import { STANDARD_THEME_COLORS, THEME_COLORS } from "@/lib/pwa.ts";
 import { shareMetadataOf, siteUrl } from "@/lib/site.ts";
 import { THEME_INIT_SCRIPT } from "@/lib/theme.ts";
-import { STYLE_INIT_SCRIPT } from "@/lib/visual-style.ts";
+import { parseStyle, STYLE_COOKIE, STYLE_INIT_SCRIPT } from "@/lib/visual-style.ts";
 import "./globals.css";
 
 const SITE_NAME = "もくもく問題集";
@@ -32,12 +33,15 @@ export function generateMetadata(): Metadata {
   };
 }
 
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
-    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
-  ],
-};
+export async function generateViewport(): Promise<Viewport> {
+  const colors = (await requestStyle()) === "legacy" ? THEME_COLORS : STANDARD_THEME_COLORS;
+  return {
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: colors.light },
+      { media: "(prefers-color-scheme: dark)", color: colors.dark },
+    ],
+  };
+}
 
 /**
  * アカウントの表示の設定を、サーバーが最初の描画から反映する(読み込み後のちらつきをなくす)。
@@ -52,16 +56,22 @@ async function serverPrefs() {
   }
 }
 
+/** この要求の表示。アカウントの設定があればそれを、なければ表示の Cookie を使う */
+async function requestStyle() {
+  return (await serverPrefs())?.style ?? parseStyle((await cookies()).get(STYLE_COOKIE)?.value);
+}
+
 export default async function RootLayout({ children }: { children: ReactNode }) {
   const prefs = await serverPrefs();
+  const style = await requestStyle();
   return (
     <html
       lang="ja"
       suppressHydrationWarning
+      data-style={style}
       {...(prefs
         ? {
             "data-prefs": "1",
-            "data-style": prefs.style,
             // 「端末に従う」は、属性を付けない(CSS の prefers-color-scheme に任せる)
             ...(prefs.theme === "system" ? {} : { "data-theme": prefs.theme }),
           }
@@ -78,27 +88,29 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
         >
           本文へ移動
         </a>
-        <SessionProvider>
-          <NavigationProgress />
-          {/* 幅が広い画面では、左にサイドバー、右に本文を並べる。狭い画面では、上のバー、本文、下のドックの順 */}
-          <div className="lg:flex lg:items-start lg:gap-4 lg:p-4">
-            <SiteNav />
-            <div className="min-w-0 flex-1">
-              <PageMain>
-                <GuestImport>{children}</GuestImport>
-              </PageMain>
-              <PageFooter>
-                <p>
-                  学習用の問題集です。
-                  <Link href="/privacy" className="ml-3 underline">
-                    利用規約とプライバシーポリシー
-                  </Link>
-                  <ContactLink className="ml-3 underline" />
-                </p>
-              </PageFooter>
+        <StyleProvider initial={style}>
+          <SessionProvider>
+            <NavigationProgress />
+            {/* 幅が広い画面では、左にサイドバー、右に本文を並べる。狭い画面では、上のバー、本文、下のドックの順 */}
+            <div className="app-shell lg:flex lg:items-start lg:gap-4 lg:p-4">
+              <SiteNav />
+              <div className="min-w-0 flex-1">
+                <PageMain>
+                  <GuestImport>{children}</GuestImport>
+                </PageMain>
+                <PageFooter>
+                  <p>
+                    学習用の問題集です。
+                    <Link href="/privacy" className="ml-3 underline">
+                      利用規約とプライバシーポリシー
+                    </Link>
+                    <ContactLink className="ml-3 underline" />
+                  </p>
+                </PageFooter>
+              </div>
             </div>
-          </div>
-        </SessionProvider>
+          </SessionProvider>
+        </StyleProvider>
       </body>
     </html>
   );

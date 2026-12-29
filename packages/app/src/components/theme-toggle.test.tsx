@@ -38,7 +38,7 @@ describe("ThemeToggle", () => {
     const [url, init] = fetchMock.mock.calls[0] ?? [];
     expect(url).toBe("/api/history/prefs");
     expect(init?.method).toBe("PUT");
-    expect(JSON.parse(init?.body ?? "{}")).toEqual({ theme: "dark", style: "rich", shuffleChoices: false });
+    expect(JSON.parse(init?.body ?? "{}")).toEqual({ theme: "dark", style: "standard", shuffleChoices: false });
   });
 
   it("サーバーや初回描画の前のスクリプトが反映した属性_その選択で表示する", () => {

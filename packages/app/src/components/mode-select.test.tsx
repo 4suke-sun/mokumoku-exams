@@ -410,7 +410,7 @@ describe("ModeSelect のシャッフルの設定", () => {
     await chooseMode(user);
     await user.click(await screen.findByRole("checkbox", { name: /選択肢の並びをシャッフルする/ }));
     const put = fetchMock.mock.calls.find(([url, init]) => url === "/api/history/prefs" && init?.method === "PUT");
-    expect(JSON.parse(put?.[1]?.body ?? "{}")).toEqual({ theme: "system", style: "rich", shuffleChoices: true });
+    expect(JSON.parse(put?.[1]?.body ?? "{}")).toEqual({ theme: "system", style: "standard", shuffleChoices: true });
     vi.unstubAllGlobals();
   });
 });

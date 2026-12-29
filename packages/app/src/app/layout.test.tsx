@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { PREFS_COOKIE, prefsCookieValue } from "@/lib/prefs-cookie.ts";
 
-vi.mock("next/headers", () => ({ headers: vi.fn() }));
+vi.mock("next/headers", () => ({ headers: vi.fn(), cookies: vi.fn(async () => ({ get: () => undefined })) }));
 // 画面の部品は、この確認に関係しない(ルートの属性だけを見る)
 vi.mock("@/components/navigation-progress.tsx", () => ({ NavigationProgress: () => null }));
 vi.mock("@/components/page-main.tsx", () => ({ PageMain: () => null, PageFooter: () => null }));
@@ -10,7 +10,7 @@ vi.mock("@/components/session-provider.tsx", () => ({ SessionProvider: () => nul
 vi.mock("@/components/site-nav.tsx", () => ({ SiteNav: () => null }));
 vi.mock("./globals.css", () => ({}));
 
-const prefs = { theme: "dark", style: "simple", shuffleChoices: true } as const;
+const prefs = { theme: "dark", style: "legacy", shuffleChoices: true } as const;
 
 // 検証は、トークンが「token-<sub>」の形のものを通す代わり(本物の検証は verify.test.ts)
 vi.mock("@/lib/auth/deps.ts", () => ({
@@ -46,7 +46,7 @@ describe("ルートのレイアウトの表示の設定", () => {
     const props = await rootProps(`mokumoku_id=token-user-a; ${PREFS_COOKIE}=${prefsCookieValue("user-a", prefs)}`);
     expect(props["data-prefs"]).toBe("1");
     expect(props["data-theme"]).toBe("dark");
-    expect(props["data-style"]).toBe("simple");
+    expect(props["data-style"]).toBe("legacy");
   });
 
   it("端末に従う_data-theme を付けない(CSS の prefers-color-scheme に任せる)", async () => {
@@ -60,7 +60,7 @@ describe("ルートのレイアウトの表示の設定", () => {
     const props = await rootProps(`mokumoku_id=token-user-b; ${PREFS_COOKIE}=${prefsCookieValue("user-a", prefs)}`);
     expect("data-prefs" in props).toBe(false);
     expect("data-theme" in props).toBe(false);
-    expect("data-style" in props).toBe(false);
+    expect(props["data-style"]).toBe("standard");
   });
 
   it("未ログイン・設定の Cookie がない_反映しない", async () => {

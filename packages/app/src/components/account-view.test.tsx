@@ -46,7 +46,7 @@ describe("AccountView のシャッフルの設定", () => {
     await waitFor(() => expect(prefsPuts()).toHaveLength(1));
     expect(JSON.parse(prefsPuts()[0]?.[1]?.body ?? "{}")).toEqual({
       theme: "system",
-      style: "rich",
+      style: "standard",
       shuffleChoices: true,
     });
   });

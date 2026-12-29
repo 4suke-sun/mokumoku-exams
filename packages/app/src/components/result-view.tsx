@@ -441,7 +441,7 @@ export function ResultView({ exam, outline }: Props) {
           {domainRows.length > 0 ? (
             <div className="card space-y-3 p-4">
               <h2 className="h3">分野ごとの正答数</h2>
-              <DomainBars caption="分野ごとの正答数" rows={domainRows} tableInSimple />
+              <DomainBars caption="分野ごとの正答数" rows={domainRows} />
             </div>
           ) : null}
 

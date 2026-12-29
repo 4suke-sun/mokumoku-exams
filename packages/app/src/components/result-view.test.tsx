@@ -487,13 +487,6 @@ describe("ResultView の分野ごとの正答数と得点のカード", () => {
     expect(bars?.textContent).not.toContain("分野 2");
   });
 
-  it("シンプル表示のために_同じ内容の表も出す", async () => {
-    saveResult(browserStore(), withTimes({ "TEST-0001": ["A"] }));
-    renderView(questions);
-    const table = await screen.findByRole("table", { name: "分野ごとの正答数" });
-    expect(table.textContent).toContain("1 / 3 問(33.3%)");
-  });
-
   it("回答時間がある_平均回答時間を出す", async () => {
     saveResult(browserStore(), withTimes({ "TEST-0001": ["A"] }, [1000, 2000, 6000]));
     renderView(questions);

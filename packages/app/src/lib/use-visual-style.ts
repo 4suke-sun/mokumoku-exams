@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 import { parseTheme, type ThemeChoice } from "./theme.ts";
 import { DEFAULT_STYLE, parseStyle, type VisualStyle } from "./visual-style.ts";
 
@@ -19,9 +19,13 @@ function readStyle(): VisualStyle {
   return parseStyle(document.documentElement.getAttribute("data-style"));
 }
 
-/** 画面スタイル。サーバーでの描画では既定(リッチ)。 */
+/** サーバーが Cookie から読んだ表示(ルートのレイアウトが渡す) */
+export const ServerStyleContext = createContext<VisualStyle>(DEFAULT_STYLE);
+
+/** 画面スタイル。サーバーでの描画と最初の描画では、サーバーが読んだ値。 */
 export function useVisualStyle(): VisualStyle {
-  return useSyncExternalStore(subscribeStyle, readStyle, () => DEFAULT_STYLE);
+  const server = useContext(ServerStyleContext);
+  return useSyncExternalStore(subscribeStyle, readStyle, () => server);
 }
 
 function reduceQuery(): MediaQueryList | null {

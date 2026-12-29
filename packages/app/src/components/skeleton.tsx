@@ -1,4 +1,4 @@
-/** 読み込み中の形だけを示す面。光が横に流れる(動きを減らす設定とシンプル表示では止まる)。 */
+/** 読み込み中の形だけを示す面。光が横に流れる(動きを減らす設定では止まる)。 */
 export function Skeleton({ className = "" }: { className?: string }) {
   return <div aria-hidden="true" className={`skeleton ${className}`} />;
 }

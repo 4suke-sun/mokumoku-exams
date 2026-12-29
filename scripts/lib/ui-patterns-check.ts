@@ -470,8 +470,7 @@ export const ALLOWED: Allow[] = [
     rule: "emoji",
     file: `${APP}/components/explanation-view.tsx`,
     count: 7,
-    reason:
-      "解説の見出しの種類(要件・正解・知識・考え方・要約・誤り・その他)の見分け。見出しの文字と色でも伝え、シンプル表示では出さない",
+    reason: "解説の見出しの種類(要件・正解・知識・考え方・要約・誤り・その他)の見分け。見出しの文字と色でも伝え",
   },
   {
     rule: "emoji",
@@ -580,14 +579,7 @@ export const ALLOWED: Allow[] = [
     file: CSS,
     count: 1,
     match: "var(--tone",
-    reason: "解説のカード(.exp-card)の種類の色。見出しの文字でも伝える。シンプル表示では、枠と面をやめて線だけにする",
-  },
-  {
-    rule: "border-l-thick",
-    file: CSS,
-    count: 1,
-    match: "var(--border)",
-    reason: "シンプル表示の解説。枠と面をやめた代わりに、補助の色の細い線で、まとまりを示す",
+    reason: "解説のカード(.exp-card)の種類の色。見出しの文字でも伝える",
   },
 
   // ---- 丸い錠剤形: バー・円・ラベル・押した状態を持つチップに限る(ボタンとカードは丸めない) ----
@@ -660,7 +652,7 @@ export const ALLOWED: Allow[] = [
     file: CSS,
     count: 1,
     match: "transition: width",
-    reason: "進み具合のバーが伸びる(.motion-bar)。値の変化を伝える。シンプルと動きを減らす設定では止める",
+    reason: "進み具合のバーが伸びる(.motion-bar)。値の変化を伝える。動きを減らす設定では止める",
   },
   {
     rule: "layout-motion",
@@ -675,15 +667,14 @@ export const ALLOWED: Allow[] = [
     file: CSS,
     count: 1,
     match: "height 0.2s",
-    reason:
-      "サイドバーの選択中の背景が、項目の間を滑る(.nav-indicator)。操作の結果を示す。シンプルと動きを減らす設定では止める",
+    reason: "サイドバーの選択中の背景が、項目の間を滑る(.nav-indicator)。操作の結果を示す。動きを減らす設定では止める",
   },
   {
     rule: "layout-motion",
     file: CSS,
     count: 1,
     match: "left 0.2s",
-    reason: "操作で動く図のスイッチの丸が移る(.motion-lit)。操作の結果を示す。シンプルと動きを減らす設定では止める",
+    reason: "操作で動く図のスイッチの丸が移る(.motion-lit)。操作の結果を示す。動きを減らす設定では止める",
   },
 
   // ---- グラデーション: 色の変化を作らないもの ----
@@ -718,7 +709,7 @@ export const ALLOWED: Allow[] = [
   {
     rule: "hardcoded-color",
     file: `${APP}/lib/pwa.ts`,
-    count: 2,
+    count: 3,
     reason:
       "ブラウザのバーの色(`themeColor`。ページの背景と一致することを palette.test.ts が確かめる)と、ホーム画面に追加したときの起動画面の背景色。メタデータとマニフェストは、CSS の変数を読めない",
   },

@@ -11,6 +11,7 @@ import { browserStore, DEFAULT_SETTINGS, loadSettings, removeOwnerRecords, stora
 import { Field, FormError, SubmitButton } from "./form-parts.tsx";
 import { PushSettings } from "./push-settings.tsx";
 import { useSession } from "./session-provider.tsx";
+import { StyleToggle } from "./style-toggle.tsx";
 import { ThemeToggle } from "./theme-toggle.tsx";
 
 /** `pushPublicKey` は、通知の購読に使う VAPID の公開鍵。設定されていなければ null。 */
@@ -126,6 +127,10 @@ export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string |
         <div className="flex items-center gap-3">
           <span>表示テーマ</span>
           <ThemeToggle />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span>表示</span>
+          <StyleToggle />
         </div>
         <label className="flex items-center gap-2">
           <input

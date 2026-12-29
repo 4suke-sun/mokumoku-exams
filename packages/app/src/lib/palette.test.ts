@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { THEME_COLORS } from "./pwa.ts";
+import { STANDARD_THEME_COLORS, THEME_COLORS } from "./pwa.ts";
 
-// globals.css の色の値(リッチ / シンプル × ライト / ダーク)から、配色の約束を確かめる(docs/app/design-tone.md の「色の変数」)。
+// globals.css の色の値(レガシー / 標準 × ライト / ダーク)から、配色の約束を確かめる(docs/app/design-tone.md の「色の変数」)。
 // - 文字に使う色は、背景と面の両方に対して 4.5:1 以上(WCAG AA)
 // - 正誤・注意・補助色の面は、本文の色と、同じ組の色の両方に対して 4.5:1 以上
 // - 面の上の文字(--on-primary)は、主要な色に対して 4.5:1 以上
@@ -33,16 +33,16 @@ const overlay = (...maps: Map<string, string>[]) => new Map(maps.flatMap((m) => 
 const richLight = block(":root");
 const richDarkManual = block(':root[data-theme="dark"]');
 const richDarkSystem = block(":root:not([data-theme])");
-const simpleLightOwn = block(':root[data-style="simple"]');
-const simpleDarkManualOwn = block(':root[data-style="simple"][data-theme="dark"]');
-const simpleDarkSystemOwn = block(':root[data-style="simple"]:not([data-theme])');
+const standardLightOwn = block(':root:not([data-style="legacy"])');
+const standardDarkManualOwn = block(':root:not([data-style="legacy"])[data-theme="dark"]');
+const standardDarkSystemOwn = block(':root:not([data-style="legacy"]):not([data-theme])');
 
-/** 4 通りの値(シンプルは、リッチの値に、自分の値を重ねたもの) */
+/** 4 通りの値(標準は、レガシーの値に、自分の値を重ねたもの) */
 const MODES: [string, Map<string, string>][] = [
-  ["リッチ × ライト", richLight],
-  ["リッチ × ダーク", richDarkManual],
-  ["シンプル × ライト", overlay(richLight, simpleLightOwn)],
-  ["シンプル × ダーク", overlay(richDarkManual, simpleDarkManualOwn)],
+  ["レガシー × ライト", richLight],
+  ["レガシー × ダーク", richDarkManual],
+  ["標準 × ライト", overlay(richLight, standardLightOwn)],
+  ["標準 × ダーク", overlay(richDarkManual, standardDarkManualOwn)],
 ];
 
 function luminance(hex: string): number {
@@ -224,24 +224,33 @@ describe.each(MODES.filter(([name]) => name.includes("ダーク")))("ダーク�
 });
 
 describe("ライトの背景とカード", () => {
-  it("リッチ・シンプルのライト_ページの背景はホワイト", () => {
-    for (const [name, vars] of MODES.filter(([n]) => n.includes("ライト"))) {
-      expect(color(vars, "bg").toLowerCase(), name).toBe("#ffffff");
-    }
+  it("レガシー × ライト_ページの背景はホワイト", () => {
+    expect(color(richLight, "bg").toLowerCase()).toBe("#ffffff");
   });
 
-  it("ブラウザのバーの色_ページの背景と同じ(ライトはホワイト、ダークはリッチのダークの背景)", () => {
+  it("標準 × ライト_白いカードを、色のある背景に載せる", () => {
+    const vars = overlay(richLight, standardLightOwn);
+    expect(color(vars, "surface").toLowerCase()).toBe("#ffffff");
+    expect(color(vars, "bg").toLowerCase()).not.toBe("#ffffff");
+  });
+
+  it("ブラウザのバーの色_ページの背景と同じ(ライトはホワイト、ダークはレガシーのダークの背景)", () => {
     expect(THEME_COLORS.light.toLowerCase()).toBe(color(richLight, "bg").toLowerCase());
     expect(THEME_COLORS.dark.toLowerCase()).toBe(color(richDarkManual, "bg").toLowerCase());
   });
 
-  it("リッチ × ライト_カードは影と縁で背景と区別する", () => {
+  it("標準の表示のブラウザのバーの色_ページの背景と同じ", () => {
+    expect(STANDARD_THEME_COLORS.light).toBe(color(overlay(richLight, standardLightOwn), "bg").toLowerCase());
+    expect(STANDARD_THEME_COLORS.dark).toBe(color(overlay(richDarkManual, standardDarkManualOwn), "bg").toLowerCase());
+  });
+
+  it("レガシー × ライト_カードは影と縁で背景と区別する", () => {
     expect(richLight.get("shadow-card")).not.toBe("none");
     expect(contrast(color(richLight, "border"), color(richLight, "bg"))).toBeGreaterThanOrEqual(1.5);
   });
 
-  it("シンプル × ライト_影がないので、縁で背景と区別する(縁は、ホワイトに対して 1.5:1 以上)", () => {
-    const vars = overlay(richLight, simpleLightOwn);
+  it("標準 × ライト_影がないので、縁で背景と区別する(縁は、背景に対して 1.5:1 以上)", () => {
+    const vars = overlay(richLight, standardLightOwn);
     expect(vars.get("shadow-card")).toBe("none");
     expect(contrast(color(vars, "border"), color(vars, "bg"))).toBeGreaterThanOrEqual(1.5);
   });
@@ -255,18 +264,18 @@ describe("ライトの背景とカード", () => {
 });
 
 describe("端末の設定に従うブロックと手動の選択", () => {
-  it("リッチのダーク_同じ役割の値がすべて同じ", () => {
+  it("レガシーのダーク_同じ役割の値がすべて同じ", () => {
     for (const [name, value] of richDarkManual) {
       expect(richDarkSystem.get(name), `--${name}`).toBe(value);
     }
     expect([...richDarkSystem.keys()].sort()).toEqual([...richDarkManual.keys()].sort());
   });
 
-  it("シンプルのダーク_同じ役割の値がすべて同じ", () => {
-    for (const [name, value] of simpleDarkManualOwn) {
-      expect(simpleDarkSystemOwn.get(name), `--${name}`).toBe(value);
+  it("標準のダーク_同じ役割の値がすべて同じ", () => {
+    for (const [name, value] of standardDarkManualOwn) {
+      expect(standardDarkSystemOwn.get(name), `--${name}`).toBe(value);
     }
-    expect([...simpleDarkSystemOwn.keys()].sort()).toEqual([...simpleDarkManualOwn.keys()].sort());
+    expect([...standardDarkSystemOwn.keys()].sort()).toEqual([...standardDarkManualOwn.keys()].sort());
   });
 
   it("4 通りすべてが_同じ役割の色の組を持つ", () => {

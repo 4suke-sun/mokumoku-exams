@@ -18,7 +18,7 @@ type Props = {
  * 要約カードで直前チェックをする画面。1 枚ずつ、問いを見て、「答えを見る」で答えと決め手を開く。
  * 前へ・次へで巡回する(最後の次は最初へ戻る)。広い画面は、問いと答えを左右に並べる。
  * キーボード: N か → で次へ、P か ← で前へ、A か Enter で答えの開閉(lib/summary-keys.ts)。
- * カードを切り替える動きは、動きを減らす設定とシンプル表示では止まる(.motion-slide-*)。
+ * カードを切り替える動きは、動きを減らす設定では止まる(.motion-slide-*)。
  */
 export function SummaryCards({ exam, cards }: Props) {
   const [index, setIndex] = useState(0);

@@ -1,5 +1,6 @@
 import { ownerTag } from "./owner-tag.ts";
 import { DEFAULT_PREFS, type Prefs, STYLE_VALUES, THEME_VALUES } from "./prefs.ts";
+import { parseStyle } from "./visual-style.ts";
 
 // 表示の設定を、サーバーが最初の描画から反映するための Cookie。サーバーだけが読む(HttpOnly)。
 // 値は `v1.<持ち主の照合>.<テーマ>.<スタイル>.<シャッフル 0 か 1>`。持ち主の照合は、利用者の識別子(`sub`)から作った短い値で、
@@ -7,6 +8,8 @@ import { DEFAULT_PREFS, type Prefs, STYLE_VALUES, THEME_VALUES } from "./prefs.t
 
 export const PREFS_COOKIE = "mokumoku_prefs";
 const VERSION = "v1";
+/** 以前の値(rich・simple)も読む */
+const KNOWN_STYLES: readonly string[] = [...STYLE_VALUES, "rich", "simple"];
 /** 1 年 */
 const MAX_AGE_SECONDS = 365 * 24 * 60 * 60;
 
@@ -38,9 +41,9 @@ export function parsePrefsCookie(value: string | undefined, sub: string): Prefs 
   if (!value) return null;
   const [version, owner, theme, style, shuffle, ...rest] = value.split(".");
   if (version !== VERSION || rest.length > 0 || owner !== ownerTag(sub)) return null;
-  if (!THEME_VALUES.includes(theme as Prefs["theme"]) || !STYLE_VALUES.includes(style as Prefs["style"])) return null;
+  if (!THEME_VALUES.includes(theme as Prefs["theme"]) || !KNOWN_STYLES.includes(style ?? "")) return null;
   if (shuffle !== "0" && shuffle !== "1") return null;
-  return { theme: theme as Prefs["theme"], style: style as Prefs["style"], shuffleChoices: shuffle === "1" };
+  return { theme: theme as Prefs["theme"], style: parseStyle(style), shuffleChoices: shuffle === "1" };
 }
 
 /** Cookie ヘッダーから、設定の Cookie の値を取り出す */

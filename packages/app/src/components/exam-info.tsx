@@ -99,7 +99,7 @@ export function ExamInfo({ exam, questionCount, choiceCount, unitCount }: Props)
           分野と配点
         </h2>
         <p className="text-sm text-muted">公式の配点の比です。バーの長さが、配点の大きさを表します。</p>
-        <DomainBars caption="分野ごとの配点" rows={domainRows} tableInSimple valueLabel="配点" />
+        <DomainBars caption="分野ごとの配点" rows={domainRows} />
       </section>
 
       <section aria-labelledby="info_content-title" className="space-y-2">

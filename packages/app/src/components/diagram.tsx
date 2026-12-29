@@ -23,7 +23,7 @@ import {
   STACKABLE_TYPES,
   type StaticDiagram,
 } from "@/lib/diagram-layout.ts";
-import { usePrefersReducedMotion, useVisualStyle } from "@/lib/use-visual-style.ts";
+import { usePrefersReducedMotion } from "@/lib/use-visual-style.ts";
 import { effectsEnabled } from "@/lib/visual-style.ts";
 
 type Props = {
@@ -222,7 +222,7 @@ function FlowShapes({ layout }: { layout: DiagramLayout }) {
   );
 }
 
-/** 比較・階層の箱の色。色の組は、面と文字がテーマの役割の色どうし(ライトとダーク、リッチとシンプルで同じ組) */
+/** 比較・階層の箱の色。色の組は、面と文字がテーマの役割の色どうし(ライトとダーク、標準とレガシーで同じ組) */
 const BOX_STYLES: Record<BoxLayout["boxes"][number]["tone"], { rect: string; label: string; note: string }> = {
   "heading-left": { rect: "fill-violet-soft stroke-violet", label: "fill-violet", note: "fill-violet" },
   "heading-right": { rect: "fill-orange-soft stroke-orange", label: "fill-orange", note: "fill-orange" },
@@ -677,12 +677,11 @@ function Dots({ count, mark: symbol, className }: { count: number; mark: string;
 /**
  * データの流れの図: 箱を上から下へ並べ、「再生」で粒が箱から箱へ流れる。絞り込みの箱では、粒の一部が落ちる。
  * 自動では動かず、「再生」を押したときだけ、1 段ずつ流れて 1 周で止まる。
- * 「動きを減らす」設定とシンプルな画面スタイルでは、再生せず、流れ終わった状態を出す。
+ * 「動きを減らす」設定では、再生せず、流れ終わった状態を出す。
  */
 function DataflowView({ diagram, id }: { diagram: DataflowDiagram; id: string }) {
-  const style = useVisualStyle();
   const reduced = usePrefersReducedMotion();
-  const animated = effectsEnabled(style, reduced);
+  const animated = effectsEnabled(reduced);
   const plan = planDataflow(diagram);
   const last = plan.levels.length - 1;
   // -1: まだ流れていない。0 以上: その段まで粒が届いている
@@ -786,7 +785,7 @@ function DataflowView({ diagram, id }: { diagram: DataflowDiagram; id: string })
 }
 
 /**
- * 層の図: 層が下から積み上がる(積み上がる動きは、動きを減らす設定とシンプルな画面スタイルでは出ない)。
+ * 層の図: 層が下から積み上がる(積み上がる動きは、動きを減らす設定では出ない)。
  * 層を選ぶと、その層の中身(語句と説明)が開く。開くのは 1 つの層だけで、開いている層を選ぶと閉じる。
  */
 function LayersView({ diagram, id }: { diagram: LayersDiagram; id: string }) {
@@ -873,7 +872,7 @@ function LayersView({ diagram, id }: { diagram: LayersDiagram; id: string }) {
  * 体系ノートなど、特定の画面に依存しない(どの画面からも使える)。
  * `stackOnNarrow` の比較・時系列・表の変化の図は、左右に並べた図と、上下に積んだ図を描き、画面の幅で片方だけを出す(CSS の `sm`)。
  * 出さないほうは `display: none` なので、読み上げでも 1 つだけになる。操作で動く図は、もともと上下に積む。
- * 動きは、「動きを減らす」設定とシンプルな画面スタイルでは止まり、状態だけが切り替わる(globals.css の `.motion-*`)。
+ * 動きは、「動きを減らす」設定では止まり、状態だけが切り替わる(globals.css の `.motion-*`)。
  */
 export function DiagramView({ diagram, id, stackOnNarrow = false }: Props) {
   if (diagram.type === "stepper") return <StepperView diagram={diagram} id={id} />;

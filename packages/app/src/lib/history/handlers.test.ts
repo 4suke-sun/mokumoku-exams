@@ -864,7 +864,7 @@ describe("1 回分の結果・集計・復習の項目の API", () => {
 });
 
 describe("表示の設定の API", () => {
-  const prefs = { theme: "dark", style: "simple", shuffleChoices: true } as const;
+  const prefs = { theme: "dark", style: "legacy", shuffleChoices: true } as const;
   const put = (value: unknown, headers: Record<string, string> = {}, raw?: string) =>
     new Request(`${ORIGIN}/api/history/prefs`, {
       method: "PUT",
@@ -917,7 +917,7 @@ describe("表示の設定の API", () => {
   it("上書きする_最後に保存した設定になる", async () => {
     const d = deps();
     await handlePutPrefs(put(prefs, { cookie: asUser("a") }), d);
-    const next = { theme: "light", style: "rich", shuffleChoices: false };
+    const next = { theme: "light", style: "standard", shuffleChoices: false };
     await handlePutPrefs(put(next, { cookie: asUser("a") }), d);
     expect(await (await read(d, "a")).json()).toEqual({ prefs: next });
   });

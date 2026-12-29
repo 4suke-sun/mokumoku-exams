@@ -4,7 +4,7 @@ import { changePrefs } from "@/lib/prefs-client.ts";
 import { useVisualStyle } from "@/lib/use-visual-style.ts";
 import { STYLE_CHOICES, type VisualStyle } from "@/lib/visual-style.ts";
 
-/** 画面スタイル(リッチ / シンプル)の切り替え。選択は `<html data-style>` に反映し、端末に保存して、アカウントにも送る。 */
+/** 画面スタイル(標準 / リッチ(レガシー))の切り替え。選択は `<html data-style>` に反映し、端末に保存して、アカウントにも送る。 */
 export function StyleToggle() {
   const style = useVisualStyle();
 
