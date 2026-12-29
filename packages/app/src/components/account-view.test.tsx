@@ -66,10 +66,10 @@ describe("AccountView のシャッフルの設定", () => {
     expect(JSON.parse(prefsPuts()[0]?.[1]?.body ?? "{}")).not.toHaveProperty("reveal");
   });
 
-  it("保存先の注記_端末とアカウントの両方と_解答の表示のしかたは端末だけと示す", async () => {
+  it("保存先の注記_アカウントに保存することと_解答の表示は端末ごとだと示す", async () => {
     render(<AccountView />);
-    expect(await screen.findByText(/この端末と、アカウントに保存されます/)).toBeTruthy();
-    expect(screen.getByText(/解答の表示のしかたは、この端末にだけ保存されます/)).toBeTruthy();
+    expect(await screen.findByText(/アカウントに保存され、ほかの端末でも同じ設定になります/)).toBeTruthy();
+    expect(screen.getByText(/端末ごとの設定です/)).toBeTruthy();
   });
 });
 
@@ -158,7 +158,7 @@ describe("AccountView の退会", () => {
     render(<AccountView />);
     const user = userEvent.setup();
     await user.click(screen.getByRole("button", { name: "退会する…" }));
-    expect(screen.getByText(/元に戻すことはできません/)).toBeTruthy();
+    expect(screen.getByText(/元には戻せません/)).toBeTruthy();
     for (const item of ["アカウント", "サーバーの学習の記録", "通知の購読", "この端末の学習の記録"]) {
       expect(screen.getByText(item, { selector: "li" })).toBeTruthy();
     }

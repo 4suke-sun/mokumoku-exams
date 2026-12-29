@@ -96,7 +96,7 @@ export function ExamInfo({ exam, questionCount, choiceCount, unitCount }: Props)
         <h2 id="info_domains-title" className="h2">
           分野と配点
         </h2>
-        <p className="text-sm text-muted">公式の配点の比です。バーの長さが、配点の大きさを表します。</p>
+        <p className="text-sm text-muted">バーが長いほど、公式の配点が高い分野です。</p>
         <DomainBars caption="分野ごとの配点" rows={domainRows} />
       </section>
 
@@ -108,7 +108,7 @@ export function ExamInfo({ exam, questionCount, choiceCount, unitCount }: Props)
           <li>
             問題 {questionCount} 問(選択式 {choiceCount} 問)
           </li>
-          <li>{unitCount === null ? "学習モードは、準備中です" : `学習モードの単元 ${unitCount} 件`}</li>
+          <li>{unitCount === null ? "学習モードは準備中です" : `学習モードの単元 ${unitCount} 件`}</li>
         </ul>
       </section>
 
@@ -131,7 +131,7 @@ export function ExamInfo({ exam, questionCount, choiceCount, unitCount }: Props)
       <p className="text-sm text-muted">
         {info
           ? `公式の情報を確認した日: ${formatCheckedDate(info.checkedAt)}。受験料や試験時間などは、変わることがあります。申し込む前に、公式の情報を確かめてください。`
-          : "この資格は、受験料などの公式の詳しい情報を、まだ載せていません。"}
+          : "受験料などの情報は、まだ載せていません。"}
       </p>
     </article>
   );

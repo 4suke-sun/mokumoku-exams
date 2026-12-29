@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "もくもく問題集",
     short_name: "もくもく",
-    description: "クラウド資格の学習用に、問題を解き、間違いを復習できます。",
+    description: "クラウド資格の問題集です。間違えた問題だけを復習できます。",
     lang: "ja",
     start_url: "/",
     scope: "/",

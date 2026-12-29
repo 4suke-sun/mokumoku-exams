@@ -410,7 +410,7 @@ export function NotebookReview({ unit, items }: { unit: SectionUnit; items: Revi
         </h2>
         <p className="text-sm text-muted">
           この中分類の確認の問い {items.length}{" "}
-          問を通して解く、任意の総復習です。解かなくても、すべての節の完了で履修済みになります。結果は保存しません。
+          問を通して解く、任意の総復習です。解かなくても、すべての節を終えれば履修済みになります。結果は保存しません。
         </p>
       </div>
       <ol className="space-y-4">

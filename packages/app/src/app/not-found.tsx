@@ -5,7 +5,7 @@ export default function NotFound() {
     <EmptyState
       headingLevel={1}
       title="ページが見つかりません"
-      description="アドレスが違うか、ページが移動した可能性があります。トップから探し直してください。"
+      description="アドレスが間違っているか、ページが移動したようです。トップから探してください。"
       action={{ label: "トップへ戻る", href: "/" }}
     />
   );

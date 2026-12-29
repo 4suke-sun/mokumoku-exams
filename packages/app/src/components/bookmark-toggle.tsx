@@ -89,7 +89,7 @@ export function BookmarkToggle({ questionId, bookmarks }: Props) {
 export function BookmarkError({ bookmarks }: { bookmarks: Bookmarks }) {
   return bookmarks.failed ? (
     <Notice kind="error" className="text-sm">
-      ブックマークを保存できませんでした。時間をおいて、もう一度お試しください。
+      ブックマークを保存できませんでした。時間をおいてもう一度お試しください。
     </Notice>
   ) : null;
 }

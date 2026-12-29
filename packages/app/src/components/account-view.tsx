@@ -149,7 +149,7 @@ export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string |
             ]}
           />
           <p className="text-sm text-muted">
-            この端末と、アカウントに保存されます。解答の表示のしかたは、この端末にだけ保存されます。
+            アカウントに保存され、ほかの端末でも同じ設定になります。解答の表示だけは、端末ごとの設定です。
           </p>
         </section>
         <PushSettings publicKey={pushPublicKey} canSendTest={state.isAdmin} />
@@ -181,8 +181,8 @@ export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string |
       <div className="space-y-3">
         <h2 className="h2">表示と出題の設定</h2>
         <p className="text-sm text-muted">
-          この端末と、アカウントに保存されます(ほかの端末でログインしても、同じ設定になります)。
-          モード選択で選ぶ解答の表示のしかたは、この端末にだけ保存されます。
+          アカウントに保存され、ほかの端末でも同じ設定になります。 解答の表示(まとめて最後に、1
+          問ごと)だけは、端末ごとの設定です。
         </p>
         <div className="flex items-center gap-3">
           <span>表示テーマ</span>
@@ -249,7 +249,7 @@ function DeleteAccount({ onSessionExpired }: { onSessionExpired: () => Promise<v
       <h2 className="h2">退会</h2>
       {confirming ? (
         <form onSubmit={submit} className="space-y-5" noValidate>
-          <p>退会すると、次のものを消します。元に戻すことはできません。</p>
+          <p>退会すると、次のデータが消えます。元には戻せません。</p>
           <ul className="list-disc space-y-1 pl-6">
             <li>アカウント</li>
             <li>サーバーの学習の記録</li>

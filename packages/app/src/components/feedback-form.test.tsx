@@ -39,11 +39,7 @@ describe("FeedbackForm", () => {
     await user.type(screen.getByLabelText("内容"), "動かない");
     await user.click(screen.getByRole("button", { name: "送る" }));
 
-    expect(
-      await screen.findByText(
-        "お問い合わせを受け付けました。ありがとうございます。いただいた内容は、今後の改善の参考にさせていただきます。",
-      ),
-    ).toBeTruthy();
+    expect(await screen.findByText("お問い合わせを受け付けました。ありがとうございます。")).toBeTruthy();
     // 返信しないことは、送る前の注意にだけ出し、お礼の言葉には入れない
     expect(screen.getAllByText(/返信はしません/)).toHaveLength(1);
     const [url, init] = fetchMock.mock.calls[0] ?? [];
@@ -125,7 +121,7 @@ describe("FeedbackForm", () => {
     await user.click(screen.getByRole("radio", { name: "その他" }));
     await user.type(screen.getByLabelText("内容"), "残す");
     await user.click(screen.getByRole("button", { name: "送る" }));
-    expect(await screen.findByText("今日はこれ以上送れません。明日またお試しください。")).toBeTruthy();
+    expect(await screen.findByText("今日の送信回数の上限に達しました。明日またお試しください。")).toBeTruthy();
     expect((screen.getByLabelText("内容") as HTMLTextAreaElement).value).toBe("残す");
   });
 
@@ -144,9 +140,7 @@ describe("FeedbackForm", () => {
     const user = userEvent.setup();
     await user.click(screen.getByRole("radio", { name: "解説が違う" }));
     await user.click(screen.getByRole("button", { name: "送る" }));
-    expect(
-      await screen.findByText("ご報告ありがとうございます。いただいた内容をもとに、問題を確認します。"),
-    ).toBeTruthy();
+    expect(await screen.findByText("ご報告ありがとうございます。問題を確認します。")).toBeTruthy();
     expect(JSON.parse(fetchMock.mock.calls[0]?.[1]?.body ?? "{}")).toEqual({
       form: "question",
       category: "explanation",

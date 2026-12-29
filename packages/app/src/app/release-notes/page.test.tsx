@@ -54,7 +54,7 @@ describe("ReleaseNotesPage", () => {
     expect(within(el).getByText("題 2")).toBeTruthy();
     expect(within(el).queryByRole("list")).toBeNull();
     expect(el.querySelector("p.text-muted")?.textContent).toBe(
-      "開発者向けのアップデートです。詳細はこちら(外部サイト)をご確認ください。",
+      "開発者向けの変更です。詳しくはこちら(外部サイト)をご覧ください。",
     );
     const link = within(el).getByRole("link", { name: "こちら(外部サイト)" });
     expect(link.getAttribute("href")).toBe(releaseUrl("v0.0.2"));

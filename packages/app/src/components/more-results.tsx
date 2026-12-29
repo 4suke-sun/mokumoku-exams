@@ -40,7 +40,7 @@ export function MoreResults({ examCode, next, onMore }: Props) {
       >
         {busy ? "読み込み中…" : "もっと見る"}
       </button>
-      {failed ? <Notice kind="error">続きを読み込めませんでした。時間をおいて、もう一度お試しください。</Notice> : null}
+      {failed ? <Notice kind="error">続きを読み込めませんでした。時間をおいてもう一度お試しください。</Notice> : null}
     </div>
   );
 }

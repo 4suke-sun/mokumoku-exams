@@ -46,7 +46,7 @@ export function ReviewView({ exams }: { exams: ReviewExam[] }) {
     return (
       <section className="space-y-4">
         <h1 className="h1">復習</h1>
-        <Notice kind="error">復習の一覧を読み込めませんでした。時間をおいて、もう一度お試しください。</Notice>
+        <Notice kind="error">復習の一覧を読み込めませんでした。時間をおいてもう一度お試しください。</Notice>
       </section>
     );
   }
@@ -67,7 +67,7 @@ export function ReviewView({ exams }: { exams: ReviewExam[] }) {
 
   async function remove(item: ReviewItemView) {
     if (!(await removeReview(item.examCode, item.questionId))) {
-      setMessage({ kind: "error", text: "復習から外せませんでした。時間をおいて、もう一度お試しください。" });
+      setMessage({ kind: "error", text: "復習から外せませんでした。時間をおいてもう一度お試しください。" });
       return;
     }
     setState((current) =>
@@ -98,14 +98,14 @@ export function ReviewView({ exams }: { exams: ReviewExam[] }) {
         <h1 className="h1">復習</h1>
         <p className="text-muted">
           間違えた問題と、自信なしの印を付けた問題です。{MASTER_STREAK}{" "}
-          回続けて正解すると、マスターになって一覧から外れます。
+          回続けて正解すると、マスターになり、一覧から外れます。
         </p>
       </div>
       {message ? <Notice kind={message.kind}>{message.text}</Notice> : null}
       {groups.length === 0 ? (
         <EmptyState
           title="復習を待っている問題はありません"
-          description="間違えた問題と、自信なしの印を付けた問題が、復習の対象になります。"
+          description="間違えた問題と、自信なしの印を付けた問題が復習に入ります。"
           action={{ label: "資格を選ぶ", href: "/exams" }}
         />
       ) : (

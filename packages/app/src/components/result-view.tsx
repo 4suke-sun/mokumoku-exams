@@ -223,7 +223,7 @@ export function ResultView({ exam, outline }: Props) {
       <EmptyState
         headingLevel={1}
         title="その回の結果は見つかりません"
-        description="結果が消えたか、アドレスが違う可能性があります。最新の結果か、学習の状況の一覧から開き直してください。"
+        description="アドレスが間違っているか、結果が消えたようです。学習の状況の一覧から開いてください。"
         action={{ label: "最新の結果へ", href: `/exams/${exam.examCode}/result` }}
       />
     );
@@ -235,7 +235,7 @@ export function ResultView({ exam, outline }: Props) {
   const previous = state.results.filter((r) => r.finishedAt !== latest?.finishedAt);
   if (latest && details?.at !== latest.finishedAt) return <ResultSkeleton />;
   if (latest && details?.questions === null) {
-    return <Notice kind="error">問題を読み込めませんでした。時間をおいて、開き直してください。</Notice>;
+    return <Notice kind="error">問題を読み込めませんでした。時間をおいて開き直してください。</Notice>;
   }
   const byId = new Map(outline.map((q) => [q.questionId, q]));
   const answered = latest
@@ -334,7 +334,7 @@ export function ResultView({ exam, outline }: Props) {
   const statusPanels = (
     <>
       {state.source === "local" ? (
-        <Notice kind="info">サーバーに接続できないため、この端末に保存した記録を表示しています。</Notice>
+        <Notice kind="info">サーバーに接続できないため、この端末の記録を表示しています。</Notice>
       ) : null}
       {state.pending.length > 0 ? (
         <div role="status" className="card space-y-2 p-4">
@@ -356,7 +356,7 @@ export function ResultView({ exam, outline }: Props) {
             {migration === "busy" ? "移しています…" : "アカウントに移す"}
           </button>
           {migration === "failed" ? (
-            <Notice kind="error">移せなかった記録があります。時間をおいて、もう一度お試しください。</Notice>
+            <Notice kind="error">移せなかった記録があります。時間をおいてもう一度お試しください。</Notice>
           ) : null}
         </div>
       ) : null}
@@ -449,7 +449,7 @@ export function ResultView({ exam, outline }: Props) {
     const shownRows = shownFilter === "wrong" ? allRows.filter((row) => !row.correct) : allRows;
     return (
       <section className="space-y-6">
-        <GuestNotice>この結果は、この端末にだけ保存されています。登録すると、ほかの端末でも見られます。</GuestNotice>
+        <GuestNotice>この結果は、この端末にだけ残っています。登録すると、ほかの端末でも見られます。</GuestNotice>
         {statusPanels}
         <div className="space-y-1">
           <h1 className="h1">結果</h1>
@@ -589,7 +589,7 @@ export function ResultView({ exam, outline }: Props) {
 
   return (
     <section className="space-y-8">
-      <GuestNotice>この結果は、この端末にだけ保存されています。登録すると、ほかの端末でも見られます。</GuestNotice>
+      <GuestNotice>この結果は、この端末にだけ残っています。登録すると、ほかの端末でも見られます。</GuestNotice>
       {statusPanels}
 
       <div className="space-y-3">

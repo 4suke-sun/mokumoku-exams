@@ -54,8 +54,9 @@ function BlockView({ block, boldLabels }: { block: Block; boldLabels: boolean })
         </ul>
       );
     case "code":
+      // 狭い幅でも右端が隠れないように、横に送らず折り返す
       return (
-        <pre className="overflow-x-auto rounded-md border border-line bg-bg p-3 font-mono text-sm">
+        <pre className="wrap-anywhere whitespace-pre-wrap rounded-md border border-line bg-bg p-3 font-mono text-sm">
           <code>{block.text}</code>
         </pre>
       );

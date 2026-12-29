@@ -169,7 +169,7 @@ describe("UnitPractice", () => {
 
     expect(await screen.findByText("単元の問題を解き終えました")).toBeTruthy();
     expect(screen.getByText("2 問中 1 問が正解です。")).toBeTruthy();
-    expect(screen.getByText(/この端末に結果を残しました/)).toBeTruthy();
+    expect(screen.getByText(/結果をこの端末に残しました/)).toBeTruthy();
     const saved = loadResults(browserStore(), "TEST");
     expect(saved).toHaveLength(1);
     expect(saved[0]?.questionIds).toEqual(["TEST-0001", "TEST-0002"]);
@@ -186,7 +186,7 @@ describe("UnitPractice", () => {
     expect(await screen.findByText("単元の問題を解き終えました")).toBeTruthy();
     expect(fetchMock.mock.calls.some(([, init]) => init?.method === "POST")).toBe(true);
     expect(loadResults(browserStore(), "TEST")).toHaveLength(0);
-    expect(screen.queryByText(/この端末に結果を残しました/)).toBeNull();
+    expect(screen.queryByText(/結果をこの端末に残しました/)).toBeNull();
   });
 
   it("完了画面_次の単元・分野の一覧・もう一度・結果の詳細へ進める", async () => {

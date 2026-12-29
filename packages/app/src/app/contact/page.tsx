@@ -26,14 +26,14 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
         <BackLink />
       </p>
       <h1 className="h1">お問い合わせ</h1>
-      <p>不具合や要望を、開発者へ送れます。</p>
+      <p>不具合の報告や要望を開発者に送れます。</p>
       {!withExam ? (
-        <LoginRequired message="投稿はログインユーザーのみ受け付けております。" next="/contact">
+        <LoginRequired message="送信するにはログインが必要です。" next="/contact">
           <FeedbackForm form="contact" backLink={<BackLink />} />
         </LoginRequired>
       ) : exam ? (
         <LoginRequired
-          message="投稿はログインユーザーのみ受け付けております。"
+          message="送信するにはログインが必要です。"
           next={`/contact?${new URLSearchParams({ exam: exam.examCode }).toString()}`}
         >
           <FeedbackForm form="contact" exam={{ examCode: exam.examCode, name: exam.name }} backLink={<BackLink />} />

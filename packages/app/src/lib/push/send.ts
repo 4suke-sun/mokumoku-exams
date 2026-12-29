@@ -19,7 +19,7 @@ export type PushSender = (target: PushTarget, payload: string) => Promise<SendOu
 /** 毎日の通知。学習のリマインド。 */
 export const DAILY_MESSAGE: PushMessage = {
   title: "もくもく問題集",
-  body: "今日の 1 問を解いてみませんか。",
+  body: "今日の 1 問、解いてみませんか?",
   url: "/exams",
 };
 

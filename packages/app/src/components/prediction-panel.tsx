@@ -44,7 +44,7 @@ export function PredictionPanel({ exam, prediction }: { exam: PublishedExam; pre
           </p>
           <p className="text-sm text-muted">
             直近 {prediction.basedOn} 回(最大 {PREDICTION_WINDOW} 回)の結果を分野ごとに集計し、分野の配点で重み付けして
-            予測します。出題のない分野は、全体の正答率で代わりにします。回数が少ないうちは、ぶれが大きくなります。
+            予測します。出題のない分野は、全体の正答率で代わりにします。解いた回数が少ないうちは、予測が大きく変わります。
           </p>
         </div>
       </div>
@@ -52,7 +52,7 @@ export function PredictionPanel({ exam, prediction }: { exam: PublishedExam; pre
       {prediction.priorities.length > 0 ? (
         <div className="card space-y-3 p-4">
           <h3 className="h3">優先して復習したい分野(上位 {PRIORITY_LIMIT} 件)</h3>
-          <p className="text-sm text-muted">配点が大きく、取りこぼしの多い分野から並べます。</p>
+          <p className="text-sm text-muted">配点が高く、間違いの多い分野から並べています。</p>
           <DomainBars
             caption="優先して復習したい分野"
             rows={prediction.priorities.map((row) => rowFor(exam, row, names))}

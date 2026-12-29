@@ -16,7 +16,7 @@ afterEach(() => {
 
 function renderGate() {
   return render(
-    <LoginRequired message="投稿はログインユーザーのみ受け付けております。" next="/contact?exam=EX-SMP-XX">
+    <LoginRequired message="送信するにはログインが必要です。" next="/contact?exam=EX-SMP-XX">
       <button type="button">送る</button>
     </LoginRequired>,
   );
@@ -34,7 +34,7 @@ describe("LoginRequired", () => {
     session.status = "signed-out";
     renderGate();
     expect(screen.queryByRole("button", { name: "送る" })).toBeNull();
-    expect(screen.getByText("投稿はログインユーザーのみ受け付けております。")).toBeTruthy();
+    expect(screen.getByText("送信するにはログインが必要です。")).toBeTruthy();
     expect(screen.getByRole("link", { name: "ログインする" }).getAttribute("href")).toBe(
       loginHref("/contact?exam=EX-SMP-XX"),
     );

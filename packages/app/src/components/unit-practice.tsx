@@ -148,7 +148,7 @@ export function UnitPractice({ exam, questions, next }: Props) {
           </div>
         </div>
         {saved === "local" ? (
-          <Notice kind="info">アカウントに保存できなかったため、この端末に結果を残しました。</Notice>
+          <Notice kind="info">アカウントに保存できなかったので、結果をこの端末に残しました。</Notice>
         ) : null}
         {saved === "failed" ? (
           <Notice kind="error">結果を保存できませんでした。ブラウザの設定や通信を確認してください。</Notice>

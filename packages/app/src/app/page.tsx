@@ -25,14 +25,14 @@ export default async function HomePage() {
   return (
     <section className="space-y-6">
       <GuestNotice>
-        ゲストで利用中です。記録は、この端末にだけ保存されます。登録すると、ほかの端末でも続きから使えます。
+        ゲストで利用中です。記録はこの端末にだけ残ります。登録すると、ほかの端末でも続きを解けます。
       </GuestNotice>
       <ByStyle
         standard={
           <div className="flex items-center justify-between gap-4 rounded-md border border-line bg-soft p-5">
             <div className="space-y-3">
               <h1 className="h1">ホーム</h1>
-              <p>資格を選んで、問題を解きます。</p>
+              <p>今日はどの資格を勉強しますか?</p>
               <Link href="/exams" className={PRIMARY_BUTTON}>
                 資格を選ぶ
               </Link>
@@ -57,7 +57,7 @@ export default async function HomePage() {
               </span>
             </h1>
             <p className="leading-relaxed text-muted">
-              クラウド資格の学習用に、問題を解き、間違いを見直せます。資格を選んで、はじめましょう。
+              クラウド資格の問題集です。解いた問題の解説を読み、間違えた問題を解き直せます。
             </p>
             {/* 資格を選ぶ導線を、続きのカードと合格予測より先に出す(資格が増えても、最初に目に入るように) */}
             <Link

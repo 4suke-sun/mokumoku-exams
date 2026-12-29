@@ -193,7 +193,7 @@ test("ログインせずに解く_結果が端末にだけ残り_ログインす
   await answerAndFinish(page);
   await expect(page).toHaveURL(/\/exams\/EX-SMP-XX\/result\?at=/);
   const resultUrl = page.url();
-  await expect(page.getByText(/この結果は、この端末にだけ保存されています/)).toBeVisible();
+  await expect(page.getByText(/この結果は、この端末にだけ残っています/)).toBeVisible();
   await expectAccessible(page, "結果(ゲスト)");
 
   // 開き直しても残り、学習の状況にも出る。アカウントの API は呼ばない
@@ -216,7 +216,7 @@ test("ログインせずに解く_結果が端末にだけ残り_ログインす
   await expect(notice).toContainText("結果 1 件");
   await expectAccessible(page, "取り込みの案内");
   await notice.getByRole("button", { name: "取り込む" }).click();
-  await expect(page.getByText("ゲストの記録を、アカウントに取り込みました。")).toBeVisible();
+  await expect(page.getByText("ゲストの記録をアカウントに取り込みました。")).toBeVisible();
   await expect(page.locator("main")).toContainText("正答");
   expect(await guestKeys(page)).toEqual([]);
 
@@ -257,6 +257,70 @@ test("スマートフォンの幅で横に長いコードを含む設問_画面�
   const width = async (target: Locator) => Math.round((await target.boundingBox())?.width ?? 0);
   expect(await width(page.locator("fieldset", { has: page.locator("#question-text") }))).toBe(await width(explanation));
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(375);
+});
+
+/** 押す操作のうち、高さが 44px に満たないもの。文章の中のリンク(同じ段落にほかの文字があるもの)は数えない */
+const smallTargets = (page: Page) =>
+  page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>("main a, main button, main summary")].flatMap((el) => {
+      const { width, height } = el.getBoundingClientRect();
+      const inText = [...(el.parentElement?.childNodes ?? [])].some(
+        (node) => node.nodeType === Node.TEXT_NODE && node.textContent?.trim(),
+      );
+      return width > 1 && height > 0 && height < 43.5 && !inText ? [`${el.textContent?.trim()}: ${height}`] : [];
+    }),
+  );
+
+test("標準の表示のスマートフォンの幅_単独で置く操作の高さは、どの画面でも 44px 以上ある", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  const expectTargets = async (name: string) =>
+    expect(await smallTargets(page), `${name}の 44px 未満の操作`).toEqual([]);
+  const paths = ["/", "/login", "/signup", "/forgot-password", "/exams", "/contact", "/bookmarks", "/review"];
+  for (const path of [...paths, "/achievements", "/exams/EX-SMP-XX/info", "/release-notes/v0.96.0", "/help"]) {
+    await page.goto(path);
+    await expect(page.locator("main h1").first()).toBeVisible();
+    // 使い方などの、折りたたんだ中の操作も測る
+    await page.evaluate(() => {
+      for (const details of document.querySelectorAll("details")) details.open = true;
+    });
+    await expectTargets(path);
+  }
+  await page.goto("/exams/EX-SMP-XX");
+  await startNormal(page);
+  await expect(page.getByRole("button", { name: "中断する" })).toBeVisible();
+  await expectTargets("出題");
+  await answerAndFinish(page);
+  await expect(page.getByRole("heading", { name: "問題ごとの結果" })).toBeVisible();
+  await page.getByRole("button", { name: /^すべて/ }).click();
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll("details")) details.open = true;
+  });
+  await expectTargets("結果");
+  await page.goto("/exams/EX-SMP-XX/dashboard");
+  await expect(page.getByText("連続 1 日")).toBeVisible();
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll("details")) details.open = true;
+  });
+  await expectTargets("学習の状況");
+});
+
+test("標準の表示で画面の移動に時間がかかる_読み込み中の表示は、見出しに重ならない", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto("/exams");
+  await expect(page.getByRole("link", { name: /サンプル資格\(動作確認用\)/ }).first()).toBeVisible();
+  // 画面の中身の取得を遅らせて、読み込み中の表示が出るまで待たせる
+  await page.route(/_rsc=/, async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 4_000));
+    await route.continue().catch(() => {});
+  });
+  const badge = page.locator(".loading-badge");
+  await expect(async () => {
+    await page.getByRole("link", { name: "使い方" }).or(page.locator("main a.row-item").first()).first().click();
+    await expect(badge).toBeVisible({ timeout: 2_000 });
+  }).toPass({ timeout: 30_000 });
+  const box = await badge.boundingBox();
+  const heading = await page.locator("main h1").first().boundingBox();
+  expect((box?.y ?? 0) + (box?.height ?? 0)).toBeLessThanOrEqual(heading?.y ?? 0);
 });
 
 test("版ごとの公開ページとカード画像_ログインなしで開け_共有のボタンは出ない", async ({ page, request }) => {
@@ -324,7 +388,7 @@ test("主要な画面_WCAG 2.1 AA の自動検査で違反がない", async ({ p
   await expect(page.getByRole("heading", { level: 1, name: "リリースノート" })).toBeVisible();
   // お問い合わせは、開けるが、送るにはログインが要る
   await page.goto("/contact");
-  await expect(page.getByText("投稿はログインユーザーのみ受け付けております。")).toBeVisible();
+  await expect(page.getByText("送信するにはログインが必要です。")).toBeVisible();
   await expect(page.getByRole("link", { name: "アカウントを作成する" })).toHaveAttribute("href", "/signup");
   await expect(page.getByRole("button", { name: "送る" })).toHaveCount(0);
   await expectAccessible(page, "お問い合わせ(ログインなし)");

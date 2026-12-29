@@ -41,14 +41,14 @@ export function PushSettings({ publicKey, canSendTest = false }: { publicKey: st
     setBusy(false);
     if (outcome === "subscribed") {
       setStatus("on");
-      setMessage({ kind: "success", text: "この端末で、通知を受け取るようにしました。" });
+      setMessage({ kind: "success", text: "この端末で通知を受け取れるようになりました。" });
     } else if (outcome === "denied") {
       setMessage({
         kind: "error",
         text: "通知が許可されていません。ブラウザの設定で、このサイトの通知を許可してから、もう一度お試しください。",
       });
     } else {
-      setMessage({ kind: "error", text: "通知を設定できませんでした。時間をおいて、もう一度お試しください。" });
+      setMessage({ kind: "error", text: "通知を設定できませんでした。時間をおいてもう一度お試しください。" });
     }
   }
 
@@ -61,7 +61,7 @@ export function PushSettings({ publicKey, canSendTest = false }: { publicKey: st
       setStatus("off");
       setMessage({ kind: "success", text: "この端末の通知を止めました。" });
     } else {
-      setMessage({ kind: "error", text: "通知を止められませんでした。時間をおいて、もう一度お試しください。" });
+      setMessage({ kind: "error", text: "通知を止められませんでした。時間をおいてもう一度お試しください。" });
     }
   }
 
@@ -72,7 +72,7 @@ export function PushSettings({ publicKey, canSendTest = false }: { publicKey: st
     setBusy(false);
     setMessage(
       sent === null
-        ? { kind: "error", text: "テスト通知を送れませんでした。時間をおいて、もう一度お試しください。" }
+        ? { kind: "error", text: "テスト通知を送れませんでした。時間をおいてもう一度お試しください。" }
         : sent > 0
           ? { kind: "success", text: "テスト通知を送りました。" }
           : { kind: "info", text: "送り先の端末がありません。通知を受け取る設定を、もう一度お試しください。" },
@@ -85,13 +85,13 @@ export function PushSettings({ publicKey, canSendTest = false }: { publicKey: st
   return (
     <div className="space-y-3">
       <h2 className="h2">通知</h2>
-      <p className="text-sm text-muted">学習のリマインドを、毎日 1 回、この端末に通知します。</p>
+      <p className="text-sm text-muted">毎日 1 回、この端末に学習のリマインドを送ります。</p>
       {status === "loading" ? <p className="text-muted">確かめています…</p> : null}
-      {status === "unavailable" ? <p className="text-muted">この環境では、通知を設定できません。</p> : null}
-      {status === "unsupported" ? <p className="text-muted">このブラウザは、通知に対応していません。</p> : null}
+      {status === "unavailable" ? <p className="text-muted">この環境では通知を設定できません。</p> : null}
+      {status === "unsupported" ? <p className="text-muted">このブラウザは通知に対応していません。</p> : null}
       {status === "off" || status === "on" ? (
         <>
-          <p>{status === "on" ? "この端末で、通知を受け取っています。" : "この端末では、通知を受け取っていません。"}</p>
+          <p>{status === "on" ? "この端末で通知を受け取っています。" : "この端末では通知を受け取っていません。"}</p>
           <div className="flex flex-wrap gap-3">
             {status === "on" ? (
               <>

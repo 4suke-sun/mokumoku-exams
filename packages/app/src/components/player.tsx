@@ -185,7 +185,7 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
       <EmptyState
         headingLevel={1}
         title="出題する問題がありません"
-        description="モードを選んで、出題を始めてください。"
+        description="モード選択から始めてください。"
         action={{ label: "モード選択へ", href: `/exams/${exam.examCode}` }}
       />
     );
@@ -375,7 +375,9 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
       <RichText
         id="question-text"
         text={question.questionText}
-        className={legacy ? "text-lg font-bold xl:text-xl xl:leading-relaxed" : "text-lg leading-relaxed"}
+        className={
+          legacy ? "text-lg font-bold xl:text-xl xl:leading-relaxed" : "card p-4 text-lg leading-relaxed sm:p-5"
+        }
       />
       {question.questionType === "free-text" ? (
         <>
@@ -459,7 +461,7 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
     : `キー操作: ${isChecked ? "" : `${choiceKeysHint} / `}${enterHint} / N で${finishable ? "採点" : "次へ"} / P で前へ`;
   const notices = (
     <>
-      {timeUp ? <Notice kind="error">時間切れです。ここまでの回答で採点します。</Notice> : null}
+      {timeUp ? <Notice kind="error">時間切れです。ここまでの回答を採点します。</Notice> : null}
 
       {saveFailed ? (
         <Notice kind="error">この端末では、回答を保存できません。ブラウザの設定を確認してください。</Notice>
@@ -468,7 +470,7 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
   );
   const confirmPanel = confirming ? (
     <div ref={confirmRef} tabIndex={-1} className="space-y-3">
-      <Notice kind="error">未回答が {unansweredCount} 問あります。未回答の問題は、不正解として採点します。</Notice>
+      <Notice kind="error">未回答が {unansweredCount} 問あります。採点すると不正解になります。</Notice>
       <div className="flex flex-wrap gap-3">
         <button
           type="button"

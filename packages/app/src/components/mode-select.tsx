@@ -82,16 +82,16 @@ const COUNT_CHOICES = [5, 10, 20, 50];
 
 /** 解答の表示のしかた(本番モードは、本番と同じく、まとめて最後に) */
 const REVEALS: { id: Reveal; name: string; description: string }[] = [
-  { id: "end", name: "まとめて最後に", description: "すべて解いてから採点し、結果の画面で正解と解説を見ます。" },
+  { id: "end", name: "まとめて最後に", description: "全部解いてから採点します。正解と解説は結果の画面に出ます。" },
   {
     id: "each",
     name: "1 問ごと",
-    description: "「回答する」を押すと、その問題の正誤と解説を出します。回答したあとは、選択を変えられません。",
+    description: "1 問ごとに正誤と解説を見られます。回答したあとは選び直せません。",
   },
 ];
 
 const TARGETS: { id: Target; name: string; description: string }[] = [
-  { id: "all", name: "すべての問題", description: "資格のすべての問題から出題します。" },
+  { id: "all", name: "すべての問題", description: "この資格の全問から出題します。" },
   {
     id: "review",
     name: "復習プール",
@@ -304,7 +304,7 @@ export function ModeSelect({
       tone: "tone-orange",
       description: "間違えた問題と、自信なしの印を付けた問題から出題します。2 回続けて正解すると、外れます。",
       meta: lists.review === null ? undefined : `待ち ${reviewWaiting} 問`,
-      unavailable: lists.review === null ? "アカウントから読み込めないため、いまは選べません。" : undefined,
+      unavailable: lists.review === null ? "アカウントの記録を読み込めないため、いまは選べません。" : undefined,
       kind: "select",
       mode: "review",
     },
@@ -316,7 +316,7 @@ export function ModeSelect({
             name: "直前チェック(要約カード)",
             emoji: "🗂️",
             tone: "tone-domain-2",
-            description: "要約カードを 1 枚ずつ見て、答えと決め手を確かめます。試験の直前の見返しに向きます。",
+            description: "要約カードをめくって、答えと決め手を見返します。試験の直前向けです。",
             meta: `${summaryCount} 枚`,
             kind: "link" as const,
             href: `/exams/${exam.examCode}/cards`,
@@ -327,7 +327,7 @@ export function ModeSelect({
       name: "直前チェック(ブックマーク)",
       emoji: "⭐",
       tone: "tone-violet",
-      description: "ブックマークした問題を、正解と解説つきで見直します。",
+      description: "ブックマークした問題を、正解と解説つきで見直せます。",
       // 直前チェックは、選んだモードによらず、自由記述を含むすべてのブックマークを見直すので、モードで絞らずに数える
       meta:
         lists.bookmarks === null
@@ -355,7 +355,7 @@ export function ModeSelect({
             name: "体系ノート",
             emoji: "📓",
             tone: "tone-domain-5",
-            description: "試験の分野と出題範囲の項目ごとに、用語の解説を読みます。",
+            description: "出題範囲に沿って、用語の解説を読めます。",
             meta: `見出し ${notebookCount} 件`,
             kind: "link" as const,
             href: `/exams/${exam.examCode}/notebook`,
@@ -369,7 +369,7 @@ export function ModeSelect({
             name: "コードドリル",
             emoji: "⌨️",
             tone: "tone-domain-4",
-            description: "コードの穴を埋めるか、コード全体を書いて解きます。コードは実行しません。",
+            description: "コードの穴埋めか、全文の入力で答えます。コードは実行しません。",
             meta: `${codeDrillCount} 問`,
             kind: "link" as const,
             href: `/exams/${exam.examCode}/code-drill`,
@@ -481,7 +481,7 @@ export function ModeSelect({
                 </span>
                 {waiting ? <span className="ml-2 chip tone-warn">復習の待ちがあります</span> : null}
                 <span className="block text-sm text-muted">
-                  {unavailable ? "アカウントから読み込めないため、いまは選べません。" : item.description}
+                  {unavailable ? "アカウントの記録を読み込めないため、いまは選べません。" : item.description}
                 </span>
               </span>
             </label>
@@ -550,9 +550,7 @@ export function ModeSelect({
           />
           <span>
             自由記述の問題を含める
-            <span className="block text-sm text-muted">
-              本番の試験は選択式だけです。オンにすると、自由記述の問題も出題します。
-            </span>
+            <span className="block text-sm text-muted">本番の試験に自由記述はありません。</span>
           </span>
         </label>
       ) : null}
@@ -567,7 +565,7 @@ export function ModeSelect({
         <span>
           解答回数の少ない問題を優先する
           <span className="block text-sm text-muted">
-            まだ解いていない問題や、解いた回数の少ない問題が出やすくなります。
+            解いていない問題や、解いた回数の少ない問題が出やすくなります。
           </span>
         </span>
       </label>
@@ -748,9 +746,7 @@ export function ModeSelect({
         <h2 id={settingsId} className="h2">
           出題の設定
         </h2>
-        <p className="text-sm text-muted">
-          どのモードにも効きます。本番モードは、本番と同じく、まとめて最後に採点します。
-        </p>
+        <p className="text-sm text-muted">すべてのモードに使われます。本番モードは、いつもまとめて最後に採点します。</p>
         <label className="flex items-center gap-3 rounded-md border border-line bg-surface p-3">
           <input
             type="checkbox"
@@ -760,7 +756,7 @@ export function ModeSelect({
           />
           <span>
             選択肢の並びをシャッフルする
-            <span className="block text-sm text-muted">位置で答えを覚えてしまうのを防ぎます。採点は変わりません。</span>
+            <span className="block text-sm text-muted">答えを位置で覚えてしまうのを防ぎます。</span>
           </span>
         </label>
 
