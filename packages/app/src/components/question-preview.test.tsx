@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
+
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import { PREVIEW_PAGE_SIZE } from "@/lib/question-filter.ts";
 import type { Question } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { QuestionPreview } from "./question-preview.tsx";
+
+runInLegacyStyle();
 
 const exam = {
   examCode: "T",

@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
+
 import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { browserStore, loadSession, loadSettings, saveConditions } from "@/lib/storage.ts";
 import type { PublishedExam } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { ModeSelect } from "./mode-select.tsx";
+
+runInLegacyStyle();
 
 const push = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
@@ -410,7 +414,7 @@ describe("ModeSelect のシャッフルの設定", () => {
     await chooseMode(user);
     await user.click(await screen.findByRole("checkbox", { name: /選択肢の並びをシャッフルする/ }));
     const put = fetchMock.mock.calls.find(([url, init]) => url === "/api/history/prefs" && init?.method === "PUT");
-    expect(JSON.parse(put?.[1]?.body ?? "{}")).toEqual({ theme: "system", style: "rich", shuffleChoices: true });
+    expect(JSON.parse(put?.[1]?.body ?? "{}")).toEqual({ theme: "system", style: "standard", shuffleChoices: true });
     vi.unstubAllGlobals();
   });
 });

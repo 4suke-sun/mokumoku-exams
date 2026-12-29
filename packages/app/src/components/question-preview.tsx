@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useState } from "react";
 import { ChoiceReview } from "@/components/choice-review.tsx";
 import { ExplanationView } from "@/components/explanation-view.tsx";
@@ -8,6 +7,7 @@ import { QuestionChips } from "@/components/question-chips.tsx";
 import { ReferenceList } from "@/components/reference-list.tsx";
 import { RichText } from "@/components/rich-text.tsx";
 import { RubricView } from "@/components/rubric-view.tsx";
+import { BackLink } from "@/components/standard-ui.tsx";
 import {
   clampPage,
   EMPTY_FILTER,
@@ -73,9 +73,7 @@ export function QuestionPreview({ exam, questions }: Props) {
   return (
     <section className="space-y-6">
       <div className="space-y-1">
-        <Link href="/admin" className="text-sm text-primary hover:underline">
-          管理へ戻る
-        </Link>
+        <BackLink href="/admin">管理へ戻る</BackLink>
         <h1 className="h1">{exam.name}の全問プレビュー</h1>
         <p className="text-sm text-muted">正解、解説、出典を、問題ごとに並べます。校正に使います。</p>
       </div>

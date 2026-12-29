@@ -46,6 +46,15 @@ describe("DynamoDB の履歴", () => {
     expect(resultKey(saved)).toBe(`RESULT#EX-SMP-XX#${saved.finishedAt}`);
   });
 
+  it("本番モードの印のある結果_保存して読むと印が残り_印のない結果には付かない", async () => {
+    const { client } = fakeTable();
+    const repository = createDynamoRepository({ tableName: "table-example", client });
+    await repository.putResult("user-a", result("EX-SMP-XX", 1));
+    await repository.putResult("user-a", result("EX-SMP-XX", 2, { official: true }));
+    const { results: found } = await repository.listResults("user-a", "EX-SMP-XX");
+    expect(found.map((r) => r.official)).toEqual([true, undefined]);
+  });
+
   it("結果を取得する_自分の分だけを新しい順に返す", async () => {
     const { client } = fakeTable();
     const repository = createDynamoRepository({ tableName: "table-example", client });
@@ -319,19 +328,19 @@ describe("DynamoDB の日ごとの学習量と目標日", () => {
     const { items, client } = fakeTable();
     const repository = createDynamoRepository({ tableName: "table-example", client });
     expect(await repository.getPrefs("user-a")).toBeNull();
-    await repository.setPrefs("user-a", { theme: "dark", style: "simple", shuffleChoices: true });
-    await repository.setPrefs("user-a", { theme: "light", style: "rich", shuffleChoices: false });
-    await repository.setPrefs("user-b", { theme: "dark", style: "rich", shuffleChoices: false });
+    await repository.setPrefs("user-a", { theme: "dark", style: "legacy", shuffleChoices: true });
+    await repository.setPrefs("user-a", { theme: "light", style: "standard", shuffleChoices: false });
+    await repository.setPrefs("user-b", { theme: "dark", style: "standard", shuffleChoices: false });
     expect(items.get("USER#user-a|PREFS")).toMatchObject({
       PK: "USER#user-a",
       SK: "PREFS",
       type: "prefs",
       theme: "light",
-      style: "rich",
+      style: "standard",
       shuffleChoices: false,
     });
-    expect(await repository.getPrefs("user-a")).toEqual({ theme: "light", style: "rich", shuffleChoices: false });
-    expect(await repository.getPrefs("user-b")).toEqual({ theme: "dark", style: "rich", shuffleChoices: false });
+    expect(await repository.getPrefs("user-a")).toEqual({ theme: "light", style: "standard", shuffleChoices: false });
+    expect(await repository.getPrefs("user-b")).toEqual({ theme: "dark", style: "standard", shuffleChoices: false });
     expect(await repository.getPrefs("user-c")).toBeNull();
     // 設定の項目は、結果などの問い合わせ(SK の前方一致)に入らない
     expect((await repository.listResults("user-a", "EX-SMP-XX")).results).toEqual([]);
@@ -344,7 +353,7 @@ describe("DynamoDB の日ごとの学習量と目標日", () => {
       PK: "USER#user-a",
       SK: "PREFS",
       theme: "blue",
-      style: "rich",
+      style: "standard",
       shuffleChoices: false,
     });
     expect(await repository.getPrefs("user-a")).toBeNull();
@@ -381,7 +390,7 @@ describe("メモリ上の履歴", () => {
       await repository.updateReview(sub, "EX-SMP-XX", { wrong: ["Q-0002"], correct: [], at: "t" });
       await repository.updateStats(sub, "EX-SMP-XX", [{ questionId: "Q-0001", correct: true }], "t");
       await repository.setGoal(sub, "EX-SMP-XX", "2026-12-20");
-      await repository.setPrefs(sub, { theme: "dark", style: "simple", shuffleChoices: true });
+      await repository.setPrefs(sub, { theme: "dark", style: "legacy", shuffleChoices: true });
       await repository.completeNotebookEntry(sub, "EX-SMP-XX", "unit-1", "term-1", "2026-10-11T00:00:00.000Z");
     }
     await repository.deleteUserData("user-a");
@@ -415,10 +424,10 @@ describe("メモリ上の履歴", () => {
   it("表示の設定_利用者ごとに分かれ_上書きできる", async () => {
     const repository = createMemoryRepository();
     expect(await repository.getPrefs("user-a")).toBeNull();
-    await repository.setPrefs("user-a", { theme: "dark", style: "simple", shuffleChoices: true });
-    await repository.setPrefs("user-b", { theme: "light", style: "rich", shuffleChoices: false });
-    expect(await repository.getPrefs("user-a")).toEqual({ theme: "dark", style: "simple", shuffleChoices: true });
-    expect(await repository.getPrefs("user-b")).toEqual({ theme: "light", style: "rich", shuffleChoices: false });
+    await repository.setPrefs("user-a", { theme: "dark", style: "legacy", shuffleChoices: true });
+    await repository.setPrefs("user-b", { theme: "light", style: "standard", shuffleChoices: false });
+    expect(await repository.getPrefs("user-a")).toEqual({ theme: "dark", style: "legacy", shuffleChoices: true });
+    expect(await repository.getPrefs("user-b")).toEqual({ theme: "light", style: "standard", shuffleChoices: false });
   });
 
   it("日ごとの学習量と目標日_DynamoDB の実装と同じに振る舞う", async () => {

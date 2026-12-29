@@ -6,8 +6,7 @@
     "初回描画の前のスクリプトを head に持つ"
   ],
   "packages/app/src/components/diagram.test.tsx": [
-    "色はテーマの役割の色だけを使う(ライトとダークで切り替わる)",
-    "色はテーマの役割の色だけを使う(ライトとダーク・リッチとシンプルで切り替わる)"
+    "色はテーマの役割の色だけを使う(ライトとダークで切り替わる)"
   ],
   "packages/app/src/components/empty-state.test.tsx": [
     "タイトルと説明を表示する"

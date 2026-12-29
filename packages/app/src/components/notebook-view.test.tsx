@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+
 import { act, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { buildToc, type NotebookEntry, type NotebookUnit, visibleEntries } from "@/lib/notebook-data.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { NotebookProgressProvider } from "./notebook-progress.tsx";
 import { NotebookCover, NotebookSectionView } from "./notebook-view.tsx";
+
+runInLegacyStyle();
 
 type Data = { units: Map<string, string>; entries: Map<string, string> };
 const client = vi.hoisted(() => ({

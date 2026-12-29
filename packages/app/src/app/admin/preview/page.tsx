@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { loadCodeDrill } from "@/lib/code-drill-data.ts";
 import { listPublishedExams, loadQuestions } from "@/lib/exam-data.ts";
 import { loadNotebook } from "@/lib/notebook-data.ts";
@@ -19,9 +20,7 @@ export default async function AdminPreviewIndexPage() {
   return (
     <section className="space-y-6">
       <div className="space-y-1">
-        <Link href="/admin" className="text-sm text-primary hover:underline">
-          管理へ戻る
-        </Link>
+        <BackLink href="/admin">管理へ戻る</BackLink>
         <h1 className="h1">全問のプレビュー</h1>
         <p className="text-sm text-muted">資格を選ぶと、全問の正解・解説・出典を一覧できます。</p>
       </div>

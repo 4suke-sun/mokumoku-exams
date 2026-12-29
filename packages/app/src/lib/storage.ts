@@ -347,6 +347,8 @@ export const ResultBaseSchema = z.strictObject({
   timesMs: TimesSchema,
   unsure: MarksSchema,
   flagged: MarksSchema,
+  /** 本番モードの結果だけが持つ印。印を持たない古い結果は、本番モードかどうかを区別できない */
+  official: z.literal(true).optional(),
 });
 
 /** 採点した結果 */

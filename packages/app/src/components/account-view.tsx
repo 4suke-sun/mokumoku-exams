@@ -3,19 +3,27 @@
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 import { Notice } from "@/components/notice.tsx";
+import { Segmented, SMALL_BUTTON } from "@/components/standard-ui.tsx";
 import { postJson } from "@/lib/auth/client.ts";
 import { navigateWithReload } from "@/lib/auth/navigate.ts";
 import { PASSWORD_RULE_TEXT, passwordProblem } from "@/lib/auth/password.ts";
 import { changePrefs } from "@/lib/prefs-client.ts";
 import { browserStore, DEFAULT_SETTINGS, loadSettings, removeOwnerRecords, storageOwner } from "@/lib/storage.ts";
+import { THEME_CHOICES } from "@/lib/theme.ts";
+import { useThemeChoice, useVisualStyle } from "@/lib/use-visual-style.ts";
+import { STYLE_CHOICES } from "@/lib/visual-style.ts";
 import { Field, FormError, SubmitButton } from "./form-parts.tsx";
 import { PushSettings } from "./push-settings.tsx";
 import { useSession } from "./session-provider.tsx";
+import { StyleToggle } from "./style-toggle.tsx";
 import { ThemeToggle } from "./theme-toggle.tsx";
 
 /** `pushPublicKey` は、通知の購読に使う VAPID の公開鍵。設定されていなければ null。 */
 export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string | null }) {
-  const { state, reload } = useSession();
+  const { state, reload, signOut } = useSession();
+  const style = useVisualStyle();
+  const legacy = style === "legacy";
+  const theme = useThemeChoice();
   const [previous, setPrevious] = useState("");
   const [proposed, setProposed] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -74,6 +82,91 @@ export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string |
     void changePrefs({ shuffleChoices: next });
   }
 
+  const passwordForm = (
+    <form onSubmit={submit} className="max-w-md space-y-5" noValidate>
+      {legacy ? <h2 className="h2">パスワードの変更</h2> : null}
+      <Field
+        id="previous-password"
+        label="いまのパスワード"
+        type="password"
+        value={previous}
+        onChange={setPrevious}
+        autoComplete="current-password"
+      />
+      <Field
+        id="proposed-password"
+        label="新しいパスワード"
+        type="password"
+        value={proposed}
+        onChange={setProposed}
+        autoComplete="new-password"
+        hint={PASSWORD_RULE_TEXT}
+      />
+      <Field
+        id="confirm-password"
+        label="新しいパスワード(確認)"
+        type="password"
+        value={confirm}
+        onChange={setConfirm}
+        autoComplete="new-password"
+      />
+      <FormError message={error} />
+      {changed ? (
+        <Notice kind="success">パスワードを変更しました。次のログインから、新しいパスワードを使ってください。</Notice>
+      ) : null}
+      <SubmitButton busy={busy}>パスワードを変更する</SubmitButton>
+    </form>
+  );
+
+  if (!legacy) {
+    return (
+      <section className="space-y-6">
+        <div className="space-y-1">
+          <h1 className="h1">アカウント</h1>
+          <p className="text-sm text-muted">{state.email ?? "(メールアドレスを取得できませんでした)"}</p>
+        </div>
+        <section className="card space-y-4 p-4">
+          <h2 className="h2">表示と出題の設定</h2>
+          <Segmented
+            legend="表示テーマ"
+            value={theme}
+            onChange={(next) => void changePrefs({ theme: next })}
+            options={THEME_CHOICES}
+          />
+          <Segmented
+            legend="画面スタイル"
+            value={style}
+            onChange={(next) => void changePrefs({ style: next })}
+            options={STYLE_CHOICES}
+          />
+          <Segmented
+            legend="選択肢の並びをシャッフル"
+            value={shuffleChoices ? "on" : "off"}
+            onChange={(next) => changeShuffle(next === "on")}
+            options={[
+              { id: "on", label: "する" },
+              { id: "off", label: "しない" },
+            ]}
+          />
+          <p className="text-sm text-muted">
+            この端末と、アカウントに保存されます。解答の表示のしかたは、この端末にだけ保存されます。
+          </p>
+        </section>
+        <PushSettings publicKey={pushPublicKey} canSendTest={state.isAdmin} />
+        <details className="card p-4">
+          <summary className="cursor-pointer font-bold">パスワードの変更</summary>
+          <div className="mt-4">{passwordForm}</div>
+        </details>
+        <button type="button" onClick={() => void signOut()} className={SMALL_BUTTON}>
+          ログアウトする
+        </button>
+        <div className="border-t border-line pt-8">
+          <DeleteAccount onSessionExpired={reload} />
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="space-y-8">
       <h1 className="h1">アカウント</h1>
@@ -83,39 +176,7 @@ export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string |
         <p>{state.email ?? "(取得できませんでした)"}</p>
       </div>
 
-      <form onSubmit={submit} className="max-w-md space-y-5" noValidate>
-        <h2 className="h2">パスワードの変更</h2>
-        <Field
-          id="previous-password"
-          label="いまのパスワード"
-          type="password"
-          value={previous}
-          onChange={setPrevious}
-          autoComplete="current-password"
-        />
-        <Field
-          id="proposed-password"
-          label="新しいパスワード"
-          type="password"
-          value={proposed}
-          onChange={setProposed}
-          autoComplete="new-password"
-          hint={PASSWORD_RULE_TEXT}
-        />
-        <Field
-          id="confirm-password"
-          label="新しいパスワード(確認)"
-          type="password"
-          value={confirm}
-          onChange={setConfirm}
-          autoComplete="new-password"
-        />
-        <FormError message={error} />
-        {changed ? (
-          <Notice kind="success">パスワードを変更しました。次のログインから、新しいパスワードを使ってください。</Notice>
-        ) : null}
-        <SubmitButton busy={busy}>パスワードを変更する</SubmitButton>
-      </form>
+      {passwordForm}
 
       <div className="space-y-3">
         <h2 className="h2">表示と出題の設定</h2>
@@ -126,6 +187,10 @@ export function AccountView({ pushPublicKey = null }: { pushPublicKey?: string |
         <div className="flex items-center gap-3">
           <span>表示テーマ</span>
           <ThemeToggle />
+        </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <span>表示</span>
+          <StyleToggle />
         </div>
         <label className="flex items-center gap-2">
           <input

@@ -1,11 +1,15 @@
 // @vitest-environment jsdom
+
 import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { ExamEntry } from "@/lib/history/summaries.ts";
 import { browserStore, saveResult } from "@/lib/storage.ts";
 import type { PublishedExam } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { AchievementsView } from "./achievements-view.tsx";
 import { HomePredictions } from "./home-predictions.tsx";
+
+runInLegacyStyle();
 
 const exam = (code: string, name: string) =>
   ({

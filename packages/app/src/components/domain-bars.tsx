@@ -17,10 +17,6 @@ type Props = {
   rows: readonly BarRow[];
   /** 表の見出し・バーの一覧の名前 */
   caption: string;
-  /** シンプル表示では、バーの代わりに表にする */
-  tableInSimple?: boolean;
-  /** 表の 2 列目の見出し(既定は「結果」) */
-  valueLabel?: string;
 };
 
 function Bars({ rows, caption }: Pick<Props, "rows" | "caption">) {
@@ -44,49 +40,7 @@ function Bars({ rows, caption }: Pick<Props, "rows" | "caption">) {
   );
 }
 
-function Table({ rows, caption, valueLabel = "結果" }: Pick<Props, "rows" | "caption" | "valueLabel">) {
-  return (
-    <table className="w-full text-left text-sm tabular-nums">
-      <caption className="sr-only">{caption}</caption>
-      <thead>
-        <tr className="border-b border-line text-muted">
-          <th scope="col" className="py-1 pr-3 font-normal">
-            分野
-          </th>
-          <th scope="col" className="py-1 font-normal">
-            {valueLabel}
-          </th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((row) => (
-          <tr key={row.key} className="border-b border-line last:border-0">
-            <th scope="row" className={`py-2 pr-3 font-bold ${row.textClass ?? ""}`}>
-              {row.label}
-              {row.warn ? <span className="ml-2 chip tone-orange">合格ラインより下</span> : null}
-            </th>
-            <td className="py-2">{row.detail}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-  );
-}
-
-/**
- * 分野ごとのバー。リッチはバー、シンプルは表(`tableInSimple`)。見た目の出し分けは CSS で行う。
- * 数値は文字でも添えるので、バーは飾りとして読み上げない。
- */
-export function DomainBars({ rows, caption, tableInSimple = false, valueLabel }: Props) {
-  if (!tableInSimple) return <Bars rows={rows} caption={caption} />;
-  return (
-    <>
-      <div className="rich-only">
-        <Bars rows={rows} caption={caption} />
-      </div>
-      <div className="simple-only">
-        <Table rows={rows} caption={caption} valueLabel={valueLabel} />
-      </div>
-    </>
-  );
+/** 分野ごとのバー。数値は文字でも添えるので、バーは飾りとして読み上げない。 */
+export function DomainBars({ rows, caption }: Props) {
+  return <Bars rows={rows} caption={caption} />;
 }

@@ -10,6 +10,7 @@ import type { NextStep } from "@/lib/study-nav.ts";
 import { STAGE_PASS_PERCENT, type StageStatus, stageStatuses } from "@/lib/study-stages.ts";
 import type { ChoiceQuestion, PublishedExam } from "@/lib/types.ts";
 import { useStorageOwner } from "@/lib/use-storage-owner.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type Item = { questionId: string; choiceKeys: string[] };
 
@@ -42,6 +43,7 @@ const STATUS_CLASS: Record<StageStatus, string> = {
 export function StudyStart({ exam, questions, next, stages }: Props) {
   const examCode = exam.examCode;
   const router = useRouter();
+  const legacy = useVisualStyle() === "legacy";
   const [error, setError] = useState<string | null>(null);
   const [hasSession, setHasSession] = useState(false);
   const [passed, setPassed] = useState<number[]>([]);
@@ -73,7 +75,7 @@ export function StudyStart({ exam, questions, next, stages }: Props) {
   const statuses = stages ? stageStatuses(stages.list, passed) : [];
 
   return (
-    <div className="space-y-4">
+    <div className={legacy ? "space-y-4" : "contents [&>*]:mt-6"}>
       {hasSession ? (
         <p className="text-sm text-muted">出題の途中の状態があります。新しく始めると、その続きは消えます。</p>
       ) : null}

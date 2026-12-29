@@ -1,10 +1,14 @@
 // @vitest-environment jsdom
+
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { browserStore, loadResults } from "@/lib/storage.ts";
 import type { ChoiceQuestion } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { UnitPractice } from "./unit-practice.tsx";
+
+runInLegacyStyle();
 
 const exam = { examCode: "TEST", domains: [{ code: "domain1", name: "分野 1", weight: 1 }] };
 const next = {

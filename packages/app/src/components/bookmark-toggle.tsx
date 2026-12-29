@@ -62,7 +62,7 @@ type Props = { questionId: string; bookmarks: Bookmarks };
 
 /**
  * 問題ごとのブックマークの切り替え。付いている間は「ブックマーク中」と出す(★ の形と文言で、色だけに頼らない)。
- * この画面で付けたときだけ、★ が回る(動きを減らす設定とシンプル表示では止まる)。ブックマークを読み込めないときは、押せなくする。
+ * この画面で付けたときだけ、★ が回る(動きを減らす設定では止まる)。ブックマークを読み込めないときは、押せなくする。
  */
 export function BookmarkToggle({ questionId, bookmarks }: Props) {
   const on = bookmarks.ids?.has(questionId) ?? false;

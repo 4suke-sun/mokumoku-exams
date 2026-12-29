@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -16,7 +17,10 @@ import {
   setStorageOwner,
 } from "@/lib/storage.ts";
 import type { PublishedExam, Question } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { ResultView } from "./result-view.tsx";
+
+runInLegacyStyle();
 
 // 詳しく出す回の問題は、画面を開いたあとに取る。テストでは、描画に渡した問題から返す
 const served = vi.hoisted(() => ({ pool: [] as Question[] }));
@@ -485,13 +489,6 @@ describe("ResultView の分野ごとの正答数と得点のカード", () => {
     expect(bars?.textContent).toContain("2 / 3 問(66.7%、平均 4 秒/問)");
     // 分野のない分野 2 は出題がないので出さない
     expect(bars?.textContent).not.toContain("分野 2");
-  });
-
-  it("シンプル表示のために_同じ内容の表も出す", async () => {
-    saveResult(browserStore(), withTimes({ "TEST-0001": ["A"] }));
-    renderView(questions);
-    const table = await screen.findByRole("table", { name: "分野ごとの正答数" });
-    expect(table.textContent).toContain("1 / 3 問(33.3%)");
   });
 
   it("回答時間がある_平均回答時間を出す", async () => {

@@ -35,6 +35,8 @@ export function resultOf(
     timesMs: values.timesMs,
     unsure: marksIfAny(values.unsure),
     flagged: marksIfAny(values.flagged),
+    // 締め切りは、本番モードの出題だけが持つ
+    official: session.deadline === undefined ? undefined : true,
   };
 }
 

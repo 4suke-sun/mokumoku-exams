@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { SummaryCardView } from "@/lib/summary-data.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { SummaryCards } from "./summary-cards.tsx";
+
+runInLegacyStyle();
 
 const exam = { examCode: "TEST", name: "テスト資格", domains: [{ code: "domain1", name: "分野 1", weight: 1 }] };
 

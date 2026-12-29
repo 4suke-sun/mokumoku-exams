@@ -6,6 +6,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { DiagramView } from "@/components/diagram.tsx";
 import { ReferenceList } from "@/components/reference-list.tsx";
 import { InlineText, RichText } from "@/components/rich-text.tsx";
+import { ActionBar, BackLink, PRIMARY_BUTTON, SECONDARY_BUTTON } from "@/components/standard-ui.tsx";
 import {
   blankIsCorrect,
   clearFill,
@@ -23,6 +24,7 @@ import {
   textHint,
   textHintSteps,
 } from "@/lib/code-drill.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type Mode = "fill" | "text";
 
@@ -77,6 +79,7 @@ export function CodeDrillPlayer({
   basePath: string;
   nextHref: string | null;
 }) {
+  const legacy = useVisualStyle() === "legacy";
   const [mode, setMode] = useState<Mode>("fill");
   // 断片の並びは、描いたあとに入れ替える(サーバーの描画と食い違わないように)
   const [fragments, setFragments] = useState<Fragment[]>(() => fragmentsOf(problem, () => 0.999));
@@ -146,13 +149,20 @@ export function CodeDrillPlayer({
   return (
     <article className="space-y-6">
       <div className="space-y-2">
-        <nav aria-label="パンくずリスト" className="text-sm text-muted">
-          <Link href={basePath} className="text-primary hover:underline">
-            コードドリル
-          </Link>
-          <span aria-hidden="true"> › </span>
-          {domainName}
-        </nav>
+        {legacy ? (
+          <nav aria-label="パンくずリスト" className="text-sm text-muted">
+            <Link href={basePath} className="text-primary hover:underline">
+              コードドリル
+            </Link>
+            <span aria-hidden="true"> › </span>
+            {domainName}
+          </nav>
+        ) : (
+          <>
+            <BackLink href={basePath}>コードドリルの一覧へ戻る</BackLink>
+            <p className="text-sm text-muted">{domainName}</p>
+          </>
+        )}
         <h1 className="h1">{problem.title}</h1>
         <p>
           <span className="chip tone-primary">{LANGUAGE_LABELS[problem.language]}</span>
@@ -287,7 +297,7 @@ export function CodeDrillPlayer({
         </section>
       )}
 
-      {revealed ? null : (
+      {revealed || !legacy ? null : (
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
@@ -388,28 +398,62 @@ export function CodeDrillPlayer({
           </div>
           <ReferenceList references={problem.references} />
 
-          <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={retry} className="rounded-md border border-line px-4 py-2 font-bold">
-              もう一度
-            </button>
-            {nextHref ? (
-              <Link
-                href={nextHref}
-                className="rounded-md bg-primary px-4 py-2 font-bold text-on-primary hover:opacity-90"
-              >
-                次の問題
-              </Link>
-            ) : (
-              <Link
-                href={basePath}
-                className="rounded-md bg-primary px-4 py-2 font-bold text-on-primary hover:opacity-90"
-              >
-                一覧へ戻る
-              </Link>
-            )}
-          </div>
+          {legacy ? (
+            <div className="flex flex-wrap gap-3">
+              <button type="button" onClick={retry} className="rounded-md border border-line px-4 py-2 font-bold">
+                もう一度
+              </button>
+              {nextHref ? (
+                <Link
+                  href={nextHref}
+                  className="rounded-md bg-primary px-4 py-2 font-bold text-on-primary hover:opacity-90"
+                >
+                  次の問題
+                </Link>
+              ) : (
+                <Link
+                  href={basePath}
+                  className="rounded-md bg-primary px-4 py-2 font-bold text-on-primary hover:opacity-90"
+                >
+                  一覧へ戻る
+                </Link>
+              )}
+            </div>
+          ) : null}
         </section>
       ) : null}
+
+      {legacy ? null : (
+        <>
+          {hints > 0 && !revealed ? <p className="text-sm text-muted">ヒント {hints} 回</p> : null}
+          <ActionBar>
+            {revealed ? (
+              <>
+                <button type="button" onClick={retry} className={SECONDARY_BUTTON}>
+                  もう一度
+                </button>
+                <Link href={nextHref ?? basePath} className={PRIMARY_BUTTON}>
+                  {nextHref ? "次の問題" : "一覧へ戻る"}
+                </Link>
+              </>
+            ) : (
+              <>
+                <button type="button" disabled={!hintLeft} onClick={hint} className={SECONDARY_BUTTON}>
+                  ヒント
+                </button>
+                <button
+                  type="button"
+                  disabled={!canSubmit}
+                  onClick={() => setRevealed(true)}
+                  className={PRIMARY_BUTTON}
+                >
+                  回答する
+                </button>
+              </>
+            )}
+          </ActionBar>
+        </>
+      )}
     </article>
   );
 }

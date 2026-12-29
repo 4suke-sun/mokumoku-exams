@@ -12,7 +12,7 @@ import { prefsForRequest } from "./prefs-server.ts";
 import { THEME_INIT_SCRIPT } from "./theme.ts";
 import { STYLE_INIT_SCRIPT } from "./visual-style.ts";
 
-const prefs = { theme: "dark", style: "simple", shuffleChoices: true } as const;
+const prefs = { theme: "dark", style: "legacy", shuffleChoices: true } as const;
 
 describe("PrefsSchema", () => {
   it("正しい設定_通す", () => {
@@ -25,7 +25,7 @@ describe("PrefsSchema", () => {
       { ...prefs, theme: "blue" },
       { ...prefs, style: "fancy" },
       { ...prefs, shuffleChoices: "yes" },
-      { theme: "dark", style: "simple" },
+      { theme: "dark", style: "legacy" },
       { ...prefs, sub: "other-user" },
       { ...prefs, extra: 1 },
       null,
@@ -35,14 +35,14 @@ describe("PrefsSchema", () => {
     }
   });
 
-  it("既定_端末に従い・リッチ・シャッフルなし", () => {
-    expect(DEFAULT_PREFS).toEqual({ theme: "system", style: "rich", shuffleChoices: false });
+  it("既定_端末に従い・標準・シャッフルなし", () => {
+    expect(DEFAULT_PREFS).toEqual({ theme: "system", style: "standard", shuffleChoices: false });
     expect(MAX_PREFS_BODY_BYTES).toBeGreaterThan(JSON.stringify(prefs).length);
   });
 
   it("等しさ_3 つの値で比べる", () => {
     expect(prefsEqual(prefs, { ...prefs })).toBe(true);
-    expect(prefsEqual(prefs, { ...prefs, style: "rich" })).toBe(false);
+    expect(prefsEqual(prefs, { ...prefs, style: "standard" })).toBe(false);
   });
 });
 
@@ -167,16 +167,16 @@ describe("初回描画の前のスクリプト", () => {
       );
       return attributes;
     };
-    const stored = { "mokumoku:v1:theme": "light", "mokumoku:v1:style": "simple" };
+    const stored = { "mokumoku:v1:theme": "light", "mokumoku:v1:style": "legacy" };
     const server = run(
       `${THEME_INIT_SCRIPT}${STYLE_INIT_SCRIPT}`,
-      { "data-prefs": "1", "data-theme": "dark", "data-style": "rich" },
+      { "data-prefs": "1", "data-theme": "dark", "data-style": "standard" },
       stored,
     );
     expect(server.get("data-theme")).toBe("dark");
-    expect(server.get("data-style")).toBe("rich");
+    expect(server.get("data-style")).toBe("standard");
     const local = run(`${THEME_INIT_SCRIPT}${STYLE_INIT_SCRIPT}`, {}, stored);
     expect(local.get("data-theme")).toBe("light");
-    expect(local.get("data-style")).toBe("simple");
+    expect(local.get("data-style")).toBe("legacy");
   });
 });

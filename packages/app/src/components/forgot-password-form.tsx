@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { postJson } from "@/lib/auth/client.ts";
 import { PASSWORD_RULE_TEXT, passwordProblem } from "@/lib/auth/password.ts";
 import { Field, FormError, SubmitButton } from "./form-parts.tsx";
@@ -101,9 +102,9 @@ export function ForgotPasswordForm() {
       <FormError message={error} />
       <SubmitButton busy={busy}>確認コードを送る</SubmitButton>
       <p className="text-sm">
-        <Link href="/login" className="text-primary underline">
+        <BackLink href="/login" legacyClass="text-primary underline">
           ログインに戻る
-        </Link>
+        </BackLink>
       </p>
     </form>
   );

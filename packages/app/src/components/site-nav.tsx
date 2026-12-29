@@ -15,6 +15,7 @@ import {
   SHEET_ITEMS,
   SUB_NAV_ITEMS,
 } from "@/lib/nav.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 import { GuestAccount } from "./guest-notice.tsx";
 import { NavIcon } from "./nav-icon.tsx";
 import { UnreadDot, useUnreadRelease } from "./release-seen.tsx";
@@ -189,7 +190,7 @@ function Sidebar() {
     <aside
       data-testid="sidebar"
       data-collapsed={collapsed ? "true" : "false"}
-      className={`sticky top-4 hidden h-[calc(100dvh-2rem)] shrink-0 lg:block ${collapsed ? "w-16" : "w-60"}`}
+      className={`app-sidebar sticky top-4 hidden h-[calc(100dvh-2rem)] shrink-0 lg:block ${collapsed ? "w-16" : "w-60"}`}
     >
       <div className={`card flex h-full flex-col gap-5 overflow-y-auto ${collapsed ? "p-2" : "p-3"}`}>
         {collapsed ? (
@@ -237,14 +238,17 @@ function Sidebar() {
   );
 }
 
-/** 狭い画面の、上に固定するバー。資格の中の画面では、資格の一覧へ戻るボタンを出す */
+/** 狭い画面の、上に固定するバー。レガシーの表示の、資格の中の画面では、資格の一覧へ戻るボタンを出す(標準では、各画面に戻るボタンがある) */
 function TopBar() {
   const pathname = usePathname();
+  const legacy = useVisualStyle() === "legacy";
+  // 標準では、出題中は問題に高さを使う(中断のボタンは、出題の画面の左上にある)
+  if (!legacy && isPlaying(pathname)) return null;
   return (
-    <header className="glass sticky top-0 z-30 border-b border-line lg:hidden">
+    <header className="app-topbar glass sticky top-0 z-30 border-b border-line lg:hidden">
       <div className="flex items-center justify-between gap-3 px-4 py-2">
         <Brand size="size-8" />
-        {isInExam(pathname) ? (
+        {legacy && isInExam(pathname) ? (
           <Link
             href="/exams"
             className="flex items-center gap-1 rounded-md border border-line bg-surface px-3 py-1 text-sm font-bold whitespace-nowrap"
@@ -280,7 +284,7 @@ function Dock() {
 
   return (
     <>
-      <nav aria-label="主要メニュー" className="glass card fixed inset-x-3 bottom-3 z-30 lg:hidden">
+      <nav aria-label="主要メニュー" className="app-dock glass card fixed inset-x-3 bottom-3 z-30 lg:hidden">
         <ul className="grid grid-cols-6 gap-0.5 p-1">
           {DOCK_ITEMS.map((item) => {
             const active = isActive(pathname, item.href);
@@ -371,9 +375,10 @@ export function MenuSheet({
     };
   }, [onClose, returnFocus]);
 
+  const legacy = useVisualStyle() === "legacy";
   const items = isAdmin ? [...SHEET_ITEMS, ADMIN_NAV_ITEM] : SHEET_ITEMS;
   const sheetItemClass = (active: boolean) =>
-    `flex items-center gap-3 rounded-md px-3 py-2 ${active ? "bg-soft font-bold text-primary" : "text-fg hover:bg-bg"}`;
+    `flex items-center gap-3 rounded-md px-3 ${legacy ? "py-2" : "min-h-13 py-2"} ${active ? "bg-soft font-bold text-primary" : "text-fg hover:bg-bg"}`;
 
   return (
     <div className="fixed inset-0 z-40 lg:hidden">

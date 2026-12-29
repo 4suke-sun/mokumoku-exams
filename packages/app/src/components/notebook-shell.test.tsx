@@ -1,8 +1,12 @@
 // @vitest-environment jsdom
+
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import type { TocDomain } from "@/lib/notebook-data.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { NotebookShell, revealCurrent } from "./notebook-shell.tsx";
+
+runInLegacyStyle();
 
 const nav = vi.hoisted(() => ({ pathname: "/exams/TEST/notebook/domain1-1/two" }));
 vi.mock("next/navigation", () => ({ usePathname: () => nav.pathname }));

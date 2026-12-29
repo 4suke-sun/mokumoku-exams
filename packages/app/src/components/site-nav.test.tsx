@@ -1,9 +1,13 @@
 // @vitest-environment jsdom
+
 import { act, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { RELEASE_SEEN_KEY } from "@/lib/release-seen.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
 import { SessionProvider } from "./session-provider.tsx";
 import { SiteNav } from "./site-nav.tsx";
+
+runInLegacyStyle();
 
 const router = { push: vi.fn(), refresh: vi.fn() };
 let pathname = "/";
@@ -103,6 +107,19 @@ describe("ドックと上のバー", () => {
     pathname = "/exams/EX-SMP-XX";
     renderNav();
     expect(screen.getByRole("link", { name: "資格の一覧へ" }).getAttribute("href")).toBe("/exams");
+  });
+
+  it("標準の表示_出題中は上のバーを隠し_ほかの画面では資格の一覧へのボタンなしで出す", () => {
+    document.documentElement.removeAttribute("data-style");
+    signedIn(false);
+    pathname = "/exams/EX-SMP-XX/play";
+    const { container, unmount } = renderNav();
+    expect(container.querySelector(".app-topbar")).toBeNull();
+    unmount();
+    pathname = "/exams/EX-SMP-XX";
+    const other = renderNav();
+    expect(other.container.querySelector(".app-topbar")).not.toBeNull();
+    expect(screen.queryByRole("link", { name: "資格の一覧へ" })).toBeNull();
   });
 
   it("現在地の項目_aria-current を付ける", () => {

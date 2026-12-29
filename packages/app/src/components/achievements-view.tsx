@@ -6,12 +6,16 @@ import { EmptyState } from "@/components/empty-state.tsx";
 import { Notice } from "@/components/notice.tsx";
 import { ListSkeleton } from "@/components/page-skeletons.tsx";
 import { PredictionCard } from "@/components/prediction-card.tsx";
+import { predictionMessage } from "@/components/prediction-panel.tsx";
+import { RowLink, RowList } from "@/components/standard-ui.tsx";
 import { StudyCalendar } from "@/components/study-calendar.tsx";
+import { officialBest } from "@/lib/dashboard.ts";
 import { formatDate } from "@/lib/format.ts";
 import { type ExamEntry, type ExamSummary, loadAllDays, loadSummaries } from "@/lib/history/summaries.ts";
 import { resultDetailHref } from "@/lib/quiz.ts";
 import { jstDate, type StudyDay } from "@/lib/study-days.ts";
 import { useStorageOwner } from "@/lib/use-storage-owner.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type State =
   | { status: "loading" }
@@ -22,6 +26,7 @@ type State =
 export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
   const [state, setState] = useState<State>({ status: "loading" });
   const owner = useStorageOwner();
+  const legacy = useVisualStyle() === "legacy";
 
   useEffect(() => {
     // 持ち主の印が取れるまでは、端末の記録を読まない(印が取れたら、読み直す)
@@ -56,6 +61,58 @@ export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
   const { summaries, days, today } = state;
   const attempted = summaries.filter(({ summary }) => summary.attempts > 0);
   const offline = summaries.some(({ source }) => source === "local");
+
+  if (!legacy) {
+    return (
+      <section className="space-y-6">
+        {header}
+        {offline ? (
+          <Notice kind="info">サーバーに接続できないため、この端末に保存した記録で表示しています。</Notice>
+        ) : null}
+        <section className="space-y-2">
+          <h2 className="h2">資格ごとの合格予測</h2>
+          {attempted.length === 0 ? (
+            <EmptyState
+              title="受験した資格がありません"
+              description="資格を選んで、問題を解いてください。"
+              action={{ label: "資格を選ぶ", href: "/exams" }}
+            />
+          ) : (
+            <RowList>
+              {attempted.map(({ entry, summary, partial }) => {
+                const best = officialBest(summary.recent);
+                const { prediction } = summary;
+                return (
+                  <RowLink
+                    key={entry.exam.examCode}
+                    href={`/exams/${entry.exam.examCode}/dashboard`}
+                    title={entry.exam.name}
+                    sub={
+                      <>
+                        {prediction ? (
+                          <span className={`block font-bold ${prediction.reached ? "text-correct" : "text-warn"}`}>
+                            {predictionMessage(prediction)}
+                          </span>
+                        ) : null}
+                        受験 {partial ? "直近 " : ""}
+                        {summary.attempts} 回{best === null ? "" : ` / 本番モードの最高 ${best}%`}
+                      </>
+                    }
+                    end={
+                      prediction ? (
+                        <span className="text-xl font-bold tabular-nums">{prediction.percent}%</span>
+                      ) : undefined
+                    }
+                  />
+                );
+              })}
+            </RowList>
+          )}
+        </section>
+        <StudyCalendar days={days} today={today} scope="すべての資格" />
+      </section>
+    );
+  }
 
   return (
     <section className="space-y-8">

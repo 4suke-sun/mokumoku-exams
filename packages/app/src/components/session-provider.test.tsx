@@ -115,7 +115,7 @@ describe("SessionProvider", () => {
 });
 
 describe("SessionProvider の表示の設定の同期", () => {
-  const prefs = { theme: "dark", style: "simple", shuffleChoices: true };
+  const prefs = { theme: "dark", style: "legacy", shuffleChoices: true };
 
   afterEach(() => {
     localStorage.clear();
@@ -135,7 +135,7 @@ describe("SessionProvider の表示の設定の同期", () => {
         <AuthStatus />
       </SessionProvider>,
     );
-    await waitFor(() => expect(document.documentElement.getAttribute("data-style")).toBe("simple"));
+    await waitFor(() => expect(document.documentElement.getAttribute("data-style")).toBe("legacy"));
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
     expect(calledPaths(fetchMock as never).filter((p) => p === "/api/history/prefs")).toHaveLength(1);
   });

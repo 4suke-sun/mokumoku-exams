@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 /*
- * 色は役割で決める(docs/app/design-tone.md)。ライトとダーク、リッチとシンプルで、同じ役割の組を持つ。
+ * 色は役割で決める(docs/app/design-tone.md)。ライトとダーク、標準とレガシーで、同じ役割の組を持つ。
  * 4 通りの値は、次のブロックが持つ。手動の選択(data-theme)が、端末の設定より優先される。
- *   リッチ × ライト   :root
- *   リッチ × ダーク   :root[data-theme="dark"]、端末がダークで選択がないとき
- *   シンプル × ライト :root[data-style="simple"]
- *   シンプル × ダーク :root[data-style="simple"][data-theme="dark"]、端末がダークで選択がないとき
+ *   レガシー × ライト :root
+ *   レガシー × ダーク :root[data-theme="dark"]、端末がダークで選択がないとき
+ *   標準 × ライト     :root:not([data-style="legacy"])
+ *   標準 × ダーク     :root:not([data-style="legacy"])[data-theme="dark"]、端末がダークで選択がないとき
  */
 :root {
   /* ページの背景はホワイト。面(--surface)と同じ色なので、カードは、縁(--border)と影(--shadow-card)で区別する */
@@ -119,80 +119,106 @@
 }
 
 /*
- * 画面スタイルがシンプルのとき: 落ち着いたアクセント、影なし、角丸小、すりガラスなし。
- * 分野の色は、スタイルにかかわらず同じにする(分野の見分けを、すべての画面でそろえる)。
+ * 画面スタイルが標準のとき(既定): 影なし、角丸小、すりガラスなし、紺のメニュー。
+ * 暗いブロックは、明るいブロックの色の変数をすべて上書きする。
  */
-:root[data-style="simple"] {
-  /* シンプルのライトも、背景はホワイト。影がないので、カードは縁で区別する */
-  --bg: #ffffff;
+:root:not([data-style="legacy"]) {
+  --bg: #f4f7fa;
   --surface: #ffffff;
-  --text: #1d2430;
-  --muted: #55606d;
-  --border: #c4ccd6;
-  --primary: #2a5599;
+  --text: #1c2f45;
+  --muted: #4f6378;
+  --border: #bccbda;
+  --primary: #2a5282;
   --on-primary: #ffffff;
-  --correct: #166534;
-  --incorrect: #b42318;
-  --warn: #8a4b00;
-  --correct-bg: #e8f4ec;
-  --incorrect-bg: #fbebe9;
-  --warn-bg: #faf1dc;
-  --soft: #eaf0f8;
+  --correct: #1d6148;
+  --incorrect: #a3323f;
+  --warn: #854516;
+  --correct-bg: #d8eee4;
+  --incorrect-bg: #fae2e2;
+  --warn-bg: #fcebd9;
+  --soft: #e0ecf7;
   --violet: #5b4b8a;
   --violet-soft: #eeeaf6;
-  --orange: #9a4a14;
+  --orange: #924511;
   --orange-soft: #f7e9de;
+  --plate: #ffffff;
+  --nav: #2f537a;
+  --on-nav: #eef5fc;
+  --domain-1: #2f5f94;
+  --domain-2: #2b6e5a;
+  --domain-3: #a3424b;
+  --domain-4: #7f5618;
+  --domain-5: #5b4b8a;
+  --domain-6: #105f60;
   --shadow-card: none;
-  --shadow-float: none;
+  --shadow-float: 0 8px 24px rgb(28 47 69 / 0.16);
   --glass: var(--surface);
   --glass-blur: 0px;
-  --r-sm: 0.125rem;
-  --r-md: 0.25rem;
-  --r-lg: 0.25rem;
+  --r-sm: 0.25rem;
+  --r-md: 0.375rem;
+  --r-lg: 0.375rem;
   --r-xl: 0.375rem;
 }
 
-:root[data-style="simple"][data-theme="dark"] {
-  --bg: #111418;
-  --surface: #181c22;
-  --text: #e3e7ec;
-  --muted: #a3adb9;
-  --border: #353c47;
-  --primary: #8fb0e0;
-  --on-primary: #0f1318;
-  --correct: #7fd8a0;
-  --incorrect: #f0a3a3;
-  --warn: #e8c06a;
-  --correct-bg: #16251c;
-  --incorrect-bg: #2c1c1d;
-  --warn-bg: #2a2417;
-  --soft: #1c2430;
+:root:not([data-style="legacy"])[data-theme="dark"] {
+  --bg: #121a24;
+  --surface: #1b2635;
+  --text: #e3ecf5;
+  --muted: #a3b5c8;
+  --border: #334559;
+  --primary: #9cc3ea;
+  --on-primary: #13263a;
+  --correct: #93d3b8;
+  --incorrect: #f0a5aa;
+  --warn: #eab584;
+  --correct-bg: #1a3229;
+  --incorrect-bg: #38232a;
+  --warn-bg: #372918;
+  --soft: #22344a;
   --violet: #b9b0e0;
   --violet-soft: #221f30;
   --orange: #e9ab7c;
   --orange-soft: #2b221b;
+  --plate: #c3cbd5;
+  --nav: #213a57;
+  --on-nav: #eef5fc;
+  --domain-1: #9cc3ea;
+  --domain-2: #8bcdb3;
+  --domain-3: #eba3a6;
+  --domain-4: #e0b878;
+  --domain-5: #c4b5fd;
+  --domain-6: #7cc7c3;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-style="simple"]:not([data-theme]) {
-    --bg: #111418;
-    --surface: #181c22;
-    --text: #e3e7ec;
-    --muted: #a3adb9;
-    --border: #353c47;
-    --primary: #8fb0e0;
-    --on-primary: #0f1318;
-    --correct: #7fd8a0;
-    --incorrect: #f0a3a3;
-    --warn: #e8c06a;
-    --correct-bg: #16251c;
-    --incorrect-bg: #2c1c1d;
-    --warn-bg: #2a2417;
-    --soft: #1c2430;
+  :root:not([data-style="legacy"]):not([data-theme]) {
+    --bg: #121a24;
+    --surface: #1b2635;
+    --text: #e3ecf5;
+    --muted: #a3b5c8;
+    --border: #334559;
+    --primary: #9cc3ea;
+    --on-primary: #13263a;
+    --correct: #93d3b8;
+    --incorrect: #f0a5aa;
+    --warn: #eab584;
+    --correct-bg: #1a3229;
+    --incorrect-bg: #38232a;
+    --warn-bg: #372918;
+    --soft: #22344a;
     --violet: #b9b0e0;
     --violet-soft: #221f30;
     --orange: #e9ab7c;
     --orange-soft: #2b221b;
+    --plate: #c3cbd5;
+    --nav: #213a57;
+    --on-nav: #eef5fc;
+    --domain-1: #9cc3ea;
+    --domain-2: #8bcdb3;
+    --domain-3: #eba3a6;
+    --domain-4: #e0b878;
+    --domain-5: #c4b5fd;
+    --domain-6: #7cc7c3;
   }
 }
 
@@ -254,12 +280,6 @@ body {
   background: var(--bg);
   color: var(--text);
   line-height: 1.75;
-}
-
-/* リッチだけで出す要素と、シンプルだけで出す要素。見た目の出し分けは、このクラスで行う */
-:root[data-style="simple"] .rich-only,
-:root:not([data-style="simple"]) .simple-only {
-  display: none;
 }
 
 /* fieldset は、既定では中身の最小の幅まで広がる。横に長いコードを含むと画面の幅を超えるので、親の幅に収める */
@@ -375,7 +395,7 @@ body {
     background: color-mix(in srgb, var(--tone, var(--muted)) 18%, var(--surface));
   }
 
-  /* すりガラスの面(シンプルでは、ただの面になる) */
+  /* すりガラスの面(標準の表示では、ただの面になる) */
   .glass {
     background: var(--glass);
     -webkit-backdrop-filter: blur(var(--glass-blur));
@@ -537,27 +557,165 @@ body {
   box-shadow: 0 0 0 2px var(--surface);
 }
 
-/* シンプル表示の解説: 面の色と枠をやめ、左の線と見出しだけにする */
-:root[data-style="simple"] .exp-card {
+/*
+ * 標準の表示のメニュー: サイドバー、上のバー、下のドックを紺の面にして、画面の端まで敷く。
+ * 中の部品は同じものを使うので、色の変数を、この中だけ置き換える。
+ */
+:root:not([data-style="legacy"]) :is(.app-sidebar > .card, .app-topbar, .app-dock) {
+  --surface: var(--nav);
+  --text: var(--on-nav);
+  --muted: var(--on-nav);
+  --border: rgb(255 255 255 / 0.3);
+  --bg: rgb(255 255 255 / 0.14);
+  --primary: #ffffff;
+  --on-primary: var(--nav);
+  --soft: #ffffff;
+  --glass: var(--nav);
+  --plate: #ffffff;
+  background: var(--nav);
+  color: var(--on-nav);
   border: 0;
-  border-left: 3px solid var(--border);
   border-radius: 0;
-  background: none;
-  padding: 0 0 0 0.75rem;
 }
-:root[data-style="simple"] .exp-head {
-  color: var(--text);
+:root:not([data-style="legacy"]) :is(.app-sidebar, .app-dock) [aria-current="page"] {
+  color: var(--nav);
 }
-:root[data-style="simple"] .exp-icon {
-  display: none;
+/* ドックは、画面の下の端まで敷く */
+:root:not([data-style="legacy"]) .app-dock {
+  inset-inline: 0;
+  bottom: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-:root[data-style="simple"] .exp-item {
-  border: 0;
-  background: none;
-  padding: 0;
+@media (min-width: 64rem) {
+  :root:not([data-style="legacy"]) .app-shell {
+    gap: 0;
+    padding: 0;
+  }
+  :root:not([data-style="legacy"]) .app-sidebar {
+    top: 0;
+    height: 100dvh;
+  }
 }
 
-/* ---- 動き。CSS だけで作り、止める一覧(この下の 2 つ)に名前を挙げる ---- */
+/* ---- 標準の表示の配置(components/standard-ui.tsx) ---- */
+
+/* 押す対象は 44px 以上にする。ユーティリティで大きさを決めた部品は、そちらを優先する */
+@layer base {
+  :root:not([data-style="legacy"]) :is(button, select, textarea, input:not([type="checkbox"], [type="radio"])) {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  :root:not([data-style="legacy"]) :is(summary, label:has(> input.sr-only), a.rounded-md) {
+    min-height: 2.75rem;
+    align-content: center;
+  }
+  :root:not([data-style="legacy"]) :is(select, input:not([type="checkbox"], [type="radio"])) {
+    min-height: 3rem;
+  }
+}
+/* 丸いボタンは、標準では角丸にそろえる */
+:root:not([data-style="legacy"]) button.rounded-full {
+  justify-content: center;
+  border-radius: var(--r-md);
+}
+/* 体系ノートの目次の項目も、押しやすい高さにする */
+:root:not([data-style="legacy"]) .notebook-toc :is(a, button) {
+  min-height: 2.75rem;
+  align-items: center;
+}
+/* 未読の印は、ドックでは項目の右上に重ねる(ドックの高さを変えない) */
+:root:not([data-style="legacy"]) .app-dock .unread-dot {
+  position: absolute;
+  top: 0.375rem;
+  right: 0.75rem;
+}
+/* メニューの項目と、ロゴ、開閉のボタンも 44px 以上にする */
+:root:not([data-style="legacy"]) :is(.app-sidebar a, .app-sidebar button, .app-topbar a) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+/* 画面の下に固定する操作の列。次に進む主ボタンを右端に置く。広い画面では、本文の列の下に貼り付ける */
+.action-bar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  gap: 0.75rem;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 64rem) {
+  .action-bar {
+    position: sticky;
+    padding-inline: 0;
+  }
+}
+.action-bar > * {
+  flex: 0 0 auto;
+  min-width: 25%;
+}
+.action-bar > :last-child {
+  flex: 1 1 0;
+}
+/* 操作の列がある画面では、下のドックを出さない(2 つの列が重ならないように)。フォーカスした要素が、列に隠れないようにする */
+:root:has(.action-bar) {
+  scroll-padding-bottom: 6rem;
+}
+:root:has(.action-bar) .app-dock {
+  display: none;
+}
+
+/* 1 行の一覧。行の全体を押せる */
+.row-list {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+}
+.row-list > * + * {
+  border-top: 1px solid var(--border);
+}
+.row-item {
+  display: flex;
+  width: 100%;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 1rem;
+  text-align: left;
+}
+.row-item:focus-visible {
+  outline-offset: -3px;
+}
+:is(a, button, summary).row-item:hover {
+  background: var(--soft);
+}
+details[open] > summary .summary-mark {
+  transform: rotate(90deg);
+}
+
+/* 開閉のボタンを大きくしたぶん、ロゴの文字と離す */
+:root:not([data-style="legacy"]) .app-sidebar[data-collapsed="false"] button[aria-controls] {
+  margin-right: -0.5rem;
+}
+
+/* 折りたたみのカードは、閉じているときに、1 行の一覧と同じくらいの高さにする */
+:root:not([data-style="legacy"]) details.card.p-4 {
+  padding-block: 0.5rem;
+}
+:root:not([data-style="legacy"]) details.card.p-4[open] {
+  padding-bottom: 1rem;
+}
+
+/* 標準では、種類の絵文字を出さない(種類は、見出しの文字で伝えている) */
+:root:not([data-style="legacy"]) :is(.deco-emoji, .exp-icon) {
+  display: none;
+}
+
+/* ---- 動き。CSS だけで作り、末尾の止める一覧に名前を挙げる ---- */
 
 /* ページを開いたときのフェード(app/template.tsx)と、一覧の子を順に出す動き */
 @keyframes fade-up {
@@ -569,6 +727,16 @@ body {
 
 .motion-page {
   animation: fade-up 0.28s ease-out backwards;
+}
+
+/* 開いたときのフェードの移動は、固定した列の位置をずらすので、標準では濃さだけを変える */
+@keyframes fade-only {
+  from {
+    opacity: 0;
+  }
+}
+:root:not([data-style="legacy"]) .motion-page {
+  animation-name: fade-only;
 }
 
 .motion-stagger > * {
@@ -928,7 +1096,7 @@ body {
 }
 
 /*
- * 止める一覧(1): 動きを減らす設定のとき。スタイルにかかわらず、上の動きをすべて止め、終わりの状態だけを見せる。
+ * 止める一覧: 動きを減らす設定のとき。上の動きをすべて止め、終わりの状態だけを見せる。
  * レイヤーの外に書くので、ユーティリティと共通の部品のクラスより優先される(!important は使わない)。
  */
 @media (prefers-reduced-motion: reduce) {
@@ -971,38 +1139,4 @@ body {
   .nav-progress-fill {
     width: 60%;
   }
-}
-
-/*
- * 止める一覧(2): シンプル表示のとき。飾りの動きを止める。
- * 遷移中のバーとスピナーは、待っていることを伝えるので動かす。フォーカスの見た目は止めない。
- */
-:root[data-style="simple"]
-  :is(
-    .motion-page,
-    .motion-stagger > *,
-    .motion-slide-next,
-    .motion-slide-prev,
-    .motion-select,
-    .motion-correct,
-    .motion-wrong,
-    .motion-stamp,
-    .motion-star,
-    .skeleton,
-    .confetti-piece,
-    .loading-badge,
-    .sheet-panel,
-    .drawer-panel,
-    .motion-marker,
-    .motion-strike,
-    .motion-particle,
-    .motion-stack
-  ) {
-  animation: none;
-}
-:root[data-style="simple"] :is(.motion-bar, .motion-lit, .nav-indicator, a.card) {
-  transition: none;
-}
-:root[data-style="simple"] .confetti-piece {
-  display: none;
 }

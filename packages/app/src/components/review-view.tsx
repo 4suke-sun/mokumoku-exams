@@ -5,10 +5,12 @@ import { useEffect, useState } from "react";
 import { EmptyState } from "@/components/empty-state.tsx";
 import { Notice } from "@/components/notice.tsx";
 import { ListSkeleton } from "@/components/page-skeletons.tsx";
+import { PRIMARY_BUTTON } from "@/components/standard-ui.tsx";
 import { fetchReviewItems, type ReviewItemView, removeReview } from "@/lib/history/client.ts";
 import { MASTER_STREAK } from "@/lib/history/schema.ts";
 import { SESSION_SAVE_FAILED, startSession } from "@/lib/start-session.ts";
 import { browserStore } from "@/lib/storage.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 export type ReviewExam = {
   examCode: string;
@@ -25,6 +27,7 @@ type State = { status: "loading" } | { status: "error" } | { status: "ready"; it
  */
 export function ReviewView({ exams }: { exams: ReviewExam[] }) {
   const router = useRouter();
+  const legacy = useVisualStyle() === "legacy";
   const [state, setState] = useState<State>({ status: "loading" });
   const [message, setMessage] = useState<{ kind: "error" | "success"; text: string } | null>(null);
 
@@ -110,25 +113,8 @@ export function ReviewView({ exams }: { exams: ReviewExam[] }) {
           <p className="font-bold" aria-live="polite">
             復習を待っている問題: {waitingTotal} 問
           </p>
-          {groups.map(({ exam, waiting, mastered }) => (
-            <section key={exam.examCode} aria-labelledby={`review-${exam.examCode}`} className="card space-y-3 p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 id={`review-${exam.examCode}`} className="h2">
-                  {exam.name}
-                </h2>
-                <span className="text-sm text-muted">
-                  待ち {waiting.length} 問 / マスター済み {mastered} 問
-                </span>
-              </div>
-              {waiting.length > 0 ? (
-                <button
-                  type="button"
-                  onClick={() => start(exam, waiting)}
-                  className="rounded-md bg-primary px-4 py-2 font-bold text-on-primary hover:opacity-90"
-                >
-                  復習する({waiting.length} 問)
-                </button>
-              ) : null}
+          {groups.map(({ exam, waiting, mastered }) => {
+            const list = (
               <ul className="space-y-2">
                 {waiting.map((item) => {
                   const question = exam.questions.find((q) => q.questionId === item.questionId);
@@ -155,8 +141,41 @@ export function ReviewView({ exams }: { exams: ReviewExam[] }) {
                   );
                 })}
               </ul>
-            </section>
-          ))}
+            );
+            return (
+              <section key={exam.examCode} aria-labelledby={`review-${exam.examCode}`} className="card space-y-3 p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h2 id={`review-${exam.examCode}`} className="h2">
+                    {exam.name}
+                  </h2>
+                  <span className="text-sm text-muted">
+                    待ち {waiting.length} 問 / マスター済み {mastered} 問
+                  </span>
+                </div>
+                {waiting.length > 0 ? (
+                  <button
+                    type="button"
+                    onClick={() => start(exam, waiting)}
+                    className={
+                      legacy
+                        ? "rounded-md bg-primary px-4 py-2 font-bold text-on-primary hover:opacity-90"
+                        : `${PRIMARY_BUTTON} w-full`
+                    }
+                  >
+                    {legacy ? `復習する(${waiting.length} 問)` : `${waiting.length} 問を復習する`}
+                  </button>
+                ) : null}
+                {legacy ? (
+                  list
+                ) : waiting.length > 0 ? (
+                  <details>
+                    <summary className="cursor-pointer text-sm font-bold">問題を確かめる・外す</summary>
+                    <div className="mt-2">{list}</div>
+                  </details>
+                ) : null}
+              </section>
+            );
+          })}
         </>
       )}
     </section>

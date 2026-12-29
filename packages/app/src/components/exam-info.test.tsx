@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { PublishedExam } from "@/lib/types.ts";
 import { ExamInfo, formatCheckedDate, formatFee } from "./exam-info.tsx";
@@ -102,14 +102,12 @@ describe("ExamInfo", () => {
     expect(link.getAttribute("rel")).toBe("noopener noreferrer");
   });
 
-  it("分野と配点_バーと文字で示し_シンプル用の表も持つ", () => {
+  it("分野と配点_バーと文字で示す", () => {
     render_(full);
     const bars = screen.getAllByRole("list", { name: "分野ごとの配点" })[0];
     expect(bars?.textContent).toContain("分野 1");
     expect(bars?.textContent).toContain("60%");
     expect(bars?.textContent).toContain("40%");
-    const table = screen.getByRole("table", { name: "分野ごとの配点" });
-    expect(within(table).getByText("分野 2")).toBeTruthy();
   });
 
   it("問題の数と単元の数_カリキュラムがなければ準備中", () => {

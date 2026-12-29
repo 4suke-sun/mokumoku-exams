@@ -2,6 +2,9 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import type { Exam } from "@/lib/types.ts";
+import { runInLegacyStyle } from "@/test/legacy-style.ts";
+
+runInLegacyStyle();
 
 const exams = [
   {

@@ -739,7 +739,7 @@ describe("認可: 他人のデータに触れない", () => {
 
   it("表示の設定_自分の分だけに保存され_識別子を本文・問い合わせで渡しても拒否され_未ログインには見えない", async () => {
     const own = await cookie();
-    const prefs = { theme: "dark", style: "simple", shuffleChoices: true };
+    const prefs = { theme: "dark", style: "legacy", shuffleChoices: true };
     const put = (cookieHeader: string | undefined, body: unknown) =>
       prefsRoute.PUT(request("/api/history/prefs", { method: "PUT", cookie: cookieHeader, body }));
     expect((await put(undefined, prefs)).status).toBe(401);

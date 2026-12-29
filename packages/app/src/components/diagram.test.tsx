@@ -96,7 +96,7 @@ describe("比較と階層の図", () => {
     expect(screen.getByText("最初のこと")).toBeTruthy();
   });
 
-  it("色はテーマの役割の色だけを使う(ライトとダーク・リッチとシンプルで切り替わる)", () => {
+  it("ライトとダークと表示を切り替える_色はテーマの役割の色だけを使う", () => {
     const { container } = render(
       <>
         <DiagramView diagram={compare} id="a" />
@@ -611,7 +611,7 @@ describe("データの流れの図", () => {
   };
   const reached = (container: HTMLElement) =>
     [...container.querySelectorAll("li[data-reached]")].map((li) => li.getAttribute("data-reached"));
-  const setup = (reduce: boolean, style: "rich" | "simple") => {
+  const setup = (reduce: boolean, style: "standard" | "legacy") => {
     vi.stubGlobal("matchMedia", (query: string) => ({ matches: reduce && query.includes("reduce"), media: query }));
     document.documentElement.setAttribute("data-style", style);
   };
@@ -625,7 +625,7 @@ describe("データの流れの図", () => {
 
   it("最初の表示_再生を押すまで粒は流れず_どの箱にも粒がなく_再生のボタンがある", () => {
     vi.useFakeTimers();
-    setup(false, "rich");
+    setup(false, "standard");
     const { container } = render(<DiagramView diagram={dataflow} id="df" />);
     act(() => {
       vi.advanceTimersByTime(10_000);
@@ -637,7 +637,7 @@ describe("データの流れの図", () => {
 
   it("再生を押す_箱から箱へ1段ずつ粒が届き_絞り込みの箱で粒が落ち_最後の段で止まる", () => {
     vi.useFakeTimers();
-    setup(false, "rich");
+    setup(false, "standard");
     const { container } = render(<DiagramView diagram={dataflow} id="df" />);
     fireEvent.click(screen.getByRole("button", { name: "再生" }));
     expect(reached(container)).toEqual(["true", "false", "false"]);
@@ -665,7 +665,7 @@ describe("データの流れの図", () => {
 
   it("一時停止を押す_その段で止まり_再生で続きから流れる", () => {
     vi.useFakeTimers();
-    setup(false, "rich");
+    setup(false, "standard");
     const { container } = render(<DiagramView diagram={dataflow} id="df" />);
     fireEvent.click(screen.getByRole("button", { name: "再生" }));
     fireEvent.click(screen.getByRole("button", { name: "一時停止" }));
@@ -682,7 +682,7 @@ describe("データの流れの図", () => {
 
   it("もう一度再生を押す_先頭の段から流れ直す", () => {
     vi.useFakeTimers();
-    setup(false, "rich");
+    setup(false, "standard");
     const { container } = render(<DiagramView diagram={dataflow} id="df" />);
     fireEvent.click(screen.getByRole("button", { name: "再生" }));
     for (let i = 0; i < 2; i++) {
@@ -696,7 +696,7 @@ describe("データの流れの図", () => {
 
   it("再生中_読み上げの領域に段の進みを伝え_絞り込みと次の箱を文字で示す", () => {
     vi.useFakeTimers();
-    setup(false, "rich");
+    setup(false, "standard");
     const { container } = render(<DiagramView diagram={dataflow} id="df" />);
     fireEvent.click(screen.getByRole("button", { name: "再生" }));
     act(() => {
@@ -710,19 +710,12 @@ describe("データの流れの図", () => {
   });
 
   it("動きを減らす設定_再生のボタンがなく_最終の状態で全部の粒が流れ終わっている", () => {
-    setup(true, "rich");
+    setup(true, "standard");
     const { container } = render(<DiagramView diagram={dataflow} id="df" />);
     expect(screen.queryByRole("button")).toBeNull();
     expect(reached(container)).toEqual(["true", "true", "true"]);
     expect(screen.getByText("6 個のうち 3 個が通り、3 個が落ちる")).toBeTruthy();
     expect(screen.getByText("■ 動きを止めています。流れ終わった状態を表示しています。")).toBeTruthy();
-  });
-
-  it("シンプルな画面スタイル_再生のボタンがなく_最終の状態で全部の粒が流れ終わっている", () => {
-    setup(false, "simple");
-    const { container } = render(<DiagramView diagram={dataflow} id="df" />);
-    expect(screen.queryByRole("button")).toBeNull();
-    expect(reached(container)).toEqual(["true", "true", "true"]);
   });
 
   it("分かれ道と合流_段の形は 1・2・1 で_合流の箱に 9 個が通ると出る", () => {
@@ -742,7 +735,7 @@ describe("データの流れの図", () => {
         { from: "c", to: "d" },
       ],
     };
-    setup(true, "rich");
+    setup(true, "standard");
     const { container } = render(<DiagramView diagram={branch} id="br" />);
     const rows = [...container.querySelectorAll("ol > li")].map((li) => li.querySelectorAll("li").length);
     expect(rows).toEqual([1, 2, 1]);
@@ -751,7 +744,7 @@ describe("データの流れの図", () => {
   });
 
   it("読み上げ用に_図の題を名前に_矢印と絞り込みの箱を説明にする", () => {
-    setup(true, "rich");
+    setup(true, "standard");
     render(<DiagramView diagram={dataflow} id="df" />);
     const figure = screen.getByRole("figure", { name: "取り込みの流れ" });
     expect(figure.getAttribute("data-diagram-type")).toBe("dataflow");

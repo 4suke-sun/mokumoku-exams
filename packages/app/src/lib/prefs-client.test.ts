@@ -14,7 +14,7 @@ import { browserStore, loadSettings, saveSettings } from "./storage.ts";
 import { THEME_KEY } from "./theme.ts";
 import { STYLE_KEY } from "./visual-style.ts";
 
-const prefs = { theme: "dark", style: "simple", shuffleChoices: true } as const;
+const prefs = { theme: "dark", style: "legacy", shuffleChoices: true } as const;
 
 type Call = { url: string; method: string; body: unknown };
 
@@ -53,7 +53,7 @@ afterEach(() => {
 describe("端末の設定", () => {
   it("何も保存していない端末_設定なしとして扱い_既定を返す", () => {
     expect(hasLocalPrefs(browserStore())).toBe(false);
-    expect(readLocalPrefs(browserStore())).toEqual({ theme: "system", style: "rich", shuffleChoices: false });
+    expect(readLocalPrefs(browserStore())).toEqual({ theme: "system", style: "standard", shuffleChoices: false });
   });
 
   it("どれか 1 つでも保存している_設定ありとして扱う", () => {
@@ -68,7 +68,7 @@ describe("端末の設定", () => {
     saveSettings(browserStore(), { shuffleChoices: false, reveal: "each" });
     applyPrefs(browserStore(), prefs);
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
-    expect(document.documentElement.getAttribute("data-style")).toBe("simple");
+    expect(document.documentElement.getAttribute("data-style")).toBe("legacy");
     expect(readLocalPrefs(browserStore())).toEqual(prefs);
     expect(loadSettings(browserStore())).toEqual({ shuffleChoices: true, reveal: "each" });
   });
@@ -86,7 +86,7 @@ describe("アカウントとの通信", () => {
     expect(await fetchPrefs()).toEqual({ prefs });
     stubServer(null);
     expect(await fetchPrefs()).toEqual({ prefs: null });
-    stubServer({ theme: "blue", style: "rich", shuffleChoices: false });
+    stubServer({ theme: "blue", style: "standard", shuffleChoices: false });
     expect(await fetchPrefs()).toBeNull();
     stubServer(prefs, { getOk: false });
     expect(await fetchPrefs()).toBeNull();
@@ -116,7 +116,7 @@ describe("ログイン後の同期", () => {
     const server = stubServer(prefs);
     expect(await syncPrefs(browserStore())).toBe(true);
     expect(readLocalPrefs(browserStore())).toEqual(prefs);
-    expect(document.documentElement.getAttribute("data-style")).toBe("simple");
+    expect(document.documentElement.getAttribute("data-style")).toBe("legacy");
     // アカウントの設定を、端末の設定で上書きしない
     expect(server.calls.filter((c) => c.method === "PUT")).toEqual([]);
   });
@@ -129,7 +129,7 @@ describe("ログイン後の同期", () => {
 
   it("アカウントと端末の設定が違う_アカウントを正とする", async () => {
     const server = stubServer(prefs);
-    applyPrefs(browserStore(), { theme: "light", style: "rich", shuffleChoices: false });
+    applyPrefs(browserStore(), { theme: "light", style: "standard", shuffleChoices: false });
     await syncPrefs(browserStore());
     expect(readLocalPrefs(browserStore())).toEqual(prefs);
     expect(server.stored()).toEqual(prefs);
@@ -182,15 +182,15 @@ describe("表示の設定の変更", () => {
     const server = stubServer(null);
     await changePrefs({ theme: "dark" });
     expect(document.documentElement.getAttribute("data-theme")).toBe("dark");
-    expect(readLocalPrefs(browserStore())).toEqual({ theme: "dark", style: "rich", shuffleChoices: false });
-    expect(server.stored()).toEqual({ theme: "dark", style: "rich", shuffleChoices: false });
+    expect(readLocalPrefs(browserStore())).toEqual({ theme: "dark", style: "standard", shuffleChoices: false });
+    expect(server.stored()).toEqual({ theme: "dark", style: "standard", shuffleChoices: false });
   });
 
   it("画面スタイルを変える_画面と端末に反映し_アカウントへ送る", async () => {
     const server = stubServer(null);
-    await changePrefs({ style: "simple" });
-    expect(document.documentElement.getAttribute("data-style")).toBe("simple");
-    expect(server.stored()).toEqual({ theme: "system", style: "simple", shuffleChoices: false });
+    await changePrefs({ style: "legacy" });
+    expect(document.documentElement.getAttribute("data-style")).toBe("legacy");
+    expect(server.stored()).toEqual({ theme: "system", style: "legacy", shuffleChoices: false });
   });
 
   it("シャッフルを変える_解答の表示のしかたは端末の値を残し_アカウントへは送らない", async () => {
@@ -198,6 +198,6 @@ describe("表示の設定の変更", () => {
     saveSettings(browserStore(), { shuffleChoices: false, reveal: "each" });
     await changePrefs({ shuffleChoices: true });
     expect(loadSettings(browserStore())).toEqual({ shuffleChoices: true, reveal: "each" });
-    expect(server.stored()).toEqual({ theme: "system", style: "rich", shuffleChoices: true });
+    expect(server.stored()).toEqual({ theme: "system", style: "standard", shuffleChoices: true });
   });
 });

@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Notice } from "@/components/notice.tsx";
 import { PlaySkeleton } from "@/components/page-skeletons.tsx";
 import { Player } from "@/components/player.tsx";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { fetchQuestions } from "@/lib/questions/client.ts";
 import { browserStore, loadSession } from "@/lib/storage.ts";
 import type { PublishedExam, Question } from "@/lib/types.ts";
@@ -42,9 +42,9 @@ export function PlayLoader({ exam }: { exam: PublishedExam }) {
     return (
       <section className="space-y-4">
         <Notice kind="error">問題を読み込めませんでした。時間をおいて、開き直してください。</Notice>
-        <Link href={`/exams/${exam.examCode}`} className="text-primary hover:underline">
+        <BackLink href={`/exams/${exam.examCode}`} legacyClass="text-primary hover:underline">
           モード選択へ戻る
-        </Link>
+        </BackLink>
       </section>
     );
   }

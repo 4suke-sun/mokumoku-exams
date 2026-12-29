@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { countUpValue } from "@/lib/count-up.ts";
-import { usePrefersReducedMotion, useVisualStyle } from "@/lib/use-visual-style.ts";
+import { usePrefersReducedMotion } from "@/lib/use-visual-style.ts";
 import { effectsEnabled } from "@/lib/visual-style.ts";
 
 type Props = {
@@ -18,13 +18,11 @@ const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 /**
  * 正答率の表示。読み上げには、最終の値だけを伝える。
- * リッチ: 円のゲージと、0 から最終の値まで増える数値。
- * シンプル: 円を出さず、最終の値をそのまま表示する。
- * 見た目の出し分けは CSS(.rich-only / .simple-only)で行い、カウントアップをするかだけを、ここで決める。
- * 動きを減らす設定の端末では、スタイルにかかわらずカウントアップしない。
+ * 円のゲージと、0 から最終の値まで増える数値で示す。
+ * 動きを減らす設定の端末では、カウントアップしない。
  */
 export function ScoreRing({ percent, reached }: Props) {
-  const animate = effectsEnabled(useVisualStyle(), usePrefersReducedMotion());
+  const animate = effectsEnabled(usePrefersReducedMotion());
   // この部品は、結果の読み込みが終わった後にだけ描画される(サーバーでは描画されない)。
   // 最初の描画から 0 にしておき、最終の値が一瞬見えるちらつきを避ける
   const [shown, setShown] = useState(() => (animate ? 0 : percent));
@@ -48,13 +46,7 @@ export function ScoreRing({ percent, reached }: Props) {
 
   return (
     <div className="shrink-0" role="img" aria-label={`正答率 ${percent}%`}>
-      <p
-        aria-hidden="true"
-        className={`simple-only text-4xl font-bold tabular-nums ${reached ? "text-correct" : "text-warn"}`}
-      >
-        {percent}%
-      </p>
-      <div data-ring="" className="rich-only relative size-36">
+      <div data-ring="" className="relative size-36">
         <svg viewBox="0 0 120 120" className="size-full -rotate-90" aria-hidden="true">
           <circle cx="60" cy="60" r={RADIUS} fill="none" strokeWidth="10" className="stroke-line" />
           <circle

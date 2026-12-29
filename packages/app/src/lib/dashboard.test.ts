@@ -1,9 +1,11 @@
 import { describe, expect, it } from "vitest";
 import {
   attemptDomains,
+  attemptScoreText,
   averageTimeMs,
   domainBreakdown,
   markTally,
+  officialBest,
   PREDICTION_WINDOW,
   summarize,
 } from "./dashboard.ts";
@@ -35,6 +37,25 @@ const result = (minute: number, answers: Record<string, string[]>, ids = Object.
   questionIds: ids,
   answers,
   finishedAt: new Date(Date.UTC(2026, 9, 11, 12, minute)).toISOString(),
+});
+
+describe("本番モードの点", () => {
+  it("本番モードの結果がある_その中の最高だけを返す", () => {
+    const official = { ...result(2, { "SAMPLE-0001": ["A"], "SAMPLE-0002": ["B"] }), official: true as const };
+    const { recent } = summarize([official, result(1, { "SAMPLE-0001": ["A"] })], questions, exam);
+    expect(recent.map((r) => r.percent)).toEqual([50, 100]);
+    expect(officialBest(recent)).toBe(50);
+  });
+
+  it("本番モードの結果がない_null を返す", () => {
+    expect(officialBest(summarize([result(1, { "SAMPLE-0001": ["A"] })], questions, exam).recent)).toBeNull();
+  });
+
+  it("点の文字_% は本番モードの結果だけに添える", () => {
+    const score = { total: 4, correct: 3, percent: 75 };
+    expect(attemptScoreText(score)).toBe("3 / 4 問");
+    expect(attemptScoreText({ ...score, official: true })).toBe("本番モード 3 / 4 問(75%)");
+  });
 });
 
 describe("学習の状況のまとめ", () => {

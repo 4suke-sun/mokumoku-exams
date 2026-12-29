@@ -15,6 +15,7 @@ import { ReferenceList } from "@/components/reference-list.tsx";
 import { ReportLink } from "@/components/report-link.tsx";
 import { InlineText, RichText } from "@/components/rich-text.tsx";
 import { FreeTextScore } from "@/components/rubric-view.tsx";
+import { ActionBar, PRIMARY_BUTTON, SECONDARY_BUTTON, SMALL_BUTTON } from "@/components/standard-ui.tsx";
 import { type AnswerTimer, createTimer, elapsedTimes, setVisible, showQuestion } from "@/lib/answer-timer.ts";
 import { recordSessionChecks, resultOf, saveFinishedResult } from "@/lib/finish-session.ts";
 import { postServerResult, putSectionProgress } from "@/lib/history/client.ts";
@@ -44,6 +45,7 @@ import {
 } from "@/lib/storage.ts";
 import type { PublishedExam, Question } from "@/lib/types.ts";
 import { useStorageOwner } from "@/lib/use-storage-owner.ts";
+import { useVisualStyle } from "@/lib/use-visual-style.ts";
 
 type Props = {
   exam: PublishedExam;
@@ -71,6 +73,9 @@ function isVisible(): boolean {
 
 export function Player({ exam, questions, clock = systemClock }: Props) {
   const router = useRouter();
+  const legacy = useVisualStyle() === "legacy";
+  // 標準の表示の、狭い画面で問題一覧を開いているか
+  const [listOpen, setListOpen] = useState(false);
   const [state, setState] = useState<State>({ status: "loading" });
   const owner = useStorageOwner();
   const [saveFailed, setSaveFailed] = useState(false);
@@ -241,6 +246,7 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
     if (target === index || target < 0 || target >= total) return;
     setDirection(target > index ? "next" : "prev");
     setConfirming(false);
+    setListOpen(false);
     update({ ...session, index: target });
   }
 
@@ -338,6 +344,259 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
       : "Enter で回答する"
     : `Enter で${finishable ? "採点" : "次へ"}(回答してから)`;
 
+  const timerPill =
+    remaining !== null ? (
+      <p className={`timer-pill ${lowTime ? "timer-pill-low" : ""}`}>
+        本番モード / 残り <span className="tabular-nums">{formatRemaining(remaining)}</span>
+        {timeUp ? "(時間切れ)" : lowTime ? "(残りわずか)" : null}
+      </p>
+    ) : null;
+  const progressBar = (
+    <div
+      role="progressbar"
+      aria-label="進み具合"
+      aria-valuemin={0}
+      aria-valuemax={total}
+      aria-valuenow={index + 1}
+      aria-valuetext={`${index + 1} / ${total} 問目`}
+      className="h-2 w-full overflow-hidden rounded-full bg-line"
+    >
+      <div className="motion-bar h-full rounded-full bg-primary" style={{ width: `${((index + 1) / total) * 100}%` }} />
+    </div>
+  );
+  const questionField = (
+    <fieldset
+      key={question.questionId}
+      ref={questionRef}
+      tabIndex={-1}
+      aria-labelledby="question-text"
+      className={`space-y-3 xl:space-y-4 ${direction === "next" ? "motion-slide-next" : direction === "prev" ? "motion-slide-prev" : ""}`}
+    >
+      <RichText
+        id="question-text"
+        text={question.questionText}
+        className={legacy ? "text-lg font-bold xl:text-xl xl:leading-relaxed" : "text-lg leading-relaxed"}
+      />
+      {question.questionType === "free-text" ? (
+        <>
+          <p className="text-sm text-muted">文章で答えてください({MAX_TEXT_ANSWER_LENGTH} 文字まで)。</p>
+          <textarea
+            key={question.questionId}
+            aria-label="回答"
+            className="min-h-40 w-full rounded-md border border-line bg-surface p-3"
+            maxLength={MAX_TEXT_ANSWER_LENGTH}
+            value={text}
+            readOnly={isChecked}
+            onChange={(event) => write(event.target.value)}
+          />
+        </>
+      ) : isChecked ? (
+        <ChoiceReview question={question} selected={selected} choiceOrder={session.choiceOrder} />
+      ) : (
+        <>
+          <p className="text-sm text-muted">
+            {question.questionType === "single"
+              ? "1 つ選んでください。"
+              : `${question.correctAnswers.length} つ選んでください。`}
+          </p>
+          {choices.map((choice) => {
+            const on = selected.includes(choice.key);
+            return (
+              <label
+                key={choice.key}
+                className={`flex items-start gap-3 rounded-md border p-3 xl:p-4 xl:text-lg ${
+                  on ? "motion-select border-primary bg-soft" : "border-line bg-surface"
+                } has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary`}
+              >
+                <input
+                  type={question.questionType === "single" ? "radio" : "checkbox"}
+                  name={question.questionId}
+                  className="sr-only"
+                  checked={on}
+                  onChange={() => choose(choice.key)}
+                />
+                <ChoiceChip label={labels.get(choice.key) ?? choice.key} state={on ? "selected" : "plain"} />
+                <span className="pt-0.5">
+                  <InlineText text={choice.text} />
+                </span>
+              </label>
+            );
+          })}
+        </>
+      )}
+    </fieldset>
+  );
+  const verdictPanel = isChecked ? (
+    <div className="space-y-3">
+      <div
+        ref={verdictRef}
+        tabIndex={-1}
+        className={`rounded-md border-l-4 p-3 font-bold ${
+          correctNow ? "border-correct bg-correct-bg text-correct" : "border-incorrect bg-incorrect-bg text-incorrect"
+        }`}
+      >
+        {correctNow
+          ? "○ 正解です"
+          : question.questionType === "free-text"
+            ? "× 採点基準を満たしていません"
+            : `× 不正解です。正解は ${labelKeys(question.correctAnswers, labels).join("、")} です`}
+        {unsure[index] ? <span className="ml-2 text-sm text-fg">(自信なしの印は、復習に残します)</span> : null}
+      </div>
+      {question.questionType === "free-text" ? <FreeTextScore rubric={question.rubric} answer={text} /> : null}
+      <details className="card p-3" open={!legacy}>
+        <summary className="cursor-pointer font-bold">解説を見る</summary>
+        <div className="mt-3">
+          <ExplanationView question={question} choiceOrder={session.choiceOrder} />
+        </div>
+        <div className="mt-3">
+          <ReferenceList references={question.references} />
+        </div>
+      </details>
+    </div>
+  ) : null;
+  const keyHint = isFreeText
+    ? `キー操作: 入力欄の外で、${enterHint} / N で${finishable ? "採点" : "次へ"} / P で前へ`
+    : `キー操作: ${isChecked ? "" : `${choiceKeysHint} / `}${enterHint} / N で${finishable ? "採点" : "次へ"} / P で前へ`;
+  const notices = (
+    <>
+      {timeUp ? <Notice kind="error">時間切れです。ここまでの回答で採点します。</Notice> : null}
+
+      {saveFailed ? (
+        <Notice kind="error">この端末では、回答を保存できません。ブラウザの設定を確認してください。</Notice>
+      ) : null}
+    </>
+  );
+  const confirmPanel = confirming ? (
+    <div ref={confirmRef} tabIndex={-1} className="space-y-3">
+      <Notice kind="error">未回答が {unansweredCount} 問あります。未回答の問題は、不正解として採点します。</Notice>
+      <div className="flex flex-wrap gap-3">
+        <button
+          type="button"
+          onClick={() => void finish()}
+          className="rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
+        >
+          このまま採点する
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setConfirming(false);
+            const first = answeredList.indexOf(false);
+            if (first >= 0) goTo(first);
+          }}
+          className="rounded-md border border-line bg-surface px-5 py-3 font-bold"
+        >
+          未回答の問題へ戻る
+        </button>
+      </div>
+    </div>
+  ) : null;
+
+  if (!legacy) {
+    const markClass = (on: boolean) =>
+      `min-h-11 rounded-md border px-2 py-1 text-sm font-bold ${on ? "border-warn bg-warn-bg text-warn" : "border-line bg-surface"}`;
+    // 1 問ごとの表示では、「回答する」と「次の問題へ」を同じ位置に置く。回答の前は、飛ばすためのボタンを出す
+    const toSubmit = revealEach && !isChecked && answered;
+    const skipping = !answered && !isChecked && !finishable;
+    return (
+      <section className="space-y-4 lg:grid lg:grid-cols-[minmax(0,1fr)_16rem] lg:grid-rows-[auto_1fr] lg:items-start lg:gap-x-8 lg:gap-y-4 lg:space-y-0">
+        <div className="space-y-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" onClick={() => router.push(`/exams/${exam.examCode}`)} className={SMALL_BUTTON}>
+              <span aria-hidden="true">✕</span>
+              中断する
+            </button>
+            {timerPill}
+            <p className="sr-only" aria-live="polite">
+              {exam.shortName} / {index + 1} / {total} 問目
+            </p>
+            <button
+              type="button"
+              aria-expanded={listOpen}
+              aria-controls="play-question-list"
+              onClick={() => setListOpen((open) => !open)}
+              className={`${SMALL_BUTTON} tabular-nums lg:hidden`}
+            >
+              {index + 1} / {total} 問目
+              <span className="sr-only">(問題一覧)</span>
+              <span aria-hidden="true">{listOpen ? "▴" : "▾"}</span>
+            </button>
+            <p aria-hidden="true" className="hidden text-sm font-bold tabular-nums lg:block">
+              {index + 1} / {total} 問目
+            </p>
+          </div>
+          {progressBar}
+        </div>
+
+        <aside
+          id="play-question-list"
+          className={`${listOpen ? "" : "hidden"} lg:sticky lg:top-4 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block`}
+        >
+          <QuestionGrid
+            total={total}
+            current={index}
+            answered={answeredList}
+            flagged={flagged}
+            verdicts={verdicts}
+            onSelect={goTo}
+            alwaysOpen
+          />
+        </aside>
+
+        <div className="min-w-0 space-y-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h1 className="h2">問 {index + 1}</h1>
+            <QuestionChips domains={exam.domains} question={question} />
+          </div>
+          {stats ? <RecentMarks recent={stats.get(question.questionId)?.recent ?? []} /> : null}
+          {questionField}
+          {verdictPanel}
+          <fieldset className="grid grid-cols-[1fr_1fr_1.5fr] gap-2">
+            <legend className="sr-only">この問題の印</legend>
+            <button
+              type="button"
+              aria-pressed={unsure[index]}
+              onClick={() => toggleMark("unsure")}
+              className={markClass(unsure[index] === true)}
+            >
+              <span aria-hidden="true">{unsure[index] ? "✓ " : ""}</span>
+              自信なし
+            </button>
+            <button
+              type="button"
+              aria-pressed={flagged[index]}
+              onClick={() => toggleMark("flagged")}
+              className={markClass(flagged[index] === true)}
+            >
+              <span aria-hidden="true">{flagged[index] ? "✓ " : ""}</span>
+              見直し
+            </button>
+            <BookmarkToggle questionId={question.questionId} bookmarks={bookmarks} />
+          </fieldset>
+          <BookmarkError bookmarks={bookmarks} />
+          <ReportLink examCode={exam.examCode} questionId={question.questionId} />
+          <p className="hidden text-sm text-muted lg:block">{keyHint}</p>
+          {notices}
+          {confirmPanel}
+          <ActionBar>
+            <button type="button" onClick={() => goTo(index - 1)} disabled={index === 0} className={SECONDARY_BUTTON}>
+              前の問題へ
+            </button>
+            {toSubmit ? (
+              <button type="button" onClick={submit} className={PRIMARY_BUTTON}>
+                回答する
+              </button>
+            ) : (
+              <button type="button" onClick={advance} className={skipping ? SECONDARY_BUTTON : PRIMARY_BUTTON}>
+                {finishable ? "採点する" : skipping ? "回答せずに次へ" : "次の問題へ"}
+              </button>
+            )}
+          </ActionBar>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="space-y-6 lg:grid lg:grid-cols-[minmax(0,1fr)_15rem] lg:items-start lg:gap-6 lg:space-y-0 xl:grid-cols-[minmax(0,1fr)_17rem] xl:gap-10">
       <div className="min-w-0 space-y-6">
@@ -346,27 +605,10 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
             <p className="text-sm text-muted" aria-live="polite">
               {exam.shortName} / {index + 1} / {total} 問目
             </p>
-            {remaining !== null ? (
-              <p className={`timer-pill ${lowTime ? "timer-pill-low" : ""}`}>
-                本番モード / 残り <span className="tabular-nums">{formatRemaining(remaining)}</span>
-                {timeUp ? "(時間切れ)" : lowTime ? "(残りわずか)" : null}
-              </p>
-            ) : null}
+            {timerPill}
           </div>
-          <div
-            role="progressbar"
-            aria-label="進み具合"
-            aria-valuemin={0}
-            aria-valuemax={total}
-            aria-valuenow={index + 1}
-            aria-valuetext={`${index + 1} / ${total} 問目`}
-            className="h-2 w-full overflow-hidden rounded-full bg-line"
-          >
-            <div
-              className="motion-bar h-full rounded-full bg-primary"
-              style={{ width: `${((index + 1) / total) * 100}%` }}
-            />
-          </div>
+          {progressBar}
+
           <div className="flex flex-wrap items-center justify-between gap-2">
             <QuestionChips domains={exam.domains} question={question} />
             <div className="flex flex-wrap items-center gap-2">
@@ -399,138 +641,17 @@ export function Player({ exam, questions, clock = systemClock }: Props) {
           <BookmarkError bookmarks={bookmarks} />
         </div>
 
-        <fieldset
-          key={question.questionId}
-          ref={questionRef}
-          tabIndex={-1}
-          aria-labelledby="question-text"
-          className={`space-y-3 xl:space-y-4 ${direction === "next" ? "motion-slide-next" : direction === "prev" ? "motion-slide-prev" : ""}`}
-        >
-          <RichText
-            id="question-text"
-            text={question.questionText}
-            className="text-lg font-bold xl:text-xl xl:leading-relaxed"
-          />
-          {question.questionType === "free-text" ? (
-            <>
-              <p className="text-sm text-muted">文章で答えてください({MAX_TEXT_ANSWER_LENGTH} 文字まで)。</p>
-              <textarea
-                key={question.questionId}
-                aria-label="回答"
-                className="min-h-40 w-full rounded-md border border-line bg-surface p-3"
-                maxLength={MAX_TEXT_ANSWER_LENGTH}
-                value={text}
-                readOnly={isChecked}
-                onChange={(event) => write(event.target.value)}
-              />
-            </>
-          ) : isChecked ? (
-            <ChoiceReview question={question} selected={selected} choiceOrder={session.choiceOrder} />
-          ) : (
-            <>
-              <p className="text-sm text-muted">
-                {question.questionType === "single"
-                  ? "1 つ選んでください。"
-                  : `${question.correctAnswers.length} つ選んでください。`}
-              </p>
-              {choices.map((choice) => {
-                const on = selected.includes(choice.key);
-                return (
-                  <label
-                    key={choice.key}
-                    className={`flex items-start gap-3 rounded-md border p-3 xl:p-4 xl:text-lg ${
-                      on ? "motion-select border-primary bg-soft" : "border-line bg-surface"
-                    } has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-primary`}
-                  >
-                    <input
-                      type={question.questionType === "single" ? "radio" : "checkbox"}
-                      name={question.questionId}
-                      className="sr-only"
-                      checked={on}
-                      onChange={() => choose(choice.key)}
-                    />
-                    <ChoiceChip label={labels.get(choice.key) ?? choice.key} state={on ? "selected" : "plain"} />
-                    <span className="pt-0.5">
-                      <InlineText text={choice.text} />
-                    </span>
-                  </label>
-                );
-              })}
-            </>
-          )}
-        </fieldset>
+        {questionField}
+
         <ReportLink examCode={exam.examCode} questionId={question.questionId} />
 
-        {isChecked ? (
-          <div className="space-y-3">
-            <div
-              ref={verdictRef}
-              tabIndex={-1}
-              className={`rounded-md border-l-4 p-3 font-bold ${
-                correctNow
-                  ? "border-correct bg-correct-bg text-correct"
-                  : "border-incorrect bg-incorrect-bg text-incorrect"
-              }`}
-            >
-              {correctNow
-                ? "○ 正解です"
-                : question.questionType === "free-text"
-                  ? "× 採点基準を満たしていません"
-                  : `× 不正解です。正解は ${labelKeys(question.correctAnswers, labels).join("、")} です`}
-              {unsure[index] ? <span className="ml-2 text-sm text-fg">(自信なしの印は、復習に残します)</span> : null}
-            </div>
-            {question.questionType === "free-text" ? <FreeTextScore rubric={question.rubric} answer={text} /> : null}
-            <details className="card p-3">
-              <summary className="cursor-pointer font-bold">解説を見る</summary>
-              <div className="mt-3">
-                <ExplanationView question={question} choiceOrder={session.choiceOrder} />
-              </div>
-              <div className="mt-3">
-                <ReferenceList references={question.references} />
-              </div>
-            </details>
-          </div>
-        ) : null}
+        {verdictPanel}
 
-        <p className="text-sm text-muted">
-          {isFreeText
-            ? `キー操作: 入力欄の外で、${enterHint} / N で${finishable ? "採点" : "次へ"} / P で前へ`
-            : `キー操作: ${isChecked ? "" : `${choiceKeysHint} / `}${enterHint} / N で${finishable ? "採点" : "次へ"} / P で前へ`}
-        </p>
+        <p className="text-sm text-muted">{keyHint}</p>
 
-        {timeUp ? <Notice kind="error">時間切れです。ここまでの回答で採点します。</Notice> : null}
+        {notices}
 
-        {saveFailed ? (
-          <Notice kind="error">この端末では、回答を保存できません。ブラウザの設定を確認してください。</Notice>
-        ) : null}
-
-        {confirming ? (
-          <div ref={confirmRef} tabIndex={-1} className="space-y-3">
-            <Notice kind="error">
-              未回答が {unansweredCount} 問あります。未回答の問題は、不正解として採点します。
-            </Notice>
-            <div className="flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => void finish()}
-                className="rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
-              >
-                このまま採点する
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setConfirming(false);
-                  const first = answeredList.indexOf(false);
-                  if (first >= 0) goTo(first);
-                }}
-                className="rounded-md border border-line bg-surface px-5 py-3 font-bold"
-              >
-                未回答の問題へ戻る
-              </button>
-            </div>
-          </div>
-        ) : null}
+        {confirmPanel}
 
         <div className="flex flex-wrap gap-3">
           <button

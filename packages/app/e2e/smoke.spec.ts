@@ -83,6 +83,24 @@ async function login(page: Page, email = FAKE_USER_EMAIL, phrase = FAKE_USER_PHR
   await page.waitForURL((url) => !url.pathname.startsWith("/login"));
 }
 
+// セクションの一覧の、先頭の行。下の主ボタンは、次に解くセクションへ変わるので使わない
+const firstSection = (page: Page) => page.getByRole("list", { name: "セクションの一覧" }).getByRole("button").first();
+
+// 資格の画面で、通常出題の行を開いて始める。読み込みが終わる前の押下は効かないので、開くまで押し直す。
+// 開いている行をもう一度押すと閉じるので、開いているときは押さない
+async function openNormal(page: Page) {
+  const normal = page.getByRole("button", { name: /^通常出題/ });
+  await expect(async () => {
+    if ((await normal.getAttribute("aria-expanded")) !== "true") await normal.click();
+    await expect(normal).toHaveAttribute("aria-expanded", "true", { timeout: 2_000 });
+  }).toPass();
+}
+
+async function startNormal(page: Page) {
+  await openNormal(page);
+  await clickUntilUrl(page, page.getByRole("button", { name: /出題を始める$/ }), /\/exams\/EX-SMP-XX\/play/);
+}
+
 // 先頭の選択肢を選びながら、最後の問題まで進んで採点する(正誤は問わない)
 async function answerAndFinish(page: Page) {
   await expect(page.getByRole("progressbar", { name: "進み具合" })).toBeVisible();
@@ -146,13 +164,7 @@ test("資格の一覧から出題と結果まで_通して進める", async ({ p
     /\/exams\/EX-SMP-XX$/,
   );
 
-  // 読み込みが終わる前の押下は効かないので、選ばれるまで押し直す
-  const normal = page.getByRole("button", { name: "通常出題" });
-  await expect(async () => {
-    await normal.click();
-    await expect(normal).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
-  }).toPass();
-  await clickUntilUrl(page, page.getByRole("button", { name: "出題を始める" }), /\/exams\/EX-SMP-XX\/play/);
+  await startNormal(page);
 
   await answerAndFinish(page);
 
@@ -177,12 +189,7 @@ test("ログインせずに解く_結果が端末にだけ残り_ログインす
   await expect(page.getByText(/ゲストで利用中です/)).toBeVisible();
   await expectAccessible(page, "ホーム(ゲスト)");
   await page.goto("/exams/EX-SMP-XX");
-  const normal = page.getByRole("button", { name: "通常出題" });
-  await expect(async () => {
-    await normal.click();
-    await expect(normal).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
-  }).toPass();
-  await clickUntilUrl(page, page.getByRole("button", { name: "出題を始める" }), /\/exams\/EX-SMP-XX\/play/);
+  await startNormal(page);
   await answerAndFinish(page);
   await expect(page).toHaveURL(/\/exams\/EX-SMP-XX\/result\?at=/);
   const resultUrl = page.url();
@@ -232,13 +239,11 @@ test("スマートフォンの幅で横に長いコードを含む設問_画面�
   });
   await login(page);
   await page.goto("/exams/EX-SMP-XX");
-  await checkUntilChecked(page.getByRole("radio", { name: /^1 問ごと/ }));
-  const mode = page.getByRole("button", { name: "通常出題" });
-  await expect(async () => {
-    await mode.click();
-    await expect(mode).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
-  }).toPass();
-  await clickUntilUrl(page, page.getByRole("button", { name: "出題を始める" }), /\/exams\/EX-SMP-XX\/play/);
+  await openNormal(page);
+  const each = page.getByRole("button", { name: "1 問ごと" }).filter({ visible: true });
+  await each.click();
+  await expect(each).toHaveAttribute("aria-pressed", "true");
+  await startNormal(page);
 
   // 自由記述の問題は、選択肢を持たないので飛ばす
   const choice = page.locator("fieldset input").first();
@@ -330,7 +335,7 @@ test("主要な画面_WCAG 2.1 AA の自動検査で違反がない", async ({ p
   await expectAccessible(page, "資格の一覧");
 
   await page.goto("/exams/EX-SMP-XX/sections");
-  const start = page.getByRole("button", { name: "セクション 1 を解く" });
+  const start = firstSection(page);
   await expect(start).toBeVisible();
   await expectAccessible(page, "セクションの一覧");
   await clickUntilUrl(page, start, /\/exams\/EX-SMP-XX\/play/);
@@ -348,7 +353,7 @@ test("セクションの進捗_別の端末(保存のない新しいブラウザ
   const page = await first.newPage();
   await login(page);
   await page.goto("/exams/EX-SMP-XX/sections");
-  const start = page.getByRole("button", { name: "セクション 1 を解く" });
+  const start = firstSection(page);
   await clickUntilUrl(page, start, /\/exams\/EX-SMP-XX\/play/);
   // 進捗の保存は、結果の画面へ移るときに、待たずに送られる。保存が終わる前に最初のブラウザを閉じると、送信が切れる
   const saved = page.waitForResponse(
@@ -423,17 +428,12 @@ async function switchAccountsInSameBrowser(browser: Browser, switchAccount: (pag
   // A: セクション 1 を解き、通常出題を途中まで進める
   await login(page);
   await page.goto("/exams/EX-SMP-XX/sections");
-  const start = page.getByRole("button", { name: "セクション 1 を解く" });
+  const start = firstSection(page);
   await clickUntilUrl(page, start, /\/exams\/EX-SMP-XX\/play/);
   await answerAndFinish(page);
   await expect(page).toHaveURL(/\/exams\/EX-SMP-XX\/result/);
   await page.goto("/exams/EX-SMP-XX");
-  const normal = page.getByRole("button", { name: "通常出題" });
-  await expect(async () => {
-    await normal.click();
-    await expect(normal).toHaveAttribute("aria-pressed", "true", { timeout: 2_000 });
-  }).toPass();
-  await clickUntilUrl(page, page.getByRole("button", { name: "出題を始める" }), /\/exams\/EX-SMP-XX\/play/);
+  await startNormal(page);
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "前回の続き" })).toBeVisible();
   const keysOfA = await page.evaluate(() => Object.keys(localStorage));

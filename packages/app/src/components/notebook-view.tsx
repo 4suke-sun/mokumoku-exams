@@ -11,8 +11,11 @@ import {
   NotebookSectionScope,
   NotebookSectionStatus,
 } from "@/components/notebook-check.tsx";
+import { TocButton } from "@/components/notebook-shell.tsx";
 import { ReferenceList } from "@/components/reference-list.tsx";
 import { InlineText, RichText } from "@/components/rich-text.tsx";
+import { ActionBar, BackLink, PRIMARY_BUTTON, SECONDARY_BUTTON } from "@/components/standard-ui.tsx";
+import { ByStyle } from "@/components/style-provider.tsx";
 import { domainColorClasses } from "@/lib/domain-color.ts";
 import {
   type NotebookEntry,
@@ -52,12 +55,9 @@ export function NotebookCover({
   return (
     <section className="space-y-6">
       <div className="space-y-1">
-        <Link
-          href={preview ? "/admin/preview" : `/exams/${exam.examCode}`}
-          className="text-sm text-primary hover:underline"
-        >
+        <BackLink href={preview ? "/admin/preview" : `/exams/${exam.examCode}`}>
           {preview ? "全問のプレビューへ戻る" : "モード選択へ戻る"}
-        </Link>
+        </BackLink>
         <h1 className="h1">体系ノート</h1>
         <p className="text-sm text-muted">
           {exam.name}。試験の分野 → 出題範囲の項目(中分類)→ 用語の順に、用語の解説を並べます。
@@ -260,37 +260,62 @@ export function NotebookSectionView({
   const isLast = !!entry && own.at(-1)?.id === entry.id;
   const { prev, next } = entry ? neighborEntries(entries, unit.id, entry.id) : { prev: null, next: null };
 
+  // 標準の表示の「前へ」「次へ」。中分類の端では、となりの中分類へ移る
+  const linkTo = (section: NotebookEntry | null, neighbor: NotebookUnit | null) =>
+    section
+      ? { href: `${basePath}/${unit.id}/${section.id}`, name: section.term }
+      : neighbor
+        ? { href: `${basePath}/${neighbor.id}`, name: label(neighbor) }
+        : null;
+  const before = linkTo(prev, prevUnit);
+  const after = linkTo(next, nextUnit);
+
   return (
     // 節ごとに作り直して、ページの切り替えの動きを 1 回出す
     <article key={entry?.id ?? unit.id} className="motion-page space-y-6">
       <div className="space-y-2">
-        <nav aria-label="パンくずリスト" className="text-sm text-muted">
-          <ol className="flex flex-wrap gap-x-1">
-            <li>
-              <Link href={basePath} className="text-primary hover:underline">
-                体系ノート
-              </Link>
-              <span aria-hidden="true"> › </span>
-            </li>
-            <li className={`font-bold ${color?.text ?? ""}`}>
-              {domainNumber}. {domain?.name}
-              <span aria-hidden="true" className="font-normal text-muted">
-                {" "}
-                ›{" "}
-              </span>
-            </li>
-            <li aria-current={entry ? undefined : "page"}>
-              {label(unit)}
-              {entry ? (
-                <span aria-hidden="true" className="text-muted">
-                  {" "}
-                  ›{" "}
-                </span>
-              ) : null}
-            </li>
-            {entry ? <li aria-current="page">{entry.term}</li> : null}
-          </ol>
-        </nav>
+        <ByStyle
+          standard={
+            <>
+              <BackLink href={basePath}>体系ノートの表紙へ戻る</BackLink>
+              <p className="text-sm text-muted">
+                <span className={`font-bold ${color?.text ?? ""}`}>
+                  {domainNumber}. {domain?.name}
+                </span>{" "}
+                › {label(unit)}
+              </p>
+            </>
+          }
+          legacy={
+            <nav aria-label="パンくずリスト" className="text-sm text-muted">
+              <ol className="flex flex-wrap gap-x-1">
+                <li>
+                  <Link href={basePath} className="text-primary hover:underline">
+                    体系ノート
+                  </Link>
+                  <span aria-hidden="true"> › </span>
+                </li>
+                <li className={`font-bold ${color?.text ?? ""}`}>
+                  {domainNumber}. {domain?.name}
+                  <span aria-hidden="true" className="font-normal text-muted">
+                    {" "}
+                    ›{" "}
+                  </span>
+                </li>
+                <li aria-current={entry ? undefined : "page"}>
+                  {label(unit)}
+                  {entry ? (
+                    <span aria-hidden="true" className="text-muted">
+                      {" "}
+                      ›{" "}
+                    </span>
+                  ) : null}
+                </li>
+                {entry ? <li aria-current="page">{entry.term}</li> : null}
+              </ol>
+            </nav>
+          }
+        />
         {entry ? <NotebookSectionStatus unitId={unit.id} entryId={entry.id} entryIds={own.map((e) => e.id)} /> : null}
         {isFirst ? (
           <>
@@ -324,11 +349,16 @@ export function NotebookSectionView({
               basePath={basePath}
               separated={isFirst}
             />
-            <NotebookSectionPager
-              basePath={basePath}
-              unitId={unit.id}
-              prev={prev ? { id: prev.id, term: prev.term } : null}
-              next={next ? { id: next.id, term: next.term } : null}
+            <ByStyle
+              standard={null}
+              legacy={
+                <NotebookSectionPager
+                  basePath={basePath}
+                  unitId={unit.id}
+                  prev={prev ? { id: prev.id, term: prev.term } : null}
+                  next={next ? { id: next.id, term: next.term } : null}
+                />
+              }
             />
           </div>
         </NotebookSectionScope>
@@ -346,22 +376,43 @@ export function NotebookSectionView({
         />
       ) : null}
 
-      <nav aria-label="前後の中分類" className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
-        {prevUnit ? (
-          <Link href={`${basePath}/${prevUnit.id}`} className="card p-3 text-sm">
-            <span className="block text-muted">← 前の中分類</span>
-            <span className="block font-bold text-primary">{label(prevUnit)}</span>
-          </Link>
-        ) : (
-          <span />
-        )}
-        {nextUnit ? (
-          <Link href={`${basePath}/${nextUnit.id}`} className="card p-3 text-right text-sm">
-            <span className="block text-muted">次の中分類 →</span>
-            <span className="block font-bold text-primary">{label(nextUnit)}</span>
-          </Link>
-        ) : null}
-      </nav>
+      <ByStyle
+        standard={
+          <nav aria-label="前後の節">
+            <ActionBar>
+              {before ? (
+                <Link href={before.href} className={SECONDARY_BUTTON}>
+                  前へ<span className="sr-only">: {before.name}</span>
+                </Link>
+              ) : null}
+              <TocButton className={SECONDARY_BUTTON} />
+              {after ? (
+                <Link href={after.href} className={PRIMARY_BUTTON}>
+                  次へ<span className="sr-only">: {after.name}</span>
+                </Link>
+              ) : null}
+            </ActionBar>
+          </nav>
+        }
+        legacy={
+          <nav aria-label="前後の中分類" className="grid gap-3 border-t border-line pt-6 sm:grid-cols-2">
+            {prevUnit ? (
+              <Link href={`${basePath}/${prevUnit.id}`} className="card p-3 text-sm">
+                <span className="block text-muted">← 前の中分類</span>
+                <span className="block font-bold text-primary">{label(prevUnit)}</span>
+              </Link>
+            ) : (
+              <span />
+            )}
+            {nextUnit ? (
+              <Link href={`${basePath}/${nextUnit.id}`} className="card p-3 text-right text-sm">
+                <span className="block text-muted">次の中分類 →</span>
+                <span className="block font-bold text-primary">{label(nextUnit)}</span>
+              </Link>
+            ) : null}
+          </nav>
+        }
+      />
     </article>
   );
 }

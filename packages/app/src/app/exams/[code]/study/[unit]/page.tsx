@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DiagramView } from "@/components/diagram.tsx";
 import { ReferenceList } from "@/components/reference-list.tsx";
 import { BlockList } from "@/components/rich-text.tsx";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { StudyCard } from "@/components/study-card.tsx";
 import { StudyStart } from "@/components/study-start.tsx";
 import { UnitSummary } from "@/components/unit-summary.tsx";
@@ -91,12 +91,9 @@ export default async function StudyUnitPage({ params }: Props) {
   return (
     <article className="space-y-6">
       <div className="space-y-1">
-        <Link
-          href={group ? backHref(exam.examCode, group) : `/exams/${exam.examCode}/study`}
-          className="text-sm text-primary hover:underline"
-        >
+        <BackLink href={group ? backHref(exam.examCode, group) : `/exams/${exam.examCode}/study`}>
           {group && group.units.length > 1 ? `${group.name}の単元の一覧へ戻る` : "分野の一覧へ戻る"}
-        </Link>
+        </BackLink>
         <h1 className="h1">{unit.title}</h1>
         <p className="text-sm text-muted">
           {exam.name}
