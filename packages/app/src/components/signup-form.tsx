@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { type FormEvent, useState } from "react";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { postJson } from "@/lib/auth/client.ts";
 import { SEND_LIMIT_NOTE } from "@/lib/auth/messages.ts";
 import { navigateWithReload } from "@/lib/auth/navigate.ts";
@@ -87,9 +88,9 @@ export function ConfirmCodeForm({ email, password, next = "/" }: { email: string
         コードを送り直す
       </button>
       <p className="text-sm">
-        <Link href={loginHref(next)} className="text-primary underline">
+        <BackLink href={loginHref(next)} legacyClass="text-primary underline">
           ログインへ戻る
-        </Link>
+        </BackLink>
       </p>
     </form>
   );
@@ -151,9 +152,9 @@ export function SignupForm({ next = "/" }: { next?: string }) {
       <FormError message={error} />
       <SubmitButton busy={busy}>登録する</SubmitButton>
       <p className="text-sm">
-        <Link href={loginHref(next)} className="text-primary underline">
+        <BackLink href={loginHref(next)} legacyClass="text-primary underline">
           ログインへ戻る
-        </Link>
+        </BackLink>
       </p>
     </form>
   );

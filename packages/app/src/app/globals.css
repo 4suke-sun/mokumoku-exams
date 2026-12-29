@@ -605,7 +605,7 @@ body {
     min-width: 2.75rem;
     min-height: 2.75rem;
   }
-  :root:not([data-style="legacy"]) :is(summary, label:has(> input.sr-only)) {
+  :root:not([data-style="legacy"]) :is(summary, label:has(> input.sr-only), a.rounded-md) {
     min-height: 2.75rem;
     align-content: center;
   }

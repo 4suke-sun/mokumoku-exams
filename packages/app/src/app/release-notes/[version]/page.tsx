@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ReleaseSection } from "@/components/release-section.tsx";
+import { BackLink } from "@/components/standard-ui.tsx";
 import { isReleaseVersion } from "@/lib/release-path.ts";
 import {
   cardDescription,
@@ -68,9 +68,9 @@ export default async function ReleasePage({ params }: Props) {
       <h1 className="h1">{release.version} のリリースノート</h1>
       <ReleaseSection release={release} />
       <p>
-        <Link href="/release-notes" className="text-primary underline">
+        <BackLink href="/release-notes" legacyClass="text-primary underline">
           リリースノートの一覧へ
-        </Link>
+        </BackLink>
       </p>
     </article>
   );

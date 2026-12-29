@@ -17,10 +17,19 @@ export const SMALL_BUTTON =
   "inline-flex min-h-11 items-center justify-center gap-1 rounded-md border border-line bg-surface px-3 py-1 text-sm font-bold hover:border-primary disabled:opacity-50";
 
 /** 上の階層へ戻るリンク。標準では押しやすい大きさのボタンの形、レガシーでは文字のリンクにする */
-export function BackLink({ href, children }: { href: string; children: ReactNode }) {
+export function BackLink({
+  href,
+  children,
+  legacyClass = "text-sm text-primary hover:underline",
+}: {
+  href: string;
+  children: ReactNode;
+  /** レガシーの表示での文字のリンクのクラス */
+  legacyClass?: string;
+}) {
   const legacy = useVisualStyle() === "legacy";
   return (
-    <Link href={href} className={legacy ? "text-sm text-primary hover:underline" : `${SMALL_BUTTON} mb-2`}>
+    <Link href={href} className={legacy ? legacyClass : `${SMALL_BUTTON} mb-2`}>
       {legacy ? null : <span aria-hidden="true">‹</span>}
       {children}
     </Link>

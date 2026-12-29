@@ -20,7 +20,15 @@ import { ReportLink } from "@/components/report-link.tsx";
 import { RichText } from "@/components/rich-text.tsx";
 import { FreeTextScore } from "@/components/rubric-view.tsx";
 import { ScoreRing } from "@/components/score-ring.tsx";
-import { ActionBar, PRIMARY_BUTTON, RowList, RowMark, SECONDARY_BUTTON, Segmented } from "@/components/standard-ui.tsx";
+import {
+  ActionBar,
+  BackLink,
+  PRIMARY_BUTTON,
+  RowList,
+  RowMark,
+  SECONDARY_BUTTON,
+  Segmented,
+} from "@/components/standard-ui.tsx";
 import type { QuestionOutline } from "@/lib/dashboard.ts";
 import { attemptDomains, attemptScoreText, averageTimeMs } from "@/lib/dashboard.ts";
 import { domainColorClasses } from "@/lib/domain-color.ts";
@@ -359,12 +367,12 @@ export function ResultView({ exam, outline }: Props) {
               ? `段階の確認問題に合格しました(正答率 ${stage.percent}%)。単元の画面で、次の段階を確かめられます。`
               : `段階の確認問題は、正答率 ${STAGE_PASS_PERCENT}% 以上で合格です(今回は ${stage.percent}%)。単元を読み直して、もう一度挑戦しましょう。`}
           </p>
-          <Link
+          <BackLink
             href={`/exams/${exam.examCode}/study/${stage.unitId}`}
-            className="inline-block text-sm text-primary hover:underline"
+            legacyClass="inline-block text-sm text-primary hover:underline"
           >
             単元へ戻る
-          </Link>
+          </BackLink>
         </div>
       ) : null}
       {section ? (
