@@ -31,10 +31,10 @@ describe("本文の記法のインラインコード", () => {
     expect(code?.className).toContain("wrap-anywhere");
   });
 
-  it("コードのブロック_折り返さず、欄の中で横にスクロールする", () => {
+  it("コードのブロック_狭い幅でも右端が隠れないように、改行と字下げを保って折り返す", () => {
     const { container } = render(<RichText text={"```\nspark.conf.set('a.very.long.setting.name', 'false')\n```"} />);
     const pre = container.querySelector("pre");
-    expect(pre?.className).toContain("overflow-x-auto");
+    expect(pre?.className).toContain("whitespace-pre-wrap");
     expect(pre?.querySelector("code")?.className ?? "").not.toContain("wrap-anywhere");
   });
 });

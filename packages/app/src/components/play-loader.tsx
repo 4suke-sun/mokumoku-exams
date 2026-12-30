@@ -41,7 +41,7 @@ export function PlayLoader({ exam }: { exam: PublishedExam }) {
   if (state.status === "failed") {
     return (
       <section className="space-y-4">
-        <Notice kind="error">問題を読み込めませんでした。時間をおいて、開き直してください。</Notice>
+        <Notice kind="error">問題を読み込めませんでした。時間をおいて開き直してください。</Notice>
         <BackLink href={`/exams/${exam.examCode}`} legacyClass="text-primary hover:underline">
           モード選択へ戻る
         </BackLink>

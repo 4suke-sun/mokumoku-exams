@@ -46,7 +46,7 @@ export function ReferenceList({ references, heading = true }: Props) {
                 href={reference.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="break-all text-primary underline"
+                className="tap-link break-all text-primary underline"
               >
                 {referenceLabel(reference)}(外部サイト)
               </a>

@@ -197,7 +197,7 @@ describe("学習の状況", () => {
       result("2026-10-11T00:00:00.000Z", { "TEST-0001": ["A"], "TEST-0002": ["A"], "TEST-0003": ["B"] }),
     );
     render(<DashboardView exam={exam} questions={questions} />);
-    expect(await screen.findByText(/この端末に保存した記録で表示しています/)).toBeTruthy();
+    expect(await screen.findByText(/この端末の記録を表示しています/)).toBeTruthy();
     expect(pageText()).toContain("合格ライン(70%)に届く見込みです。");
     expect(screen.getByText(/復習プール: 読み込めませんでした/)).toBeTruthy();
   });
@@ -205,7 +205,7 @@ describe("学習の状況", () => {
   it("結果がない_案内を表示し_合格予測は出さない", async () => {
     stubServer({ results: [], review: [], bookmarks: [] });
     render(<DashboardView exam={exam} questions={questions} />);
-    expect(await screen.findByText("この資格の結果がありません")).toBeTruthy();
+    expect(await screen.findByText("この資格の問題をまだ解いていません")).toBeTruthy();
     expect(screen.queryByText(/ここに/)).toBeNull();
     expect(screen.queryByText("合格予測")).toBeNull();
   });

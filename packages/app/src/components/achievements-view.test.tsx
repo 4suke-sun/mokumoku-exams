@@ -89,7 +89,7 @@ describe("AchievementsView", () => {
   it("結果がまったくない_案内を出す", async () => {
     stubServer({ results: [], days: [] });
     render(<AchievementsView entries={entries} />);
-    expect(await screen.findByText("受験した資格がありません")).toBeTruthy();
+    expect(await screen.findByText("まだ問題を解いていません")).toBeTruthy();
     expect(screen.queryByText(/ここに/)).toBeNull();
     expect(screen.getByRole("link", { name: "資格を選ぶ" }).getAttribute("href")).toBe("/exams");
   });
@@ -105,7 +105,7 @@ describe("AchievementsView", () => {
     stubServer({ results: null, days: null });
     saveResult(browserStore(), result("2026-10-11T00:00:00.000Z", { "A-0001": ["A"] }));
     render(<AchievementsView entries={entries} />);
-    expect(await screen.findByText(/この端末に保存した記録で表示しています/)).toBeTruthy();
+    expect(await screen.findByText(/この端末の記録を表示しています/)).toBeTruthy();
     expect(screen.getByText("1 回")).toBeTruthy();
   });
 });
@@ -122,7 +122,7 @@ describe("HomePredictions", () => {
   it("受験歴がない_始め方を案内し_カードは出さない", async () => {
     stubServer({ results: [] });
     render(<HomePredictions entries={entries} />);
-    expect(await screen.findByText(/まだ受験した結果がありません/)).toBeTruthy();
+    expect(await screen.findByText(/まだ問題を解いていません/)).toBeTruthy();
     expect(screen.queryByText("資格 Aの合格予測")).toBeNull();
   });
 

@@ -623,6 +623,12 @@ body {
   min-height: 2.75rem;
   align-items: center;
 }
+/* 単独で置く文字のリンクも、押しやすい高さにする(文章の中のリンクには付けない) */
+:root:not([data-style="legacy"]) .tap-link {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+}
 /* 未読の印は、ドックでは項目の右上に重ねる(ドックの高さを変えない) */
 :root:not([data-style="legacy"]) .app-dock .unread-dot {
   position: absolute;
@@ -955,6 +961,26 @@ details[open] > summary .summary-mark {
   box-shadow: var(--shadow-float);
   font-weight: 700;
   animation: badge-in 0.25s cubic-bezier(0.2, 0.9, 0.3, 1) backwards;
+}
+
+/* 標準の表示では、見出しに重ならないよう右上(狭い画面では上のバーの中)に出し、丸みと影をほかの部品にそろえる */
+:root:not([data-style="legacy"]) .loading-badge-area {
+  top: 0.5rem;
+  justify-content: flex-end;
+}
+:root:not([data-style="legacy"]) .loading-badge {
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem 0.25rem 0.5rem;
+  border-color: var(--border);
+  border-radius: var(--r-md);
+  box-shadow: none;
+  font-size: 0.875rem;
+}
+/* 紺のバーの上でも見えるように、遷移のバーを明るい色にする */
+@media (width < 64rem) {
+  :root:not([data-style="legacy"]):has(.app-topbar) .nav-progress-fill {
+    background: var(--on-nav);
+  }
 }
 
 /* 二重リングのスピナー(components/skeleton.tsx)。外側と内側が逆に回る */

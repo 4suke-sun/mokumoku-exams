@@ -5,7 +5,7 @@ import { releaseCardPath, releasePagePath } from "./release-path.ts";
 export const SHARE_BRAND = "もくもく問題集";
 
 /** カード画像の最後の行 */
-export const SHARE_CARD_FOOTER = "詳しくはリリースノートを確認ください";
+export const SHARE_CARD_FOOTER = "詳しくはリリースノートへ";
 
 /** 投稿の最後の行に置くハッシュタグ */
 const SHARE_HASHTAG = `#${SHARE_BRAND}`;

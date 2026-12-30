@@ -10,7 +10,7 @@ export function reportHref(examCode: string, questionId: string): string {
 export function ReportLink({ examCode, questionId }: { examCode: string; questionId: string }) {
   return (
     <p className="text-right text-sm">
-      <Link href={reportHref(examCode, questionId)} className="text-muted underline hover:text-fg">
+      <Link href={reportHref(examCode, questionId)} className="tap-link text-muted underline hover:text-fg">
         この問題の誤りを報告
       </Link>
     </p>

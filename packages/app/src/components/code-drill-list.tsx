@@ -40,9 +40,7 @@ export function CodeDrillList({
           {preview ? "全問のプレビューへ戻る" : "モード選択へ戻る"}
         </BackLink>
         <h1 className="h1">コードドリル</h1>
-        <p className="text-sm text-muted">
-          {examName}。コードの穴を埋めるか、コード全体を書いて解きます。コードは実行しません。
-        </p>
+        <p className="text-sm text-muted">{examName}。コードの穴埋めか、全文の入力で答えます。コードは実行しません。</p>
       </div>
       {preview ? (
         <p className="rounded-md border border-warn bg-warn-bg px-3 py-2 text-sm">

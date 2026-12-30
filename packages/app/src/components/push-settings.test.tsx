@@ -24,21 +24,21 @@ beforeEach(() => {
 describe("通知の設定", () => {
   it("鍵が設定されていない_設定できない旨を出し_操作を出さない", async () => {
     render(<PushSettings publicKey={null} />);
-    expect(await screen.findByText("この環境では、通知を設定できません。")).toBeTruthy();
+    expect(await screen.findByText("この環境では通知を設定できません。")).toBeTruthy();
     expect(screen.queryByRole("button")).toBeNull();
   });
 
   it("通知に対応していないブラウザ_その旨を出す", async () => {
     client.pushSupported.mockReturnValue(false);
     render(<PushSettings publicKey={KEY} />);
-    expect(await screen.findByText("このブラウザは、通知に対応していません。")).toBeTruthy();
+    expect(await screen.findByText("このブラウザは通知に対応していません。")).toBeTruthy();
   });
 
   it("購読していない_受け取る操作で購読し_状態が切り替わる", async () => {
     render(<PushSettings publicKey={KEY} />);
     await userEvent.click(await screen.findByRole("button", { name: "通知を受け取る" }));
     expect(client.subscribePush).toHaveBeenCalledWith(KEY);
-    expect(await screen.findByText("この端末で、通知を受け取っています。")).toBeTruthy();
+    expect(await screen.findByText("この端末で通知を受け取っています。")).toBeTruthy();
     expect(screen.getByRole("button", { name: "通知を止める" })).toBeTruthy();
   });
 
@@ -47,7 +47,7 @@ describe("通知の設定", () => {
     render(<PushSettings publicKey={KEY} />);
     await userEvent.click(await screen.findByRole("button", { name: "通知を受け取る" }));
     expect((await screen.findByRole("alert")).textContent).toContain("許可");
-    expect(screen.getByText("この端末では、通知を受け取っていません。")).toBeTruthy();
+    expect(screen.getByText("この端末では通知を受け取っていません。")).toBeTruthy();
   });
 
   it("管理者でない_購読していてもテスト通知のボタンを出さない", async () => {
@@ -63,6 +63,6 @@ describe("通知の設定", () => {
     await userEvent.click(await screen.findByRole("button", { name: "テスト通知を送る" }));
     expect((await screen.findByRole("status")).textContent).toContain("テスト通知を送りました。");
     await userEvent.click(screen.getByRole("button", { name: "通知を止める" }));
-    expect(await screen.findByText("この端末では、通知を受け取っていません。")).toBeTruthy();
+    expect(await screen.findByText("この端末では通知を受け取っていません。")).toBeTruthy();
   });
 });

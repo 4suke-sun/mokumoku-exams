@@ -70,12 +70,12 @@ export function BookmarkCheck({ exam, order }: Props) {
         <h2 className="h2">{exam.name}</h2>
         <BookmarkError bookmarks={bookmarks} />
         {loaded === "failed" ? (
-          <p className="text-sm text-muted">問題を読み込めませんでした。時間をおいて、開き直してください。</p>
+          <p className="text-sm text-muted">問題を読み込めませんでした。時間をおいて開き直してください。</p>
         ) : bookmarks.ids === null || loaded === null ? (
           <p className="text-sm text-muted">ブックマークを読み込んでいます。</p>
         ) : shown.length === 0 ? (
           <p className="text-sm text-muted">
-            ブックマークした問題はありません。出題中や結果の画面の「ブックマーク」で追加できます。
+            ブックマークした問題はありません。出題中か結果の画面の「ブックマーク」で追加できます。
           </p>
         ) : (
           <FlashCards questions={shown} bookmarks={bookmarks} domains={exam.domains} examCode={exam.examCode} />
@@ -95,13 +95,13 @@ export function BookmarkCheck({ exam, order }: Props) {
       <BookmarkError bookmarks={bookmarks} />
       {bookmarks.ids === null || loaded === null ? (
         <p className="text-sm text-muted">
-          ブックマークを読み込んでいます。表示されないときは、時間をおいて開き直してください。
+          ブックマークを読み込んでいます。表示されないときは、しばらくしてから開き直してください。
         </p>
       ) : loaded === "failed" ? (
-        <p className="text-sm text-muted">問題を読み込めませんでした。時間をおいて、開き直してください。</p>
+        <p className="text-sm text-muted">問題を読み込めませんでした。時間をおいて開き直してください。</p>
       ) : shown.length === 0 ? (
         <p className="text-sm text-muted">
-          ブックマークした問題はありません。出題中や結果の画面の「ブックマーク」で追加できます。
+          ブックマークした問題はありません。出題中か結果の画面の「ブックマーク」で追加できます。
         </p>
       ) : (
         <>
@@ -322,14 +322,14 @@ export function BookmarkDecks({ exams }: { exams: Props[] }) {
   const marked = exams.flatMap((item, i) => (counts[i] ? [{ ...item, count: counts[i] }] : []));
   const failed = counts.includes(null);
   const failedNote = failed ? (
-    <p className="text-sm text-muted">読み込めなかったブックマークがあります。時間をおいて、開き直してください。</p>
+    <p className="text-sm text-muted">読み込めなかったブックマークがあります。時間をおいて開き直してください。</p>
   ) : null;
   if (marked.length === 0) {
     return (
       failedNote ?? (
         <EmptyState
           title="ブックマークした問題はありません"
-          description="出題中や結果の画面の「ブックマーク」で追加できます。"
+          description="出題中か結果の画面の「ブックマーク」で追加できます。"
           action={{ label: "資格を選ぶ", href: "/exams" }}
         />
       )

@@ -68,15 +68,14 @@ function CategoryPicker<K extends string>(props: {
 
 /** 送れたときの表示(お礼の言葉)。返信しないことは、送る前の注意(`FeedbackCaution`)で伝える */
 const SENT_MESSAGES = {
-  contact:
-    "お問い合わせを受け付けました。ありがとうございます。いただいた内容は、今後の改善の参考にさせていただきます。",
-  question: "ご報告ありがとうございます。いただいた内容をもとに、問題を確認します。",
+  contact: "お問い合わせを受け付けました。ありがとうございます。",
+  question: "ご報告ありがとうございます。問題を確認します。",
 } as const;
 
 /** 失敗の応答を、利用者に見せる文言にする */
 function failureMessage(status: number): string {
-  if (status === 429) return "今日はこれ以上送れません。明日またお試しください。";
-  if (status === 400) return "送れませんでした。入力を確かめてください。";
+  if (status === 429) return "今日の送信回数の上限に達しました。明日またお試しください。";
+  if (status === 400) return "送れませんでした。入力内容を確認してください。";
   return "いまは送れません。時間をおいてお試しください。";
 }
 
@@ -183,7 +182,7 @@ export function FeedbackForm(props: Props) {
       )}
       <div className="space-y-1">
         <label htmlFor="feedback-text" className="block font-bold">
-          {isContact ? "内容" : "補足(空でもかまいません)"}
+          {isContact ? "内容" : "補足(任意)"}
         </label>
         <textarea
           id="feedback-text"

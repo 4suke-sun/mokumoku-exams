@@ -96,7 +96,7 @@ describe("お問い合わせの画面", () => {
     ] as const) {
       await renderPage(query);
       expect(screen.getByRole("heading", { level: 1, name: "お問い合わせ" })).toBeTruthy();
-      expect(screen.getByText("投稿はログインユーザーのみ受け付けております。")).toBeTruthy();
+      expect(screen.getByText("送信するにはログインが必要です。")).toBeTruthy();
       expect(screen.queryByRole("button", { name: "送る" })).toBeNull();
       expect(screen.queryByLabelText("内容")).toBeNull();
       const login = screen.getByRole("link", { name: "ログインする" }).getAttribute("href") ?? "";

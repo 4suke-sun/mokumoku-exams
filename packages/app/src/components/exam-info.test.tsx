@@ -79,7 +79,7 @@ describe("ExamInfo", () => {
     expect(value("合格点")).toBe("700 / 1000(70%)");
     expect(screen.queryByRole("link", { name: /試験ガイド/ })).toBeNull();
     for (const dd of document.querySelectorAll("dd")) expect(dd.textContent?.trim()).not.toBe("");
-    expect(screen.getByText(/公式の詳しい情報を、まだ載せていません/)).toBeTruthy();
+    expect(screen.getByText(/受験料などの情報は、まだ載せていません/)).toBeTruthy();
   });
 
   it("一部の項目だけ持つ_持つ項目だけ出す", () => {
@@ -116,7 +116,7 @@ describe("ExamInfo", () => {
     expect(screen.getByText("学習モードの単元 13 件")).toBeTruthy();
     unmount();
     render_(full, null);
-    expect(screen.getByText("学習モードは、準備中です")).toBeTruthy();
+    expect(screen.getByText("学習モードは準備中です")).toBeTruthy();
   });
 
   it("モード選択へ戻るリンク", () => {

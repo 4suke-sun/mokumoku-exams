@@ -45,7 +45,7 @@ export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
   const header = (
     <div className="space-y-1">
       <h1 className="h1">実績</h1>
-      <p className="text-sm text-muted">すべての資格の学習の記録です。</p>
+      <p className="text-sm text-muted">すべての資格の記録をまとめています。</p>
     </div>
   );
 
@@ -66,15 +66,13 @@ export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
     return (
       <section className="space-y-6">
         {header}
-        {offline ? (
-          <Notice kind="info">サーバーに接続できないため、この端末に保存した記録で表示しています。</Notice>
-        ) : null}
+        {offline ? <Notice kind="info">サーバーに接続できないため、この端末の記録を表示しています。</Notice> : null}
         <section className="space-y-2">
           <h2 className="h2">資格ごとの合格予測</h2>
           {attempted.length === 0 ? (
             <EmptyState
-              title="受験した資格がありません"
-              description="資格を選んで、問題を解いてください。"
+              title="まだ問題を解いていません"
+              description="問題を解くと、合格予測と成績を確認できます。"
               action={{ label: "資格を選ぶ", href: "/exams" }}
             />
           ) : (
@@ -117,9 +115,7 @@ export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
   return (
     <section className="space-y-8">
       {header}
-      {offline ? (
-        <Notice kind="info">サーバーに接続できないため、この端末に保存した記録で表示しています。</Notice>
-      ) : null}
+      {offline ? <Notice kind="info">サーバーに接続できないため、この端末の記録を表示しています。</Notice> : null}
 
       <StudyCalendar days={days} today={today} scope="すべての資格" />
 
@@ -127,8 +123,8 @@ export function AchievementsView({ entries }: { entries: ExamEntry[] }) {
         <h2 className="h2">資格ごとの受験</h2>
         {attempted.length === 0 ? (
           <EmptyState
-            title="受験した資格がありません"
-            description="資格を選んで、問題を解いてください。"
+            title="まだ問題を解いていません"
+            description="問題を解くと、合格予測と成績を確認できます。"
             action={{ label: "資格を選ぶ", href: "/exams" }}
           />
         ) : (

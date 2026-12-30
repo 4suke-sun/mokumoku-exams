@@ -35,7 +35,10 @@ export function LoadingBadge({ active, delayMs = BADGE_DELAY_MS, visibleMs = BAD
   }, [active, delayMs, visibleMs]);
 
   return (
-    <div role="status" className="pointer-events-none fixed inset-x-0 top-16 z-50 flex justify-center px-4">
+    <div
+      role="status"
+      className="loading-badge-area pointer-events-none fixed inset-x-0 top-16 z-50 flex justify-center px-4"
+    >
       {visible ? (
         <span className="loading-badge glass text-fg">
           <span aria-hidden="true" className="spinner size-6" />

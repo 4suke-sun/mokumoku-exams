@@ -45,7 +45,7 @@ export function ForgotPasswordForm() {
     return (
       <section className="space-y-4">
         <h1 className="h1">パスワードを変更しました</h1>
-        <p className="text-muted">新しいパスワードで、ログインしてください。</p>
+        <p className="text-muted">新しいパスワードでログインしてください。</p>
         <Link
           href="/login"
           className="inline-block rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
@@ -97,7 +97,7 @@ export function ForgotPasswordForm() {
   return (
     <form onSubmit={submitRequest} className="space-y-5">
       <h1 className="h1">パスワードの再設定</h1>
-      <p className="text-muted">登録したメールアドレスに、確認コードを送ります。</p>
+      <p className="text-muted">登録したメールアドレスに確認コードを送ります。</p>
       <Field id="email" label="メールアドレス" type="email" value={email} onChange={setEmail} autoComplete="username" />
       <FormError message={error} />
       <SubmitButton busy={busy}>確認コードを送る</SubmitButton>

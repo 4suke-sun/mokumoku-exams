@@ -241,7 +241,7 @@ export function CodeDrillPlayer({
           </pre>
           {revealed ? null : (
             <>
-              <p className="text-sm text-muted">断片を押すと、先頭の空いた穴に入ります。入れた穴を押すと、外れます。</p>
+              <p className="text-sm text-muted">断片を押すと、空いている最初の穴に入ります。穴を押すと外れます。</p>
               <ul aria-label="断片" className="flex flex-wrap gap-2">
                 {fragments.map((fragment) => {
                   const used = fill.placed.includes(fragment.id);

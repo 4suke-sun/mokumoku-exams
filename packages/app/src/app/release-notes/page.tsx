@@ -19,9 +19,7 @@ export default function ReleaseNotesPage() {
     <article className="space-y-8">
       <MarkReleasesSeen />
       <h1 className="h1">リリースノート</h1>
-      <p className="text-muted">
-        バージョンごとの変更の内容です。新しいバージョンから順に並んでいます。開発の仕組みの変更は、ここには載せていません。
-      </p>
+      <p className="text-muted">新しい順に並んでいます。開発の仕組みの変更は載せていません。</p>
 
       {releases.map((release) => (
         <ReleaseSection

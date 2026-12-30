@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "使い方" };
 const TOC_ID = "toc";
 
 function HelpLink({ label, href }: { label: string; href: string }) {
-  const className = "font-bold text-primary underline";
+  const className = "tap-link font-bold text-primary underline";
   // https の外部リンクは、新しいタブで開き、参照元の情報を渡さない
   return href.startsWith("/") ? (
     <Link href={href} className={className}>

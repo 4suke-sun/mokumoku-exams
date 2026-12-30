@@ -147,9 +147,7 @@ function LegacyExams({ groups, vendors, current }: ListProps) {
     <section className="space-y-8">
       <div className="space-y-2">
         <h1 className="h1">資格を選ぶ</h1>
-        <p className="text-muted">
-          学習する資格を選んでください。ベンダーごとに、公開中の資格を先に、それぞれレベルの順に並べています。
-        </p>
+        <p className="text-muted">ベンダーごとに、公開中の資格をレベル順に並べています。</p>
       </div>
 
       {vendors.length > 1 ? <VendorFilter vendors={vendors} current={current} /> : null}

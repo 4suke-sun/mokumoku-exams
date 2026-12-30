@@ -115,7 +115,7 @@ export function LoginForm({ next = "/", deleted = false }: { next?: string; dele
     <form onSubmit={submitLogin} className="space-y-5">
       <h1 className="h1">ログイン</h1>
       {deleted ? <Notice kind="success">退会しました。</Notice> : null}
-      <p className="text-muted">メールアドレスとパスワードで、ログインしてください。</p>
+      <p className="text-muted">メールアドレスとパスワードを入力してください。</p>
       <Field id="email" label="メールアドレス" type="email" value={email} onChange={setEmail} autoComplete="username" />
       <Field
         id="password"

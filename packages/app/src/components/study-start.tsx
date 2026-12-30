@@ -77,7 +77,7 @@ export function StudyStart({ exam, questions, next, stages }: Props) {
   return (
     <div className={legacy ? "space-y-4" : "contents [&>*]:mt-6"}>
       {hasSession ? (
-        <p className="text-sm text-muted">出題の途中の状態があります。新しく始めると、その続きは消えます。</p>
+        <p className="text-sm text-muted">途中の出題があります。新しく始めると、その続きは消えます。</p>
       ) : null}
       {error ? <Notice kind="error">{error}</Notice> : null}
       {stages && stages.list.length > 0 ? (

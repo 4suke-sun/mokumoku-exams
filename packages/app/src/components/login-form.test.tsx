@@ -99,7 +99,7 @@ describe("LoginForm", () => {
 
   it("ログインの入力_メールアドレスとパスワードで入る案内と新規登録とパスワードの再設定のリンクを出す", () => {
     render(<LoginForm />);
-    expect(screen.getByText("メールアドレスとパスワードで、ログインしてください。")).toBeTruthy();
+    expect(screen.getByText("メールアドレスとパスワードを入力してください。")).toBeTruthy();
     expect(screen.queryByText(/招待/)).toBeNull();
     expect(screen.getByRole("link", { name: "新規登録" }).getAttribute("href")).toBe("/signup");
     expect(screen.getByRole("link", { name: "パスワードを忘れたとき" }).getAttribute("href")).toBe("/forgot-password");

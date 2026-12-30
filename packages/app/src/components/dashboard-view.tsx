@@ -134,7 +134,7 @@ export function DashboardView({ exam, questions }: Props) {
         {header}
         {goalPanel}
         <EmptyState
-          title="この資格の結果がありません"
+          title="この資格の問題をまだ解いていません"
           description="問題を解いてください。"
           action={{ label: "モード選択へ", href: `/exams/${exam.examCode}` }}
         />
@@ -195,7 +195,7 @@ export function DashboardView({ exam, questions }: Props) {
         <li>見直しの印: {state.marks.flagged} 問</li>
         <li>
           ブックマーク: {state.bookmarks === null ? "読み込めませんでした" : `${state.bookmarks} 問`}{" "}
-          <Link href="/bookmarks" className="text-primary hover:underline">
+          <Link href="/bookmarks" className="tap-link text-primary hover:underline">
             直前チェック(ブックマーク)へ
           </Link>
         </li>
@@ -216,7 +216,7 @@ export function DashboardView({ exam, questions }: Props) {
       <section className="space-y-6">
         {header}
         {source === "local" ? (
-          <Notice kind="info">サーバーに接続できないため、この端末に保存した記録で表示しています。</Notice>
+          <Notice kind="info">サーバーに接続できないため、この端末の記録を表示しています。</Notice>
         ) : null}
 
         {prediction ? (
@@ -230,7 +230,7 @@ export function DashboardView({ exam, questions }: Props) {
                 </p>
                 <p className="text-sm text-muted">
                   直近 {prediction.basedOn}{" "}
-                  回の結果と、分野の配点からの予測です。回数が少ないうちは、ぶれが大きくなります。
+                  回の結果と、分野の配点からの予測です。解いた回数が少ないうちは、予測が大きく変わります。
                 </p>
               </div>
             </div>
@@ -245,7 +245,7 @@ export function DashboardView({ exam, questions }: Props) {
         {domains.length > 0 ? (
           <section className="space-y-2">
             <h2 className="h2">分野別の正答率</h2>
-            <p className="text-sm text-muted">低い順です。押すと、その分野を解けます。</p>
+            <p className="text-sm text-muted">正答率の低い順です。押すとその分野を解けます。</p>
             <RowList>
               {domains.map((stat) => {
                 const color = domainColorClasses(exam.domains, stat.domain);
@@ -315,7 +315,7 @@ export function DashboardView({ exam, questions }: Props) {
     <section className="space-y-8">
       {header}
       {source === "local" ? (
-        <Notice kind="info">サーバーに接続できないため、この端末に保存した記録で表示しています。</Notice>
+        <Notice kind="info">サーバーに接続できないため、この端末の記録を表示しています。</Notice>
       ) : null}
 
       {goalPanel}
@@ -333,7 +333,7 @@ export function DashboardView({ exam, questions }: Props) {
 
       <div className="space-y-2">
         <h2 className="h2">これまでの結果</h2>
-        <p className="text-sm text-muted">日時を押すと、その回の結果を詳しく見られます。</p>
+        <p className="text-sm text-muted">日時を押すと、その回の結果を見られます。</p>
         <ul className="space-y-1 text-sm">
           {summary.recent.map((attempt) => (
             <li key={attempt.finishedAt} className="flex justify-between rounded border border-line bg-surface p-2">
@@ -385,14 +385,14 @@ function GoalPanel({
     setMessage(
       ok
         ? { kind: "success", text: next ? "目標日を保存しました。" : "目標日を消しました。" }
-        : { kind: "error", text: "保存できませんでした。時間をおいて、やり直してください。" },
+        : { kind: "error", text: "保存できませんでした。時間をおいてやり直してください。" },
     );
   }
 
   const remaining = saved ? daysBetween(today, saved) : null;
   const countdown =
     remaining === null
-      ? "目標日は、まだ決めていません。"
+      ? "目標日はまだ決めていません。"
       : remaining > 0
         ? `目標日(${saved})まで、あと ${remaining} 日です。`
         : remaining === 0
@@ -475,7 +475,7 @@ function DomainList({ exam, domains }: { exam: PublishedExam; domains: DomainSta
   return (
     <div className="space-y-2">
       <h2 className="h2">分野別の正答率</h2>
-      <p className="text-sm text-muted">直近の結果から、正答率の低い分野を先に並べます。</p>
+      <p className="text-sm text-muted">直近の結果で、正答率の低い順です。</p>
       <ul className="space-y-1 text-sm">
         {listed.map((stat) => {
           const color = domainColorClasses(exam.domains, stat.domain);

@@ -40,7 +40,7 @@ export default async function StudyPage({ params }: Props) {
       <div className="space-y-1">
         <BackLink href={`/exams/${exam.examCode}`}>モード選択へ戻る</BackLink>
         <h1 className="h1">学習モード</h1>
-        <p className="text-sm text-muted">{exam.name}。分野を選び、単元を読んでから、その単元の問題を解きます。</p>
+        <p className="text-sm text-muted">{exam.name}。単元を読んでから、その単元の問題を解きます。</p>
       </div>
 
       <ByStyle

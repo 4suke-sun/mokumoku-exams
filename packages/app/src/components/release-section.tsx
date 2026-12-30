@@ -36,7 +36,7 @@ export function ReleaseSection({ release, shareOrigin }: { release: Release; sha
       <p className="font-bold">{release.title}</p>
       {items.length === 0 ? (
         <p className="text-sm text-muted">
-          開発者向けのアップデートです。詳細は
+          開発者向けの変更です。詳しくは
           {/* 外部リンクは、新しいタブで開き、参照元の情報を渡さない(使い方の画面と同じ) */}
           <a
             href={releaseUrl(release.version)}
@@ -46,7 +46,7 @@ export function ReleaseSection({ release, shareOrigin }: { release: Release; sha
           >
             こちら(外部サイト)
           </a>
-          をご確認ください。
+          をご覧ください。
         </p>
       ) : (
         <ul className="space-y-2">

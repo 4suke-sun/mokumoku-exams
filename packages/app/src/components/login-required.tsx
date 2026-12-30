@@ -19,7 +19,7 @@ const SECONDARY_BUTTON =
  * ログイン状態を確かめている間は、どちらも出さない(出し分けが入れ替わってちらつかないように)。
  * 表示の出し分けだけで、認可はサーバーが行う(ログインが要る API は、入口の proxy が断る)。
  *
- * - `message`: ログインしていないときに出す案内(例: 「投稿はログインユーザーのみ受け付けております。」)。
+ * - `message`: ログインしていないときに出す案内(例: 「送信するにはログインが必要です。」)。
  * - `next`: ログインのあとに戻る、このサイト内の画面(今の画面)。
  */
 export function LoginRequired({ message, next, children }: { message: string; next: string; children: ReactNode }) {

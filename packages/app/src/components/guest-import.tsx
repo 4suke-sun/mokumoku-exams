@@ -108,13 +108,13 @@ function ImportNotice({
   onCancelDelete: () => void;
   onDiscard: () => void;
 }) {
-  if (state.step === "done") return <Notice kind="success">ゲストの記録を、アカウントに取り込みました。</Notice>;
-  if (state.step === "deleted") return <Notice kind="success">ゲストの記録を、この端末から消しました。</Notice>;
+  if (state.step === "done") return <Notice kind="success">ゲストの記録をアカウントに取り込みました。</Notice>;
+  if (state.step === "deleted") return <Notice kind="success">ゲストの記録をこの端末から消しました。</Notice>;
   const count = describeGuest(state.summary);
   if (state.step === "confirm-delete") {
     return (
       <section aria-label="ゲストの記録の削除の確認" className="card space-y-3 border-warn p-4">
-        <p>この端末に残っているゲストの記録({count})を消します。消した記録は、元に戻せません。消してよいですか。</p>
+        <p>この端末に残っているゲストの記録({count})を消します。元には戻せません。消してもよいですか?</p>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={onDiscard} className={PRIMARY}>
             消す
@@ -131,10 +131,10 @@ function ImportNotice({
     <section aria-label="ゲストの記録の取り込み" className="card space-y-3 border-primary p-4">
       {state.step === "failed" ? (
         <Notice kind="error">
-          取り込めなかった記録があります(残り: {count})。時間をおいて、もう一度お試しください。
+          取り込めなかった記録があります(残り: {count})。時間をおいてもう一度お試しください。
         </Notice>
       ) : (
-        <p>この端末に、ゲストで解いた記録があります({count})。このアカウントに取り込みますか。</p>
+        <p>この端末に、ゲストで解いた記録があります({count})。このアカウントに取り込みますか?</p>
       )}
       <div className="flex flex-wrap gap-2">
         <button type="button" disabled={busy} onClick={onImport} className={PRIMARY}>

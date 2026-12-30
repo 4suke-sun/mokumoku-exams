@@ -7,7 +7,7 @@ export default function ErrorPage({ reset }: { error: Error & { digest?: string 
   return (
     <section className="space-y-4">
       <h1 className="h1">問題が起きました</h1>
-      <p className="text-muted">表示中にエラーが起きました。もう一度試すか、トップへ戻ってください。</p>
+      <p className="text-muted">画面を表示できませんでした。もう一度試すか、トップへ戻ってください。</p>
       <div className="flex gap-3">
         <button
           type="button"

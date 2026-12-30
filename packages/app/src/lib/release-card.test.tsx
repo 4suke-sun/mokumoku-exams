@@ -167,7 +167,7 @@ describe("releaseCardElement", () => {
             "type": "div",
           },
           {
-            "children": "詳しくはリリースノートを確認ください",
+            "children": "詳しくはリリースノートへ",
             "props": {
               "style": {
                 "color": "#475066",

@@ -18,7 +18,7 @@ import { parseStyle, STYLE_COOKIE, STYLE_INIT_SCRIPT } from "@/lib/visual-style.
 import "./globals.css";
 
 const SITE_NAME = "もくもく問題集";
-const DESCRIPTION = "クラウド資格の学習用に、問題を解き、間違いを復習できます。";
+const DESCRIPTION = "クラウド資格の問題集です。間違えた問題だけを復習できます。";
 
 // 共有のカードの画像の絶対 URL は、実行の環境(Lambda の環境変数)の SITE_URL から作るので、ビルドのときではなく、要求ごとに作る
 export function generateMetadata(): Metadata {

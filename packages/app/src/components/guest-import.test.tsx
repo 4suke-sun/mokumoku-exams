@@ -193,7 +193,7 @@ describe("ゲストの記録の取り込みの案内", () => {
     await leaveGuestRecords();
     show();
     await press("取り込まずに消す");
-    expect(screen.getByText(/元に戻せません/)).toBeTruthy();
+    expect(screen.getByText(/元には戻せません/)).toBeTruthy();
     await press("やめる");
     expect(guestKeys().length).toBeGreaterThan(0);
     await press("取り込まずに消す");

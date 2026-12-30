@@ -4,7 +4,7 @@ import type { AdminError, AdminUserRow } from "./handlers.ts";
 
 // 画面に出す文言。原因の詳細は、サーバーから返らない
 const MESSAGES: Record<AdminError, string> = {
-  "bad-request": "入力を確かめてください。",
+  "bad-request": "入力内容を確認してください。",
   "self-disable": "自分のアカウントは無効にできません。",
   forbidden: "この操作は、管理者だけができます。ログインし直してください。",
   "not-found": "対象のユーザーが見つかりません。一覧を読み直してください。",

@@ -14,7 +14,7 @@ export default async function BookmarksPage() {
     <section className="space-y-8">
       <div className="space-y-1">
         <h1 className="h1">直前チェック(ブックマーク)</h1>
-        <p className="text-sm text-muted">ブックマークした問題を、正解と解説つきで見直します。</p>
+        <p className="text-sm text-muted">ブックマークした問題を、正解と解説つきで見直せます。</p>
       </div>
       <ByStyle
         standard={<BookmarkDecks exams={exams} />}

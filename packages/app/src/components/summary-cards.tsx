@@ -168,7 +168,7 @@ export function SummaryCards({ exam, cards }: Props) {
                   </p>
                 </>
               ) : (
-                <p className="text-sm text-muted">答えを開くと、正解の選択肢と決め手が出ます。</p>
+                <p className="text-sm text-muted">答えを思い浮かべてから「答え」を押してください。</p>
               )}
             </div>
           </section>

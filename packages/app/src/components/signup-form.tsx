@@ -58,7 +58,7 @@ export function ConfirmCodeForm({ email, password, next = "/" }: { email: string
     return (
       <section className="space-y-4">
         <h1 className="h1">メールアドレスを確認しました</h1>
-        <p className="text-muted">登録したメールアドレスとパスワードで、ログインしてください。</p>
+        <p className="text-muted">登録したメールアドレスとパスワードでログインしてください。</p>
         <Link
           href={loginHref(next)}
           className="inline-block rounded-md bg-primary px-5 py-3 font-bold text-on-primary hover:opacity-90"
