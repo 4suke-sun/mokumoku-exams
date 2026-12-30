@@ -60,6 +60,7 @@ Cognito に許す操作は、管理者の画面が使う `ListUsers`・`AdminDis
 - CSP は、まず報告だけのヘッダー(`Content-Security-Policy-Report-Only`)で、すべての応答に付けます(値は `packages/infra/lib/web-stack.ts` の `CONTENT_SECURITY_POLICY`)。
   読み込み元は自分のオリジンだけにし、Next が埋め込むインラインのスクリプトと、インラインの `style` 属性のため、当面は `'unsafe-inline'` を許します。
   違反は、ブラウザのコンソールで確かめます(報告の受け取り先は作りません)。
+  `'unsafe-eval'` は許しません。Zod はコードの組み立てを試すと違反になるので、ブラウザでは `packages/app/src/instrumentation-client.ts` で使わない設定にします。
   強制(`Content-Security-Policy`)に切り替えるのは、次がそろったときです。
   - 主要な画面(ログイン、資格の一覧、出題、結果、学習の状況、アカウント、管理)を本番で開き、コンソールに違反が出ないこと。
   - 通知の購読とテスト通知(Service Worker)が、報告だけの状態で問題なく動くこと。
