@@ -64,9 +64,9 @@ export const SERVICE_WORKER_PATH = "/sw.js";
 /** ブランドの画像とアイコンを、ブラウザが手元に置く期間(1 日) */
 const PUBLIC_ASSET_MAX_AGE = Duration.days(1);
 /**
- * CSP。まずは報告だけ(`Content-Security-Policy-Report-Only`)で付け、違反をブラウザのコンソールで確かめる。
+ * CSP。強制のヘッダー(`Content-Security-Policy`)で付ける。合わない読み込みは、ブラウザが止める。
  * Next が埋め込むインラインのスクリプト(描画のデータ、テーマの初期化)と、インラインの style 属性(進み具合の幅など)を使うので、
- * 当面は 'unsafe-inline' を許す。強制に切り替える条件は docs/app/infra.md。
+ * 当面は 'unsafe-inline' を許す。値を変えるときの手順は docs/app/infra.md。
  */
 export const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
@@ -191,12 +191,7 @@ export class WebStack extends Stack {
           override: true,
         },
         frameOptions: { frameOption: cloudfront.HeadersFrameOption.DENY, override: true },
-      },
-      // 報告だけの CSP は、セキュリティヘッダーの項目にないので、任意のヘッダーとして付ける
-      customHeadersBehavior: {
-        customHeaders: [
-          { header: "Content-Security-Policy-Report-Only", value: CONTENT_SECURITY_POLICY, override: true },
-        ],
+        contentSecurityPolicy: { contentSecurityPolicy: CONTENT_SECURITY_POLICY, override: true },
       },
     });
 
