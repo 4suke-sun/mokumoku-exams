@@ -462,17 +462,17 @@ describe("WebStack", () => {
     );
   });
 
-  it("CSP_報告だけのヘッダーで_すべての応答に付ける", () => {
+  it("CSP_強制のヘッダーで_すべての応答に付ける", () => {
     webTemplate().hasResourceProperties("AWS::CloudFront::ResponseHeadersPolicy", {
       ResponseHeadersPolicyConfig: {
-        CustomHeadersConfig: {
-          Items: [{ Header: "Content-Security-Policy-Report-Only", Value: CONTENT_SECURITY_POLICY, Override: true }],
+        SecurityHeadersConfig: {
+          ContentSecurityPolicy: { ContentSecurityPolicy: CONTENT_SECURITY_POLICY, Override: true },
         },
       },
     });
-    // 強制のヘッダーは、まだ付けない
+    // 報告だけのヘッダーは、付けない
     const [policy] = Object.values(webTemplate().findResources("AWS::CloudFront::ResponseHeadersPolicy"));
-    expect(policy?.Properties.ResponseHeadersPolicyConfig.SecurityHeadersConfig.ContentSecurityPolicy).toBeUndefined();
+    expect(policy?.Properties.ResponseHeadersPolicyConfig.CustomHeadersConfig).toBeUndefined();
     expect(CONTENT_SECURITY_POLICY).toContain("frame-ancestors 'none'");
   });
 
