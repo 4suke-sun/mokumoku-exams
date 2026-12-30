@@ -1,4 +1,4 @@
-import { EXAM_CODE, QUESTION_ID } from "@mokumoku-exams/data-schema/exam-data/shape";
+import { CODE_DRILL_ID, EXAM_CODE } from "@mokumoku-exams/data-schema/exam-data/shape";
 
 /**
  * ゲスト(ログインしていない利用者)が開ける画面。入口の `proxy` と、ログインのあとの取り込みの案内が読む。
@@ -31,7 +31,7 @@ const GUEST_PAGES: readonly (readonly Segment[])[] = [
   inExam("notebook", SLUG),
   inExam("notebook", SLUG, SLUG),
   inExam("code-drill"),
-  inExam("code-drill", QUESTION_ID),
+  inExam("code-drill", CODE_DRILL_ID),
 ];
 
 /** ゲストが開ける画面か。階層ごとに、名前か ID の形と照合する。末尾のスラッシュや、空の階層を含む経路は開かない */

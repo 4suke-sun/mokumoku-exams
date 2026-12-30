@@ -59,7 +59,7 @@ const APP_DIR = join(dirname(fileURLToPath(import.meta.url)), "app");
 const PUBLIC_DIR = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
 
 /** 動的な部分(`[code]` など)の例の値。ゲストの画面は、ID の形と照合するので、形の合う値にする */
-const SAMPLE_SEGMENTS: Record<string, string> = { "[code]": "EX-SMP-XX", "[id]": "SAMPLE-0001" };
+const SAMPLE_SEGMENTS: Record<string, string> = { "[code]": "EX-SMP-XX", "[id]": "SAMPLE-CD-0001" };
 
 /** 版ごとの公開ページ(`[version]`)の例の値。版の形でなければ、公開の経路にならない */
 const SAMPLE_VERSION = "v1.2.3";
@@ -117,7 +117,7 @@ const GUEST_PAGES = [
   "/exams/EX-SMP-XX",
   "/exams/EX-SMP-XX/cards",
   "/exams/EX-SMP-XX/code-drill",
-  "/exams/EX-SMP-XX/code-drill/SAMPLE-0001",
+  "/exams/EX-SMP-XX/code-drill/SAMPLE-CD-0001",
   "/exams/EX-SMP-XX/dashboard",
   "/exams/EX-SMP-XX/info",
   "/exams/EX-SMP-XX/notebook",
@@ -137,7 +137,7 @@ const PROTECTED_PAGES = [
   "/admin/preview",
   "/admin/preview/EX-SMP-XX",
   "/admin/preview/EX-SMP-XX/code-drill",
-  "/admin/preview/EX-SMP-XX/code-drill/SAMPLE-0001",
+  "/admin/preview/EX-SMP-XX/code-drill/SAMPLE-CD-0001",
   "/admin/preview/EX-SMP-XX/notebook",
   "/admin/preview/EX-SMP-XX/notebook/sample",
   "/admin/preview/EX-SMP-XX/notebook/sample/sample",
@@ -149,7 +149,7 @@ const ADMIN_PAGES = [
   "/admin/preview",
   "/admin/preview/EX-SMP-XX",
   "/admin/preview/EX-SMP-XX/code-drill",
-  "/admin/preview/EX-SMP-XX/code-drill/SAMPLE-0001",
+  "/admin/preview/EX-SMP-XX/code-drill/SAMPLE-CD-0001",
   "/admin/preview/EX-SMP-XX/notebook",
   "/admin/preview/EX-SMP-XX/notebook/sample",
   "/admin/preview/EX-SMP-XX/notebook/sample/sample",
