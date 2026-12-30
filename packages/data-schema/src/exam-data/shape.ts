@@ -13,6 +13,9 @@ export const EXAM_CODE_MAX_LENGTH = 22;
 
 /** 問題 ID: `<問題 ID の接頭辞>-<4 桁の連番>`。接頭辞は資格マスタの `idPrefix` */
 export const QUESTION_ID = /^[A-Z][A-Z0-9]{1,15}-\d{4}$/;
+
+/** コードドリルの問題 ID: `<問題 ID の接頭辞>-CD-<4 桁>`。演習の問題の ID と重ならない */
+export const CODE_DRILL_ID = /^[A-Z][A-Z0-9]{1,15}-CD-\d{4}$/;
 /** 問題 ID の最大の文字数(接頭辞 16 文字、区切り 1 文字、連番 4 桁) */
 export const QUESTION_ID_MAX_LENGTH = 21;
 

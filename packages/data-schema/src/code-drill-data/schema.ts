@@ -8,11 +8,11 @@
 import { z } from "zod";
 import { DiagramSchema } from "../curriculum-data/schema.ts";
 import { prose, ReferencesSchema } from "../exam-data/schema.ts";
-import { EXAM_CODE } from "../exam-data/shape.ts";
+import { CODE_DRILL_ID, EXAM_CODE } from "../exam-data/shape.ts";
 import { normalizeCode } from "./normalize.ts";
 
-/** 問題 ID: `<問題 ID の接頭辞>-CD-<4 桁>`。演習の問題の ID(`<接頭辞>-<4 桁>`)と重ならない */
-export const CODE_DRILL_ID = /^[A-Z][A-Z0-9]{1,15}-CD-\d{4}$/;
+export { CODE_DRILL_ID };
+
 const DOMAIN_CODE = /^domain\d{1,2}$/;
 
 export const CODE_DRILL_LANGUAGES = ["sql", "pyspark"] as const;
