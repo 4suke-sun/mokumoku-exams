@@ -45,7 +45,7 @@
 - [0018 試験ガイドの対象サービスの一覧を事実として持ち、事実カードの選び方でサービスの目標に寄せる](./0018-exam-guide-service-list-and-targets.md)
 - [0019 作問パイプラインの役のモデルの表に、保留の下書きを直す役を足す](./0019-pipeline-reviser-role.md)
 - [0020 書き出しは、出典の URL と公式ページの題を公開データに載せる](./0020-export-references-with-titles.md)
-- [0021 作問パイプラインの役のモデルの表に、公開の問題の質を判定する役を足す](./0021-pipeline-judge-role.md)
+- [0021 作問パイプラインの役のモデルの表に、公開の問題の質を判定する役を足す](./0021-pipeline-judge-role.md)(0030 に置き換え)
 - [0022 非公開の問題は、アプリが読まない別のファイルに持つ](./0022-unpublished-questions-in-separate-file.md)
 - [0023 非公開の問題の書き直しは、パイプラインが扱い、元の ID のまま公開へ戻す](./0023-rewrite-unpublished-questions.md)
 - [0024 試験ガイドの対象サービス・対象外サービスの一覧で、問題の範囲を検査する](./0024-scope-check-by-exam-guide-service-lists.md)
@@ -54,3 +54,4 @@
 - [0027 リリースノートの読み手を項目の種類で分け、開発の項目は画面に出さない](./0027-release-notes-audience-by-item-type.md)
 - [0028 言語とツールの統一(TypeScript、Biome、Vitest)と、手元と CI の Node 24](./0028-node-24-for-development-and-ci.md)
 - [0029 開発のサブエージェントの役の割り当てと、モデルの使い分け](./0029-dev-agent-roles-and-models.md)
+- [0030 作問パイプラインの役のモデルの表に、出典を見ずに解く役を足す](./0030-pipeline-solver-role.md)

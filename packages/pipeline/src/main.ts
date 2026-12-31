@@ -24,6 +24,7 @@ import { runRestore } from "./restore/run.ts";
 import { runScore } from "./scorecard/run.ts";
 import { readAgentStampOrReport } from "./shared/agents.ts";
 import { readAttemptsFile } from "./shared/bundles.ts";
+import { runSolve } from "./solve/run.ts";
 import { runStatus } from "./status/run.ts";
 import { runEvalSweep } from "./tuning/run.ts";
 import { runUnpublish } from "./unpublish/run.ts";
@@ -85,6 +86,7 @@ const MODE_FLAGS: Record<string, readonly string[]> = {
   verify: ["--import", "--bundles"],
   eval: ["--import", "--bundles"],
   judge: ["--import"],
+  solve: ["--import"],
   "judge-eval": ["--import"],
   rehash: ["--refetch"],
   "eval-sweep": ["--record"],
@@ -146,6 +148,8 @@ function helpText(): string {
     "judge <資格コード> --import        判定役の出力を依頼と照合して取り込み、判定の結果(公開・書き直しで復帰できる・非公開)を書く",
     "judge-eval <資格コード>             人が承認した下書きから評価用のデータを作り、判定役の評価の依頼を書く",
     "judge-eval <資格コード> --import   判定役の出力を期待する判定と照合し、検出率・誤検出率などのレポートを書く",
+    "solve <資格コード>                  公開している選択式の問題ごとに、設問文と選択肢だけを載せた解答の依頼を書く",
+    "solve <資格コード> --import        解答役の出力を宣言した正解と照合し、正答できた割合のレポートを書く",
     "restore <資格コード>                書き直した非公開の問題を、承認・検証・判定・同じ内容の確かめを通ったものだけ、同じ ID のまま公開の問題データへ戻す。何かに落ちたものは戻さない",
     "unpublish <資格コード>              判定の結果で、公開のままにしない問題を、公開の問題データから非公開のファイル(data/unpublished.<コード>.json)へ移す。出題の下限を下回る移し方は、何も書かずに止める",
     "reasons <資格コード>                不採用と差し戻しの理由を、理由コード・論点・段階ごとに集計し、下書きの指示の改善に使える形で書く。記録は変えない",
@@ -197,6 +201,7 @@ export async function main({ argv, env, output, configPath, rootDir, collectDeps
       command?.name === "eval-sweep" ||
       command?.name === "judge" ||
       command?.name === "judge-eval" ||
+      command?.name === "solve" ||
       command?.name === "unpublish" ||
       command?.name === "restore" ||
       command?.name === "export";
@@ -248,6 +253,7 @@ export async function main({ argv, env, output, configPath, rootDir, collectDeps
         reasons: "使い方: reasons <資格コード>\n",
         eval: "使い方: eval <資格コード> [--import | --bundles]\n",
         judge: "使い方: judge <資格コード> [--import]\n",
+        solve: "使い方: solve <資格コード> [--import]\n",
         "judge-eval": "使い方: judge-eval <資格コード> [--import]\n",
         "eval-sweep":
           "使い方: eval-sweep <資格コード> --targets=<全体>/<種類ごと>/<誤検出の上限> [--targets=…] [--record --reason=<理由>]\n",
@@ -404,6 +410,21 @@ export async function main({ argv, env, output, configPath, rootDir, collectDeps
             output,
             today: () => new Date().toISOString().slice(0, 10),
           });
+    }
+    if (command.name === "solve") {
+      const examCode = positional[1];
+      if (examCode === undefined) {
+        report(output, "入力の誤り", "資格コードの指定がない");
+        return EXIT.inputError;
+      }
+      return runSolve({
+        config,
+        rootDir,
+        examCode,
+        mode: flags.includes("--import") ? "import" : "request",
+        dryRun,
+        output,
+      });
     }
     if (command.name === "rehash") {
       const examCode = positional[1];

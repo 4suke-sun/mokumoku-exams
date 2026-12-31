@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 import { PIPELINE_ROLES, readAgentStamp } from "./agents.ts";
 
 const repoRoot = resolve(import.meta.dirname, "../../../..");
-const ADR = resolve(repoRoot, "docs/app/adr/0021-pipeline-judge-role.md");
+const ADR = resolve(repoRoot, "docs/app/adr/0030-pipeline-solver-role.md");
 
 /** ADR の表のモデルの表記と、エージェントの定義の完全な ID の対応 */
 const MODEL_IDS: Record<string, string> = {
