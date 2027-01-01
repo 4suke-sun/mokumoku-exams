@@ -40,6 +40,7 @@ npm test -w @mokumoku-exams/pipeline
   - `eval-sweep`: 検証役の評価の結果に、目標のしきい値の候補を当てて比べる(モデルは呼ばない)。`--record` で、決めた値を、比べた表と理由つきでしきい値の台帳に足す。手順は [検証役と判定役の評価](../../docs/evaluation.md) の「7」
   - `eval-gate`: 評価の対象(役の定義・設定)が、最後に合格した記録と同じかを検査する(ネットワークもモデルも使わない)。`--record --role=<verifier|judge>` で、合格したレポートを台帳に足す。手順は同じ文書の「8」
   - `judge`: 公開している選択式の問題を、資格別の判定の基準(LLM の観点)に照らして、公開・書き直しで復帰できる・非公開に判定する(依頼 → エージェント `question-judge` → `--import`)。結果は作業用の置き場に、問題の ID・判定・理由コード・指摘の場所・点数と減点の項目・各種ハッシュだけで書き、本文は持たない。`data/` は変えない([判定の基準](../../docs/exam-style/README.md)、[ADR 0021](../../docs/app/adr/0021-pipeline-judge-role.md))
+  - `solve`: 公開している選択式の問題を、設問文と選択肢だけでモデルに解かせ、正答できた割合を測る(依頼 → エージェント `question-solver` → `--import`)。判定は変えない。手順は [問題を作る手順書](../../docs/question-production.md) の「7.8」
   - `judge-eval`: 判定役の見落としと誤検出を測る(人が承認した下書きに欠陥を仕込んで評価用のデータを作り、依頼 → エージェント → `--import`)。指標と目標は [判定役の評価](../../docs/evaluation.md) の「6」
   - `unpublish`: 判定の結果で、公開のままにしない問題(`rewritable`・`unpublish`)を、公開の問題データから `data/unpublished.<コード>.json` へ移す。判定が古い問題(内容・判定の基準・判定役の定義が、判定のあとに変わったもの)と、カリキュラムの単元・段階と要約カードから参照されている問題は移さず、公開の選択式が本番モードの出題数を下回る移し方は、何も書かずに止める。書く前に、移したあとのデータ全体の検査を通す(失敗したら何も書かない)。非公開のファイルは、アプリが読まない([ADR 0022](../../docs/app/adr/0022-unpublished-questions-in-separate-file.md))
   - `restore`: 書き直した非公開の問題(`draft --rewrite` の下書き)を、承認・検証・来歴の検査・同じ内容・判定(公開)をすべて満たすものだけ、同じ ID のまま非公開のファイルから公開の問題データへ戻す。書く前に、戻したあとのデータ全体の検査を通す([ADR 0023](../../docs/app/adr/0023-rewrite-unpublished-questions.md))
@@ -55,7 +56,7 @@ npm test -w @mokumoku-exams/pipeline
 - 共通部品(`src/shared/`): 依頼 → 取り込みの流れ(依頼の一覧、失敗の回数、`request-stale`、後始末。`request-flow.ts`)、
   資格コードの検査と資格マスタの読み込み(`exam.ts`)、書き出し(`fs.ts`)、項目のパスだけを持つ誤りの基底(`errors.ts`)、
   文字の 2 つ組の類似度(`similarity.ts`)、本文の写しの検出(`copy.ts`。試験ガイド・事実カード・下書きが同じ関数を使う)、エージェントの定義の読み込み(`agents.ts`)。段階ごとに違う検査は、各段階に残します。
-- エージェントの定義: 役(`guide-extractor` `fact-extractor` `question-drafter` `question-reviser` `question-verifier` `question-judge` `source-scout`)と `.claude/agents/<役>.md` の対応は `src/shared/agents.ts` が持ちます。
+- エージェントの定義: 役(`guide-extractor` `fact-extractor` `question-drafter` `question-reviser` `question-verifier` `question-judge` `question-solver` `source-scout`)と `.claude/agents/<役>.md` の対応は `src/shared/agents.ts` が持ちます。
   依頼のファイルに、役の名前・モデルの ID・定義のハッシュ(`agent`)を書き、依頼の鍵にハッシュを入れます。ハッシュは、モデルの ID と指示の本文から決め、
   説明文(`description`)の直しでは変わりません。取り込んだ結果(試験ガイドの `guide.agent`、事実カードの `extracted[].agent`、下書きの `agent`)にも同じ記録が残ります。
 - ログの作法: 出力は「種類」と「場所(項目名や位置)」だけです。環境値・鍵・本文、入力した引数の文字列は出しません。

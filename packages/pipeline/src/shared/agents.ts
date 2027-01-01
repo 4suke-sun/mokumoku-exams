@@ -15,6 +15,7 @@ export const PIPELINE_ROLES = [
   "question-reviser",
   "question-verifier",
   "question-judge",
+  "question-solver",
   "source-scout",
 ] as const;
 export type PipelineRole = (typeof PIPELINE_ROLES)[number];

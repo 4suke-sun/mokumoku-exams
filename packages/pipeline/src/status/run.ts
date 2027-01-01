@@ -175,6 +175,9 @@ export function runStatus(options: StatusOptions): ExitCode {
   const judgeQueue = queue(join(work, "judge", code, "requests"), join(work, "judge", code, "out"));
   line(`判定 依頼待ち ${judgeQueue.waiting} 件、取り込み待ち ${judgeQueue.toImport} 件`);
 
+  const solveQueue = queue(join(work, "solve", code, "requests"), join(work, "solve", code, "out"));
+  line(`出典なしの解答 依頼待ち ${solveQueue.waiting} 件、取り込み待ち ${solveQueue.toImport} 件`);
+
   const waitingByRole: Record<PipelineRole, number> = {
     "source-scout": candidateQueue.waiting,
     "guide-extractor": guide.waiting,
@@ -183,6 +186,7 @@ export function runStatus(options: StatusOptions): ExitCode {
     "question-reviser": reviseQueue,
     "question-verifier": verifyQueue.waiting,
     "question-judge": judgeQueue.waiting,
+    "question-solver": solveQueue.waiting,
   };
   for (const role of PIPELINE_ROLES) {
     const stamp = stamps.get(role) as AgentStamp;

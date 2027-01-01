@@ -18,6 +18,7 @@ export const COMMANDS: readonly CommandSpec[] = [
   },
   { name: "eval-gate", summary: "プロンプト・モデル・設定を変えたあとの評価の合格の記録を、検査する・記録する" },
   { name: "judge", summary: "公開している問題を、判定の基準に照らして判定する" },
+  { name: "solve", summary: "公開している問題を出典なしで解かせ、正答できた割合を測る" },
   { name: "judge-eval", summary: "判定役の見落としと誤検出を測る" },
   { name: "unpublish", summary: "判定の結果で、公開のままにしない問題を、非公開のファイルへ移す" },
   { name: "restore", summary: "書き直して確かめた非公開の問題を、同じ ID のまま公開へ戻す" },
