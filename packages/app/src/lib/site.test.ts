@@ -97,6 +97,10 @@ describe("robots", () => {
     }
   });
 
+  it("sitemap のファイル_許す", () => {
+    expect(isAllowed("/sitemap.xml")).toBe(true);
+  });
+
   it("全体は対象外にして_sitemap の場所を案内する", () => {
     const robots = robotsOf(ORIGIN, EXAMS);
     expect(robots.rules).toMatchObject({ userAgent: "*", disallow: "/" });
