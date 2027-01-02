@@ -492,19 +492,30 @@ describe("WebStack", () => {
     const [plain] = Object.values(webTemplate().findResources("AWS::Lambda::Function")).filter(
       (f) => f.Properties.Handler === "run.sh",
     );
-    for (const name of ["SITE_URL", "VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY_PARAMETER", "VAPID_SUBJECT"]) {
+    for (const name of [
+      "SITE_URL",
+      "GOOGLE_SITE_VERIFICATION",
+      "VAPID_PUBLIC_KEY",
+      "VAPID_PRIVATE_KEY_PARAMETER",
+      "VAPID_SUBJECT",
+    ]) {
       expect(plain?.Properties.Environment.Variables[name], name).toBeUndefined();
     }
-    webTemplate(undefined, { siteUrl: "https://example.com", push }).hasResourceProperties("AWS::Lambda::Function", {
-      Environment: {
-        Variables: {
-          SITE_URL: "https://example.com",
-          VAPID_PUBLIC_KEY: push.publicKey,
-          VAPID_PRIVATE_KEY_PARAMETER: push.privateKeyParameter,
-          VAPID_SUBJECT: push.subject,
+    const googleSiteVerification = "google0000000000000000.html";
+    webTemplate(undefined, { siteUrl: "https://example.com", googleSiteVerification, push }).hasResourceProperties(
+      "AWS::Lambda::Function",
+      {
+        Environment: {
+          Variables: {
+            SITE_URL: "https://example.com",
+            GOOGLE_SITE_VERIFICATION: googleSiteVerification,
+            VAPID_PUBLIC_KEY: push.publicKey,
+            VAPID_PRIVATE_KEY_PARAMETER: push.privateKeyParameter,
+            VAPID_SUBJECT: push.subject,
+          },
         },
       },
-    });
+    );
   });
 
   it("秘密鍵は_値ではなくパラメーターの名前だけを渡し_そのパラメーター 1 つだけを読める", () => {

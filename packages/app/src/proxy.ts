@@ -4,6 +4,7 @@ import { isAdmin, isAdminPath } from "@/lib/auth/admin.ts";
 import { guardDeps } from "@/lib/auth/deps.ts";
 import { authenticate, isGuestPath, isPublicPath } from "@/lib/auth/guard.ts";
 import { isOriginVerified, ORIGIN_VERIFY_HEADER } from "@/lib/origin-verify.ts";
+import { siteVerificationBody } from "@/lib/site-verification.ts";
 
 const NO_STORE = { "cache-control": "no-store" };
 
@@ -27,6 +28,8 @@ export async function proxy(request: NextRequest) {
   }
 
   const { pathname, search } = request.nextUrl;
+  const verification = siteVerificationBody(pathname, process.env.GOOGLE_SITE_VERIFICATION);
+  if (verification) return new NextResponse(verification, { headers: { "content-type": "text/html; charset=utf-8" } });
   if (isPublicPath(pathname)) return NextResponse.next();
 
   let auth: Awaited<ReturnType<typeof authenticate>>;

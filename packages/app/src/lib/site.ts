@@ -57,19 +57,56 @@ export function releaseUrl(version: string): string {
   return `${REPOSITORY_URL}/releases/tag/${encodeURIComponent(version)}`;
 }
 
+/** 画面の表示に使うファイル。許さないと、検索エンジンが画面を表示どおりに読めない */
+const RENDERING_PATHS = ["/_next/static/", "/brand/"] as const;
+
+/** ゲストで見られる読み物の画面のうち、検索エンジンに案内するもの(資格ごと)。問題を解く画面と記録の画面は含めない */
+export type IndexedExam = {
+  examCode: string;
+  /** 体系ノートの中分類と、利用者に出している見出し。体系ノートのない資格は null */
+  notebook: { units: readonly string[]; entries: readonly { unit: string; id: string }[] } | null;
+};
+
 /**
- * 検索エンジンに案内するのは、ログインなしで開ける画面だけ。ほかはすべて対象外にする。
+ * 検索エンジンに案内するのは、ログインなしで開ける画面(`PUBLIC_PAGE_PATHS`)と、ゲストで見られる読み物の画面
+ * (ホーム、資格の一覧と紹介、試験の情報、体系ノート)だけ。ほかはすべて対象外にする。
+ * `$` はパスの終わり。付けないと、その下の画面(出題など)まで許すことになる。
  * 共有のカードの画像も許す(X などのカードの取得は robots.txt に従うため、許さないと画像が出ない)。
  */
-export function robotsOf(origin: string | null): MetadataRoute.Robots {
+export function robotsOf(origin: string | null, exams: readonly IndexedExam[]): MetadataRoute.Robots {
+  const guest = exams.flatMap(({ examCode, notebook }) => [
+    `/exams/${examCode}$`,
+    `/exams/${examCode}/info$`,
+    ...(notebook ? [`/exams/${examCode}/notebook$`, `/exams/${examCode}/notebook/`] : []),
+  ]);
   return {
-    rules: { userAgent: "*", allow: [...PUBLIC_PAGE_PATHS, SHARE_IMAGE.path], disallow: "/" },
+    rules: {
+      userAgent: "*",
+      allow: [...PUBLIC_PAGE_PATHS, "/$", "/exams$", ...guest, ...RENDERING_PATHS, SHARE_IMAGE.path],
+      disallow: "/",
+    },
     ...(origin ? { sitemap: `${origin}/sitemap.xml` } : {}),
   };
 }
 
-/** sitemap に載せるのは、ログインなしで開ける画面だけ。 */
-export function sitemapOf(origin: string | null): MetadataRoute.Sitemap {
+/** sitemap に載せる画面。`robotsOf` で許す画面と同じ範囲 */
+export function sitemapOf(origin: string | null, exams: readonly IndexedExam[]): MetadataRoute.Sitemap {
   if (!origin) return [];
-  return [...PUBLIC_PAGE_PATHS].map((path) => ({ url: `${origin}${path}` }));
+  const guest = exams.flatMap(({ examCode, notebook }) => {
+    const base = `/exams/${examCode}`;
+    const pages = [base, `${base}/info`];
+    if (notebook === null) return pages;
+    return [
+      ...pages,
+      `${base}/notebook`,
+      ...notebook.units.map((unit) => `${base}/notebook/${unit}`),
+      ...notebook.entries.map((entry) => `${base}/notebook/${entry.unit}/${entry.id}`),
+    ];
+  });
+  return [...PUBLIC_PAGE_PATHS, "/", "/exams", ...guest].map((path) => ({ url: `${origin}${path}` }));
+}
+
+/** 説明文(meta の description)に使う文。本文の強調とコードの記号を外す */
+export function plainText(text: string): string {
+  return text.replaceAll("**", "").replaceAll("`", "");
 }

@@ -61,8 +61,8 @@ export const PUBLIC_AUTH_API_PATHS: ReadonlySet<string> = new Set(
 /**
  * ログインなしで開ける画面。ログインと登録に要る画面と、利用者のデータを使わない読み物(使い方、リリースノート、
  * 利用規約とプライバシーポリシー)と、お問い合わせの画面(送るにはログインが要り、送信の API は保護したまま)。
- * 検索エンジンに案内する(robots と sitemap に載せる)のも、この画面だけ。ログインしていない人が問題を解ける画面は、
- * 別の一覧(`lib/guest-pages.ts`)に持つ。
+ * この画面は、検索エンジンにも案内する(robots と sitemap に載せる)。ログインしていない人が開けるほかの画面は、
+ * 別の一覧(`lib/guest-pages.ts`)に持ち、そのうち案内するものは `lib/site.ts` で決める。
  */
 export const PUBLIC_PAGE_PATHS: ReadonlySet<string> = new Set([
   "/login",

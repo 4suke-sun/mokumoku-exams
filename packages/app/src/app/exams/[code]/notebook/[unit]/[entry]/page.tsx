@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { NotebookSectionView } from "@/components/notebook-view.tsx";
 import { listPublishedExams } from "@/lib/exam-data.ts";
 import { loadNotebook, loadNotebookPage, visibleEntries } from "@/lib/notebook-data.ts";
+import { plainText } from "@/lib/site.ts";
 
 type Props = { params: Promise<{ code: string; unit: string; entry: string }> };
 
@@ -26,7 +27,8 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code, unit: unitId, entry: entryId } = await params;
   const entry = (await loadNotebookPage(code, false))?.entries.find((e) => e.unit === unitId && e.id === entryId);
-  return { title: entry ? `${entry.term}(体系ノート)` : "体系ノート" };
+  if (!entry) return { title: "体系ノート" };
+  return { title: `${entry.term}(体系ノート)`, description: plainText(entry.oneLine) };
 }
 
 /** 節のページ(利用者の画面。検証済みの見出しだけを出す) */

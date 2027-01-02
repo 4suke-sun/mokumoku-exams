@@ -154,6 +154,8 @@ export class WebStack extends Stack {
         HISTORY_TABLE_NAME: props.historyTable.tableName,
         // 設定したときだけ渡す。sitemap・robots・共有のカードの画像の絶対 URL と、通知(購読の公開鍵と、テスト通知の送信)に使う
         ...(config.siteUrl ? { SITE_URL: config.siteUrl } : {}),
+        // 設定したときだけ渡す。Google Search Console の所有権の確認に答える
+        ...(config.googleSiteVerification ? { GOOGLE_SITE_VERIFICATION: config.googleSiteVerification } : {}),
         ...(config.push ? vapidEnvironment(config.push) : {}),
         // 設定したときだけ渡す。送信フォームの起票(GitHub App)に使う。秘密鍵は値ではなく、パラメーターの名前だけ
         ...(config.feedback ? feedbackEnvironment(config.feedback) : {}),
