@@ -17,6 +17,24 @@
           "cases": 24
         }
       ]
+    },
+    {
+      "at": "2027-01-02",
+      "role": "verifier",
+      "subjectHash": "d4e9a1e97241177c0b277be1da9076e03095feca0eed343e3fccd0a9bfd84ea7",
+      "agent": {
+        "role": "question-verifier",
+        "model": "claude-opus-5-5",
+        "definitionHash": "7018d209822fdce7d5471b26ad8bd55ebe6eab0f2016aa894eeb6c997f299db7"
+      },
+      "settingsHash": "3087ec058061d9d40421a8dd0629076483fec6a2975217a8e4c8ee8174311889",
+      "reports": [
+        {
+          "examCode": "AWS-SOA-C03",
+          "datasetHash": "bfad786ac9f414f024e5e153b23bf3ccb8bd2c211926422b0d465443796261ef",
+          "cases": 24
+        }
+      ]
     }
   ]
 }

@@ -27,6 +27,8 @@ export default async function HomePage() {
       <GuestNotice>
         ゲストで利用中です。記録はこの端末にだけ残ります。登録すると、ほかの端末でも続きを解けます。
       </GuestNotice>
+      {/* 表示の切り替え(ByStyle)は両方の要素をサーバーから送るので、画像は lazy にする。lazy でないと、出さないほうの画像まで
+          先読みされる */}
       <ByStyle
         standard={
           <div className="flex items-center justify-between gap-4 rounded-md border border-line bg-soft p-5">
@@ -38,7 +40,14 @@ export default async function HomePage() {
               </Link>
             </div>
             {/* biome-ignore lint/performance/noImgElement: 小さな固定の画像なので、最適化の経路を通さずに出す */}
-            <img src="/brand/mascot.png" alt="" width={256} height={256} className="size-24 shrink-0 sm:size-32" />
+            <img
+              src="/brand/mascot.png"
+              alt=""
+              width={256}
+              height={256}
+              loading="lazy"
+              className="size-24 shrink-0 sm:size-32"
+            />
           </div>
         }
         legacy={
@@ -52,6 +61,7 @@ export default async function HomePage() {
                   alt="もくもく問題集"
                   width={640}
                   height={203}
+                  loading="lazy"
                   className="h-20 w-auto sm:h-24"
                 />
               </span>

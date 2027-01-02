@@ -191,6 +191,8 @@ node scripts/post-issues.ts .drafts/issues/manifest-<用途>.json --seal
 
 ## Step 6. 投稿
 
+印を書くコマンド、push、投稿、デプロイは、**それぞれ単独のコマンドで実行し、`cd` を付けない。** 承認のフックは、実行の前にコマンドの全体を見て判定するので、1 つにまとめると、印がまだない、または照合できないとして止まる。別の作業ツリーで行うときは、先にその作業ツリーに入る(`EnterWorktree`)。
+
 1. 投稿の直前に、もう一度ハッシュ(PR の場合は、範囲の末尾のコミットとコミット数も)を取り、Step 5 の値と**一致する**ことを確認する。
    一致しなければ、push も投稿もせず、`.claude/skills/dev-commit/reconfirm.md` のとおりやり直す
 2. PR の場合: まず push する(承認済みの範囲)。リモートに同名のブランチがあり、upstream が設定されていて、`git log --oneline @{upstream}..HEAD` が空なら、push は飛ばす(すでに push 済み)。upstream がない、または `@{upstream}` を解決できないときは、push する。`--force` 系は使わない:
