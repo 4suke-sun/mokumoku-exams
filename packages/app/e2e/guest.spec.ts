@@ -1,4 +1,5 @@
 import { expect, type Page, test } from "@playwright/test";
+import notebook from "../../../data/notebook.dbx-dea-2605.json" with { type: "json" };
 
 // ゲスト(ログインしていない利用者)が使える画面と操作の通し確認。通常出題から結果と、ログイン後の取り込みは smoke.spec.ts で確かめる。
 // 見本の資格(EX-SMP-XX)にないコードドリルと体系ノートは、公開中の資格(DBX-DEA-2605)の先頭の問題と節で確かめる。
@@ -181,4 +182,27 @@ test("ゲストでログインが要る画面を開く_ログインの画面へ�
     await page.goto(path);
     await expect(page, path).toHaveURL(/\/login/);
   }
+});
+
+// 節の完了は、節のすべての問いに正解したときに記録される。正解は、体系ノートのデータから読む
+test("ゲストで体系ノートの節の確認に全問正解する_完了が記録され_開き直しても残る", async ({ page }) => {
+  const section = notebook.entries.find((e) => e.status === "verified" && e.checks.length > 1);
+  if (!section) throw new Error("確認の問いのある節がない");
+  await expectOpen(page, `${REAL}/notebook/${section.unit}/${section.id}`);
+  for (const check of section.checks) {
+    const item = page.getByRole("group", { name: check.question.replaceAll("`", "") });
+    const text = check.choices.find((c) => c.key === check.correct)?.text.replaceAll("`", "") ?? "";
+    await clickUntil(
+      async () => {
+        const answer = item.getByRole("button", { name: "回答する" });
+        if (!(await answer.isVisible())) return;
+        await item.locator("label", { hasText: text }).click({ timeout: 5_000 });
+        await answer.click({ timeout: 2_000 });
+      },
+      () => expect(item.getByText("○ 正解です")).toBeVisible({ timeout: 2_000 }),
+    );
+  }
+  await expect(page.getByText("完了として記録しました")).toBeVisible();
+  await page.reload();
+  await expect(page.getByText("完了として記録しています")).toBeVisible();
 });

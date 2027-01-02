@@ -386,6 +386,8 @@ function servicePriorityOf(
   options: DraftOptions,
   ledger: LedgerFile,
   drafts: DraftsFile,
+  /** 書き出し済みの下書きの ID。公開済みの問題として数えるので、下書きの側では数えない */
+  exported: ReadonlySet<string>,
 ): ((card: FactCard) => number) | "invalid" {
   const { config, rootDir, examCode } = options;
   const targets = config.plan.overrides[examCode]?.services;
@@ -394,7 +396,7 @@ function servicePriorityOf(
   const published = readExistingTexts(config, rootDir, examCode);
   if (published === "invalid") return "invalid";
   const drafted = drafts.drafts.flatMap((d) =>
-    d.draft === null || d.status === "rejected"
+    d.draft === null || d.status === "rejected" || exported.has(d.id)
       ? []
       : [[d.draft.questionText, ...(isChoiceDraft(d.draft) ? d.draft.choices.map((c) => c.text) : [])].join("\n")],
   );
@@ -458,7 +460,8 @@ function requestStep(
     }
   }
   const settings = config.draft;
-  const priority = servicePriorityOf(options, ledger, drafts);
+  const exported = new Set(provenance.entries.filter((e) => e.questionId !== undefined).map((e) => e.draftId));
+  const priority = servicePriorityOf(options, ledger, drafts, exported);
   if (priority === "invalid") {
     report(output, "問題データの誤り", `questions.${examCode.toLowerCase()}.json`);
     return EXIT.checkFailed;
@@ -481,7 +484,6 @@ function requestStep(
   for (const [id, reasons] of Object.entries(state.unmet)) report(output, "前回の未達", `${id} ${reasons.join(",")}`);
   const unmet: Record<string, UnmetReason[]> = {};
   const examined = new Set<string>();
-  const exported = new Set(provenance.entries.filter((e) => e.questionId !== undefined).map((e) => e.draftId));
   const items = options.domain === undefined ? plan.items : plan.items.filter((i) => i.domain === options.domain);
   for (const item of items) {
     examined.add(item.id);

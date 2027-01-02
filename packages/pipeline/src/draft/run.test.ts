@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { ledgerPath, readLedger, writeLedger } from "../collect/ledger.ts";
@@ -331,6 +331,28 @@ describe("draft の依頼の対象サービスの目標", () => {
 
   it("目標と一覧がある_下限に届かないサービスの事実カードを先に選ぶ", async () => {
     const root = setup(true);
+    expect((await prepare(root, overrides(true))).code).toBe(EXIT.ok);
+    expect(firstFacts(root)).toEqual([DYNAMO]);
+  });
+
+  it("書き出し済みの下書きがある_公開済みの問題として数えるので、下書きの側では数えない", async () => {
+    const root = setup(true);
+    await prepare(root, overrides(true));
+    // 分野 2 の事実カードを根拠にする(分野 1 の 2 枚の、根拠にされた回数を同じに保つ)
+    const request = readChoiceRequests(root).find((r) => r.facts[0]?.id === "f-222222222222");
+    if (request === undefined) throw new Error("依頼がない");
+    writeOutput(root, request, [
+      draftFor(request, { questionText: "DynamoDB を使う架空の構成として適切なものはどれですか。" }),
+    ]);
+    const imported = await runMain(root, ["draft", EXAM, "--import"], overrides(true));
+    expect(imported.code, `${imported.out}\n${imported.err}`).toBe(EXIT.ok);
+    const path = join(root, baseConfig.provenanceDir, "aws-aib-c01.json");
+    const file = JSON.parse(readFileSync(path, "utf8")) as { entries: { questionId?: string }[] };
+    for (const entry of file.entries) entry.questionId = "AIB-0002";
+    writeFileSync(path, JSON.stringify(file));
+    // 前の依頼が残ると、そのまま読んでしまうので、消してから書き直させる
+    rmSync(workPath(root, "requests"), { recursive: true });
+    rmSync(workPath(root, "state.json"));
     expect((await prepare(root, overrides(true))).code).toBe(EXIT.ok);
     expect(firstFacts(root)).toEqual([DYNAMO]);
   });

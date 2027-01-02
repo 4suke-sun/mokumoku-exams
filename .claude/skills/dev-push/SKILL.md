@@ -96,6 +96,8 @@ node scripts/approval.ts grant push --base @{upstream}   # upstream のあるブ
 
 ## Step 5. push
 
+印を書くコマンドと push は、**それぞれ単独のコマンドで実行し、`cd` を付けない**(承認のフックは、実行の前にコマンドの全体を見て判定する)。別の作業ツリーで行うときは、先にその作業ツリーに入る(`EnterWorktree`)。
+
 push の直前に、範囲の末尾のコミットとコミット数をもう一度取り、Step 4 で控えた値と一致することを確かめる(`.claude/skills/dev-commit/reconfirm.md`)。
 
 ```sh
