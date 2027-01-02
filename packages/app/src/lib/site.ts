@@ -59,6 +59,7 @@ export function releaseUrl(version: string): string {
 
 /** 画面の表示に使うファイル。許さないと、検索エンジンが画面を表示どおりに読めない */
 const RENDERING_PATHS = ["/_next/static/", "/brand/"] as const;
+const SITEMAP_PATH = "/sitemap.xml";
 
 /** ゲストで見られる読み物の画面のうち、検索エンジンに案内するもの(資格ごと)。問題を解く画面と記録の画面は含めない */
 export type IndexedExam = {
@@ -82,7 +83,8 @@ export function robotsOf(origin: string | null, exams: readonly IndexedExam[]): 
   return {
     rules: {
       userAgent: "*",
-      allow: [...PUBLIC_PAGE_PATHS, "/$", "/exams$", ...guest, ...RENDERING_PATHS, SHARE_IMAGE.path],
+      // sitemap も許す。対象外のままだと、検索エンジンが取りに来ない
+      allow: [...PUBLIC_PAGE_PATHS, "/$", "/exams$", ...guest, ...RENDERING_PATHS, SHARE_IMAGE.path, SITEMAP_PATH],
       disallow: "/",
     },
     ...(origin ? { sitemap: `${origin}/sitemap.xml` } : {}),
