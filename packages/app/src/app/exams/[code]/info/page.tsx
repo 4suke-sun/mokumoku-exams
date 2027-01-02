@@ -15,7 +15,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const exam = findPublishedExam(code);
-  return { title: exam ? `${exam.shortName}の試験の情報` : "試験の情報" };
+  if (!exam) return { title: "試験の情報" };
+  return {
+    title: `${exam.shortName}の試験の情報`,
+    description: `${exam.name}の試験の情報と、出題の分野をまとめています。`,
+  };
 }
 
 export default async function ExamInfoPage({ params }: Props) {

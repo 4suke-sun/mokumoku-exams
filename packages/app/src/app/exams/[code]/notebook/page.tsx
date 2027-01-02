@@ -19,7 +19,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const data = await loadNotebookPage(code, false);
-  return { title: data ? `${data.exam.shortName}の体系ノート` : "体系ノート" };
+  if (!data) return { title: "体系ノート" };
+  return {
+    title: `${data.exam.shortName}の体系ノート`,
+    description: `${data.exam.name}の出題範囲を、用語ごとに整理した体系ノートです。`,
+  };
 }
 
 /** 体系ノートの表紙(利用者の画面。検証済みの見出しだけを数える) */

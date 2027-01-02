@@ -4,6 +4,7 @@ import { NotebookResume } from "@/components/notebook-progress.tsx";
 import { NotebookSectionView } from "@/components/notebook-view.tsx";
 import { listPublishedExams } from "@/lib/exam-data.ts";
 import { loadNotebook, loadNotebookPage } from "@/lib/notebook-data.ts";
+import { plainText } from "@/lib/site.ts";
 
 type Props = { params: Promise<{ code: string; unit: string }> };
 
@@ -21,7 +22,11 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code, unit: unitId } = await params;
   const unit = (await loadNotebookPage(code, false))?.units.find((u) => u.id === unitId);
-  return { title: unit ? `${unit.title}(体系ノート)` : "体系ノート" };
+  if (!unit) return { title: "体系ノート" };
+  return {
+    title: `${unit.title}(体系ノート)`,
+    description: plainText(unit.intro ?? `${unit.title}を整理した体系ノートです。`),
+  };
 }
 
 /**

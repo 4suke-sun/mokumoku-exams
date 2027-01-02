@@ -100,9 +100,6 @@
     "5 問ずつに分ける",
     "満点・合格・未達・未挑戦"
   ],
-  "packages/app/src/lib/site.test.ts": [
-    "ログインなしで開ける画面だけを載せる"
-  ],
   "packages/app/src/lib/storage.test.ts": [
     "保存した状態を読み出せる",
     "保存がなければ null",

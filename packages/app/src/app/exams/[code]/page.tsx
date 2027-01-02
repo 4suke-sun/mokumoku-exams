@@ -18,7 +18,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { code } = await params;
   const exam = findPublishedExam(code);
-  return { title: exam ? `${exam.shortName}のモード選択` : "モード選択" };
+  if (!exam) return { title: "モード選択" };
+  return {
+    title: `${exam.shortName}のモード選択`,
+    description: `${exam.name}の学習用の問題集です。問題を解いて解説を読み、間違えた問題を復習できます。`,
+  };
 }
 
 export default async function ExamPage({ params }: Props) {

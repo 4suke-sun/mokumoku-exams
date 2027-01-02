@@ -54,6 +54,15 @@ describe("loadConfig", () => {
     }
   });
 
+  it("検索の確認のファイル名を指定すると_その値を使い_形が違えば失敗する", () => {
+    const name = "google0000000000000000.html";
+    expect(loadConfig({ ...valid, GOOGLE_SITE_VERIFICATION: name }).googleSiteVerification).toBe(name);
+    expect(loadConfig(valid).googleSiteVerification).toBeUndefined();
+    for (const bad of ["google.html", "abc.html", "google0000000000000000"]) {
+      expect(() => loadConfig({ ...valid, GOOGLE_SITE_VERIFICATION: bad }), bad).toThrow(/GOOGLE_SITE_VERIFICATION/);
+    }
+  });
+
   it("通知の設定を 3 つそろえて指定すると_その値を使い_なければ通知を作らない", () => {
     const vapid = {
       VAPID_PUBLIC_KEY: "P".repeat(87),

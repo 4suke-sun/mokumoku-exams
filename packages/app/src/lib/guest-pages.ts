@@ -2,7 +2,7 @@ import { CODE_DRILL_ID, EXAM_CODE } from "@mokumoku-exams/data-schema/exam-data/
 
 /**
  * ゲスト(ログインしていない利用者)が開ける画面。入口の `proxy` と、ログインのあとの取り込みの案内が読む。
- * 一覧にない画面は、ログインが要る。検索エンジンに案内する画面(`guard.ts` の `PUBLIC_PAGE_PATHS`)とは別に持つ。
+ * 一覧にない画面は、ログインが要る。検索エンジンに案内する画面(`lib/site.ts` の `robotsOf`)は、この一覧の一部。
  */
 type Segment = string | RegExp;
 

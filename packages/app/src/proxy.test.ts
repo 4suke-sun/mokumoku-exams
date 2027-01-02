@@ -35,6 +35,14 @@ describe("proxy", () => {
     expect(response.headers.get("cache-control")).toBe("no-store");
   });
 
+  it("検索の確認のファイル名を設定すると_未ログインでもその経路が中身を返す", async () => {
+    const name = "google0000000000000000.html";
+    vi.stubEnv("GOOGLE_SITE_VERIFICATION", name);
+    const response = await proxy(request(`/${name}`));
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe(`google-site-verification: ${name}`);
+  });
+
   it("未ログインで API を呼ぶ_401 で断る", async () => {
     const response = await proxy(request("/api/history/results?examCode=EX-SMP-XX"));
     expect(response.status).toBe(401);

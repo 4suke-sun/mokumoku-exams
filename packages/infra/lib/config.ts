@@ -9,6 +9,7 @@ export const OPTIONAL_VARIABLES = [
   "ALARM_EMAIL",
   "APP_RESERVED_CONCURRENCY",
   "SITE_URL",
+  "GOOGLE_SITE_VERIFICATION",
   "VAPID_PUBLIC_KEY",
   "VAPID_PRIVATE_KEY_PARAMETER",
   "VAPID_SUBJECT",
@@ -57,6 +58,8 @@ export type InfraConfig = {
   alarmEmail?: string;
   /** 公開の URL の起点(`https://<ホスト>`)。sitemap と robots、共有のカードの画像の絶対 URL に使う。なければ sitemap は空で、カードに画像は出ない */
   siteUrl?: string;
+  /** Google Search Console の所有権の確認のファイル名。あれば、アプリがその経路で中身を返す */
+  googleSiteVerification?: string;
   /** プッシュ通知の VAPID の公開鍵、秘密鍵のパラメーターの名前、連絡先。なければ、通知の送信の仕組み(PushStack)を作らない */
   push?: PushConfig;
   /** 送信フォームの起票に使う GitHub App の設定。なければ、起票しない(送信の API は 503) */
@@ -112,6 +115,7 @@ const LAYER_ARN = /^arn:aws:lambda:[a-z0-9-]+:\d{12}:layer:[A-Za-z0-9_-]+:\d+$/;
 const MIN_ORIGIN_VERIFY_LENGTH = 32;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const SITE_URL = /^https:\/\/[A-Za-z0-9.-]+(:\d{1,5})?$/;
+const GOOGLE_SITE_VERIFICATION = /^google[0-9a-f]{1,64}\.html$/;
 // VAPID の公開鍵は base64url(埋め草なし)の 65 バイト(87 文字)
 const VAPID_PUBLIC_KEY = /^[A-Za-z0-9_-]{87}$/;
 // SSM パラメーターの名前。権限をこのパラメーター 1 つの ARN に絞るため、`/` で始まる階層の名前に限る
@@ -175,6 +179,11 @@ export function loadConfig(env: Env): InfraConfig {
     problems.push("SITE_URL は、https://<ホスト> の形(末尾のスラッシュとパスなし)にしてください");
   }
 
+  const googleSiteVerification = env.GOOGLE_SITE_VERIFICATION || undefined;
+  if (googleSiteVerification && !GOOGLE_SITE_VERIFICATION.test(googleSiteVerification)) {
+    problems.push("GOOGLE_SITE_VERIFICATION は、google<16 進の英数字>.html の形のファイル名にしてください");
+  }
+
   const vapidSet = VAPID_VARIABLES.filter((name) => env[name]);
   let push: PushConfig | undefined;
   if (vapidSet.length > 0 && vapidSet.length < VAPID_VARIABLES.length) {
@@ -208,6 +217,7 @@ export function loadConfig(env: Env): InfraConfig {
     originVerifyValue,
     alarmEmail,
     ...(siteUrl ? { siteUrl } : {}),
+    ...(googleSiteVerification ? { googleSiteVerification } : {}),
     ...(appReservedConcurrency !== undefined ? { appReservedConcurrency } : {}),
     ...(push ? { push } : {}),
     ...(feedback ? { feedback } : {}),

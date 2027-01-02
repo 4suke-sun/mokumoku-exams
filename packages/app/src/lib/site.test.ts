@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { isPublicPath } from "@/lib/auth/guard.ts";
-import { robotsOf, SHARE_IMAGE, shareMetadataOf, sitemapOf, siteUrl } from "./site.ts";
+import { isGuestPage } from "@/lib/guest-pages.ts";
+import { plainText, robotsOf, SHARE_IMAGE, shareMetadataOf, sitemapOf, siteUrl } from "./site.ts";
 
 describe("siteUrl", () => {
   it("https のホストだけの形_その値を使う", () => {
@@ -16,55 +17,100 @@ describe("siteUrl", () => {
   );
 });
 
+const ORIGIN = "https://example.com";
+
+const EXAMS = [
+  { examCode: "EX-SMP-XX", notebook: null },
+  { examCode: "EX-NTB-XX", notebook: { units: ["domain1-1"], entries: [{ unit: "domain1-1", id: "first-term" }] } },
+];
+
+/** robots.txt の書き方(`*` は任意の文字、`$` は終わり、ほかは前方一致)で、許す画面かを確かめる */
+function isAllowed(path: string): boolean {
+  const rules = robotsOf(ORIGIN, EXAMS).rules;
+  const allow = (Array.isArray(rules) ? [] : [rules.allow ?? []]).flat();
+  return allow.some((rule) => (rule.endsWith("$") ? path === rule.slice(0, -1) : path.startsWith(rule)));
+}
+
+/** 問題を解く画面と、利用者の記録の画面 */
+const NOT_INDEXED = [
+  "/account",
+  "/admin",
+  "/bookmarks",
+  "/review",
+  "/achievements",
+  "/api/history",
+  "/exams/EX-SMP-XX/play",
+  "/exams/EX-SMP-XX/result",
+  "/exams/EX-SMP-XX/sections",
+  "/exams/EX-SMP-XX/dashboard",
+  "/exams/EX-SMP-XX/cards",
+  "/exams/EX-SMP-XX/study",
+  "/exams/EX-NTB-XX/code-drill",
+];
+
 describe("sitemap", () => {
-  it("ログインなしで開ける画面だけを載せる", () => {
-    const entries = sitemapOf("https://example.com");
-    expect(entries.map((e) => e.url).sort()).toEqual([
-      "https://example.com/contact",
-      "https://example.com/forgot-password",
-      "https://example.com/help",
-      "https://example.com/login",
-      "https://example.com/privacy",
-      "https://example.com/release-notes",
-      "https://example.com/signup",
-    ]);
-    for (const entry of entries) expect(isPublicPath(new URL(entry.url).pathname), entry.url).toBe(true);
+  const paths = sitemapOf(ORIGIN, EXAMS).map((e) => new URL(e.url).pathname);
+
+  it("ログインなしで開ける画面と_ゲストで見られる読み物の画面を載せる", () => {
+    expect(paths.sort()).toEqual(
+      [
+        "/",
+        "/contact",
+        "/exams",
+        "/exams/EX-NTB-XX",
+        "/exams/EX-NTB-XX/info",
+        "/exams/EX-NTB-XX/notebook",
+        "/exams/EX-NTB-XX/notebook/domain1-1",
+        "/exams/EX-NTB-XX/notebook/domain1-1/first-term",
+        "/exams/EX-SMP-XX",
+        "/exams/EX-SMP-XX/info",
+        "/forgot-password",
+        "/help",
+        "/login",
+        "/privacy",
+        "/release-notes",
+        "/signup",
+      ].sort(),
+    );
   });
 
-  it("ログインが必要な画面_載せない", () => {
-    const paths = sitemapOf("https://example.com").map((e) => new URL(e.url).pathname);
-    for (const path of ["/", "/exams", "/account", "/bookmarks", "/contact/question"]) {
-      expect(paths).not.toContain(path);
+  it("載せる画面_ログインなしで開けて_robots でも許している", () => {
+    for (const path of paths) {
+      expect(isPublicPath(path) || isGuestPage(path), path).toBe(true);
+      expect(isAllowed(path), path).toBe(true);
     }
   });
 
   it("公開の URL が設定されていない_空にする", () => {
-    expect(sitemapOf(null)).toEqual([]);
+    expect(sitemapOf(null, EXAMS)).toEqual([]);
   });
 });
 
 describe("robots", () => {
-  it("ログインなしで開ける画面と共有のカードの画像だけをクロールの対象にし_ほかは対象外にする", () => {
-    const robots = robotsOf("https://example.com");
-    expect(robots.rules).toEqual({
-      userAgent: "*",
-      allow: [
-        "/login",
-        "/forgot-password",
-        "/signup",
-        "/privacy",
-        "/help",
-        "/release-notes",
-        "/contact",
-        "/icons/icon-512.png",
-      ],
-      disallow: "/",
-    });
+  it("問題を解く画面と記録の画面_対象外にする", () => {
+    for (const path of NOT_INDEXED) expect(isAllowed(path), path).toBe(false);
+  });
+
+  it("画面の表示に使うファイルと共有のカードの画像_許す", () => {
+    for (const path of ["/_next/static/chunks/app.js", "/brand/mascot.png", SHARE_IMAGE.path]) {
+      expect(isAllowed(path), path).toBe(true);
+    }
+  });
+
+  it("全体は対象外にして_sitemap の場所を案内する", () => {
+    const robots = robotsOf(ORIGIN, EXAMS);
+    expect(robots.rules).toMatchObject({ userAgent: "*", disallow: "/" });
     expect(robots.sitemap).toBe("https://example.com/sitemap.xml");
   });
 
   it("公開の URL が設定されていない_sitemap の案内を書かない", () => {
-    expect(robotsOf(null).sitemap).toBeUndefined();
+    expect(robotsOf(null, EXAMS).sitemap).toBeUndefined();
+  });
+});
+
+describe("plainText", () => {
+  it("強調とコードの記号がある_外す", () => {
+    expect(plainText("**表**は `MERGE` で更新する")).toBe("表は MERGE で更新する");
   });
 });
 

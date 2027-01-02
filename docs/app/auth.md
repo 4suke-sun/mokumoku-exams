@@ -41,9 +41,10 @@ Cognito UserPool による認証です。利用者は、メールアドレスと
   入口は、下の「ログインなしで開ける経路」と違い、トークンの検証と更新をしてから通します(ログイン中の人が、期限の切れたトークンのままにならないように)。トークンがないか、正しくなければ、ゲストとして通します。
   資格コードを含む経路は、階層ごとに、名前か ID の形(資格コード、問題 ID、中分類・見出し・単元・分野の ID)と照合します。末尾のスラッシュ、空の階層、`..`・`%`・`\` を含む経路は通しません。一覧にない画面は、ログインが要ります。
   ログインなしで呼べる API は、`lib/api/endpoint.ts` の `acceptGuestBody` を入口にします。ログインが要る API の `Access` には、「ログインなし」の値を置きません(指定の誤りで、ほかの API が開かないように)。
-  この画面の一覧は、検索エンジンに案内する画面(`PUBLIC_PAGE_PATHS`。robots の許可と sitemap)とは別です。
+  この画面の一覧は、検索エンジンに案内する画面(robots の許可と sitemap。`lib/site.ts` の `robotsOf`・`sitemapOf`)とは別です。案内するのは、「ログインなしで開ける経路」の画面の一覧(`PUBLIC_PAGE_PATHS`)と、この画面のうちホーム、資格の一覧、公開中の資格の紹介と試験の情報、体系ノートです。
 - **ログインなしで開ける経路**: `/login`、`/signup`、`/forgot-password`、`/privacy`、`/help`、`/release-notes`、バージョンごとの公開ページ `/release-notes/<バージョン>` とそのカード画像 `/release-notes/<バージョン>/card`(`<バージョン>` は `vX.Y.Z` の形)、`/contact`、`/_next/*`、認証の API のうち列挙した 10 個(`login`・`new-password`・`forgot-password`・`reset-password`・`refresh`・`logout`・`session`・`sign-up`・`confirm-sign-up`・`resend-code`)と、
   ブラウザや検索エンジンが Cookie なしで取りに来るファイル(`/manifest.webmanifest`、`/robots.txt`、`/sitemap.xml`、`/sw.js`、`/icons/` の列挙した 3 つ。`icon-512.png` は、共有のカードの画像にも使う)と、ログインの画面にも出すロゴ(`/brand/` の 2 つ)だけです。どのファイルも、秘密の情報を含みません。
+  環境変数 `GOOGLE_SITE_VERIFICATION` を指定した環境では、その名前の経路(`/google<16 進の英数字>.html`)も開き、Google Search Console の所有権の確認の中身だけを返します(`lib/site-verification.ts`)。
   公開する画面は、ログインと登録に要る画面と、利用者のデータを使わない読み物(使い方、リリースノート、利用規約とプライバシーポリシー)と、お問い合わせの画面です。
   バージョンごとの公開ページとカード画像は、共有のリンクを X が読むための経路です(`lib/release-path.ts` の `isReleaseSharePath`。`vX.Y.Z` の形だけを通し、末尾のスラッシュ、`%`、`..`、別の名前を含む形は通しません)。共有できるバージョン(利用者向けの項目とサマリがあるバージョン)だけが開け、ほかのバージョンは見つからない扱いです。検索エンジンには出さず(`noindex`)、sitemap にも載せません。
   お問い合わせの画面は開けても、送信の API(`/api/feedback`)は保護したままで、ログインしていなければ、画面はフォームの代わりにログインへの案内を出します(`components/login-required.tsx` の `LoginRequired`)。

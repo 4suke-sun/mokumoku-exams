@@ -7,7 +7,7 @@ import { listExams } from "@/lib/exam-data.ts";
 import { filterByVendor, groupByVendor, tileText } from "@/lib/exam-list.ts";
 import type { Exam } from "@/lib/types.ts";
 
-export const metadata: Metadata = { title: "資格を選ぶ" };
+export const metadata: Metadata = { title: "資格を選ぶ", description: "公開しているクラウド資格の問題集の一覧です。" };
 
 /** ベンダーごとの色(分野の色と同じ段階。globals.css の tone-domain-*)。Tailwind が見つけられるよう、省略せずに書く */
 const VENDOR_TONES = [
